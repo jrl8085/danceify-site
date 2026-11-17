@@ -469,7 +469,7 @@ Download on theApp Store
 # Danceify — Support
 
 URL: https://danceifyapp.com/support.html
-Updated: 2026-11-08
+Updated: 2026-11-10
 
 Danceify support: how coins and subscriptions work, how to cancel or restore purchases, how long a video takes, and how to contact us.
 
@@ -3874,13 +3874,13 @@ No. Danceify is an iPhone and iPad app. The finished video is a normal video fil
 # How to Make an AI Dance Video From a Photo (2026): Free Download, Coin Packs From $3.99
 
 URL: https://danceifyapp.com/blog/ai-dance-video-from-photo-free.html
-Updated: 2026-11-10
+Updated: 2026-11-17
 
 Make an AI dance video from one photo with Danceify, an iPhone app: free to download, no account, coin packs from $3.99 (US). Steps, photo tips, prices.
 
 ## How to Make an AI Dance Video From a Photo (2026): Free Download, Coin Packs From $3.99
 
-AI Dance Videos From Photos · Updated November 10, 2026 · 5 min read
+AI Dance Videos From Photos · Updated November 17, 2026 · 5 min read
 
 Short answer
 Danceify - AI Dance Videos, an iPhone app, turns one photo of a person, a baby, a dog or a cat into a 10-second dance video. It is free to download, with no account, sign-up or email. Videos use coins (◆): one-time coin packs start at $3.99 (US), and Creation Weekly is $11.99 a week in the US with 4,000 coins a week; eligible new subscribers may get the first week for $2.99 (US) with 1,200 coins. A Regular video uses 250 coins in app version 5.38 and later (150 coins in earlier versions). The App Store shows the price for your country.
@@ -3905,7 +3905,7 @@ Go to the Apple App Store and download Danceify. It is a free download.
 
 #### 02 Open the App and Get Your Coins
 
-Launch Danceify. A brief onboarding screen explains how the app works. You will not be asked to create an account or verify an email address. At the end, you can start Creation Weekly, which you confirm with your Apple Account, or buy a coin pack. Neither is required to continue: tap Not now to go into the app.
+Launch Danceify. A brief onboarding screen explains how the app works. You will not be asked to create an account or verify an email address. At the end, you can start Creation Weekly, which you confirm with your Apple Account. One-time coin packs are in the coin store, which you can open at any time from your coin balance on Home. Neither is required to continue: tap Not now to go into the app.
 
 #### 03 Tap the Tab for Who Is Dancing
 
