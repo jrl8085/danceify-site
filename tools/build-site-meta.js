@@ -97,9 +97,14 @@ function appNode(dateModified) {
   return {
     '@type': 'MobileApplication',
     '@id': `${SITE}/#app`,
-    name: 'Danceify - AI Dance Videos',
+    // The US (en-US) App Store name since 5.47 (Nov 24, 2026); every English-language store shows it.
+    name: 'Danceify: AI Dog & Cat Dance',
     alternateName: [
       'Danceify',
+      'Danceify - AI Dance Videos', // the US name until Nov 24, 2026
+      'Danceify - KI-Tanzvideos',
+      'Danceify - Vidéos Danse IA',
+      'Danceify - Video Danza con IA',
       'Danceify - AIダンス動画',
       'Danceify - Videos de Baile IA',
       'Danceify - Vídeos de Dança IA',
@@ -114,7 +119,7 @@ function appNode(dateModified) {
     image: OG_IMAGE,
     publisher: { '@id': `${SITE}/#org` },
     description:
-      'An iPhone app that turns one photo of a person, a baby, a dog or a cat into a 10-second dance video in 17 dance styles, plus Premium themed templates. Free to download; no account, sign-up or email.',
+      'An iPhone app (it also runs on iPad) that makes your dog, cat, baby or you dance: one photo becomes a 10-second dance video in 17 dance styles, plus Premium themed templates and, for the 2026 holidays, a Jingle Bells dance with a Santa hat added. Free to download; no account, sign-up or email.',
     inLanguage: ['en', 'ja', 'es', 'pt-BR', 'ko', 'de', 'fr', 'it'],
     offers: [
       {
