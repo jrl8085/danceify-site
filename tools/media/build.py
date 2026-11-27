@@ -1,0 +1,244 @@
+#!/usr/bin/env python3
+"""tools/media/build.py: every derived media file of the Headliner rebuild, from the durable source folder.
+
+    python3 -I tools/media/build.py --src "<MEDIA_SRC>" --app-videos "<app repo>/dancify" --out .
+
+Needs ffmpeg/ffprobe (libx264) on the PATH and a Python with Pillow 11.3 or later (AVIF + WebP), e.g. a scratch venv:
+uv venv /tmp/media-venv && VIRTUAL_ENV=/tmp/media-venv uv pip install pillow. Dev-only: nothing here reaches a page.
+
+Writes (stable names, never content-hashed; see manifest.json for sizes and poster frames):
+  videos/<id>.mp4, videos/<id>-480.mp4        the 8 clean dancer clips as H.264 (720 CRF 26, 1 MB cap; 480 CRF 28)
+  media/dancers/<id>-poster-{720,480,360}     dancer posters (square)
+  media/pairs/<pair>/photo-{540,360}          the photo each honest pair was made from
+  media/pairs/<pair>/dance-{540,360}.mp4      the clip the app made from it (+ dance-poster-{540,360})
+  media/pairs/you/frame-{a,b,c}-{480,360}     three Belly Dance frames of the green-top pair
+  media/styles/<id>/dog-dance-{540,360}.mp4   the retouched dog hero loop (only the 6 styles whose retouch passed)
+  media/styles/<id>/cat-dance-{540,360}.mp4   the cat hero loop (the 9 dog-led styles; it leads on the 3 cat-led ones)
+  media/posters/{dog,cat,baby}/<id>-{480,360,240}   catalog posters, dog ones retouched (walls, sections)
+  media/posters/dog/{jinglebells,kpop}-hero-{720,540,360}   retouched dog hero posters
+  media/tiles/{cat,baby}/<id>-{480,360}.mp4   catalog tile loops used on the home and the Jingle Bells page
+  media/captures/<subject>-{create,styles}    app captures cropped to the board's windows (no coin counts)
+Every still is written as .jpg, .webp and .avif with the same basename.
+"""
+import argparse, concurrent.futures as cf, json, os, subprocess, sys
+from PIL import Image
+
+STYLES = ["jinglebells", "edmshuffle", "salsa", "tiktok", "bollywood", "samba", "greek", "hiphop", "ballet", "tango",
+          "flamenco", "reggaeton", "swing", "bellydance", "hula", "countryline", "kpop", "irishdance"]
+PAGE = {"jinglebells": "/jingle-bells-dog-cat-dance/", "edmshuffle": "/dance-styles/edm-shuffle.html", "salsa": "/dance-styles/salsa.html",
+        "tiktok": "/dance-styles/tiktok.html", "bollywood": "/dance-styles/bollywood.html", "samba": "/dance-styles/samba.html",
+        "greek": "/dance-styles/greek.html", "hiphop": "/dance-styles/hip-hop.html", "ballet": "/dance-styles/ballet.html",
+        "tango": "/dance-styles/tango.html", "flamenco": "/dance-styles/flamenco.html", "reggaeton": "/dance-styles/reggaeton.html",
+        "swing": "/dance-styles/swing.html", "bellydance": "/dance-styles/belly-dance.html", "hula": "/dance-styles/hula.html",
+        "countryline": "/dance-styles/country.html", "kpop": "/dance-styles/kpop.html", "irishdance": "/dance-styles/irish.html"}
+DANCERS = ["bollywood", "edmshuffle", "greek", "irishdance", "kpop", "salsa", "samba", "tiktok"]
+DANCER_POSTER_FRAME = {"bollywood": 15, "kpop": 70}          # others: frame 0 (sharp, whole body, seamless start)
+DOG_LED = ["ballet", "bellydance", "countryline", "flamenco", "hiphop", "hula", "reggaeton", "swing", "tango"]
+DOG_PASSED = ["ballet", "bellydance", "countryline", "reggaeton", "swing", "tango"]   # phase3/retouch-settings.json
+CAT_LEADS = ["flamenco", "hiphop", "hula"]                    # their dog loops could not be cleaned: the cat leads
+# pair: photo, dance clip, the frame the poster shows (the frame the paywall/canvas posters were cut from), subject, scene
+PAIRS = {
+    "dog-northpole":  ("dogfix/np_dog_before.jpg", "phase3/retouched/pairs/np_dog_after.mp4", 92, "dog", "North Pole, Jingle Bells"),
+    "dog-livingroom": ("dogfix/lr_dog_before.jpg", "phase3/retouched/pairs/lr_dog_after.mp4", 84, "dog", "living room, Jingle Bells"),
+    "cat-northpole":  ("pairs/np-g2/cat_before.jpg", "pairs/np-g2/cat_after.mp4", 130, "cat", "North Pole, Jingle Bells"),
+    "cat-livingroom": ("pairs/g2/cat_before.jpg", "pairs/g2/cat_after.mp4", 152, "cat", "living room, Jingle Bells"),
+    "baby":           ("pairs/g2/baby_before.jpg", "pairs/g2/baby_after.mp4", 24, "baby", "Belly Dance (pre-5.30 prompt)"),
+    "you":            ("pairs/g2/adult_before.jpg", "pairs/g2/adult_after.mp4", 87, "adult", "green-top woman, Belly Dance"),
+}
+YOU_FRAMES = {"a": "adult2/adult2_belly_4.2.jpg", "b": "adult2/adult2_belly_5.0.jpg", "c": "adult2/adult2_belly_6.7.jpg"}
+TILES = [("cat", "ballet"), ("baby", "jinglebells")]
+CAPTURE_WINDOWS = {"create": ("photo", 70, 1150), "styles": ("styles", 226, 1120)}   # rows kept of the 590x1282 captures
+CAPTURE_SUBJECTS = ["dog", "cat", "baby"]       # the adult captures show the woman in blue (not used, addendum 8)
+
+ap = argparse.ArgumentParser()
+ap.add_argument("--src", required=True); ap.add_argument("--app-videos", required=True); ap.add_argument("--out", required=True)
+ap.add_argument("--jobs", type=int, default=6)
+A = ap.parse_args()
+SRC, APPV, OUT = A.src, A.app_videos, A.out
+CAT = os.path.join(SRC, "phase3", "catalog-2026-11-24.1")
+manifest = {"note": "Made by tools/media/build.py. Paths are site paths. posterFrame/posterTime: the frame the poster shows; "
+                    "seek the video there before play() for a seamless start.",
+            "catalogRev": json.load(open(os.path.join(CAT, "catalog.json")))["rev"],
+            "dancers": {}, "pairs": {}, "styles": {}, "posters": {"dog": {}, "cat": {}, "baby": {}}, "heroPosters": {}, "tiles": {}, "captures": {}}
+
+
+def src(p):
+    q = os.path.join(SRC, p)
+    if not os.path.exists(q):
+        sys.exit(f"missing source: {q}")
+    return q
+
+
+def site(p):
+    return "/" + os.path.relpath(p, OUT).replace(os.sep, "/")
+
+
+def probe(p):
+    o = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
+                        "stream=codec_name,profile,pix_fmt,width,height,r_frame_rate,nb_frames:format=duration",
+                        "-of", "json", p], capture_output=True, text=True, check=True).stdout
+    j = json.loads(o); s = j["streams"][0]
+    n, d = s["r_frame_rate"].split("/")
+    return {"codec": s["codec_name"], "profile": s.get("profile"), "pix_fmt": s["pix_fmt"], "w": s["width"], "h": s["height"],
+            "fps": round(float(n) / float(d), 3), "frames": int(s.get("nb_frames", 0) or 0), "duration": round(float(j["format"]["duration"]), 3)}
+
+
+def encode(inp, outp, width, crf, cap=None, crf_max=31):
+    """H.264 High, yuv420p, 24 fps, a keyframe every second, faststart, no audio. With cap (bytes): raise the CRF by 2
+    until the file fits or crf_max is reached."""
+    os.makedirs(os.path.dirname(outp), exist_ok=True)
+    while True:
+        cmd = ["ffmpeg", "-v", "error", "-y", "-i", inp, "-an", "-vf", f"scale={width}:-2:flags=lanczos,fps=24,format=yuv420p",
+               "-c:v", "libx264", "-profile:v", "high", "-preset", "slow", "-crf", str(crf), "-g", "24", "-keyint_min", "24",
+               "-sc_threshold", "0", "-pix_fmt", "yuv420p", "-color_primaries", "bt709", "-color_trc", "bt709",
+               "-colorspace", "bt709", "-movflags", "+faststart", "-tag:v", "avc1", outp]
+        subprocess.run(cmd, check=True)
+        size = os.path.getsize(outp)
+        if cap is None or size <= cap or crf >= crf_max:
+            break
+        crf += 2
+    info = probe(outp); info.update({"src": site(outp), "bytes": size, "crf": crf})
+    return info
+
+
+def frame(inp, n):
+    """Frame n of a video (or the still itself) as a PIL image at full size."""
+    if inp.lower().endswith((".jpg", ".jpeg", ".png")):
+        return Image.open(inp).convert("RGB")
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", inp, "-vf", f"select=eq(n\\,{n})", "-frames:v", "1",
+                          "-f", "image2pipe", "-vcodec", "png", "-"], capture_output=True, check=True).stdout
+    from io import BytesIO
+    return Image.open(BytesIO(raw)).convert("RGB")
+
+
+def still(im, outbase, w, h=None):
+    """outbase.{jpg,webp,avif} at w x h (h from the ratio when None)."""
+    os.makedirs(os.path.dirname(outbase), exist_ok=True)
+    h = h or round(w * im.height / im.width)
+    r = im if (im.width, im.height) == (w, h) else im.resize((w, h), Image.LANCZOS)
+    r.save(outbase + ".jpg", "JPEG", quality=80, optimize=True, progressive=True)
+    r.save(outbase + ".webp", "WEBP", quality=78, method=6)
+    r.save(outbase + ".avif", "AVIF", quality=55, speed=6)
+    return {"src": site(outbase + ".jpg"), "w": w, "h": h, "bytes": {e: os.path.getsize(outbase + "." + e) for e in ("jpg", "webp", "avif")}}
+
+
+pool = cf.ThreadPoolExecutor(max_workers=A.jobs)
+todo = []
+
+
+def later(fn, *a, **k):
+    f = pool.submit(fn, *a, **k); todo.append(f); return f
+
+
+# 1. the 8 clean dancer clips, at their current URLs (/videos/<id>.mp4), and their posters
+for d in DANCERS:
+    inp = os.path.join(APPV, d + ".mp4")
+    if not os.path.exists(inp):
+        sys.exit(f"missing dancer clip: {inp}")
+    v720 = later(encode, inp, os.path.join(OUT, "videos", d + ".mp4"), 720, 26, cap=1_048_576)
+    v480 = later(encode, inp, os.path.join(OUT, "videos", d + "-480.mp4"), 480, 28)
+    manifest["dancers"][d] = {"page": PAGE[d], "video720": v720, "video480": v480, "posterFrame": DANCER_POSTER_FRAME.get(d, 0)}
+
+# 2. the honest pairs
+for name, (photo, dance, pf, subject, scene) in PAIRS.items():
+    base = os.path.join(OUT, "media", "pairs", name)
+    e = {"subject": subject, "scene": scene, "posterFrame": pf, "posterTime": round(pf / 24, 3)}
+    e["dance540"] = later(encode, src(dance), os.path.join(base, "dance-540.mp4"), 540, 27, cap=460_800, crf_max=29)
+    e["dance360"] = later(encode, src(dance), os.path.join(base, "dance-360.mp4"), 360, 28, cap=307_200, crf_max=30)
+    e["_photo"], e["_dance"] = src(photo), src(dance)
+    manifest["pairs"][name] = e
+
+# 3. dog-led style pages: the retouched dog loops that passed, and the cat hero loops
+for st in DOG_LED:
+    base = os.path.join(OUT, "media", "styles", st)
+    e = {"page": PAGE[st], "lead": "cat" if st in CAT_LEADS else "dog"}
+    if st in DOG_PASSED:
+        m = src(f"phase3/retouched/styles/dog_{st}_hero.mp4")
+        e["dog540"] = later(encode, m, os.path.join(base, "dog-dance-540.mp4"), 540, 27, cap=460_800, crf_max=29)
+        e["dog360"] = later(encode, m, os.path.join(base, "dog-dance-360.mp4"), 360, 28, cap=307_200, crf_max=30)
+        e["_dog"] = m
+    c = os.path.join(CAT, f"cat_{st}_hero.mp4")
+    e["cat540"] = later(encode, c, os.path.join(base, "cat-dance-540.mp4"), 540, 27, cap=460_800, crf_max=29)
+    e["cat360"] = later(encode, c, os.path.join(base, "cat-dance-360.mp4"), 360, 28, cap=307_200, crf_max=30)
+    e["_catPoster"] = os.path.join(CAT, f"cat_{st}_heroPoster.jpg")
+    manifest["styles"][st] = e
+
+# 4. tile loops for the home and the Jingle Bells page
+for subj, st in TILES:
+    t = os.path.join(CAT, f"{subj}_{st}_tile.mp4")
+    manifest["tiles"].setdefault(subj, {})[st] = {
+        "video480": later(encode, t, os.path.join(OUT, "media", "tiles", subj, f"{st}-480.mp4"), 480, 27),
+        "video360": later(encode, t, os.path.join(OUT, "media", "tiles", subj, f"{st}-360.mp4"), 360, 28),
+        "poster": f"/media/posters/{subj}/{st}-480.jpg"}
+
+# wait for the encodes, then cut the stills to each video's exact size
+for f in todo:
+    f.result()
+
+
+def resolve(x):
+    if isinstance(x, cf.Future):
+        return x.result()
+    if isinstance(x, dict):
+        return {k: resolve(v) for k, v in x.items()}
+    return x
+
+
+manifest = resolve(manifest)
+stills = []
+
+for d, e in manifest["dancers"].items():
+    im = frame(os.path.join(APPV, d + ".mp4"), e["posterFrame"])
+    e["posterTime"] = round(e["posterFrame"] / 24, 3)
+    e["poster"] = {str(w): still(im, os.path.join(OUT, "media", "dancers", f"{d}-poster-{w}"), w, w) for w in (720, 480, 360)}
+
+for name, e in manifest["pairs"].items():
+    base = os.path.join(OUT, "media", "pairs", name)
+    ph, dn = Image.open(e.pop("_photo")).convert("RGB"), frame(e.pop("_dance"), e["posterFrame"])
+    for k in ("540", "360"):
+        v = e["dance" + k]
+        e["photo" + k] = still(ph, os.path.join(base, f"photo-{k}"), v["w"], v["h"])
+        e["poster" + k] = still(dn, os.path.join(base, f"dance-poster-{k}"), v["w"], v["h"])
+    if name == "you":
+        e["frames"] = {}
+        for key, p in YOU_FRAMES.items():
+            im = Image.open(src(p)).convert("RGB")
+            e["frames"][key] = {str(w): still(im, os.path.join(base, f"frame-{key}-{w}"), w) for w in (480, 360)}
+
+for st, e in manifest["styles"].items():
+    base = os.path.join(OUT, "media", "styles", st)
+    if "_dog" in e:
+        im = frame(e.pop("_dog"), 0)
+        e["dogPosterFrame"] = 0
+        e["dogPoster"] = {"720": still(im, os.path.join(base, "dog-dance-poster-720"), 720, 1280)}
+        for k in ("540", "360"):
+            v = e["dog" + k]; e["dogPoster"][k] = still(im, os.path.join(base, f"dog-dance-poster-{k}"), v["w"], v["h"])
+    cim = Image.open(e.pop("_catPoster")).convert("RGB")
+    e["catPosterFrame"] = 0
+    e["catPoster"] = {"720": still(cim, os.path.join(base, "cat-dance-poster-720"), 720, 1280)}
+    for k in ("540", "360"):
+        v = e["cat" + k]; e["catPoster"][k] = still(cim, os.path.join(base, f"cat-dance-poster-{k}"), v["w"], v["h"])
+
+for subj in ("dog", "cat", "baby"):
+    for st in STYLES:
+        p = (os.path.join(SRC, "phase3", "retouched", "posters", f"dog_{st}_poster.jpg") if subj == "dog"
+             else os.path.join(CAT, f"{subj}_{st}_poster.jpg"))
+        im = Image.open(p).convert("RGB")
+        manifest["posters"][subj][st] = {"page": PAGE[st], "retouched": subj == "dog",
+                                         **{str(w): still(im, os.path.join(OUT, "media", "posters", subj, f"{st}-{w}"), w) for w in (480, 360, 240)}}
+for st in ("jinglebells", "kpop"):
+    im = Image.open(src(f"phase3/retouched/posters/dog_{st}_heroPoster.jpg")).convert("RGB")
+    manifest["heroPosters"][st] = {"subject": "dog", "retouched": True,
+                                   **{str(w): still(im, os.path.join(OUT, "media", "posters", "dog", f"{st}-hero-{w}"), w) for w in (720, 540, 360)}}
+
+for subj in CAPTURE_SUBJECTS:
+    for kind, (prefix, y0, y1) in CAPTURE_WINDOWS.items():
+        im = Image.open(src(f"ui/{prefix}_{subj}.jpg")).convert("RGB")
+        if im.size != (590, 1282):
+            sys.exit(f"capture size changed: ui/{prefix}_{subj}.jpg {im.size}")
+        c = im.crop((0, y0, 590, y1))
+        manifest["captures"].setdefault(subj, {})[kind] = still(c, os.path.join(OUT, "media", "captures", f"{subj}-{kind}"), 590, y1 - y0)
+
+with open(os.path.join(OUT, "tools", "media", "manifest.json"), "w") as f:
+    json.dump(manifest, f, indent=1)
+print("ok: manifest at tools/media/manifest.json")
