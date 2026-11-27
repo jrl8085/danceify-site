@@ -151,14 +151,18 @@ function appNode(dateModified) {
 // ---------------------------------------------------------------------------
 // Files and paths
 // ---------------------------------------------------------------------------
-const SKIP_DIRS = new Set(['.git', 'node_modules', 'tools', 'videos']);
+// Folders that hold no pages: the site's tools and media, the design kit (assets/, whose skill folder holds demo
+// pages that must never become pages of this site) and the checkers' screenshots. Any folder whose name starts
+// with "." is skipped too (.git, and the working folders .taste-skill and .work, which hold drafts and copies).
+const SKIP_DIRS = new Set(['node_modules', 'tools', 'videos', 'assets', 'media', 'shots']);
+const skipDir = (name) => name.startsWith('.') || SKIP_DIRS.has(name);
 
 function listHtml() {
   const out = [];
   (function walk(dir) {
     for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
       if (ent.isDirectory()) {
-        if (!SKIP_DIRS.has(ent.name)) walk(path.join(dir, ent.name));
+        if (!skipDir(ent.name)) walk(path.join(dir, ent.name));
       } else if (ent.name.endsWith('.html')) {
         out.push(path.relative(ROOT, path.join(dir, ent.name)).split(path.sep).join('/'));
       }
@@ -877,7 +881,9 @@ function main(argv) {
 
   const ctx = {
     styleNames: styleNames(),
-    appDate: pages.filter((p) => p.locale === 'en').reduce((d, p) => (p.date > d ? p.date : d), '2026-01-01'),
+    // The app node's dateModified: the newest English page. 404.html carries no date line, so its date is its last
+    // commit, which moves with every change to the site's chrome: it never dates the app.
+    appDate: pages.filter((p) => p.locale === 'en' && p.rel !== '404.html').reduce((d, p) => (p.date > d ? p.date : d), '2026-01-01'),
   };
 
   const changed = [];
