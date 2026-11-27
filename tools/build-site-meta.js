@@ -86,10 +86,10 @@ const ROOT = path.resolve(__dirname, '..');
 const SITE = 'https://danceifyapp.com';
 const APP_STORE_URL = 'https://apps.apple.com/app/id6760788471';
 // The default share card (og:image of a page that names none, and the app node's image): the 1200x630 JPEG that
-// tools/media renders (plan 4.5) once it is in the repo, until then the older og-image.png. When the card lands,
-// OG_CARD_ALT must say what it shows; og-image.png stays in the repo in case anything links to it.
+// tools/media renders (plan 4.5), else the older og-image.png. OG_CARD_ALT says what the card shows (the wordmark,
+// "iPhone app" and the four subjects, each dancing whole); og-image.png stays in the repo in case anything links to it.
 const OG_CARD = 'media/og/default.jpg';
-const OG_CARD_ALT = 'Danceify, the iPhone app that makes your dog, cat, baby or you dance';
+const OG_CARD_ALT = 'Danceify, iPhone app: a dog and a cat in Santa hats dancing on their hind legs in the snow, a toddler and a woman dancing';
 const OG_CARD_READY = fs.existsSync(path.join(ROOT, OG_CARD));
 const OG_IMAGE = OG_CARD_READY ? `${SITE}/${OG_CARD}` : `${SITE}/og-image.png`;
 const OG_IMAGE_ALT = OG_CARD_READY ? OG_CARD_ALT : 'Danceify: a person, a baby, a dog and a cat dancing';
