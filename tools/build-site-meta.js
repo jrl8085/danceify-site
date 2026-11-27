@@ -51,8 +51,14 @@ const { spawnSync } = require('child_process');
 const ROOT = path.resolve(__dirname, '..');
 const SITE = 'https://danceifyapp.com';
 const APP_STORE_URL = 'https://apps.apple.com/app/id6760788471';
-const OG_IMAGE = `${SITE}/og-image.png`;
-const OG_IMAGE_ALT = 'Danceify: a person, a baby, a dog and a cat dancing';
+// The default share card (og:image of a page that names none, and the app node's image): the 1200x630 JPEG that
+// tools/media renders (plan 4.5) once it is in the repo, until then the older og-image.png. When the card lands,
+// OG_CARD_ALT must say what it shows; og-image.png stays in the repo in case anything links to it.
+const OG_CARD = 'media/og/default.jpg';
+const OG_CARD_ALT = 'Danceify, the iPhone app that makes your dog, cat, baby or you dance';
+const OG_CARD_READY = fs.existsSync(path.join(ROOT, OG_CARD));
+const OG_IMAGE = OG_CARD_READY ? `${SITE}/${OG_CARD}` : `${SITE}/og-image.png`;
+const OG_IMAGE_ALT = OG_CARD_READY ? OG_CARD_ALT : 'Danceify: a person, a baby, a dog and a cat dancing';
 
 const LOCALE_DIRS = ['de', 'fr', 'it', 'es', 'pt-br', 'ko', 'ja'];
 const LOCALES = {
@@ -198,6 +204,32 @@ function isSystemPage(html) {
   return /<link rel="stylesheet" href="\/assets\/site\.css(?:\?[^"]*)?">/.test(html);
 }
 
+// GitHub Pages serves paths case-sensitively and the Mac's disk does not, so fs.existsSync("Media/X.jpg") is true
+// here for media/x.jpg and the page would 404 live. A file exists only when every segment of its path is a
+// directory entry, letter for letter.
+const dirNames = new Map();
+function existsExact(rel) {
+  let parts;
+  try {
+    parts = decodeURI(String(rel)).replace(/^\/+/, '').split('/').filter(Boolean);
+  } catch {
+    return false;
+  }
+  let dir = ROOT;
+  for (const part of parts) {
+    if (!dirNames.has(dir)) {
+      try {
+        dirNames.set(dir, new Set(fs.readdirSync(dir)));
+      } catch {
+        dirNames.set(dir, new Set());
+      }
+    }
+    if (!dirNames.get(dir).has(part)) return false;
+    dir = path.join(dir, part);
+  }
+  return parts.length > 0;
+}
+
 function writeIfChanged(rel, content) {
   const abs = path.join(ROOT, rel);
   if (fs.existsSync(abs) && fs.readFileSync(abs, 'utf8') === content) return false;
@@ -216,10 +248,25 @@ function isoFromLongDate(month, day, year) {
   return `${year}-${String(m + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
 }
 
+// A page with no date line of its own (support.html, 404.html) is dated by its last commit. On a branch that is not
+// yet part of origin/main (the rebuild), that is read where the branch left main: the rebuild's commits change every
+// page's chrome (the icon block, the new templates), and none of them may move a page's lastmod or the app's
+// dateModified. On main itself the merge base is HEAD, so the date is the file's last commit, as before.
+let dateRefMemo = null;
+function dateRef() {
+  if (dateRefMemo === null) {
+    const r = spawnSync('git', ['merge-base', 'HEAD', 'origin/main'], { cwd: ROOT, encoding: 'utf8' });
+    dateRefMemo = (r.status === 0 && (r.stdout || '').trim()) || 'HEAD';
+  }
+  return dateRefMemo;
+}
+
 function gitDate(rel) {
-  const r = spawnSync('git', ['log', '-1', '--format=%cs', '--', rel], { cwd: ROOT, encoding: 'utf8' });
-  const d = (r.stdout || '').trim();
-  if (d) return d;
+  for (const ref of [dateRef(), 'HEAD']) {
+    const r = spawnSync('git', ['log', '-1', '--format=%cs', ref, '--', rel], { cwd: ROOT, encoding: 'utf8' });
+    const d = (r.stdout || '').trim();
+    if (d) return d;
+  }
   return fs.statSync(path.join(ROOT, rel)).mtime.toISOString().slice(0, 10);
 }
 
@@ -489,11 +536,61 @@ function pageNodeOf(graph) {
   return graph.find((n) => typeof n['@id'] === 'string' && n['@id'].endsWith('#webpage'));
 }
 
+// A file a page names (a site path /media/x.mp4, a relative ../videos/x.mp4, or a full URL) as its public URL, with
+// the file under the repo when it is a local one (rel), or null for an outside file (the catalog on GCS).
+function refOf(page, raw) {
+  const h = decodeEntities(String(raw || '').trim());
+  if (!h) return null;
+  if (/^https?:\/\//i.test(h) && !h.startsWith(SITE + '/')) return { url: h, rel: null };
+  const p = resolveInternal(page.rel, h);
+  if (!p) return null;
+  return { url: SITE + p.replace(/(^|\/)index\.html$/, '$1'), rel: p.slice(1) };
+}
+
+function attrOf(tag, name) {
+  const m = tag.match(new RegExp(`\\s${name}="([^"]*)"`));
+  return m ? decodeEntities(m[1]).trim() : '';
+}
+
+// The film a style page's VideoObject describes.
+// New templates mark the hero film: <video data-vo data-vo-duration="PT4S" data-vo-upload="2026-12-01" poster="...">
+// with its <source> files, the last one the largest (desktop): contentUrl is that file, thumbnailUrl the poster,
+// duration and uploadDate from the two attributes. A local file must exist; an outside URL (the catalog) is taken as
+// it is. An older page: its first ../videos/<id>.mp4, with the site's card, PT10S and the page's date, as before.
 function videoFor(page) {
+  const vo = page.html.match(/<video\b[^>]*\sdata-vo(?=[\s=>])[^>]*>[\s\S]*?<\/video>/);
+  if (vo) {
+    const tag = vo[0].match(/^<video\b[^>]*>/)[0];
+    const sources = [...vo[0].matchAll(/<source\b[^>]*\ssrc="([^"]*)"/g)].map((s) => s[1]);
+    const content = refOf(page, sources.length ? sources[sources.length - 1] : attrOf(tag, 'src'));
+    const poster = refOf(page, attrOf(tag, 'poster'));
+    const here = (r) => !!r && (r.rel === null || existsExact(r.rel));
+    if (!here(content)) return null;
+    return {
+      contentUrl: content.url,
+      thumbnailUrl: here(poster) ? poster.url : OG_IMAGE,
+      duration: attrOf(tag, 'data-vo-duration') || 'PT10S',
+      uploadDate: attrOf(tag, 'data-vo-upload') || null,
+      marked: true,
+    };
+  }
   const m = page.html.match(/<source src="\.\.\/videos\/([^"]+\.mp4)"/);
   if (!m) return null;
   if (!fs.existsSync(path.join(ROOT, 'videos', m[1]))) return null;
-  return `${SITE}/videos/${m[1]}`;
+  return { contentUrl: `${SITE}/videos/${m[1]}`, thumbnailUrl: OG_IMAGE, duration: 'PT10S', uploadDate: null, marked: false };
+}
+
+// WebPage.primaryImageOfPage: the picture marked <img data-primary> (the hero poster), with its width and height.
+function primaryImageOf(page) {
+  const m = page.html.match(/<img\b[^>]*\sdata-primary(?=[\s=>/])[^>]*>/);
+  if (!m) return null;
+  const ref = refOf(page, attrOf(m[0], 'src'));
+  if (!ref) return null;
+  const node = { '@type': 'ImageObject', url: ref.url };
+  const w = parseInt(attrOf(m[0], 'width'), 10);
+  const h = parseInt(attrOf(m[0], 'height'), 10);
+  if (w > 0 && h > 0) Object.assign(node, { width: w, height: h });
+  return node;
 }
 
 function serializeLd(obj) {
@@ -511,9 +608,9 @@ function applySchema(page, ctx) {
   let graphBlock = blocks.find((b) => b.json && Array.isArray(b.json['@graph']) && b.json['@graph'].some((n) => n['@id'] === `${SITE}/#org`));
 
   const upsertVideo = (graph) => {
-    const contentUrl = stylePage ? videoFor(page) : null;
+    const video = stylePage ? videoFor(page) : null;
     const idx = graph.findIndex((n) => n['@type'] === 'VideoObject' && n['@id'] === `${page.url}#video`);
-    if (!contentUrl) {
+    if (!video) {
       if (idx >= 0) graph.splice(idx, 1);
       return;
     }
@@ -522,11 +619,12 @@ function applySchema(page, ctx) {
       '@id': `${page.url}#video`,
       name: `${styleName || page.title} AI dance video made with Danceify`,
       description: page.description,
-      thumbnailUrl: [OG_IMAGE],
-      contentUrl,
-      uploadDate: page.date,
-      duration: 'PT10S',
+      thumbnailUrl: [video.thumbnailUrl],
+      contentUrl: video.contentUrl,
+      uploadDate: video.uploadDate || page.date,
+      duration: video.duration,
       inLanguage: lang,
+      ...(video.marked ? { creator: { '@id': `${SITE}/#org` } } : {}),
       publisher: { '@id': `${SITE}/#org` },
     };
     if (idx >= 0) graph[idx] = node;
@@ -548,6 +646,9 @@ function applySchema(page, ctx) {
     if (wp) {
       wp.inLanguage = lang;
       wp.dateModified = page.date;
+      const primary = primaryImageOf(page);
+      if (primary) wp.primaryImageOfPage = primary;
+      else delete wp.primaryImageOfPage;
     }
     upsertVideo(graph);
     const before = html.slice(0, graphBlock.start).replace(/[ \t]*<!-- schema:org -->[ \t]*\r?\n?$/, '');
@@ -567,6 +668,7 @@ function applySchema(page, ctx) {
         isPartOf: { '@id': `${SITE}/#website` },
         about: { '@id': `${SITE}/#app` },
         dateModified: page.date,
+        ...(primaryImageOf(page) ? { primaryImageOfPage: primaryImageOf(page) } : {}),
       },
     ];
     upsertVideo(graph);
@@ -617,17 +719,7 @@ function applySchema(page, ctx) {
 // ---------------------------------------------------------------------------
 // Step: sitemap.xml
 // ---------------------------------------------------------------------------
-function priorityOf(page) {
-  if (page.rel === 'index.html') return '1.0';
-  if (page.locale !== 'en') return page.key === 'index.html' ? '0.8' : '0.7';
-  if (['privacy.html', 'terms.html'].includes(page.rel)) return '0.4';
-  if (page.rel === 'support.html') return '0.6';
-  if (page.rel.startsWith('blog/')) return '0.7';
-  if (page.rel.startsWith(STYLE_DIR)) return '0.8';
-  if (page.rel === 'faq.html') return '0.7';
-  return '0.9';
-}
-
+// No <priority>: Google ignores it (seo.md); each <url> has its loc, lastmod and hreflang alternates.
 function sortForSitemap(a, b) {
   const rank = (p) => (p.rel === 'index.html' ? 0 : p.locale === 'en' ? 1 : 2 + LOCALE_ORDER.indexOf(p.locale));
   return rank(a) - rank(b) || a.rel.localeCompare(b.rel);
@@ -639,7 +731,6 @@ function buildSitemap(pages, groups) {
     out.push('  <url>');
     out.push(`    <loc>${p.url}</loc>`);
     out.push(`    <lastmod>${p.date}</lastmod>`);
-    out.push(`    <priority>${priorityOf(p)}</priority>`);
     const group = groups.get(p.key) || {};
     if (Object.keys(group).length >= 2) {
       for (const loc of LOCALE_ORDER) {
