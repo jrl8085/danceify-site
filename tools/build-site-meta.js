@@ -64,15 +64,22 @@
  *   feed      feed.xml: RSS 2.0 of blog/*.html, newest first.
  *
  * --check, on every page: JSON-LD parses, one block per @type, canonical, lang, title, the icon
- * block, the Smart App Banner meta, every href/src/poster/srcset/imagesrcset and site URL
- * resolves to a file letter for letter (GitHub Pages is case-sensitive), every App Store link of
- * the dog, cat and baby page groups carries the group's ppid first, no unknown ppid, a sound
- * <video data-vo> and <img data-primary>; the generated files' URLs, site.css's url()s, the
- * sitemap's coverage, logo.png and the icon files. On a page on the new system (every page with
- * --strict) also: robots max-image-preview:large (noindex on 404.html), no HowTo, every FAQPage
- * question visible in <main>, a data-event naming "appstore" on every App Store link, og:image
- * width, height and alt, nothing between </header> and <main>, no lang-switch, a footer
- * language row.
+ * block, the Smart App Banner meta, every href/src/poster/srcset/imagesrcset, inline url() and
+ * site URL is a file GitHub Pages will serve: it resolves letter for letter (Pages is
+ * case-sensitive), git tracks it (git ls-files: a git-ignored or never-added file is on this disk
+ * only), and no segment of its path starts with "." or is shots or node_modules (.work/,
+ * .taste-skill/, .git/: never part of the site); every App Store link of the dog, cat and baby
+ * page groups carries the group's ppid first, no unknown ppid, a sound <video data-vo> and
+ * <img data-primary>, no VideoObject URL with a #fragment; the same file rules for the generated
+ * files' URLs, site.css's url()s, the web manifest's icons, logo.png and the icon files, and the
+ * sitemap's coverage. On a page on the new system (every page with --strict) also: robots
+ * max-image-preview:large (noindex on 404.html), no HowTo, every FAQPage question visible in
+ * <main>, a data-event naming "appstore" on every App Store link, og:image width, height and alt,
+ * nothing between </header> and <main>, no lang-switch, a footer language row; the media rules (no
+ * watermarked dancer clip of the 9, no catalog adult or dog preview, no v1 retouch file: dogfix,
+ * fixed_, superseded); and every film whose poster is a later frame than its first (the honest
+ * pairs; tools/media/manifest.json's posterFrame) carries data-start inside that frame, so
+ * site.js starts it on the poster's frame.
  *
  * No dependencies. Node 18+. Required as a module it runs nothing and lends its generators.
  */
@@ -262,6 +269,90 @@ function existsExact(rel) {
     dir = path.join(dir, part);
   }
   return parts.length > 0;
+}
+
+// GitHub Pages publishes what git tracks, not what this disk holds: a file under a git-ignored folder (.work/,
+// .taste-skill/, shots/, node_modules/) or one never added resolves here and 404s live. The index (git ls-files, what
+// the next commit holds) is read once.
+let trackedMemo = null;
+function trackedFiles() {
+  if (trackedMemo === null) {
+    const r = spawnSync('git', ['ls-files', '-z'], { cwd: ROOT, encoding: 'utf8', maxBuffer: 1 << 28 });
+    trackedMemo = r.status === 0 ? new Set(r.stdout.split('\0').filter(Boolean)) : false;
+  }
+  return trackedMemo;
+}
+
+const ignoredMemo = new Map();
+function gitIgnored(rel) {
+  if (!ignoredMemo.has(rel)) ignoredMemo.set(rel, spawnSync('git', ['check-ignore', '-q', '--', rel], { cwd: ROOT }).status === 0);
+  return ignoredMemo.get(rel);
+}
+
+// Why a local reference (a resolved site path, /media/x.jpg) would not be served live, or null when it would be. Never
+// part of the site: a path with a segment that starts with "." (.work/, .taste-skill/, .git/, .nojekyll) or is shots or
+// node_modules (the patterns .gitignore keeps out, at any depth). Then the file: there letter for letter, and tracked
+// by git (a folder counts as its index.html, which GitHub Pages serves for it).
+const NEVER_SERVED = new Set(['shots', 'node_modules']);
+function refProblem(target) {
+  let file;
+  try {
+    file = decodeURI(String(target)).replace(/^\/+/, '');
+  } catch {
+    return 'is not a valid URL path';
+  }
+  const parts = file.split('/');
+  if (parts.some((s) => s.startsWith('.'))) return 'points into a dot-folder or at a dot-file (.work/, .taste-skill/, .git/ …), which is never part of the site';
+  const skip = parts.find((s) => NEVER_SERVED.has(s));
+  if (skip) return `points into ${skip}/, which is never part of the site`;
+  if (!existsExact(target)) return `does not resolve to a file${fs.existsSync(path.join(ROOT, file)) ? ' (it exists in another letter case: GitHub Pages is case-sensitive)' : ''}`;
+  const tracked = trackedFiles();
+  if (tracked === false) return 'cannot be checked against git (git ls-files failed here), so it may not be published';
+  if (tracked.has(file) || tracked.has(file.replace(/\/*$/, '/index.html'))) return null;
+  return gitIgnored(file) ? 'is a git-ignored file: it is never committed, so it is never published' : 'is not committed (git does not track it): add it in the commit that adds the page';
+}
+
+// The media rules in force (DOGFIX.md and the plan's addendum, "The newest media"): whole-body dogs from /media only,
+// the v2 retouches. A page on the new system (every page with --strict) names none of these anywhere in its file.
+const BANNED_MEDIA = [
+  { re: /videos\/(?:ballet|bellydance|countryline|flamenco|hiphop|hula|reggaeton|swing|tango)(?:-480)?\.mp4/g, why: 'one of the 9 watermarked dancer clips, used nowhere on the new site' },
+  { re: /\/regular\/previews\/adult\//g, why: "the catalog's adult previews (the woman in blue, shown nowhere)" },
+  { re: /\/regular\/previews\/dog\//g, why: "the catalog's dog previews, never retouched (every dog on the site comes from /media)" },
+  // a name counts only as a file or a path (a word in a sentence is no picture)
+  { re: /[^\s"'()<>,=]*(?:dogfix|fixed_|superseded)[^\s"'()<>,]*/gi, why: 'a v1 retouch file (dogfix, fixed_, superseded: its merge faded the whole picture)', pathOnly: true },
+];
+function bannedMedia(html) {
+  const hits = [];
+  for (const { re, why, pathOnly } of BANNED_MEDIA) {
+    for (const m of html.matchAll(re)) if (!pathOnly || /[/.]/.test(m[0])) hits.push(`${m[0]}: ${why}`);
+  }
+  return [...new Set(hits)];
+}
+
+// The frame each clip's poster shows, from the media agent's record (tools/media/manifest.json: posterFrame, fps): a
+// film whose poster is a later frame than its first starts there (site.js reads data-start), or the picture jumps to
+// the clip's first frame when it starts (the honest pairs open on the photo's pose). Site path -> { frame, fps,
+// duration }; empty when the record is missing.
+let posterFrameMemo = null;
+function posterFrames() {
+  if (posterFrameMemo) return posterFrameMemo;
+  posterFrameMemo = new Map();
+  let m;
+  try {
+    m = JSON.parse(read('tools/media/manifest.json'));
+  } catch {
+    return posterFrameMemo;
+  }
+  const add = (clip, frame) => {
+    if (clip && typeof clip.src === 'string' && Number.isInteger(frame) && frame >= 0 && clip.fps > 0) posterFrameMemo.set(clip.src, { frame, fps: clip.fps, duration: clip.duration });
+  };
+  for (const p of Object.values(m.pairs || {})) for (const k of ['dance540', 'dance360']) add(p[k], p.posterFrame);
+  for (const d of Object.values(m.dancers || {})) for (const k of ['video720', 'video480']) add(d[k], d.posterFrame);
+  for (const s of Object.values(m.styles || {})) {
+    for (const k of ['dog540', 'dog360']) add(s[k], s.dogPosterFrame);
+    for (const k of ['cat540', 'cat360']) add(s[k], s.catPosterFrame);
+  }
+  return posterFrameMemo;
 }
 
 function writeIfChanged(rel, content) {
@@ -575,7 +666,9 @@ function pageNodeOf(graph) {
 function refOf(page, raw) {
   const h = decodeEntities(String(raw || '').trim());
   if (!h) return null;
-  if (/^https?:\/\//i.test(h) && !h.startsWith(SITE + '/')) return { url: h, rel: null };
+  // the file's own URL, never a #fragment (a media fragment such as #t=3.8 is no part of the file's address; site.js
+  // reads data-start instead)
+  if (/^https?:\/\//i.test(h) && !h.startsWith(SITE + '/')) return { url: h.replace(/#.*$/, ''), rel: null };
   const p = resolveInternal(page.rel, h);
   if (!p) return null;
   return { url: SITE + p.replace(/(^|\/)index\.html$/, '$1'), rel: p.slice(1) };
@@ -965,7 +1058,9 @@ function resolveInternal(pageRel, href) {
   h = h.replace(/[?#].*$/, '');
   if (!h) return null;
   const base = '/' + path.posix.dirname(pageRel) + '/';
-  let p = h.startsWith('/') ? h : path.posix.resolve(base, h);
+  // dot segments resolved as a browser resolves them (/media/../.work/x.jpg asks for /.work/x.jpg); a final slash stays
+  let p = path.posix.resolve(base, h);
+  if (h.endsWith('/') && !p.endsWith('/')) p += '/';
   if (p.endsWith('/')) p += 'index.html';
   return p;
 }
@@ -1076,7 +1171,10 @@ function check(pages, groups, exclude, opts = {}) {
   const drift = [];
   // a file exists only as written, letter case included (GitHub Pages is case-sensitive, this disk is not)
   const exists = (p) => existsExact(p);
-  const why = (p) => (fs.existsSync(path.join(ROOT, decodeURI(p))) ? ' (it exists in another letter case: GitHub Pages is case-sensitive)' : '');
+  // a file the site names is served only when it is there letter for letter, git tracks it and no segment of its path
+  // is a dot-folder, shots or node_modules (refProblem): the reason it is not, or null
+  const served = (p) => refProblem(p);
+  if (trackedFiles() === false) problems.push('git ls-files failed: --check cannot tell which files GitHub Pages will publish (run it inside the repo)');
   let ldCount = 0;
   let linkCount = 0;
   let skipped = 0;
@@ -1119,21 +1217,34 @@ function check(pages, groups, exclude, opts = {}) {
     let m;
     while ((m = hre.exec(p.html))) {
       const target = resolveInternal(p.rel, m[2]);
-      if (!target || !exists(target)) problems.push(`${p.rel}: hreflang ${m[1]} points to ${m[2]}, which does not exist${target ? why(target) : ''}`);
+      const no = target ? served(target) : 'does not resolve to a page';
+      if (no) problems.push(`${p.rel}: hreflang ${m[1]} points to ${m[2]}, which ${no}`);
     }
-    // internal links, sources, posters, srcset and imagesrcset entries, and site URLs anywhere in the file (JSON-LD
-    // included)
+    // internal links, sources, posters, srcset and imagesrcset entries (data-src and the like too), url() in a style
+    // attribute or block, and site URLs anywhere in the file (JSON-LD included)
     const seen = new Set();
-    const re = /\b(href|src|poster|srcset|imagesrcset)="([^"]*)"|"(https:\/\/danceifyapp\.com\/[^"\s<)]*)"/g;
+    const re = /\b(href|src|poster|srcset|imagesrcset)="([^"]*)"|"(https:\/\/danceifyapp\.com\/[^"\s<)]*)"|\burl\(\s*(?:&quot;|["'])?([^"'()\s]+?)(?:&quot;|["'])?\s*\)/g;
     while ((m = re.exec(p.html))) {
-      const raws = m[3] !== undefined ? [m[3]] : /srcset$/.test(m[1]) ? srcsetUrls(m[2]) : [m[2]];
+      const raws = m[4] !== undefined ? [m[4]] : m[3] !== undefined ? [m[3]] : /srcset$/.test(m[1]) ? srcsetUrls(m[2]) : [m[2]];
       for (const raw of raws) {
         if (seen.has(raw)) continue;
         seen.add(raw);
-        const target = resolveInternal(p.rel, raw);
+        const target = resolveInternal(p.rel, decodeEntities(raw));
         if (!target) continue;
         linkCount++;
-        if (!exists(target)) problems.push(`${p.rel}: link to ${raw} does not resolve to a file${why(target)}`);
+        const no = served(target);
+        if (no) problems.push(`${p.rel}: link to ${raw} ${no}`);
+      }
+    }
+    // a VideoObject names its file's own URL: no #fragment (a film starts on its poster's frame by data-start, never
+    // by a media fragment)
+    for (const b of blocks) {
+      if (!b.json) continue;
+      for (const n of Array.isArray(b.json['@graph']) ? b.json['@graph'] : [b.json]) {
+        if (![].concat(n['@type'] || []).includes('VideoObject')) continue;
+        for (const k of ['contentUrl', 'thumbnailUrl', 'embedUrl']) {
+          if (typeof n[k] === 'string' && n[k].includes('#')) problems.push(`${p.rel}: VideoObject ${k} ${n[k]} carries a #fragment`);
+        }
       }
     }
     // App Store links: a page group's ppid on every one, first in the query (/check-app reads [?&]ppid=), and no ppid
@@ -1187,6 +1298,40 @@ function check(pages, groups, exclude, opts = {}) {
       else if (mn < h || p.html.slice(h + '</header>'.length, mn).replace(/<!--[\s\S]*?-->/g, '').trim()) problems.push(`${p.rel}: something sits between </header> and <main>`);
       if (/<nav class="lang-switch"/.test(p.html)) problems.push(`${p.rel}: a lang-switch nav (the languages go in the footer row only)`);
       if (!/^[ \t]*<!-- footer-langs:start(?: home)? -->/m.test(p.html)) problems.push(`${p.rel}: no footer language row (<!-- footer-langs:start --> or <!-- footer-langs:start home -->)`);
+      // the media rules: none of the banned files anywhere in the page
+      for (const hit of bannedMedia(p.html)) problems.push(`${p.rel}: banned media ${hit}`);
+      // a film whose poster is a later frame than its first starts on that frame: data-start (seconds) inside the poster
+      // frame, its middle written ((frame + 0.5) / fps), so rounding never lands on a neighbour. A <video> with no poster
+      // (the older pages' loops) shows no frame before it plays and is left alone.
+      const frames = posterFrames();
+      for (const v of p.html.matchAll(/<video\b[^>]*>[\s\S]*?<\/video>/g)) {
+        const tag = v[0].match(/^<video\b[^>]*>/)[0];
+        if (!/\s(?:poster|data-start)=/.test(tag)) continue;
+        const raw = attrOf(tag, 'data-start');
+        const start = raw === '' ? 0 : Number(raw);
+        if (raw !== '' && !(Number.isFinite(start) && start >= 0)) {
+          problems.push(`${p.rel}: <video data-start="${raw}"> is not a number of seconds`);
+          continue;
+        }
+        const srcs = [attrOf(tag, 'src'), ...[...v[0].matchAll(/<source\b[^>]*\ssrc="([^"]*)"/g)].map((s) => decodeEntities(s[1]))].filter(Boolean);
+        // one finding a film: its first source the record knows that the start misses (the phone and desktop files
+        // share their frames)
+        for (const src of srcs) {
+          const target = resolveInternal(p.rel, src);
+          const f = target && frames.get(target);
+          if (!f) continue;
+          const lo = f.frame / f.fps;
+          const hi = (f.frame + 1) / f.fps;
+          if (start >= lo && start < hi) continue;
+          const mid = ((f.frame + 0.5) / f.fps).toFixed(3);
+          problems.push(
+            raw === ''
+              ? `${p.rel}: the <video> playing ${src} needs data-start="${mid}": its poster is frame ${f.frame}, so the film must start there (site.js), not on its first frame`
+              : `${p.rel}: <video data-start="${raw}"> playing ${src} is not on its poster's frame ${f.frame} (${lo.toFixed(3)} to ${hi.toFixed(3)} s): write data-start="${mid}"`
+          );
+          break;
+        }
+      }
     }
     // schema drift (warn only: the build step fixes it)
     for (const b of blocks) {
@@ -1202,12 +1347,14 @@ function check(pages, groups, exclude, opts = {}) {
     }
   }
 
-  // Generated files: every site URL in them must exist.
+  // Generated files: every site URL in them is a file the site serves (and the generated files are committed).
   for (const f of ['sitemap.xml', 'llms.txt', 'llms-full.txt', 'feed.xml', 'robots.txt']) {
     if (!exists(f)) {
       problems.push(`${f} is missing`);
       continue;
     }
+    const own = served('/' + f);
+    if (own) problems.push(`${f} ${own}`);
     const text = read(f);
     const re = /https:\/\/danceifyapp\.com\/[^"'\s<)]*/g;
     let m;
@@ -1217,15 +1364,31 @@ function check(pages, groups, exclude, opts = {}) {
       if (seen.has(raw)) continue;
       seen.add(raw);
       const target = resolveInternal('index.html', raw);
-      if (target && !exists(target)) problems.push(`${f}: ${raw} does not resolve to a file${why(target)}`);
+      const no = target && served(target);
+      if (no) problems.push(`${f}: ${raw} ${no}`);
     }
   }
-  // The one stylesheet's own files (the fonts): each url() resolves, letter case included.
+  // The one stylesheet's own files (the fonts): each url() is a file the site serves, letter case included.
   if (exists('assets/site.css')) {
     for (const u of read('assets/site.css').matchAll(/url\(\s*["']?([^"')]+)["']?\s*\)/g)) {
       if (/^(data:|https?:|#)/i.test(u[1])) continue;
-      const target = u[1].startsWith('/') ? u[1].replace(/[?#].*$/, '') : path.posix.resolve('/assets/', u[1].replace(/[?#].*$/, ''));
-      if (!exists(target)) problems.push(`assets/site.css: url(${u[1]}) does not resolve to a file${why(target)}`);
+      const target = resolveInternal('assets/site.css', u[1]);
+      const no = target && served(target);
+      if (no) problems.push(`assets/site.css: url(${u[1]}) ${no}`);
+    }
+  }
+  // The web manifest's icons (the home-screen pictures), the same rule.
+  if (exists('site.webmanifest')) {
+    let icons = [];
+    try {
+      icons = [].concat(JSON.parse(read('site.webmanifest')).icons || []);
+    } catch (e) {
+      problems.push(`site.webmanifest does not parse (${e.message})`);
+    }
+    for (const i of icons) {
+      const target = i && typeof i.src === 'string' ? resolveInternal('site.webmanifest', i.src) : null;
+      const no = target && served(target);
+      if (no) problems.push(`site.webmanifest: icon ${i.src} ${no}`);
     }
   }
   // Sitemap covers every page.
@@ -1236,8 +1399,10 @@ function check(pages, groups, exclude, opts = {}) {
     }
     if (/<priority>/.test(sm)) problems.push('sitemap.xml: a <priority> line (the build no longer writes them)');
   }
-  if (!exists('logo.png')) problems.push('logo.png is missing (the Organization schema points to it)');
-  for (const f of ICON_FILES) if (!exists(f)) problems.push(`${f} is missing (the icon block or the manifest points to it)`);
+  for (const [f, what] of [['logo.png', 'the Organization schema points to it'], ...ICON_FILES.map((f) => [f, 'the icon block or the manifest points to it'])]) {
+    const no = served('/' + f);
+    if (no) problems.push(`${f} ${no} (${what})`);
+  }
 
   let base = null;
   if (opts.base) {
@@ -1247,7 +1412,9 @@ function check(pages, groups, exclude, opts = {}) {
 
   const groupsWithTranslations = [...groups.values()].filter((g) => Object.keys(g).length >= 2).length;
   console.log(`check: ${pages.length} pages (${skipped} skipped by --exclude), ${ldCount} JSON-LD blocks, ${linkCount} internal links, ${groups.size} page groups (${groupsWithTranslations} with translations)`);
-  console.log(`  ${systemPages} page(s) on the new system${opts.strict ? '; --strict: the new rules on every page' : `; the new rules (robots, HowTo, FAQ, data-event, og:image size and alt, the shell, the footer language row) on those only, --strict for all`}`);
+  console.log(`  ${systemPages} page(s) on the new system${opts.strict ? '; --strict: the new rules on every page' : `; the new rules (robots, HowTo, FAQ, data-event, og:image size and alt, the shell, the footer language row, the media rules, data-start) on those only, --strict for all`}`);
+  const tracked = trackedFiles();
+  if (tracked) console.log(`  every file a page names is checked against git's ${tracked.size} tracked files (a git-ignored or uncommitted file is never published)`);
   if (base) {
     console.log(`  JSON-LD @types against ${opts.base}: ${base.problems.length} problem(s), ${base.notes.length} note(s)`);
     for (const n of base.notes) console.log(`  note: ${n}`);
