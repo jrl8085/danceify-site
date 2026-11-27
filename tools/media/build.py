@@ -10,11 +10,13 @@ Writes (stable names, never content-hashed; see manifest.json for sizes and post
   videos/<id>.mp4, videos/<id>-480.mp4        the 8 clean dancer clips as H.264 (720 CRF 26, 1 MB cap; 480 CRF 28)
   media/dancers/<id>-poster-{720,480,360}     dancer posters (square)
   media/pairs/<pair>/photo-{540,360}          the photo each honest pair was made from
-  media/pairs/<pair>/dance-{540,360}.mp4      the clip the app made from it (+ dance-poster-{540,360})
+  media/pairs/<pair>/dance-{540,360}.mp4      the clip the app made from it (+ dance-poster-{540,360}: that shipped
+                                              film's own poster frame, in Apple's video tone; see shipped_frame)
   media/pairs/you/frame-{a,b,c}-{480,360}     three Belly Dance frames of the green-top pair
   media/styles/<id>/dog-dance-{540,360}.mp4   the retouched dog hero loop (only the 6 styles whose retouch passed)
   media/styles/<id>/cat-dance-{540,360}.mp4   the cat hero loop (the 9 dog-led styles; it leads on the 3 cat-led ones)
-  media/posters/{dog,cat,baby}/<id>-{480,360,240}   catalog posters, dog ones retouched (walls, sections)
+  media/posters/{dog,cat,baby}/<id>-{480,360,240}   catalog posters, dog ones retouched (walls, sections); each dog
+                                              still's clean/wallOnly flag comes from phase3/retouch-settings.json
   media/posters/dog/{jinglebells,kpop}-hero-{720,540,360}   retouched dog hero posters
   media/tiles/{cat,baby}/<id>-{480,360}.mp4   catalog tile loops used on the home and the Jingle Bells page
   media/captures/<subject>-{create,styles}    app captures cropped to the board's windows (no coin counts)
@@ -53,11 +55,16 @@ CAPTURE_SUBJECTS = ["dog", "cat", "baby"]       # the adult captures show the wo
 ap = argparse.ArgumentParser()
 ap.add_argument("--src", required=True); ap.add_argument("--app-videos", required=True); ap.add_argument("--out", required=True)
 ap.add_argument("--jobs", type=int, default=6)
+ap.add_argument("--poster-tone", choices=("apple", "none"), default="apple",
+                help="how a pair poster cut from its shipped film is drawn (see shipped_frame); 'none' = the plain decode")
 A = ap.parse_args()
 SRC, APPV, OUT = A.src, A.app_videos, A.out
 CAT = os.path.join(SRC, "phase3", "catalog-2026-11-24.1")
-manifest = {"note": "Made by tools/media/build.py. Paths are site paths. posterFrame/posterTime: the frame the poster shows; "
-                    "seek the video there before play() for a seamless start.",
+manifest = {"note": "Made by tools/media/build.py. Paths are site paths. posterFrame: the frame the poster shows. posterTime: "
+                    "the seconds to seek to before the first play() (site.js data-start) so that frame is the first one "
+                    "on screen: the middle of the frame, (posterFrame + 0.5) / fps, 0 when the poster is frame 0. "
+                    "(frame / fps rounded to 3 decimals lands one frame early in Chrome for frames 92 and 152, and the "
+                    "exact 130/24 lands on 129.) Pair posters are frames of the shipped films: see posterFrom.",
             "stillsNote": "Dog stills (posters.dog, heroPosters): retouched = a blur patch was applied; clean = the close-up "
                           "check at native resolution found nothing of the sheath, so the still may be shown at any size; "
                           "wallOnly = not clean: show it only at wall size (300 px tall or less at every width, incl. 6 "
@@ -132,6 +139,37 @@ def frame(inp, n):
     return Image.open(BytesIO(raw)).convert("RGB")
 
 
+def poster_time(n, fps):
+    """The data-start for a poster on frame n: the frame's middle, so no rounding lands on a neighbour (0 for frame 0)."""
+    return 0 if n == 0 else round((n + 0.5) / fps, 3)
+
+
+def _srgb(lin):
+    return 12.92 * lin if lin <= 0.0031308 else 1.055 * lin ** (1 / 2.4) - 0.055
+
+
+# Apple's video tone: a BT.709 film whose transfer is not stated is shown on Apple platforms as gamma 1.961 (CoreVideo,
+# so Safari on macOS and iOS; Chrome on a Mac does the same to match), then as sRGB on screen: up to 9 levels brighter
+# in the mid-tones than the decoded pixels. Measured in headless Chrome on the Mac: a film frame vs this curve on the
+# decoded frame, 54 dB; vs the plain decode, 28-32 dB.
+APPLE_TONE = [max(0, min(255, round(255 * _srgb((i / 255) ** 1.961)))) for i in range(256)]
+
+
+def shipped_frame(film, n, w, h):
+    """Frame n of a shipped film as the browser shows it: decoded with the film's own matrix (BT.709, limited range,
+    as the encodes are tagged) and, with --poster-tone apple (the default), drawn in Apple's video tone, so a poster
+    cut here and the film starting on frame n are the same picture on the iPhones and Macs most visitors use.
+    --poster-tone none keeps the plain decode (the match on browsers that show BT.709 as sRGB)."""
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", film, "-vf",
+                          f"select=eq(n\\,{n}),scale=in_color_matrix=bt709:in_range=limited:"
+                          f"flags=accurate_rnd+full_chroma_int+bilinear,format=rgb24",
+                          "-frames:v", "1", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True, check=True).stdout
+    if len(raw) != w * h * 3:
+        sys.exit(f"{film}: frame {n} is not {w}x{h}")
+    im = Image.frombytes("RGB", (w, h), raw)
+    return im.point(APPLE_TONE * 3) if A.poster_tone == "apple" else im
+
+
 def still(im, outbase, w, h=None):
     """outbase.{jpg,webp,avif} at w x h (h from the ratio when None)."""
     os.makedirs(os.path.dirname(outbase), exist_ok=True)
@@ -163,7 +201,9 @@ for d in DANCERS:
 # 2. the honest pairs
 for name, (photo, dance, pf, subject, scene) in PAIRS.items():
     base = os.path.join(OUT, "media", "pairs", name)
-    e = {"subject": subject, "scene": scene, "posterFrame": pf, "posterTime": round(pf / 24, 3)}
+    e = {"subject": subject, "scene": scene, "posterFrame": pf, "posterTime": poster_time(pf, 24),
+         "posterFrom": f"frame {pf} of the shipped dance-540.mp4 (dance-poster-540) and dance-360.mp4 (dance-poster-360), "
+                       f"BT.709 decode, " + ("Apple video tone (gamma 1.961 shown as sRGB)" if A.poster_tone == "apple" else "plain")}
     e["dance540"] = later(encode, src(dance), os.path.join(base, "dance-540.mp4"), 540, 27, cap=460_800, crf_max=29)
     e["dance360"] = later(encode, src(dance), os.path.join(base, "dance-360.mp4"), 360, 28, cap=307_200, crf_max=30)
     e["_photo"], e["_dance"] = src(photo), src(dance)
@@ -210,15 +250,18 @@ stills = []
 
 for d, e in manifest["dancers"].items():
     im = frame(os.path.join(APPV, d + ".mp4"), e["posterFrame"])
-    e["posterTime"] = round(e["posterFrame"] / 24, 3)
+    e["posterTime"] = poster_time(e["posterFrame"], 24)
     e["poster"] = {str(w): still(im, os.path.join(OUT, "media", "dancers", f"{d}-poster-{w}"), w, w) for w in (720, 480, 360)}
 
 for name, e in manifest["pairs"].items():
     base = os.path.join(OUT, "media", "pairs", name)
-    ph, dn = Image.open(e.pop("_photo")).convert("RGB"), frame(e.pop("_dance"), e["posterFrame"])
+    ph = Image.open(e.pop("_photo")).convert("RGB")
+    e.pop("_dance")
     for k in ("540", "360"):
         v = e["dance" + k]
         e["photo" + k] = still(ph, os.path.join(base, f"photo-{k}"), v["w"], v["h"])
+        # the poster is the shipped film's own frame (critic F2: poster and film the same picture)
+        dn = shipped_frame(os.path.join(OUT, v["src"].lstrip("/")), e["posterFrame"], v["w"], v["h"])
         e["poster" + k] = still(dn, os.path.join(base, f"dance-poster-{k}"), v["w"], v["h"])
     if name == "you":
         e["frames"] = {}

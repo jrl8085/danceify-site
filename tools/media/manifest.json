@@ -1,5 +1,5 @@
 {
- "note": "Made by tools/media/build.py. Paths are site paths. posterFrame/posterTime: the frame the poster shows; seek the video there before play() for a seamless start.",
+ "note": "Made by tools/media/build.py. Paths are site paths. posterFrame: the frame the poster shows. posterTime: the seconds to seek to before the first play() (site.js data-start) so that frame is the first one on screen: the middle of the frame, (posterFrame + 0.5) / fps, 0 when the poster is frame 0. (frame / fps rounded to 3 decimals lands one frame early in Chrome for frames 92 and 152, and the exact 130/24 lands on 129.) Pair posters are frames of the shipped films: see posterFrom.",
  "stillsNote": "Dog stills (posters.dog, heroPosters): retouched = a blur patch was applied; clean = the close-up check at native resolution found nothing of the sheath, so the still may be shown at any size; wallOnly = not clean: show it only at wall size (300 px tall or less at every width, incl. 6 columns just under 1280 px and 3 just under 640 px). wallSizeOnly lists every such still. Verdicts: phase3/retouch-settings.json 'stills' in the durable media folder.",
  "wallSizeOnly": [],
  "catalogRev": "2026-11-24.1",
@@ -33,7 +33,7 @@
     "crf": 28
    },
    "posterFrame": 15,
-   "posterTime": 0.625,
+   "posterTime": 0.646,
    "poster": {
     "720": {
      "src": "/media/dancers/bollywood-poster-720.jpg",
@@ -96,7 +96,7 @@
     "crf": 28
    },
    "posterFrame": 0,
-   "posterTime": 0.0,
+   "posterTime": 0,
    "poster": {
     "720": {
      "src": "/media/dancers/edmshuffle-poster-720.jpg",
@@ -159,7 +159,7 @@
     "crf": 28
    },
    "posterFrame": 0,
-   "posterTime": 0.0,
+   "posterTime": 0,
    "poster": {
     "720": {
      "src": "/media/dancers/greek-poster-720.jpg",
@@ -222,7 +222,7 @@
     "crf": 28
    },
    "posterFrame": 0,
-   "posterTime": 0.0,
+   "posterTime": 0,
    "poster": {
     "720": {
      "src": "/media/dancers/irishdance-poster-720.jpg",
@@ -285,7 +285,7 @@
     "crf": 28
    },
    "posterFrame": 70,
-   "posterTime": 2.917,
+   "posterTime": 2.938,
    "poster": {
     "720": {
      "src": "/media/dancers/kpop-poster-720.jpg",
@@ -348,7 +348,7 @@
     "crf": 28
    },
    "posterFrame": 0,
-   "posterTime": 0.0,
+   "posterTime": 0,
    "poster": {
     "720": {
      "src": "/media/dancers/salsa-poster-720.jpg",
@@ -411,7 +411,7 @@
     "crf": 28
    },
    "posterFrame": 0,
-   "posterTime": 0.0,
+   "posterTime": 0,
    "poster": {
     "720": {
      "src": "/media/dancers/samba-poster-720.jpg",
@@ -474,7 +474,7 @@
     "crf": 28
    },
    "posterFrame": 0,
-   "posterTime": 0.0,
+   "posterTime": 0,
    "poster": {
     "720": {
      "src": "/media/dancers/tiktok-poster-720.jpg",
@@ -514,7 +514,8 @@
    "subject": "dog",
    "scene": "North Pole, Jingle Bells",
    "posterFrame": 92,
-   "posterTime": 3.833,
+   "posterTime": 3.854,
+   "posterFrom": "frame 92 of the shipped dance-540.mp4 (dance-poster-540) and dance-360.mp4 (dance-poster-360), BT.709 decode, Apple video tone (gamma 1.961 shown as sRGB)",
    "dance540": {
     "codec": "h264",
     "profile": "High",
@@ -556,9 +557,9 @@
     "w": 540,
     "h": 946,
     "bytes": {
-     "jpg": 56083,
-     "webp": 29646,
-     "avif": 22833
+     "jpg": 54402,
+     "webp": 28608,
+     "avif": 22040
     }
    },
    "photo360": {
@@ -576,9 +577,9 @@
     "w": 360,
     "h": 630,
     "bytes": {
-     "jpg": 32265,
-     "webp": 18732,
-     "avif": 13853
+     "jpg": 30537,
+     "webp": 17884,
+     "avif": 13328
     }
    }
   },
@@ -586,7 +587,8 @@
    "subject": "dog",
    "scene": "living room, Jingle Bells",
    "posterFrame": 84,
-   "posterTime": 3.5,
+   "posterTime": 3.521,
+   "posterFrom": "frame 84 of the shipped dance-540.mp4 (dance-poster-540) and dance-360.mp4 (dance-poster-360), BT.709 decode, Apple video tone (gamma 1.961 shown as sRGB)",
    "dance540": {
     "codec": "h264",
     "profile": "High",
@@ -628,9 +630,9 @@
     "w": 540,
     "h": 946,
     "bytes": {
-     "jpg": 43822,
-     "webp": 20090,
-     "avif": 17224
+     "jpg": 41209,
+     "webp": 18798,
+     "avif": 16444
     }
    },
    "photo360": {
@@ -648,9 +650,9 @@
     "w": 360,
     "h": 630,
     "bytes": {
-     "jpg": 24886,
-     "webp": 12438,
-     "avif": 10462
+     "jpg": 22554,
+     "webp": 11006,
+     "avif": 9495
     }
    }
   },
@@ -658,7 +660,8 @@
    "subject": "cat",
    "scene": "North Pole, Jingle Bells",
    "posterFrame": 130,
-   "posterTime": 5.417,
+   "posterTime": 5.438,
+   "posterFrom": "frame 130 of the shipped dance-540.mp4 (dance-poster-540) and dance-360.mp4 (dance-poster-360), BT.709 decode, Apple video tone (gamma 1.961 shown as sRGB)",
    "dance540": {
     "codec": "h264",
     "profile": "High",
@@ -700,9 +703,9 @@
     "w": 540,
     "h": 946,
     "bytes": {
-     "jpg": 50782,
-     "webp": 25432,
-     "avif": 19429
+     "jpg": 49012,
+     "webp": 24572,
+     "avif": 19020
     }
    },
    "photo360": {
@@ -720,9 +723,9 @@
     "w": 360,
     "h": 630,
     "bytes": {
-     "jpg": 28828,
-     "webp": 15788,
-     "avif": 11929
+     "jpg": 27018,
+     "webp": 15040,
+     "avif": 11437
     }
    }
   },
@@ -730,7 +733,8 @@
    "subject": "cat",
    "scene": "living room, Jingle Bells",
    "posterFrame": 152,
-   "posterTime": 6.333,
+   "posterTime": 6.354,
+   "posterFrom": "frame 152 of the shipped dance-540.mp4 (dance-poster-540) and dance-360.mp4 (dance-poster-360), BT.709 decode, Apple video tone (gamma 1.961 shown as sRGB)",
    "dance540": {
     "codec": "h264",
     "profile": "High",
@@ -772,9 +776,9 @@
     "w": 540,
     "h": 946,
     "bytes": {
-     "jpg": 58888,
-     "webp": 29770,
-     "avif": 24797
+     "jpg": 56941,
+     "webp": 28620,
+     "avif": 23915
     }
    },
    "photo360": {
@@ -792,9 +796,9 @@
     "w": 360,
     "h": 630,
     "bytes": {
-     "jpg": 32330,
-     "webp": 18282,
-     "avif": 14311
+     "jpg": 30335,
+     "webp": 17142,
+     "avif": 13557
     }
    }
   },
@@ -802,7 +806,8 @@
    "subject": "baby",
    "scene": "Belly Dance (pre-5.30 prompt)",
    "posterFrame": 24,
-   "posterTime": 1.0,
+   "posterTime": 1.021,
+   "posterFrom": "frame 24 of the shipped dance-540.mp4 (dance-poster-540) and dance-360.mp4 (dance-poster-360), BT.709 decode, Apple video tone (gamma 1.961 shown as sRGB)",
    "dance540": {
     "codec": "h264",
     "profile": "High",
@@ -844,9 +849,9 @@
     "w": 540,
     "h": 946,
     "bytes": {
-     "jpg": 26223,
-     "webp": 9498,
-     "avif": 8966
+     "jpg": 23732,
+     "webp": 8958,
+     "avif": 8365
     }
    },
    "photo360": {
@@ -864,9 +869,9 @@
     "w": 360,
     "h": 630,
     "bytes": {
-     "jpg": 14924,
-     "webp": 5732,
-     "avif": 5558
+     "jpg": 13392,
+     "webp": 5282,
+     "avif": 5149
     }
    }
   },
@@ -874,7 +879,8 @@
    "subject": "adult",
    "scene": "green-top woman, Belly Dance",
    "posterFrame": 87,
-   "posterTime": 3.625,
+   "posterTime": 3.646,
+   "posterFrom": "frame 87 of the shipped dance-540.mp4 (dance-poster-540) and dance-360.mp4 (dance-poster-360), BT.709 decode, Apple video tone (gamma 1.961 shown as sRGB)",
    "dance540": {
     "codec": "h264",
     "profile": "High",
@@ -916,9 +922,9 @@
     "w": 540,
     "h": 946,
     "bytes": {
-     "jpg": 50601,
-     "webp": 21856,
-     "avif": 18619
+     "jpg": 48904,
+     "webp": 21524,
+     "avif": 18877
     }
    },
    "photo360": {
@@ -936,9 +942,9 @@
     "w": 360,
     "h": 630,
     "bytes": {
-     "jpg": 29449,
-     "webp": 14174,
-     "avif": 11148
+     "jpg": 28129,
+     "webp": 13962,
+     "avif": 11287
     }
    },
    "frames": {
@@ -4139,7 +4145,7 @@
   },
   "styles": {
    "src": "/media/og/styles.jpg",
-   "bytes": 47661
+   "bytes": 47723
   },
   "you": {
    "src": "/media/og/you.jpg",
