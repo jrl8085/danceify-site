@@ -11,6 +11,7 @@
        the chapter heading, the poster wall, the capture frame, the price band, the FAQ, the close, the footer, the
        language row, the phone action bar
     6  Japanese and Korean
+    7  long-form pages (guides, legal text, the 404): the document rows, the legal numbering
 
   Never a second grid, spacing scale, radius, button, card or link look: the kit's tokens and classes do that.
 */
@@ -344,3 +345,64 @@ h1 .accent { color: var(--accent); }
 :lang(ja) :is(h1, h2), :lang(ko) :is(h1, h2) { line-height: 1.15; text-wrap: balance; }
 :lang(ja) { line-break: strict; }
 :lang(ko) { word-break: keep-all; overflow-wrap: anywhere; }
+
+/* ================================================================ 7. long-form pages (guides, legal text, the 404)
+   From spike S2 (.work/spike-s2/tools/assets/site.css, section 4; plan 7.4, addendum default 7): a guide's or a
+   policy's text runs as one document section (section.section.doc) whose parts are rows (.doc__part): the h2 on the
+   left line (span-5), the text from the split line (span-6 start-7, .doc__body), 62 characters at most. The section
+   is as tall as its words: the screen-rhythm checks fire on it by design and stay OPEN. S2 ran on the kit's own h2
+   size; here every h2 is the system's (the h1 / 1.3), so T9 and T10 run their own checks on this file. */
+
+/* a hero's poster: a style preview shown whole at its own 9:16 inside the 628x716 frame (never a crop of a dog) */
+.hero__media.frame--poster > img { inset: 0; width: auto; height: 100%; margin-inline: auto; }
+/* a hero's meta line that is read (a guide's dates, a policy's effective date) takes the ink (7:1), not the muted;
+   the notice line, a label (.t-label), keeps the label's colour */
+.hero__kicker:not(.t-label) { color: var(--ink); }
+
+main > section.section.doc:not(.hero) { height: auto; min-height: 0; }
+main > section.section.doc:not(.hero) > .wrap { height: auto; }
+.doc__part + .doc__part { margin-top: var(--s-10); }
+@media (max-width: 1023px) { .doc__part + .doc__part { margin-top: var(--s-9); } }
+@media (max-width: 639px) { .doc__part + .doc__part { margin-top: var(--s-8); } }
+.doc__body { max-width: 62ch; }
+/* stacked (under 1024) the column runs the container, so ruled rows (lists, the FAQ) end on its right line (SR-6);
+   paragraphs keep the 62-character measure */
+@media (max-width: 1023px) { .doc__body { max-width: none; } .doc__body > p { max-width: 62ch; } }
+/* the h2 and the text open on one line: both first lines trimmed to their capitals (a split is top-aligned, SR-8) */
+@media (min-width: 1024px) { .doc__part > h2, .doc__body > :first-child { text-box: trim-start cap alphabetic; } }
+/* stacked, the h2 stands over its text with the heading-to-content gap (system.md: 48px, 32 on a phone) */
+@media (max-width: 1023px) { .doc__part > h2 + .doc__body { margin-top: var(--s-5); } }
+.doc__body > * + * { margin-top: var(--s-5); }
+.doc__body > :is(h3) { margin-top: var(--s-7); }
+.doc__body > :first-child { margin-top: 0; }
+.doc__body h3 { font-size: var(--t-card); line-height: 1.3; text-transform: none; font-stretch: 100%; font-family: var(--font-text); font-weight: 500; letter-spacing: -0.01em; }
+.doc__body h3 .t-label { margin-right: var(--s-2); color: var(--muted); }
+.doc__body h3 + p { margin-top: var(--s-3); }
+.doc__body strong { font-weight: 500; }
+.doc__body a:not(.btn) { text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 4px; }
+/* a link phrase in a sentence stays on one line: one tap target, never two pieces of one link (short phrases only:
+   a long title that cannot wrap pushes the page past the phone's screen) */
+.doc__body :is(p, li) > a, .doc__body :is(p, li) > strong > a, .doc__body li > a > strong { white-space: nowrap; }
+/* lists: rows closed by the hairline, on the column's line (no indent, no marker) */
+.doc__body ul > li { padding-block: var(--s-3); border-bottom: 1px solid var(--line); text-wrap: pretty; }
+.doc__body ul > li:first-child { padding-top: 0; }
+/* a list of links (related guides): each a 44px row that wraps */
+.doc__body ul.doc__links > li { padding-block: 0; }
+.doc__body ul.doc__links a { display: flex; align-items: center; min-height: 44px; white-space: normal; }
+
+/* the legal numbering, as today's pages carry it (h2 data-num="01" ... "11" on privacy and terms): shown in a long-form
+   document, a 13px label in the mono face above the h2's words and out of their flow, so the words start on the left
+   line level with the text beside them (an inline number pushed them 24px off it); muted, never pink (pink stays on
+   the button, the dot, the selection). Decided for the other pages that carry data-num (the old home, subject, style
+   and guide sections): outside a .doc the number does not show, since the new templates count their sections in
+   the eyebrow ("Who dances" ... "01 / 04") and a second number would say it twice. */
+.doc h2[data-num] { position: relative; }
+.doc h2[data-num]::before {
+  content: attr(data-num);
+  position: absolute; left: 0; bottom: 100%; margin-bottom: var(--s-4);
+  font: 500 var(--t-label)/1 var(--font-mono); letter-spacing: var(--label-track); color: var(--muted);
+}
+
+/* the dealt statement, when a long-form page is dealt letters-assemble: on a phone it is set larger, so its screen
+   is not three quarters empty (S2, the layout check's sparse at 390) */
+@media (max-width: 639px) { [data-moment="letters-assemble"] .mo-la__type { font-size: 25vw; max-width: 6ch; } }
