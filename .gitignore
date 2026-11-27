@@ -4,3 +4,7 @@
 shots/
 node_modules/
 .DS_Store
+# Python runs (the media tools' venvs and caches): never committed either
+.venv/
+__pycache__/
+*.pyc
