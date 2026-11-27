@@ -1,5 +1,7 @@
 {
  "note": "Made by tools/media/build.py. Paths are site paths. posterFrame/posterTime: the frame the poster shows; seek the video there before play() for a seamless start.",
+ "stillsNote": "Dog stills (posters.dog, heroPosters): retouched = a blur patch was applied; clean = the close-up check at native resolution found nothing of the sheath, so the still may be shown at any size; wallOnly = not clean: show it only at wall size (300 px tall or less at every width, incl. 6 columns just under 1280 px and 3 just under 640 px). wallSizeOnly lists every such still. Verdicts: phase3/retouch-settings.json 'stills' in the durable media folder.",
+ "wallSizeOnly": [],
  "catalogRev": "2026-11-24.1",
  "dancers": {
   "bollywood": {
@@ -1937,14 +1939,17 @@
    "jinglebells": {
     "page": "/jingle-bells-dog-cat-dance/",
     "retouched": true,
+    "retouch": "hand-placed (F1)",
+    "clean": true,
+    "wallOnly": false,
     "480": {
      "src": "/media/posters/dog/jinglebells-480.jpg",
      "w": 480,
      "h": 854,
      "bytes": {
-      "jpg": 29206,
-      "webp": 16880,
-      "avif": 14045
+      "jpg": 29143,
+      "webp": 16834,
+      "avif": 13978
      }
     },
     "360": {
@@ -1952,9 +1957,9 @@
      "w": 360,
      "h": 640,
      "bytes": {
-      "jpg": 23924,
-      "webp": 12590,
-      "avif": 9912
+      "jpg": 23871,
+      "webp": 12550,
+      "avif": 9867
      }
     },
     "240": {
@@ -1962,8 +1967,8 @@
      "w": 240,
      "h": 427,
      "bytes": {
-      "jpg": 13765,
-      "webp": 8218,
+      "jpg": 13726,
+      "webp": 8202,
       "avif": 6420
      }
     }
@@ -1971,6 +1976,9 @@
    "edmshuffle": {
     "page": "/dance-styles/edm-shuffle.html",
     "retouched": true,
+    "retouch": "detector",
+    "clean": true,
+    "wallOnly": false,
     "480": {
      "src": "/media/posters/dog/edmshuffle-480.jpg",
      "w": 480,
@@ -2005,14 +2013,17 @@
    "salsa": {
     "page": "/dance-styles/salsa.html",
     "retouched": true,
+    "retouch": "hand-placed (F1)",
+    "clean": true,
+    "wallOnly": false,
     "480": {
      "src": "/media/posters/dog/salsa-480.jpg",
      "w": 480,
      "h": 854,
      "bytes": {
-      "jpg": 36829,
-      "webp": 33072,
-      "avif": 24625
+      "jpg": 36830,
+      "webp": 32724,
+      "avif": 24593
      }
     },
     "360": {
@@ -2020,9 +2031,9 @@
      "w": 360,
      "h": 640,
      "bytes": {
-      "jpg": 39216,
-      "webp": 23692,
-      "avif": 17739
+      "jpg": 39179,
+      "webp": 23442,
+      "avif": 17673
      }
     },
     "240": {
@@ -2030,15 +2041,18 @@
      "w": 240,
      "h": 427,
      "bytes": {
-      "jpg": 20807,
-      "webp": 14164,
-      "avif": 9957
+      "jpg": 20781,
+      "webp": 14508,
+      "avif": 9976
      }
     }
    },
    "tiktok": {
     "page": "/dance-styles/tiktok.html",
     "retouched": true,
+    "retouch": "detector",
+    "clean": true,
+    "wallOnly": false,
     "480": {
      "src": "/media/posters/dog/tiktok-480.jpg",
      "w": 480,
@@ -2073,6 +2087,9 @@
    "bollywood": {
     "page": "/dance-styles/bollywood.html",
     "retouched": true,
+    "retouch": "detector",
+    "clean": true,
+    "wallOnly": false,
     "480": {
      "src": "/media/posters/dog/bollywood-480.jpg",
      "w": 480,
@@ -2107,14 +2124,17 @@
    "samba": {
     "page": "/dance-styles/samba.html",
     "retouched": true,
+    "retouch": "hand-placed (F1)",
+    "clean": true,
+    "wallOnly": false,
     "480": {
      "src": "/media/posters/dog/samba-480.jpg",
      "w": 480,
      "h": 854,
      "bytes": {
-      "jpg": 37997,
-      "webp": 35050,
-      "avif": 25363
+      "jpg": 37961,
+      "webp": 35014,
+      "avif": 25335
      }
     },
     "360": {
@@ -2122,9 +2142,9 @@
      "w": 360,
      "h": 640,
      "bytes": {
-      "jpg": 39885,
-      "webp": 25998,
-      "avif": 18137
+      "jpg": 39850,
+      "webp": 25990,
+      "avif": 18141
      }
     },
     "240": {
@@ -2132,15 +2152,18 @@
      "w": 240,
      "h": 427,
      "bytes": {
-      "jpg": 21825,
-      "webp": 16706,
-      "avif": 10739
+      "jpg": 21792,
+      "webp": 16686,
+      "avif": 10729
      }
     }
    },
    "greek": {
     "page": "/dance-styles/greek.html",
     "retouched": true,
+    "retouch": "hand-placed (phase 3)",
+    "clean": true,
+    "wallOnly": false,
     "480": {
      "src": "/media/posters/dog/greek-480.jpg",
      "w": 480,
@@ -2175,6 +2198,9 @@
    "hiphop": {
     "page": "/dance-styles/hip-hop.html",
     "retouched": true,
+    "retouch": "hand-placed (phase 3)",
+    "clean": true,
+    "wallOnly": false,
     "480": {
      "src": "/media/posters/dog/hiphop-480.jpg",
      "w": 480,
@@ -2209,14 +2235,17 @@
    "ballet": {
     "page": "/dance-styles/ballet.html",
     "retouched": true,
+    "retouch": "hand-placed (F1)",
+    "clean": true,
+    "wallOnly": false,
     "480": {
      "src": "/media/posters/dog/ballet-480.jpg",
      "w": 480,
      "h": 854,
      "bytes": {
-      "jpg": 30778,
-      "webp": 16782,
-      "avif": 14871
+      "jpg": 30782,
+      "webp": 16786,
+      "avif": 14865
      }
     },
     "360": {
@@ -2224,9 +2253,9 @@
      "w": 360,
      "h": 640,
      "bytes": {
-      "jpg": 24955,
-      "webp": 12008,
-      "avif": 10258
+      "jpg": 24954,
+      "webp": 12070,
+      "avif": 10222
      }
     },
     "240": {
@@ -2234,15 +2263,18 @@
      "w": 240,
      "h": 427,
      "bytes": {
-      "jpg": 13989,
-      "webp": 7312,
-      "avif": 6129
+      "jpg": 13993,
+      "webp": 7322,
+      "avif": 6147
      }
     }
    },
    "tango": {
     "page": "/dance-styles/tango.html",
     "retouched": true,
+    "retouch": "detector",
+    "clean": true,
+    "wallOnly": false,
     "480": {
      "src": "/media/posters/dog/tango-480.jpg",
      "w": 480,
@@ -2276,7 +2308,10 @@
    },
    "flamenco": {
     "page": "/dance-styles/flamenco.html",
-    "retouched": true,
+    "retouched": false,
+    "retouch": "none (side-on, nothing shows)",
+    "clean": true,
+    "wallOnly": false,
     "480": {
      "src": "/media/posters/dog/flamenco-480.jpg",
      "w": 480,
@@ -2311,6 +2346,9 @@
    "reggaeton": {
     "page": "/dance-styles/reggaeton.html",
     "retouched": true,
+    "retouch": "detector",
+    "clean": true,
+    "wallOnly": false,
     "480": {
      "src": "/media/posters/dog/reggaeton-480.jpg",
      "w": 480,
@@ -2345,6 +2383,9 @@
    "swing": {
     "page": "/dance-styles/swing.html",
     "retouched": true,
+    "retouch": "detector",
+    "clean": true,
+    "wallOnly": false,
     "480": {
      "src": "/media/posters/dog/swing-480.jpg",
      "w": 480,
@@ -2379,6 +2420,9 @@
    "bellydance": {
     "page": "/dance-styles/belly-dance.html",
     "retouched": true,
+    "retouch": "detector",
+    "clean": true,
+    "wallOnly": false,
     "480": {
      "src": "/media/posters/dog/bellydance-480.jpg",
      "w": 480,
@@ -2413,14 +2457,17 @@
    "hula": {
     "page": "/dance-styles/hula.html",
     "retouched": true,
+    "retouch": "hand-placed (F1)",
+    "clean": true,
+    "wallOnly": false,
     "480": {
      "src": "/media/posters/dog/hula-480.jpg",
      "w": 480,
      "h": 854,
      "bytes": {
-      "jpg": 35038,
-      "webp": 27646,
-      "avif": 23193
+      "jpg": 34981,
+      "webp": 27584,
+      "avif": 23110
      }
     },
     "360": {
@@ -2428,9 +2475,9 @@
      "w": 360,
      "h": 640,
      "bytes": {
-      "jpg": 34066,
-      "webp": 19970,
-      "avif": 15855
+      "jpg": 34009,
+      "webp": 19958,
+      "avif": 15860
      }
     },
     "240": {
@@ -2438,15 +2485,18 @@
      "w": 240,
      "h": 427,
      "bytes": {
-      "jpg": 18659,
-      "webp": 12128,
-      "avif": 9275
+      "jpg": 18623,
+      "webp": 12092,
+      "avif": 9293
      }
     }
    },
    "countryline": {
     "page": "/dance-styles/country.html",
     "retouched": true,
+    "retouch": "hand-placed (phase 3)",
+    "clean": true,
+    "wallOnly": false,
     "480": {
      "src": "/media/posters/dog/countryline-480.jpg",
      "w": 480,
@@ -2481,6 +2531,9 @@
    "kpop": {
     "page": "/dance-styles/kpop.html",
     "retouched": true,
+    "retouch": "hand-placed (phase 3)",
+    "clean": true,
+    "wallOnly": false,
     "480": {
      "src": "/media/posters/dog/kpop-480.jpg",
      "w": 480,
@@ -2515,14 +2568,17 @@
    "irishdance": {
     "page": "/dance-styles/irish.html",
     "retouched": true,
+    "retouch": "hand-placed (F1)",
+    "clean": true,
+    "wallOnly": false,
     "480": {
      "src": "/media/posters/dog/irishdance-480.jpg",
      "w": 480,
      "h": 854,
      "bytes": {
-      "jpg": 33410,
-      "webp": 18216,
-      "avif": 17496
+      "jpg": 33363,
+      "webp": 18168,
+      "avif": 17472
      }
     },
     "360": {
@@ -2530,9 +2586,9 @@
      "w": 360,
      "h": 640,
      "bytes": {
-      "jpg": 27350,
-      "webp": 12290,
-      "avif": 10712
+      "jpg": 27285,
+      "webp": 12246,
+      "avif": 10631
      }
     },
     "240": {
@@ -2540,9 +2596,9 @@
      "w": 240,
      "h": 427,
      "bytes": {
-      "jpg": 14345,
-      "webp": 7198,
-      "avif": 6028
+      "jpg": 14317,
+      "webp": 7164,
+      "avif": 6023
      }
     }
    }
@@ -3780,14 +3836,17 @@
   "jinglebells": {
    "subject": "dog",
    "retouched": true,
+   "retouch": "hand-placed (F1)",
+   "clean": true,
+   "wallOnly": false,
    "720": {
     "src": "/media/posters/dog/jinglebells-hero-720.jpg",
     "w": 720,
     "h": 1280,
     "bytes": {
-     "jpg": 52806,
-     "webp": 29090,
-     "avif": 23585
+     "jpg": 52814,
+     "webp": 29020,
+     "avif": 23575
     }
    },
    "540": {
@@ -3795,9 +3854,9 @@
     "w": 540,
     "h": 960,
     "bytes": {
-     "jpg": 43630,
-     "webp": 21088,
-     "avif": 16844
+     "jpg": 43682,
+     "webp": 21332,
+     "avif": 16882
     }
    },
    "360": {
@@ -3805,15 +3864,18 @@
     "w": 360,
     "h": 640,
     "bytes": {
-     "jpg": 25013,
-     "webp": 13704,
-     "avif": 10459
+     "jpg": 24989,
+     "webp": 13638,
+     "avif": 10430
     }
    }
   },
   "kpop": {
    "subject": "dog",
    "retouched": true,
+   "retouch": "hand-placed (phase 3)",
+   "clean": true,
+   "wallOnly": false,
    "720": {
     "src": "/media/posters/dog/kpop-hero-720.jpg",
     "w": 720,

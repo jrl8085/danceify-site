@@ -58,6 +58,12 @@ SRC, APPV, OUT = A.src, A.app_videos, A.out
 CAT = os.path.join(SRC, "phase3", "catalog-2026-11-24.1")
 manifest = {"note": "Made by tools/media/build.py. Paths are site paths. posterFrame/posterTime: the frame the poster shows; "
                     "seek the video there before play() for a seamless start.",
+            "stillsNote": "Dog stills (posters.dog, heroPosters): retouched = a blur patch was applied; clean = the close-up "
+                          "check at native resolution found nothing of the sheath, so the still may be shown at any size; "
+                          "wallOnly = not clean: show it only at wall size (300 px tall or less at every width, incl. 6 "
+                          "columns just under 1280 px and 3 just under 640 px). wallSizeOnly lists every such still. "
+                          "Verdicts: phase3/retouch-settings.json 'stills' in the durable media folder.",
+            "wallSizeOnly": [],
             "catalogRev": json.load(open(os.path.join(CAT, "catalog.json")))["rev"],
             "dancers": {}, "pairs": {}, "styles": {}, "posters": {"dog": {}, "cat": {}, "baby": {}}, "heroPosters": {}, "tiles": {}, "captures": {}}
 
@@ -71,6 +77,21 @@ def src(p):
 
 def site(p):
     return "/" + os.path.relpath(p, OUT).replace(os.sep, "/")
+
+
+# One verdict per dog still, from the retouch record (phase3/retouch-settings.json "stills"): "clean" = nothing of the
+# sheath shows at native resolution; anything else = wall size only (300 px tall or less at every width).
+STILLS = json.load(open(src("phase3/retouch-settings.json")))["stills"]
+
+
+def dog_flags(key, files):
+    s = STILLS.get(key)
+    if s is None:
+        sys.exit(f"no verdict for the dog still '{key}' in phase3/retouch-settings.json")
+    clean = s["verdict"] == "clean"
+    if not clean:
+        manifest["wallSizeOnly"].append(files)
+    return {"retouched": not s["method"].startswith("none"), "retouch": s["method"], "clean": clean, "wallOnly": not clean}
 
 
 def probe(p):
@@ -224,11 +245,12 @@ for subj in ("dog", "cat", "baby"):
         p = (os.path.join(SRC, "phase3", "retouched", "posters", f"dog_{st}_poster.jpg") if subj == "dog"
              else os.path.join(CAT, f"{subj}_{st}_poster.jpg"))
         im = Image.open(p).convert("RGB")
-        manifest["posters"][subj][st] = {"page": PAGE[st], "retouched": subj == "dog",
+        flags = dog_flags(st, f"/media/posters/dog/{st}-{{480,360,240}}") if subj == "dog" else {"retouched": False}
+        manifest["posters"][subj][st] = {"page": PAGE[st], **flags,
                                          **{str(w): still(im, os.path.join(OUT, "media", "posters", subj, f"{st}-{w}"), w) for w in (480, 360, 240)}}
 for st in ("jinglebells", "kpop"):
     im = Image.open(src(f"phase3/retouched/posters/dog_{st}_heroPoster.jpg")).convert("RGB")
-    manifest["heroPosters"][st] = {"subject": "dog", "retouched": True,
+    manifest["heroPosters"][st] = {"subject": "dog", **dog_flags(f"{st} heroPoster", f"/media/posters/dog/{st}-hero-{{720,540,360}}"),
                                    **{str(w): still(im, os.path.join(OUT, "media", "posters", "dog", f"{st}-hero-{w}"), w) for w in (720, 540, 360)}}
 
 for subj in CAPTURE_SUBJECTS:
