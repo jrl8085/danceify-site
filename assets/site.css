@@ -318,6 +318,10 @@ h1 .accent { color: var(--accent); }
    Korean keeps its words whole; headings balance their lines. */
 :root:is(:lang(ja), :lang(ko)) {
   --display-stretch: 100%; --display-tracking: 0em; --display-tracking-xl: 0em; --display-weight: 800; --label-track: 0.04em;
+  /* a CJK glyph is a full em wide and reads larger than a condensed capital: the display sizes step down to 0.84
+     of the Latin token (h1 60px at 1440, 34 at 390; every h2 keeps the 1.3 step). Spike S4: a CJK h1 holds three
+     lines at about 16 characters (ja) or 13 syllables (ko); the split hero's 45-character stress is a Latin length */
+  --ly-scale: 0.84;
 }
 :root:lang(ja) {
   --font-display: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", "YuGothic", "Meiryo", sans-serif;
