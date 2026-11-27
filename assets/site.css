@@ -225,12 +225,14 @@ h1 .accent { color: var(--accent); }
 .eyebrow > .t-label:last-child { color: var(--ink); }
 .eyebrow > .rule-line { flex: 1 1 24px; height: 1px; background: var(--line); }
 
-/* ---- the poster wall: linked tiles 2px apart, line to line, a style chip at the top left of each */
-.wall { display: grid; grid-template-columns: repeat(var(--wall-cols, 9), minmax(0, 1fr)); gap: 2px; }
+/* ---- the poster wall: linked tiles 2px apart, line to line, a style chip at the top left of each. Its rows take
+   their tiles' own 9:16 (never .fill: a squeezed row would cut the dancers' feet); a phone may show six (.wall--six)
+   with the link to every style under them */
+.wall { display: grid; grid-template-columns: repeat(var(--wall-cols, 9), minmax(0, 1fr)); gap: 2px; align-content: start; }
 .wall__tile { position: relative; display: block; overflow: hidden; aspect-ratio: 9 / 16; background: var(--p-surface); }
 .wall__tile > img { width: 100%; height: 100%; object-fit: cover; }
 @media (max-width: 1279px) { .wall { --wall-cols: 6; } }
-@media (max-width: 639px) { .wall { --wall-cols: 3; } }
+@media (max-width: 639px) { .wall { --wall-cols: 3; } .wall--six > :nth-child(n + 7) { display: none; } }
 
 /* ---- the capture frame: a real app screen, a hairline, no drawn iPhone (refs.md) */
 .capture { position: relative; overflow: hidden; border: 1px solid var(--line); background: var(--p-surface); }
