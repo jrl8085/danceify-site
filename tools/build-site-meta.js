@@ -13,34 +13,68 @@
  *                          the sitemap, llms.txt, feed.xml and the hreflang groups of other
  *                          pages). Use it while someone else is editing those directories;
  *                          the final run should go without it.
- *   --schema | --hreflang | --sitemap | --llms | --feed
+ *   --schema | --hreflang | --icons | --sitemap | --llms | --feed
  *                          run only the named step(s) instead of all of them.
+ *   --check --strict       hold every page to the new templates' rules (below), not only the
+ *                          pages already built on them: the run before launch.
+ *   --check --base=<ref>   also compare each page's JSON-LD @types with the same file at a git
+ *                          ref (origin/main): a type the ref has and the page lacks is a
+ *                          problem (HowTo aside); added types and every difference in the
+ *                          #org and #app nodes are listed.
+ *
+ * The pages are every .html file outside tools/, videos/, assets/ (the design kit), media/,
+ * shots/, node_modules/ and any folder whose name starts with "." (.git, .taste-skill, .work).
+ * A page "on the new system" links /assets/site.css; the 93 pages move to it one template at
+ * a time.
  *
  * Steps (all idempotent: running twice changes nothing the second time):
  *   hreflang  For every page group (an English page and its translations at the same path
  *             under de/ fr/ it/ es/ pt-br/ ko/ ja/) with 2+ members, writes the full set of
  *             <link rel="alternate" hreflang> tags (+ x-default = the English page, + the
  *             og:locale:alternate tags) between <!-- hreflang:start --> / <!-- hreflang:end -->
- *             right after the canonical link, and a <nav class="lang-switch"> between
- *             <!-- lang-switch:start --> / <!-- lang-switch:end --> right after </header>.
- *             Older hreflang links and hand-written lang-switch navs are removed.
- *             Pages with no translation get neither block.
+ *             right after the canonical link, and fills the footer language row between
+ *             <!-- footer-langs:start --> (or "footer-langs:start home", the home page's group,
+ *             on a page with no translation) and <!-- footer-langs:end -->. A page not yet on
+ *             the new system also gets a <nav class="lang-switch"> between
+ *             <!-- lang-switch:start --> / <!-- lang-switch:end --> right after </header>; on
+ *             the new system the footer row is the only language list. Older hreflang links
+ *             and hand-written lang-switch navs are removed. Pages with no translation get no
+ *             hreflang block.
+ *   icons     The favicon set's block between <!-- icons:start --> / <!-- icons:end --> on every
+ *             page (404.html too): right after the hreflang block, else the canonical link, else
+ *             the robots meta, else the <title>.
  *   schema    Rewrites the Organization (#org) and MobileApplication (#app) nodes of each
  *             page's JSON-LD @graph from the single definition below (marked with
- *             <!-- schema:org --> above the script), sets inLanguage/dateModified on the
- *             page's WebPage node, and on dance-style pages adds the @graph, BreadcrumbList,
- *             og:image and a VideoObject (when the page's clip exists in videos/).
- *             Pages that have og:title but no og:image get the site's og-image.
+ *             <!-- schema:org --> above the script), sets inLanguage/dateModified and, from the
+ *             picture marked <img data-primary>, primaryImageOfPage on the page's WebPage node,
+ *             and on dance-style pages adds the @graph, BreadcrumbList, og:image and a
+ *             VideoObject: from the hero film marked <video data-vo data-vo-duration
+ *             data-vo-upload> (its last <source> and its poster), else from the page's
+ *             ../videos/<id>.mp4. Pages that have og:title but no og:image get the site's card
+ *             (media/og/default.jpg once it exists, else og-image.png).
  *             index.html and blog/index.html get the RSS <link>.
  *   sitemap   sitemap.xml: every HTML page except 404.html, with xhtml:link hreflang entries
  *             and <lastmod> from the page's "Updated <Month D, YYYY>" line, its
- *             "Facts current as of" line, its JSON-LD dateModified, else its git date.
+ *             "Facts current as of" line, its JSON-LD dateModified, else its git date (read
+ *             where a branch left origin/main). No <priority>.
  *   llms      llms.txt: regenerates the "Pages in other languages" and "Guides" sections
  *             (between [//]: # (generated:start ...) / (generated:end) lines) and writes
- *             llms-full.txt with the plain text of the English pages.
+ *             llms-full.txt with the plain text of the English pages (an element marked
+ *             data-llms="skip", the page's chrome, is left out).
  *   feed      feed.xml: RSS 2.0 of blog/*.html, newest first.
  *
- * No dependencies. Node 18+.
+ * --check, on every page: JSON-LD parses, one block per @type, canonical, lang, title, the icon
+ * block, the Smart App Banner meta, every href/src/poster/srcset/imagesrcset and site URL
+ * resolves to a file letter for letter (GitHub Pages is case-sensitive), every App Store link of
+ * the dog, cat and baby page groups carries the group's ppid first, no unknown ppid, a sound
+ * <video data-vo> and <img data-primary>; the generated files' URLs, site.css's url()s, the
+ * sitemap's coverage, logo.png and the icon files. On a page on the new system (every page with
+ * --strict) also: robots max-image-preview:large (noindex on 404.html), no HowTo, every FAQPage
+ * question visible in <main>, a data-event naming "appstore" on every App Store link, og:image
+ * width, height and alt, nothing between </header> and <main>, no lang-switch, a footer
+ * language row.
+ *
+ * No dependencies. Node 18+. Required as a module it runs nothing and lends its generators.
  */
 'use strict';
 
@@ -782,9 +816,49 @@ function inlineText(s) {
   return decodeEntities(s.replace(/<[^>]+>/g, '')).replace(/\s+/g, ' ').trim();
 }
 
+// Drops every element marked data-llms="skip" (the page's chrome: eyebrows such as "Who dances 01 / 04", the film's
+// "Now playing" line) with all it holds, counting nested tags of its own name so the cut ends at its own close.
+function dropSkipped(html) {
+  const re = /<([a-z][a-z0-9-]*)\b[^>]*\sdata-llms="skip"[^>]*>/gi;
+  let out = '';
+  let i = 0;
+  let m;
+  while ((m = re.exec(html))) {
+    if (m.index < i) continue;
+    out += html.slice(i, m.index);
+    const tag = m[1].toLowerCase();
+    let pos = m.index + m[0].length;
+    if (!/^(img|br|hr|input|meta|link|source|wbr|track)$/.test(tag) && !m[0].endsWith('/>')) {
+      const open = new RegExp(`<${tag}\\b`, 'gi');
+      const close = new RegExp(`</${tag}\\s*>`, 'gi');
+      for (let depth = 1; depth > 0; ) {
+        open.lastIndex = pos;
+        close.lastIndex = pos;
+        const o = open.exec(html);
+        const c = close.exec(html);
+        if (!c) {
+          pos = html.length;
+          break;
+        }
+        if (o && o.index < c.index) {
+          depth++;
+          pos = o.index + 1;
+        } else {
+          depth--;
+          pos = c.index + c[0].length;
+        }
+      }
+    }
+    i = pos;
+    re.lastIndex = pos;
+  }
+  return out + html.slice(i);
+}
+
 function htmlToText(html) {
   let b = (html.match(/<body[^>]*>([\s\S]*)<\/body>/i) || [null, html])[1];
   b = b.replace(/<!--[\s\S]*?-->/g, '');
+  b = dropSkipped(b);
   b = b.replace(/<(script|style|svg|video|noscript|iframe|template)\b[^>]*>[\s\S]*?<\/\1>/gi, '');
   b = b.replace(/<(nav|header|footer)\b[^>]*>[\s\S]*?<\/\1>/gi, '');
   // h1 → ##, h2 → ###, …: the page title is the only level-1 heading in llms-full.txt.
@@ -900,19 +974,123 @@ function deepEqual(a, b) {
   return JSON.stringify(a) === JSON.stringify(b);
 }
 
-function check(pages, groups, exclude) {
+// The custom product page whose ppid every App Store link of a page group carries (/check-app counts the site's
+// App Store links by ppid): the dog pages (the English one has its own), the cat pages and the baby pages.
+const PPID = {
+  dogEn: '005b44d8-6aa0-43fa-9033-7176d005b4b1',
+  dogIntl: 'e469aafb-fad4-4900-8a77-be2cad3612e7',
+  cat: '66df02bb-1e19-46f8-94c3-ccd75db0a0ba',
+  baby: '62c33d7c-42c2-4469-a736-dd0a20d62853',
+};
+const KNOWN_PPIDS = new Set(Object.values(PPID));
+
+function ppidFor(page) {
+  if (page.key === 'make-my-dog-dance-video/index.html') return page.locale === 'en' ? PPID.dogEn : PPID.dogIntl;
+  if (page.key === 'ai-cat-dance/index.html') return PPID.cat;
+  if (page.key === 'dancing-baby-video/index.html') return PPID.baby;
+  return null;
+}
+
+// Every JSON-LD @type a page states (the blocks' own and their @graph nodes', not the nested ones).
+function ldTypes(html) {
+  const types = new Set();
+  for (const b of ldBlocks(html)) {
+    if (!b.json) continue;
+    for (const n of Array.isArray(b.json['@graph']) ? b.json['@graph'] : [b.json]) {
+      for (const t of [].concat(n['@type'] || [])) types.add(String(t));
+    }
+  }
+  return types;
+}
+
+function ldNode(html, id) {
+  for (const b of ldBlocks(html)) {
+    if (!b.json) continue;
+    for (const n of Array.isArray(b.json['@graph']) ? b.json['@graph'] : [b.json]) if (n['@id'] === id) return n;
+  }
+  return null;
+}
+
+// The words a visitor can read in <main>, for "is this FAQPage question on the page": tags, scripts and comments
+// out, entities decoded, quotes and spaces made plain, lower case.
+function plainText(s) {
+  return decodeEntities(s.replace(/<!--[\s\S]*?-->/g, ' ').replace(/<(script|style|template)\b[^>]*>[\s\S]*?<\/\1>/gi, ' ').replace(/<[^>]+>/g, ' '))
+    .replace(/[‘’‛′]/g, "'")
+    .replace(/[“”″]/g, '"')
+    .replace(/[\s  ]+/g, ' ')
+    .trim()
+    .toLowerCase();
+}
+
+function faqQuestions(html) {
+  const out = [];
+  for (const b of ldBlocks(html)) {
+    if (!b.json) continue;
+    for (const n of Array.isArray(b.json['@graph']) ? b.json['@graph'] : [b.json]) {
+      if ([].concat(n['@type'] || []).includes('FAQPage')) for (const q of [].concat(n.mainEntity || [])) if (q && q.name) out.push(String(q.name));
+    }
+  }
+  return out;
+}
+
+// The URLs of one srcset or imagesrcset attribute ("a.jpg 360w, b.jpg 540w").
+function srcsetUrls(v) {
+  return v.split(',').map((x) => x.trim().split(/\s+/)[0]).filter(Boolean);
+}
+
+// The @types of every page against a git ref (--base=origin/main): a type the ref's page has and this page lacks is
+// a problem (HowTo aside, which the rebuild drops everywhere); the types a page adds, and every difference in the
+// generated #org and #app nodes (dateModified aside), are listed for a read.
+function compareBase(pages, ref) {
+  const problems = [];
+  const notes = [];
+  for (const p of pages) {
+    const r = spawnSync('git', ['show', `${ref}:${p.rel}`], { cwd: ROOT, encoding: 'utf8', maxBuffer: 1 << 26 });
+    if (r.status !== 0) {
+      notes.push(`${p.rel}: not on ${ref}`);
+      continue;
+    }
+    const before = ldTypes(r.stdout);
+    const after = ldTypes(p.html);
+    const missing = [...before].filter((t) => t !== 'HowTo' && !after.has(t));
+    const added = [...after].filter((t) => !before.has(t));
+    if (missing.length) problems.push(`${p.rel}: JSON-LD @type ${missing.join(', ')} is on ${ref} but not on this page`);
+    if (added.length) notes.push(`${p.rel}: adds @type ${added.join(', ')}`);
+    for (const id of [`${SITE}/#org`, `${SITE}/#app`]) {
+      const a = ldNode(r.stdout, id);
+      const b = ldNode(p.html, id);
+      if (!a && !b) continue;
+      if (!a || !b) {
+        problems.push(`${p.rel}: the ${id.slice(SITE.length + 1)} node is ${a ? 'missing here' : `not on ${ref}`}`);
+        continue;
+      }
+      const keys = [...new Set([...Object.keys(a), ...Object.keys(b)])].filter((k) => k !== 'dateModified' && !deepEqual(a[k], b[k]));
+      if (keys.length) notes.push(`${p.rel}: the ${id.slice(SITE.length + 1)} node differs from ${ref} in ${keys.join(', ')}`);
+    }
+  }
+  return { problems, notes };
+}
+
+function check(pages, groups, exclude, opts = {}) {
   const problems = [];
   const drift = [];
-  const exists = (p) => fs.existsSync(path.join(ROOT, p));
+  // a file exists only as written, letter case included (GitHub Pages is case-sensitive, this disk is not)
+  const exists = (p) => existsExact(p);
+  const why = (p) => (fs.existsSync(path.join(ROOT, decodeURI(p))) ? ' (it exists in another letter case: GitHub Pages is case-sensitive)' : '');
   let ldCount = 0;
   let linkCount = 0;
   let skipped = 0;
+  let systemPages = 0;
 
   for (const p of pages) {
     if (exclude.has(topDir(p.rel))) {
       skipped++;
       continue;
     }
+    const system = isSystemPage(p.html);
+    if (system) systemPages++;
+    // the rules of the new templates: on every page built on them, and on every page with --strict
+    const strict = system || !!opts.strict;
     const blocks = ldBlocks(p.html);
     const typesSeen = new Map();
     for (const b of blocks) {
@@ -927,6 +1105,8 @@ function check(pages, groups, exclude) {
     const ib = p.html.match(/<!-- icons:start -->[\s\S]*?<!-- icons:end -->/);
     if (!ib) problems.push(`${p.rel}: no icon block (<!-- icons:start --> … <!-- icons:end -->); run the build`);
     else if (ib[0] !== iconBlock()) problems.push(`${p.rel}: the icon block differs from the tool's; run the build`);
+    // the Smart App Banner, on every page
+    if (!/<meta name="apple-itunes-app" content="app-id=6760788471">/.test(p.html)) problems.push(`${p.rel}: no <meta name="apple-itunes-app" content="app-id=6760788471"> (the Smart App Banner)`);
     if (p.rel !== '404.html') {
       if (!p.canonical) problems.push(`${p.rel}: no canonical link`);
       else if (p.canonical !== p.url) problems.push(`${p.rel}: canonical is ${p.canonical}, expected ${p.url}`);
@@ -939,19 +1119,74 @@ function check(pages, groups, exclude) {
     let m;
     while ((m = hre.exec(p.html))) {
       const target = resolveInternal(p.rel, m[2]);
-      if (!target || !exists(target)) problems.push(`${p.rel}: hreflang ${m[1]} points to ${m[2]}, which does not exist`);
+      if (!target || !exists(target)) problems.push(`${p.rel}: hreflang ${m[1]} points to ${m[2]}, which does not exist${target ? why(target) : ''}`);
     }
-    // internal links, sources, posters and site URLs anywhere in the file (JSON-LD included)
+    // internal links, sources, posters, srcset and imagesrcset entries, and site URLs anywhere in the file (JSON-LD
+    // included)
     const seen = new Set();
-    const re = /\b(?:href|src|poster)="([^"]*)"|"(https:\/\/danceifyapp\.com\/[^"\s<)]*)"/g;
+    const re = /\b(href|src|poster|srcset|imagesrcset)="([^"]*)"|"(https:\/\/danceifyapp\.com\/[^"\s<)]*)"/g;
     while ((m = re.exec(p.html))) {
-      const raw = m[1] !== undefined ? m[1] : m[2];
-      if (seen.has(raw)) continue;
-      seen.add(raw);
-      const target = resolveInternal(p.rel, raw);
-      if (!target) continue;
-      linkCount++;
-      if (!exists(target)) problems.push(`${p.rel}: link to ${raw} does not resolve to a file`);
+      const raws = m[3] !== undefined ? [m[3]] : /srcset$/.test(m[1]) ? srcsetUrls(m[2]) : [m[2]];
+      for (const raw of raws) {
+        if (seen.has(raw)) continue;
+        seen.add(raw);
+        const target = resolveInternal(p.rel, raw);
+        if (!target) continue;
+        linkCount++;
+        if (!exists(target)) problems.push(`${p.rel}: link to ${raw} does not resolve to a file${why(target)}`);
+      }
+    }
+    // App Store links: a page group's ppid on every one, first in the query (/check-app reads [?&]ppid=), and no ppid
+    // the site does not know
+    const wantPpid = ppidFor(p);
+    for (const a of p.html.matchAll(/<a\b[^>]*\shref="(https:\/\/apps\.apple\.com\/[^"]*)"[^>]*>/g)) {
+      const href = decodeEntities(a[1]);
+      const got = (href.match(/[?&]ppid=([0-9a-f-]{36})/) || [])[1];
+      if (got && !KNOWN_PPIDS.has(got)) problems.push(`${p.rel}: App Store link with an unknown ppid ${got}`);
+      if (wantPpid && !href.startsWith(`${APP_STORE_URL}?ppid=${wantPpid}`)) problems.push(`${p.rel}: App Store link ${href} lacks this page group's ppid=${wantPpid} as its first parameter`);
+      if (strict && !/\sdata-event="[^"]*appstore[^"]*"/.test(a[0])) problems.push(`${p.rel}: App Store link ${href} has no data-event naming "appstore" (GA4 counts it as app_store_click)`);
+    }
+    // the hero film a style page's VideoObject reads, and the hero poster WebPage.primaryImageOfPage reads
+    for (const v of p.html.matchAll(/<video\b[^>]*\sdata-vo(?=[\s=>])[^>]*>/g)) {
+      if (!isStylePage(p.rel)) problems.push(`${p.rel}: <video data-vo> is read only on a style page (its VideoObject); this page writes its own`);
+      const dur = attrOf(v[0], 'data-vo-duration');
+      const up = attrOf(v[0], 'data-vo-upload');
+      if (!/^PT\d+(\.\d+)?S$/.test(dur)) problems.push(`${p.rel}: <video data-vo> needs data-vo-duration as PT<seconds>S, not "${dur}"`);
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(up)) problems.push(`${p.rel}: <video data-vo> needs data-vo-upload as YYYY-MM-DD, not "${up}"`);
+      if (isStylePage(p.rel) && !videoFor(p)) problems.push(`${p.rel}: the data-vo film's last <source> is not a file in the repo or a full URL`);
+    }
+    const primaries = [...p.html.matchAll(/<img\b[^>]*\sdata-primary(?=[\s=>/])[^>]*>/g)];
+    if (primaries.length > 1) problems.push(`${p.rel}: ${primaries.length} pictures marked data-primary (one: the hero poster)`);
+    for (const im of primaries) {
+      if (!(parseInt(attrOf(im[0], 'width'), 10) > 0 && parseInt(attrOf(im[0], 'height'), 10) > 0)) problems.push(`${p.rel}: the data-primary picture needs its width and height`);
+    }
+    if (strict) {
+      // robots: every indexable page lets search show large pictures and video previews; 404.html is not indexed
+      const robots = attr(p.html, /<meta name="robots" content="([^"]*)"/);
+      if (p.rel === '404.html') {
+        if (!/\bnoindex\b/.test(robots)) problems.push(`${p.rel}: <meta name="robots"> must say noindex`);
+      } else if (!/max-image-preview:large/.test(robots)) problems.push(`${p.rel}: <meta name="robots" content="max-image-preview:large, max-video-preview:-1"> is missing`);
+      // no HowTo (Google shows none since 2023); a FAQPage only where its questions are on the page
+      if (ldTypes(p.html).has('HowTo')) problems.push(`${p.rel}: a HowTo block (the rebuild drops HowTo everywhere)`);
+      const qs = faqQuestions(p.html);
+      if (qs.length) {
+        const main = p.html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i);
+        const text = main ? plainText(main[1]) : '';
+        for (const q of qs) if (!text.includes(plainText(q))) problems.push(`${p.rel}: the FAQPage question "${q.slice(0, 60)}" is not visible in <main>`);
+      }
+      // the share card names its size and says what it shows
+      if (/<meta property="og:image" /.test(p.html)) {
+        for (const k of ['og:image:width', 'og:image:height', 'og:image:alt']) {
+          if (!attr(p.html, new RegExp(`<meta property="${k}" content="([^"]*)"`))) problems.push(`${p.rel}: <meta property="${k}"> is missing`);
+        }
+      }
+      // the shell: nothing between the header and <main>; the languages in the footer row, never a switcher
+      const h = p.html.indexOf('</header>');
+      const mn = p.html.search(/<main\b/);
+      if (h < 0 || mn < 0) problems.push(`${p.rel}: no </header> or no <main>`);
+      else if (mn < h || p.html.slice(h + '</header>'.length, mn).replace(/<!--[\s\S]*?-->/g, '').trim()) problems.push(`${p.rel}: something sits between </header> and <main>`);
+      if (/<nav class="lang-switch"/.test(p.html)) problems.push(`${p.rel}: a lang-switch nav (the languages go in the footer row only)`);
+      if (!/^[ \t]*<!-- footer-langs:start(?: home)? -->/m.test(p.html)) problems.push(`${p.rel}: no footer language row (<!-- footer-langs:start --> or <!-- footer-langs:start home -->)`);
     }
     // schema drift (warn only: the build step fixes it)
     for (const b of blocks) {
@@ -982,7 +1217,15 @@ function check(pages, groups, exclude) {
       if (seen.has(raw)) continue;
       seen.add(raw);
       const target = resolveInternal('index.html', raw);
-      if (target && !exists(target)) problems.push(`${f}: ${raw} does not resolve to a file`);
+      if (target && !exists(target)) problems.push(`${f}: ${raw} does not resolve to a file${why(target)}`);
+    }
+  }
+  // The one stylesheet's own files (the fonts): each url() resolves, letter case included.
+  if (exists('assets/site.css')) {
+    for (const u of read('assets/site.css').matchAll(/url\(\s*["']?([^"')]+)["']?\s*\)/g)) {
+      if (/^(data:|https?:|#)/i.test(u[1])) continue;
+      const target = u[1].startsWith('/') ? u[1].replace(/[?#].*$/, '') : path.posix.resolve('/assets/', u[1].replace(/[?#].*$/, ''));
+      if (!exists(target)) problems.push(`assets/site.css: url(${u[1]}) does not resolve to a file${why(target)}`);
     }
   }
   // Sitemap covers every page.
@@ -991,12 +1234,24 @@ function check(pages, groups, exclude) {
     for (const p of pages) {
       if (p.rel !== '404.html' && !sm.includes(`<loc>${p.url}</loc>`)) problems.push(`sitemap.xml: ${p.url} is missing`);
     }
+    if (/<priority>/.test(sm)) problems.push('sitemap.xml: a <priority> line (the build no longer writes them)');
   }
   if (!exists('logo.png')) problems.push('logo.png is missing (the Organization schema points to it)');
   for (const f of ICON_FILES) if (!exists(f)) problems.push(`${f} is missing (the icon block or the manifest points to it)`);
 
+  let base = null;
+  if (opts.base) {
+    base = compareBase(pages.filter((p) => !exclude.has(topDir(p.rel))), opts.base);
+    problems.push(...base.problems);
+  }
+
   const groupsWithTranslations = [...groups.values()].filter((g) => Object.keys(g).length >= 2).length;
   console.log(`check: ${pages.length} pages (${skipped} skipped by --exclude), ${ldCount} JSON-LD blocks, ${linkCount} internal links, ${groups.size} page groups (${groupsWithTranslations} with translations)`);
+  console.log(`  ${systemPages} page(s) on the new system${opts.strict ? '; --strict: the new rules on every page' : `; the new rules (robots, HowTo, FAQ, data-event, og:image size and alt, the shell, the footer language row) on those only, --strict for all`}`);
+  if (base) {
+    console.log(`  JSON-LD @types against ${opts.base}: ${base.problems.length} problem(s), ${base.notes.length} note(s)`);
+    for (const n of base.notes) console.log(`  note: ${n}`);
+  }
   const drifted = [...new Set(drift)];
   if (drifted.length) console.log(`  warning: Organization/MobileApplication schema differs from the tool's definition on ${drifted.length} page(s); run the build to rewrite it: ${drifted.join(', ')}`);
   for (const e of problems) console.log(`  PROBLEM: ${e}`);
@@ -1019,7 +1274,8 @@ function main(argv) {
   let groups = buildGroups(pages);
 
   if (flags.has('--check')) {
-    process.exit(check(pages, groups, exclude) ? 0 : 1);
+    const baseArg = argv.find((a) => a.startsWith('--base='));
+    process.exit(check(pages, groups, exclude, { strict: flags.has('--strict'), base: baseArg ? baseArg.slice('--base='.length) : null }) ? 0 : 1);
   }
 
   const ctx = {
