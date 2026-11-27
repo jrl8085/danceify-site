@@ -191,6 +191,13 @@ function read(rel) {
   return fs.readFileSync(path.join(ROOT, rel), 'utf8');
 }
 
+// A page built on the Headliner system (the one stylesheet /assets/site.css). The rebuild moves the 93 pages to it
+// one template at a time; until a page is on it, the older rules (the switcher after </header>) still apply to it,
+// and --check holds it to the new rules only with --strict.
+function isSystemPage(html) {
+  return /<link rel="stylesheet" href="\/assets\/site\.css(?:\?[^"]*)?">/.test(html);
+}
+
 function writeIfChanged(rel, content) {
   const abs = path.join(ROOT, rel);
   if (fs.existsSync(abs) && fs.readFileSync(abs, 'utf8') === content) return false;
@@ -399,9 +406,49 @@ function applyHreflang(page, group, homeGroup) {
   const members = Object.keys(group).length;
   if (members >= 2) {
     head = head.replace(/^([ \t]*<link rel="canonical" href="[^"]*">[ \t]*\r?\n)/m, (m) => m + hreflangBlock(group, page) + '\n');
-    rest = rest.replace('</header>', '</header>\n' + langSwitch(group, page));
+    // A page on the new system lists its languages only in the footer row (footer-langs): nothing goes between
+    // </header> and <main>. An older page keeps its switcher until it is rebuilt.
+    if (!isSystemPage(html)) rest = rest.replace('</header>', '</header>\n' + langSwitch(group, page));
   }
   return head + rest;
+}
+
+// ---------------------------------------------------------------------------
+// Step: icons
+// ---------------------------------------------------------------------------
+// The favicon set at the site root (the Icons board), the same block on every page, 404.html included. It goes
+// between <!-- icons:start --> / <!-- icons:end --> right after the hreflang block, else after the canonical link,
+// else (404.html has neither) after the robots meta, else after the <title>.
+const ICON_LINES = [
+  '<link rel="icon" href="/favicon.ico" sizes="32x32">',
+  '<link rel="icon" href="/favicon.svg" type="image/svg+xml">',
+  '<link rel="icon" href="/favicon-96x96.png" type="image/png" sizes="96x96">',
+  '<link rel="apple-touch-icon" href="/apple-touch-icon.png">',
+  '<link rel="manifest" href="/site.webmanifest">',
+  '<meta name="theme-color" content="#0A0A0C">',
+  '<meta name="color-scheme" content="dark">',
+];
+const ICON_FILES = ['favicon.ico', 'favicon.svg', 'favicon-96x96.png', 'apple-touch-icon.png', 'site.webmanifest', 'icon-192.png', 'icon-512.png'];
+
+function iconBlock() {
+  return ['<!-- icons:start -->', ...ICON_LINES, '<!-- icons:end -->'].join('\n');
+}
+
+function applyIcons(html) {
+  const headEnd = html.indexOf('</head>');
+  if (headEnd < 0) return html;
+  let head = html.slice(0, headEnd).replace(/^[ \t]*<!-- icons:start -->[\s\S]*?<!-- icons:end -->[ \t]*\r?\n/m, '');
+  const rest = html.slice(headEnd);
+  const anchors = [
+    /^[ \t]*<!-- hreflang:end -->[ \t]*\r?\n/m,
+    /^[ \t]*<link rel="canonical" href="[^"]*">[ \t]*\r?\n/m,
+    /^[ \t]*<meta name="robots" content="[^"]*">[ \t]*\r?\n/m,
+    /^[ \t]*<title>[\s\S]*?<\/title>[ \t]*\r?\n/m,
+  ];
+  for (const re of anchors) {
+    if (re.test(head)) return head.replace(re, (m) => m + iconBlock() + '\n') + rest;
+  }
+  return head + iconBlock() + '\n' + rest;
 }
 
 // ---------------------------------------------------------------------------
@@ -785,6 +832,10 @@ function check(pages, groups, exclude) {
       typesSeen.set(t, (typesSeen.get(t) || 0) + 1);
     }
     for (const [t, n] of typesSeen) if (n > 1) problems.push(`${p.rel}: ${n} JSON-LD blocks of type ${t}`);
+    // the icon block, on every page (404.html too)
+    const ib = p.html.match(/<!-- icons:start -->[\s\S]*?<!-- icons:end -->/);
+    if (!ib) problems.push(`${p.rel}: no icon block (<!-- icons:start --> … <!-- icons:end -->); run the build`);
+    else if (ib[0] !== iconBlock()) problems.push(`${p.rel}: the icon block differs from the tool's; run the build`);
     if (p.rel !== '404.html') {
       if (!p.canonical) problems.push(`${p.rel}: no canonical link`);
       else if (p.canonical !== p.url) problems.push(`${p.rel}: canonical is ${p.canonical}, expected ${p.url}`);
@@ -851,6 +902,7 @@ function check(pages, groups, exclude) {
     }
   }
   if (!exists('logo.png')) problems.push('logo.png is missing (the Organization schema points to it)');
+  for (const f of ICON_FILES) if (!exists(f)) problems.push(`${f} is missing (the icon block or the manifest points to it)`);
 
   const groupsWithTranslations = [...groups.values()].filter((g) => Object.keys(g).length >= 2).length;
   console.log(`check: ${pages.length} pages (${skipped} skipped by --exclude), ${ldCount} JSON-LD blocks, ${linkCount} internal links, ${groups.size} page groups (${groupsWithTranslations} with translations)`);
@@ -868,7 +920,7 @@ function main(argv) {
   const flags = new Set(argv.filter((a) => a.startsWith('--')).map((a) => a.split('=')[0]));
   const excludeArg = argv.find((a) => a.startsWith('--exclude='));
   const exclude = new Set(excludeArg ? excludeArg.slice('--exclude='.length).split(',').filter(Boolean) : []);
-  const stepFlags = ['--schema', '--hreflang', '--sitemap', '--llms', '--feed'];
+  const stepFlags = ['--schema', '--hreflang', '--icons', '--sitemap', '--llms', '--feed'];
   const only = stepFlags.filter((f) => flags.has(f));
   const run = (f) => only.length === 0 || only.includes(f);
 
@@ -887,15 +939,24 @@ function main(argv) {
   };
 
   const changed = [];
-  if (run('--schema') || run('--hreflang')) {
+  if (run('--schema') || run('--hreflang') || run('--icons')) {
     for (const p of pages) {
-      if (p.rel === '404.html') continue;
       const editable = !exclude.has(topDir(p.rel));
+      let html = p.html;
+      if (p.rel === '404.html') {
+        // 404.html has no canonical, schema or hreflang group: it takes the icon block and, in its footer, the
+        // home page's language row (<!-- footer-langs:start home -->)
+        if (!editable) continue;
+        if (run('--hreflang')) html = applyFooterLangs(html, p, {}, groups.get('index.html') || {});
+        if (run('--icons')) html = applyIcons(html);
+        if (writeIfChanged(p.rel, html)) changed.push(p.rel);
+        continue;
+      }
       const rssOnly = p.rel === 'blog/index.html'; // the RSS link is wanted even when blog/ is excluded
       if (!editable && !rssOnly) continue;
-      let html = p.html;
       if (editable && run('--schema')) html = applySchema({ ...p, html }, ctx);
       if (editable && run('--hreflang')) html = applyHreflang({ ...p, html }, groups.get(p.key) || { [p.locale]: p }, groups.get('index.html'));
+      if (editable && run('--icons')) html = applyIcons(html);
       if (!editable && rssOnly && run('--schema') && !/type="application\/rss\+xml"/.test(html)) {
         html = html.replace(/^([ \t]*<link rel="canonical" href="[^"]*">[ \t]*\r?\n)/m, (m) => m + `<link rel="alternate" type="application/rss+xml" title="Danceify guides" href="${SITE}/feed.xml">\n`);
       }
@@ -917,4 +978,6 @@ function main(argv) {
   for (const f of changed) console.log(`  wrote ${f}`);
 }
 
-main(process.argv.slice(2));
+// Run as a command; required as a module (the rebuild's port scripts), it only lends its generators.
+if (require.main === module) main(process.argv.slice(2));
+module.exports = { listHtml, loadPage, buildGroups, applyFooterLangs, footerLangs, applyIcons, iconBlock, isSystemPage, htmlToText };
