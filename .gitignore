@@ -1,0 +1,6 @@
+# The rebuild's working folders: never committed (GitHub Pages would serve them).
+.taste-skill/
+.work/
+shots/
+node_modules/
+.DS_Store
