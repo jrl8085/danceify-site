@@ -239,6 +239,12 @@ for subj in CAPTURE_SUBJECTS:
         c = im.crop((0, y0, 590, y1))
         manifest["captures"].setdefault(subj, {})[kind] = still(c, os.path.join(OUT, "media", "captures", f"{subj}-{kind}"), 590, y1 - y0)
 
+# the share cards (a render kept outside the repo) and the QR set (make-qr.mjs), listed when present
+for key, folder, ext in (("og", "og", ".jpg"), ("qr", "qr", ".svg")):
+    d = os.path.join(OUT, "media", folder)
+    if os.path.isdir(d):
+        manifest[key] = {n[:-len(ext)]: {"src": site(os.path.join(d, n)), "bytes": os.path.getsize(os.path.join(d, n))}
+                         for n in sorted(os.listdir(d)) if n.endswith(ext)}
 with open(os.path.join(OUT, "tools", "media", "manifest.json"), "w") as f:
     json.dump(manifest, f, indent=1)
 print("ok: manifest at tools/media/manifest.json")

@@ -1,0 +1,4109 @@
+{
+ "note": "Made by tools/media/build.py. Paths are site paths. posterFrame/posterTime: the frame the poster shows; seek the video there before play() for a seamless start.",
+ "catalogRev": "2026-11-24.1",
+ "dancers": {
+  "bollywood": {
+   "page": "/dance-styles/bollywood.html",
+   "video720": {
+    "codec": "h264",
+    "profile": "High",
+    "pix_fmt": "yuv420p",
+    "w": 720,
+    "h": 720,
+    "fps": 24.0,
+    "frames": 241,
+    "duration": 10.042,
+    "src": "/videos/bollywood.mp4",
+    "bytes": 937204,
+    "crf": 30
+   },
+   "video480": {
+    "codec": "h264",
+    "profile": "High",
+    "pix_fmt": "yuv420p",
+    "w": 480,
+    "h": 480,
+    "fps": 24.0,
+    "frames": 241,
+    "duration": 10.042,
+    "src": "/videos/bollywood-480.mp4",
+    "bytes": 666951,
+    "crf": 28
+   },
+   "posterFrame": 15,
+   "posterTime": 0.625,
+   "poster": {
+    "720": {
+     "src": "/media/dancers/bollywood-poster-720.jpg",
+     "w": 720,
+     "h": 720,
+     "bytes": {
+      "jpg": 85291,
+      "webp": 52574,
+      "avif": 38963
+     }
+    },
+    "480": {
+     "src": "/media/dancers/bollywood-poster-480.jpg",
+     "w": 480,
+     "h": 480,
+     "bytes": {
+      "jpg": 45985,
+      "webp": 32104,
+      "avif": 22042
+     }
+    },
+    "360": {
+     "src": "/media/dancers/bollywood-poster-360.jpg",
+     "w": 360,
+     "h": 360,
+     "bytes": {
+      "jpg": 29276,
+      "webp": 21748,
+      "avif": 14221
+     }
+    }
+   }
+  },
+  "edmshuffle": {
+   "page": "/dance-styles/edm-shuffle.html",
+   "video720": {
+    "codec": "h264",
+    "profile": "High",
+    "pix_fmt": "yuv420p",
+    "w": 720,
+    "h": 720,
+    "fps": 24.0,
+    "frames": 241,
+    "duration": 10.042,
+    "src": "/videos/edmshuffle.mp4",
+    "bytes": 990327,
+    "crf": 26
+   },
+   "video480": {
+    "codec": "h264",
+    "profile": "High",
+    "pix_fmt": "yuv420p",
+    "w": 480,
+    "h": 480,
+    "fps": 24.0,
+    "frames": 241,
+    "duration": 10.042,
+    "src": "/videos/edmshuffle-480.mp4",
+    "bytes": 457153,
+    "crf": 28
+   },
+   "posterFrame": 0,
+   "posterTime": 0.0,
+   "poster": {
+    "720": {
+     "src": "/media/dancers/edmshuffle-poster-720.jpg",
+     "w": 720,
+     "h": 720,
+     "bytes": {
+      "jpg": 57509,
+      "webp": 30462,
+      "avif": 24044
+     }
+    },
+    "480": {
+     "src": "/media/dancers/edmshuffle-poster-480.jpg",
+     "w": 480,
+     "h": 480,
+     "bytes": {
+      "jpg": 33060,
+      "webp": 19408,
+      "avif": 15126
+     }
+    },
+    "360": {
+     "src": "/media/dancers/edmshuffle-poster-360.jpg",
+     "w": 360,
+     "h": 360,
+     "bytes": {
+      "jpg": 21654,
+      "webp": 13790,
+      "avif": 10596
+     }
+    }
+   }
+  },
+  "greek": {
+   "page": "/dance-styles/greek.html",
+   "video720": {
+    "codec": "h264",
+    "profile": "High",
+    "pix_fmt": "yuv420p",
+    "w": 720,
+    "h": 720,
+    "fps": 24.0,
+    "frames": 241,
+    "duration": 10.042,
+    "src": "/videos/greek.mp4",
+    "bytes": 887286,
+    "crf": 28
+   },
+   "video480": {
+    "codec": "h264",
+    "profile": "High",
+    "pix_fmt": "yuv420p",
+    "w": 480,
+    "h": 480,
+    "fps": 24.0,
+    "frames": 241,
+    "duration": 10.042,
+    "src": "/videos/greek-480.mp4",
+    "bytes": 525382,
+    "crf": 28
+   },
+   "posterFrame": 0,
+   "posterTime": 0.0,
+   "poster": {
+    "720": {
+     "src": "/media/dancers/greek-poster-720.jpg",
+     "w": 720,
+     "h": 720,
+     "bytes": {
+      "jpg": 58814,
+      "webp": 29190,
+      "avif": 23345
+     }
+    },
+    "480": {
+     "src": "/media/dancers/greek-poster-480.jpg",
+     "w": 480,
+     "h": 480,
+     "bytes": {
+      "jpg": 33490,
+      "webp": 18666,
+      "avif": 14097
+     }
+    },
+    "360": {
+     "src": "/media/dancers/greek-poster-360.jpg",
+     "w": 360,
+     "h": 360,
+     "bytes": {
+      "jpg": 21873,
+      "webp": 13500,
+      "avif": 9881
+     }
+    }
+   }
+  },
+  "irishdance": {
+   "page": "/dance-styles/irish.html",
+   "video720": {
+    "codec": "h264",
+    "profile": "High",
+    "pix_fmt": "yuv420p",
+    "w": 720,
+    "h": 720,
+    "fps": 24.0,
+    "frames": 241,
+    "duration": 10.042,
+    "src": "/videos/irishdance.mp4",
+    "bytes": 673514,
+    "crf": 26
+   },
+   "video480": {
+    "codec": "h264",
+    "profile": "High",
+    "pix_fmt": "yuv420p",
+    "w": 480,
+    "h": 480,
+    "fps": 24.0,
+    "frames": 241,
+    "duration": 10.042,
+    "src": "/videos/irishdance-480.mp4",
+    "bytes": 309191,
+    "crf": 28
+   },
+   "posterFrame": 0,
+   "posterTime": 0.0,
+   "poster": {
+    "720": {
+     "src": "/media/dancers/irishdance-poster-720.jpg",
+     "w": 720,
+     "h": 720,
+     "bytes": {
+      "jpg": 40673,
+      "webp": 15914,
+      "avif": 12885
+     }
+    },
+    "480": {
+     "src": "/media/dancers/irishdance-poster-480.jpg",
+     "w": 480,
+     "h": 480,
+     "bytes": {
+      "jpg": 22895,
+      "webp": 9754,
+      "avif": 7800
+     }
+    },
+    "360": {
+     "src": "/media/dancers/irishdance-poster-360.jpg",
+     "w": 360,
+     "h": 360,
+     "bytes": {
+      "jpg": 14390,
+      "webp": 7008,
+      "avif": 5441
+     }
+    }
+   }
+  },
+  "kpop": {
+   "page": "/dance-styles/kpop.html",
+   "video720": {
+    "codec": "h264",
+    "profile": "High",
+    "pix_fmt": "yuv420p",
+    "w": 720,
+    "h": 720,
+    "fps": 24.0,
+    "frames": 241,
+    "duration": 10.042,
+    "src": "/videos/kpop.mp4",
+    "bytes": 1009705,
+    "crf": 26
+   },
+   "video480": {
+    "codec": "h264",
+    "profile": "High",
+    "pix_fmt": "yuv420p",
+    "w": 480,
+    "h": 480,
+    "fps": 24.0,
+    "frames": 241,
+    "duration": 10.042,
+    "src": "/videos/kpop-480.mp4",
+    "bytes": 455377,
+    "crf": 28
+   },
+   "posterFrame": 70,
+   "posterTime": 2.917,
+   "poster": {
+    "720": {
+     "src": "/media/dancers/kpop-poster-720.jpg",
+     "w": 720,
+     "h": 720,
+     "bytes": {
+      "jpg": 52198,
+      "webp": 25150,
+      "avif": 20745
+     }
+    },
+    "480": {
+     "src": "/media/dancers/kpop-poster-480.jpg",
+     "w": 480,
+     "h": 480,
+     "bytes": {
+      "jpg": 29500,
+      "webp": 15700,
+      "avif": 12317
+     }
+    },
+    "360": {
+     "src": "/media/dancers/kpop-poster-360.jpg",
+     "w": 360,
+     "h": 360,
+     "bytes": {
+      "jpg": 19099,
+      "webp": 10922,
+      "avif": 8783
+     }
+    }
+   }
+  },
+  "salsa": {
+   "page": "/dance-styles/salsa.html",
+   "video720": {
+    "codec": "h264",
+    "profile": "High",
+    "pix_fmt": "yuv420p",
+    "w": 720,
+    "h": 720,
+    "fps": 24.0,
+    "frames": 241,
+    "duration": 10.042,
+    "src": "/videos/salsa.mp4",
+    "bytes": 1011171,
+    "crf": 26
+   },
+   "video480": {
+    "codec": "h264",
+    "profile": "High",
+    "pix_fmt": "yuv420p",
+    "w": 480,
+    "h": 480,
+    "fps": 24.0,
+    "frames": 241,
+    "duration": 10.042,
+    "src": "/videos/salsa-480.mp4",
+    "bytes": 479710,
+    "crf": 28
+   },
+   "posterFrame": 0,
+   "posterTime": 0.0,
+   "poster": {
+    "720": {
+     "src": "/media/dancers/salsa-poster-720.jpg",
+     "w": 720,
+     "h": 720,
+     "bytes": {
+      "jpg": 64648,
+      "webp": 33462,
+      "avif": 26843
+     }
+    },
+    "480": {
+     "src": "/media/dancers/salsa-poster-480.jpg",
+     "w": 480,
+     "h": 480,
+     "bytes": {
+      "jpg": 36526,
+      "webp": 20478,
+      "avif": 16055
+     }
+    },
+    "360": {
+     "src": "/media/dancers/salsa-poster-360.jpg",
+     "w": 360,
+     "h": 360,
+     "bytes": {
+      "jpg": 23397,
+      "webp": 14394,
+      "avif": 10777
+     }
+    }
+   }
+  },
+  "samba": {
+   "page": "/dance-styles/samba.html",
+   "video720": {
+    "codec": "h264",
+    "profile": "High",
+    "pix_fmt": "yuv420p",
+    "w": 720,
+    "h": 720,
+    "fps": 24.0,
+    "frames": 241,
+    "duration": 10.042,
+    "src": "/videos/samba.mp4",
+    "bytes": 1034824,
+    "crf": 30
+   },
+   "video480": {
+    "codec": "h264",
+    "profile": "High",
+    "pix_fmt": "yuv420p",
+    "w": 480,
+    "h": 480,
+    "fps": 24.0,
+    "frames": 241,
+    "duration": 10.042,
+    "src": "/videos/samba-480.mp4",
+    "bytes": 723634,
+    "crf": 28
+   },
+   "posterFrame": 0,
+   "posterTime": 0.0,
+   "poster": {
+    "720": {
+     "src": "/media/dancers/samba-poster-720.jpg",
+     "w": 720,
+     "h": 720,
+     "bytes": {
+      "jpg": 57438,
+      "webp": 29330,
+      "avif": 23716
+     }
+    },
+    "480": {
+     "src": "/media/dancers/samba-poster-480.jpg",
+     "w": 480,
+     "h": 480,
+     "bytes": {
+      "jpg": 32834,
+      "webp": 18572,
+      "avif": 14432
+     }
+    },
+    "360": {
+     "src": "/media/dancers/samba-poster-360.jpg",
+     "w": 360,
+     "h": 360,
+     "bytes": {
+      "jpg": 21658,
+      "webp": 13576,
+      "avif": 10261
+     }
+    }
+   }
+  },
+  "tiktok": {
+   "page": "/dance-styles/tiktok.html",
+   "video720": {
+    "codec": "h264",
+    "profile": "High",
+    "pix_fmt": "yuv420p",
+    "w": 720,
+    "h": 720,
+    "fps": 24.0,
+    "frames": 241,
+    "duration": 10.042,
+    "src": "/videos/tiktok.mp4",
+    "bytes": 799179,
+    "crf": 26
+   },
+   "video480": {
+    "codec": "h264",
+    "profile": "High",
+    "pix_fmt": "yuv420p",
+    "w": 480,
+    "h": 480,
+    "fps": 24.0,
+    "frames": 241,
+    "duration": 10.042,
+    "src": "/videos/tiktok-480.mp4",
+    "bytes": 371236,
+    "crf": 28
+   },
+   "posterFrame": 0,
+   "posterTime": 0.0,
+   "poster": {
+    "720": {
+     "src": "/media/dancers/tiktok-poster-720.jpg",
+     "w": 720,
+     "h": 720,
+     "bytes": {
+      "jpg": 44837,
+      "webp": 18882,
+      "avif": 17147
+     }
+    },
+    "480": {
+     "src": "/media/dancers/tiktok-poster-480.jpg",
+     "w": 480,
+     "h": 480,
+     "bytes": {
+      "jpg": 25941,
+      "webp": 12044,
+      "avif": 10584
+     }
+    },
+    "360": {
+     "src": "/media/dancers/tiktok-poster-360.jpg",
+     "w": 360,
+     "h": 360,
+     "bytes": {
+      "jpg": 17172,
+      "webp": 8756,
+      "avif": 7404
+     }
+    }
+   }
+  }
+ },
+ "pairs": {
+  "dog-northpole": {
+   "subject": "dog",
+   "scene": "North Pole, Jingle Bells",
+   "posterFrame": 92,
+   "posterTime": 3.833,
+   "dance540": {
+    "codec": "h264",
+    "profile": "High",
+    "pix_fmt": "yuv420p",
+    "w": 540,
+    "h": 946,
+    "fps": 24.0,
+    "frames": 111,
+    "duration": 4.625,
+    "src": "/media/pairs/dog-northpole/dance-540.mp4",
+    "bytes": 444703,
+    "crf": 27
+   },
+   "dance360": {
+    "codec": "h264",
+    "profile": "High",
+    "pix_fmt": "yuv420p",
+    "w": 360,
+    "h": 630,
+    "fps": 24.0,
+    "frames": 111,
+    "duration": 4.625,
+    "src": "/media/pairs/dog-northpole/dance-360.mp4",
+    "bytes": 233461,
+    "crf": 28
+   },
+   "photo540": {
+    "src": "/media/pairs/dog-northpole/photo-540.jpg",
+    "w": 540,
+    "h": 946,
+    "bytes": {
+     "jpg": 63620,
+     "webp": 35554,
+     "avif": 30775
+    }
+   },
+   "poster540": {
+    "src": "/media/pairs/dog-northpole/dance-poster-540.jpg",
+    "w": 540,
+    "h": 946,
+    "bytes": {
+     "jpg": 56083,
+     "webp": 29646,
+     "avif": 22833
+    }
+   },
+   "photo360": {
+    "src": "/media/pairs/dog-northpole/photo-360.jpg",
+    "w": 360,
+    "h": 630,
+    "bytes": {
+     "jpg": 34809,
+     "webp": 20836,
+     "avif": 16341
+    }
+   },
+   "poster360": {
+    "src": "/media/pairs/dog-northpole/dance-poster-360.jpg",
+    "w": 360,
+    "h": 630,
+    "bytes": {
+     "jpg": 32265,
+     "webp": 18732,
+     "avif": 13853
+    }
+   }
+  },
+  "dog-livingroom": {
+   "subject": "dog",
+   "scene": "living room, Jingle Bells",
+   "posterFrame": 84,
+   "posterTime": 3.5,
+   "dance540": {
+    "codec": "h264",
+    "profile": "High",
+    "pix_fmt": "yuv420p",
+    "w": 540,
+    "h": 946,
+    "fps": 24.0,
+    "frames": 180,
+    "duration": 7.5,
+    "src": "/media/pairs/dog-livingroom/dance-540.mp4",
+    "bytes": 511647,
+    "crf": 29
+   },
+   "dance360": {
+    "codec": "h264",
+    "profile": "High",
+    "pix_fmt": "yuv420p",
+    "w": 360,
+    "h": 630,
+    "fps": 24.0,
+    "frames": 180,
+    "duration": 7.5,
+    "src": "/media/pairs/dog-livingroom/dance-360.mp4",
+    "bytes": 253704,
+    "crf": 30
+   },
+   "photo540": {
+    "src": "/media/pairs/dog-livingroom/photo-540.jpg",
+    "w": 540,
+    "h": 946,
+    "bytes": {
+     "jpg": 35822,
+     "webp": 17286,
+     "avif": 15326
+    }
+   },
+   "poster540": {
+    "src": "/media/pairs/dog-livingroom/dance-poster-540.jpg",
+    "w": 540,
+    "h": 946,
+    "bytes": {
+     "jpg": 43822,
+     "webp": 20090,
+     "avif": 17224
+    }
+   },
+   "photo360": {
+    "src": "/media/pairs/dog-livingroom/photo-360.jpg",
+    "w": 360,
+    "h": 630,
+    "bytes": {
+     "jpg": 20930,
+     "webp": 9986,
+     "avif": 8437
+    }
+   },
+   "poster360": {
+    "src": "/media/pairs/dog-livingroom/dance-poster-360.jpg",
+    "w": 360,
+    "h": 630,
+    "bytes": {
+     "jpg": 24886,
+     "webp": 12438,
+     "avif": 10462
+    }
+   }
+  },
+  "cat-northpole": {
+   "subject": "cat",
+   "scene": "North Pole, Jingle Bells",
+   "posterFrame": 130,
+   "posterTime": 5.417,
+   "dance540": {
+    "codec": "h264",
+    "profile": "High",
+    "pix_fmt": "yuv420p",
+    "w": 540,
+    "h": 946,
+    "fps": 24.0,
+    "frames": 168,
+    "duration": 7.0,
+    "src": "/media/pairs/cat-northpole/dance-540.mp4",
+    "bytes": 505473,
+    "crf": 29
+   },
+   "dance360": {
+    "codec": "h264",
+    "profile": "High",
+    "pix_fmt": "yuv420p",
+    "w": 360,
+    "h": 630,
+    "fps": 24.0,
+    "frames": 168,
+    "duration": 7.0,
+    "src": "/media/pairs/cat-northpole/dance-360.mp4",
+    "bytes": 260993,
+    "crf": 30
+   },
+   "photo540": {
+    "src": "/media/pairs/cat-northpole/photo-540.jpg",
+    "w": 540,
+    "h": 946,
+    "bytes": {
+     "jpg": 62631,
+     "webp": 34922,
+     "avif": 29459
+    }
+   },
+   "poster540": {
+    "src": "/media/pairs/cat-northpole/dance-poster-540.jpg",
+    "w": 540,
+    "h": 946,
+    "bytes": {
+     "jpg": 50782,
+     "webp": 25432,
+     "avif": 19429
+    }
+   },
+   "photo360": {
+    "src": "/media/pairs/cat-northpole/photo-360.jpg",
+    "w": 360,
+    "h": 630,
+    "bytes": {
+     "jpg": 33157,
+     "webp": 19650,
+     "avif": 15212
+    }
+   },
+   "poster360": {
+    "src": "/media/pairs/cat-northpole/dance-poster-360.jpg",
+    "w": 360,
+    "h": 630,
+    "bytes": {
+     "jpg": 28828,
+     "webp": 15788,
+     "avif": 11929
+    }
+   }
+  },
+  "cat-livingroom": {
+   "subject": "cat",
+   "scene": "living room, Jingle Bells",
+   "posterFrame": 152,
+   "posterTime": 6.333,
+   "dance540": {
+    "codec": "h264",
+    "profile": "High",
+    "pix_fmt": "yuv420p",
+    "w": 540,
+    "h": 946,
+    "fps": 24.0,
+    "frames": 168,
+    "duration": 7.0,
+    "src": "/media/pairs/cat-livingroom/dance-540.mp4",
+    "bytes": 568453,
+    "crf": 29
+   },
+   "dance360": {
+    "codec": "h264",
+    "profile": "High",
+    "pix_fmt": "yuv420p",
+    "w": 360,
+    "h": 630,
+    "fps": 24.0,
+    "frames": 168,
+    "duration": 7.0,
+    "src": "/media/pairs/cat-livingroom/dance-360.mp4",
+    "bytes": 280523,
+    "crf": 30
+   },
+   "photo540": {
+    "src": "/media/pairs/cat-livingroom/photo-540.jpg",
+    "w": 540,
+    "h": 946,
+    "bytes": {
+     "jpg": 51088,
+     "webp": 29710,
+     "avif": 24755
+    }
+   },
+   "poster540": {
+    "src": "/media/pairs/cat-livingroom/dance-poster-540.jpg",
+    "w": 540,
+    "h": 946,
+    "bytes": {
+     "jpg": 58888,
+     "webp": 29770,
+     "avif": 24797
+    }
+   },
+   "photo360": {
+    "src": "/media/pairs/cat-livingroom/photo-360.jpg",
+    "w": 360,
+    "h": 630,
+    "bytes": {
+     "jpg": 26565,
+     "webp": 14680,
+     "avif": 12497
+    }
+   },
+   "poster360": {
+    "src": "/media/pairs/cat-livingroom/dance-poster-360.jpg",
+    "w": 360,
+    "h": 630,
+    "bytes": {
+     "jpg": 32330,
+     "webp": 18282,
+     "avif": 14311
+    }
+   }
+  },
+  "baby": {
+   "subject": "baby",
+   "scene": "Belly Dance (pre-5.30 prompt)",
+   "posterFrame": 24,
+   "posterTime": 1.0,
+   "dance540": {
+    "codec": "h264",
+    "profile": "High",
+    "pix_fmt": "yuv420p",
+    "w": 540,
+    "h": 946,
+    "fps": 24.0,
+    "frames": 106,
+    "duration": 4.417,
+    "src": "/media/pairs/baby/dance-540.mp4",
+    "bytes": 210985,
+    "crf": 27
+   },
+   "dance360": {
+    "codec": "h264",
+    "profile": "High",
+    "pix_fmt": "yuv420p",
+    "w": 360,
+    "h": 630,
+    "fps": 24.0,
+    "frames": 106,
+    "duration": 4.417,
+    "src": "/media/pairs/baby/dance-360.mp4",
+    "bytes": 103514,
+    "crf": 28
+   },
+   "photo540": {
+    "src": "/media/pairs/baby/photo-540.jpg",
+    "w": 540,
+    "h": 946,
+    "bytes": {
+     "jpg": 23028,
+     "webp": 9848,
+     "avif": 9285
+    }
+   },
+   "poster540": {
+    "src": "/media/pairs/baby/dance-poster-540.jpg",
+    "w": 540,
+    "h": 946,
+    "bytes": {
+     "jpg": 26223,
+     "webp": 9498,
+     "avif": 8966
+    }
+   },
+   "photo360": {
+    "src": "/media/pairs/baby/photo-360.jpg",
+    "w": 360,
+    "h": 630,
+    "bytes": {
+     "jpg": 14091,
+     "webp": 5542,
+     "avif": 5333
+    }
+   },
+   "poster360": {
+    "src": "/media/pairs/baby/dance-poster-360.jpg",
+    "w": 360,
+    "h": 630,
+    "bytes": {
+     "jpg": 14924,
+     "webp": 5732,
+     "avif": 5558
+    }
+   }
+  },
+  "you": {
+   "subject": "adult",
+   "scene": "green-top woman, Belly Dance",
+   "posterFrame": 87,
+   "posterTime": 3.625,
+   "dance540": {
+    "codec": "h264",
+    "profile": "High",
+    "pix_fmt": "yuv420p",
+    "w": 540,
+    "h": 946,
+    "fps": 24.0,
+    "frames": 149,
+    "duration": 6.208,
+    "src": "/media/pairs/you/dance-540.mp4",
+    "bytes": 422232,
+    "crf": 29
+   },
+   "dance360": {
+    "codec": "h264",
+    "profile": "High",
+    "pix_fmt": "yuv420p",
+    "w": 360,
+    "h": 630,
+    "fps": 24.0,
+    "frames": 149,
+    "duration": 6.208,
+    "src": "/media/pairs/you/dance-360.mp4",
+    "bytes": 276422,
+    "crf": 28
+   },
+   "photo540": {
+    "src": "/media/pairs/you/photo-540.jpg",
+    "w": 540,
+    "h": 946,
+    "bytes": {
+     "jpg": 48251,
+     "webp": 23198,
+     "avif": 19600
+    }
+   },
+   "poster540": {
+    "src": "/media/pairs/you/dance-poster-540.jpg",
+    "w": 540,
+    "h": 946,
+    "bytes": {
+     "jpg": 50601,
+     "webp": 21856,
+     "avif": 18619
+    }
+   },
+   "photo360": {
+    "src": "/media/pairs/you/photo-360.jpg",
+    "w": 360,
+    "h": 630,
+    "bytes": {
+     "jpg": 28958,
+     "webp": 14438,
+     "avif": 11480
+    }
+   },
+   "poster360": {
+    "src": "/media/pairs/you/dance-poster-360.jpg",
+    "w": 360,
+    "h": 630,
+    "bytes": {
+     "jpg": 29449,
+     "webp": 14174,
+     "avif": 11148
+    }
+   },
+   "frames": {
+    "a": {
+     "480": {
+      "src": "/media/pairs/you/frame-a-480.jpg",
+      "w": 480,
+      "h": 840,
+      "bytes": {
+       "jpg": 41645,
+       "webp": 19800,
+       "avif": 17001
+      }
+     },
+     "360": {
+      "src": "/media/pairs/you/frame-a-360.jpg",
+      "w": 360,
+      "h": 630,
+      "bytes": {
+       "jpg": 30076,
+       "webp": 14792,
+       "avif": 11823
+      }
+     }
+    },
+    "b": {
+     "480": {
+      "src": "/media/pairs/you/frame-b-480.jpg",
+      "w": 480,
+      "h": 840,
+      "bytes": {
+       "jpg": 40553,
+       "webp": 18998,
+       "avif": 16309
+      }
+     },
+     "360": {
+      "src": "/media/pairs/you/frame-b-360.jpg",
+      "w": 360,
+      "h": 630,
+      "bytes": {
+       "jpg": 29395,
+       "webp": 14176,
+       "avif": 11116
+      }
+     }
+    },
+    "c": {
+     "480": {
+      "src": "/media/pairs/you/frame-c-480.jpg",
+      "w": 480,
+      "h": 840,
+      "bytes": {
+       "jpg": 40554,
+       "webp": 19032,
+       "avif": 16506
+      }
+     },
+     "360": {
+      "src": "/media/pairs/you/frame-c-360.jpg",
+      "w": 360,
+      "h": 630,
+      "bytes": {
+       "jpg": 29516,
+       "webp": 14388,
+       "avif": 11198
+      }
+     }
+    }
+   }
+  }
+ },
+ "styles": {
+  "ballet": {
+   "page": "/dance-styles/ballet.html",
+   "lead": "dog",
+   "dog540": {
+    "codec": "h264",
+    "profile": "High",
+    "pix_fmt": "yuv420p",
+    "w": 540,
+    "h": 960,
+    "fps": 24.0,
+    "frames": 96,
+    "duration": 4.0,
+    "src": "/media/styles/ballet/dog-dance-540.mp4",
+    "bytes": 261848,
+    "crf": 27
+   },
+   "dog360": {
+    "codec": "h264",
+    "profile": "High",
+    "pix_fmt": "yuv420p",
+    "w": 360,
+    "h": 640,
+    "fps": 24.0,
+    "frames": 96,
+    "duration": 4.0,
+    "src": "/media/styles/ballet/dog-dance-360.mp4",
+    "bytes": 138142,
+    "crf": 28
+   },
+   "cat540": {
+    "codec": "h264",
+    "profile": "High",
+    "pix_fmt": "yuv420p",
+    "w": 540,
+    "h": 960,
+    "fps": 24.0,
+    "frames": 96,
+    "duration": 4.0,
+    "src": "/media/styles/ballet/cat-dance-540.mp4",
+    "bytes": 347642,
+    "crf": 27
+   },
+   "cat360": {
+    "codec": "h264",
+    "profile": "High",
+    "pix_fmt": "yuv420p",
+    "w": 360,
+    "h": 640,
+    "fps": 24.0,
+    "frames": 96,
+    "duration": 4.0,
+    "src": "/media/styles/ballet/cat-dance-360.mp4",
+    "bytes": 178522,
+    "crf": 28
+   },
+   "dogPosterFrame": 0,
+   "dogPoster": {
+    "720": {
+     "src": "/media/styles/ballet/dog-dance-poster-720.jpg",
+     "w": 720,
+     "h": 1280,
+     "bytes": {
+      "jpg": 67921,
+      "webp": 29876,
+      "avif": 25548
+     }
+    },
+    "540": {
+     "src": "/media/styles/ballet/dog-dance-poster-540.jpg",
+     "w": 540,
+     "h": 960,
+     "bytes": {
+      "jpg": 46888,
+      "webp": 20612,
+      "avif": 17600
+     }
+    },
+    "360": {
+     "src": "/media/styles/ballet/dog-dance-poster-360.jpg",
+     "w": 360,
+     "h": 640,
+     "bytes": {
+      "jpg": 26301,
+      "webp": 12876,
+      "avif": 10707
+     }
+    }
+   },
+   "catPosterFrame": 0,
+   "catPoster": {
+    "720": {
+     "src": "/media/styles/ballet/cat-dance-poster-720.jpg",
+     "w": 720,
+     "h": 1280,
+     "bytes": {
+      "jpg": 63945,
+      "webp": 45206,
+      "avif": 39556
+     }
+    },
+    "540": {
+     "src": "/media/styles/ballet/cat-dance-poster-540.jpg",
+     "w": 540,
+     "h": 960,
+     "bytes": {
+      "jpg": 60760,
+      "webp": 31892,
+      "avif": 26626
+     }
+    },
+    "360": {
+     "src": "/media/styles/ballet/cat-dance-poster-360.jpg",
+     "w": 360,
+     "h": 640,
+     "bytes": {
+      "jpg": 32689,
+      "webp": 18670,
+      "avif": 14897
+     }
+    }
+   }
+  },
+  "bellydance": {
+   "page": "/dance-styles/belly-dance.html",
+   "lead": "dog",
+   "dog540": {
+    "codec": "h264",
+    "profile": "High",
+    "pix_fmt": "yuv420p",
+    "w": 540,
+    "h": 960,
+    "fps": 24.0,
+    "frames": 96,
+    "duration": 4.0,
+    "src": "/media/styles/bellydance/dog-dance-540.mp4",
+    "bytes": 381209,
+    "crf": 27
+   },
+   "dog360": {
+    "codec": "h264",
+    "profile": "High",
+    "pix_fmt": "yuv420p",
+    "w": 360,
+    "h": 640,
+    "fps": 24.0,
+    "frames": 96,
+    "duration": 4.0,
+    "src": "/media/styles/bellydance/dog-dance-360.mp4",
+    "bytes": 197336,
+    "crf": 28
+   },
+   "cat540": {
+    "codec": "h264",
+    "profile": "High",
+    "pix_fmt": "yuv420p",
+    "w": 540,
+    "h": 960,
+    "fps": 24.0,
+    "frames": 96,
+    "duration": 4.0,
+    "src": "/media/styles/bellydance/cat-dance-540.mp4",
+    "bytes": 441082,
+    "crf": 27
+   },
+   "cat360": {
+    "codec": "h264",
+    "profile": "High",
+    "pix_fmt": "yuv420p",
+    "w": 360,
+    "h": 640,
+    "fps": 24.0,
+    "frames": 96,
+    "duration": 4.0,
+    "src": "/media/styles/bellydance/cat-dance-360.mp4",
+    "bytes": 225223,
+    "crf": 28
+   },
+   "dogPosterFrame": 0,
+   "dogPoster": {
+    "720": {
+     "src": "/media/styles/bellydance/dog-dance-poster-720.jpg",
+     "w": 720,
+     "h": 1280,
+     "bytes": {
+      "jpg": 59124,
+      "webp": 25776,
+      "avif": 22065
+     }
+    },
+    "540": {
+     "src": "/media/styles/bellydance/dog-dance-poster-540.jpg",
+     "w": 540,
+     "h": 960,
+     "bytes": {
+      "jpg": 41176,
+      "webp": 17832,
+      "avif": 15783
+     }
+    },
+    "360": {
+     "src": "/media/styles/bellydance/dog-dance-poster-360.jpg",
+     "w": 360,
+     "h": 640,
+     "bytes": {
+      "jpg": 23049,
+      "webp": 11070,
+      "avif": 9573
+     }
+    }
+   },
+   "catPosterFrame": 0,
+   "catPoster": {
+    "720": {
+     "src": "/media/styles/bellydance/cat-dance-poster-720.jpg",
+     "w": 720,
+     "h": 1280,
+     "bytes": {
+      "jpg": 58211,
+      "webp": 30950,
+      "avif": 28445
+     }
+    },
+    "540": {
+     "src": "/media/styles/bellydance/cat-dance-poster-540.jpg",
+     "w": 540,
+     "h": 960,
+     "bytes": {
+      "jpg": 47571,
+      "webp": 21830,
+      "avif": 19594
+     }
+    },
+    "360": {
+     "src": "/media/styles/bellydance/cat-dance-poster-360.jpg",
+     "w": 360,
+     "h": 640,
+     "bytes": {
+      "jpg": 25385,
+      "webp": 12774,
+      "avif": 11370
+     }
+    }
+   }
+  },
+  "countryline": {
+   "page": "/dance-styles/country.html",
+   "lead": "dog",
+   "dog540": {
+    "codec": "h264",
+    "profile": "High",
+    "pix_fmt": "yuv420p",
+    "w": 540,
+    "h": 960,
+    "fps": 24.0,
+    "frames": 96,
+    "duration": 4.0,
+    "src": "/media/styles/countryline/dog-dance-540.mp4",
+    "bytes": 408765,
+    "crf": 27
+   },
+   "dog360": {
+    "codec": "h264",
+    "profile": "High",
+    "pix_fmt": "yuv420p",
+    "w": 360,
+    "h": 640,
+    "fps": 24.0,
+    "frames": 96,
+    "duration": 4.0,
+    "src": "/media/styles/countryline/dog-dance-360.mp4",
+    "bytes": 215138,
+    "crf": 28
+   },
+   "cat540": {
+    "codec": "h264",
+    "profile": "High",
+    "pix_fmt": "yuv420p",
+    "w": 540,
+    "h": 960,
+    "fps": 24.0,
+    "frames": 96,
+    "duration": 4.0,
+    "src": "/media/styles/countryline/cat-dance-540.mp4",
+    "bytes": 411856,
+    "crf": 27
+   },
+   "cat360": {
+    "codec": "h264",
+    "profile": "High",
+    "pix_fmt": "yuv420p",
+    "w": 360,
+    "h": 640,
+    "fps": 24.0,
+    "frames": 96,
+    "duration": 4.0,
+    "src": "/media/styles/countryline/cat-dance-360.mp4",
+    "bytes": 214495,
+    "crf": 28
+   },
+   "dogPosterFrame": 0,
+   "dogPoster": {
+    "720": {
+     "src": "/media/styles/countryline/dog-dance-poster-720.jpg",
+     "w": 720,
+     "h": 1280,
+     "bytes": {
+      "jpg": 118615,
+      "webp": 61096,
+      "avif": 51316
+     }
+    },
+    "540": {
+     "src": "/media/styles/countryline/dog-dance-poster-540.jpg",
+     "w": 540,
+     "h": 960,
+     "bytes": {
+      "jpg": 78040,
+      "webp": 41602,
+      "avif": 34704
+     }
+    },
+    "360": {
+     "src": "/media/styles/countryline/dog-dance-poster-360.jpg",
+     "w": 360,
+     "h": 640,
+     "bytes": {
+      "jpg": 40652,
+      "webp": 24036,
+      "avif": 18610
+     }
+    }
+   },
+   "catPosterFrame": 0,
+   "catPoster": {
+    "720": {
+     "src": "/media/styles/countryline/cat-dance-poster-720.jpg",
+     "w": 720,
+     "h": 1280,
+     "bytes": {
+      "jpg": 70314,
+      "webp": 55434,
+      "avif": 47550
+     }
+    },
+    "540": {
+     "src": "/media/styles/countryline/cat-dance-poster-540.jpg",
+     "w": 540,
+     "h": 960,
+     "bytes": {
+      "jpg": 71122,
+      "webp": 36698,
+      "avif": 32642
+     }
+    },
+    "360": {
+     "src": "/media/styles/countryline/cat-dance-poster-360.jpg",
+     "w": 360,
+     "h": 640,
+     "bytes": {
+      "jpg": 37444,
+      "webp": 22694,
+      "avif": 17649
+     }
+    }
+   }
+  },
+  "flamenco": {
+   "page": "/dance-styles/flamenco.html",
+   "lead": "cat",
+   "cat540": {
+    "codec": "h264",
+    "profile": "High",
+    "pix_fmt": "yuv420p",
+    "w": 540,
+    "h": 960,
+    "fps": 24.0,
+    "frames": 96,
+    "duration": 4.0,
+    "src": "/media/styles/flamenco/cat-dance-540.mp4",
+    "bytes": 422274,
+    "crf": 27
+   },
+   "cat360": {
+    "codec": "h264",
+    "profile": "High",
+    "pix_fmt": "yuv420p",
+    "w": 360,
+    "h": 640,
+    "fps": 24.0,
+    "frames": 96,
+    "duration": 4.0,
+    "src": "/media/styles/flamenco/cat-dance-360.mp4",
+    "bytes": 221889,
+    "crf": 28
+   },
+   "catPosterFrame": 0,
+   "catPoster": {
+    "720": {
+     "src": "/media/styles/flamenco/cat-dance-poster-720.jpg",
+     "w": 720,
+     "h": 1280,
+     "bytes": {
+      "jpg": 63135,
+      "webp": 33828,
+      "avif": 31299
+     }
+    },
+    "540": {
+     "src": "/media/styles/flamenco/cat-dance-poster-540.jpg",
+     "w": 540,
+     "h": 960,
+     "bytes": {
+      "jpg": 52835,
+      "webp": 24202,
+      "avif": 21206
+     }
+    },
+    "360": {
+     "src": "/media/styles/flamenco/cat-dance-poster-360.jpg",
+     "w": 360,
+     "h": 640,
+     "bytes": {
+      "jpg": 29677,
+      "webp": 15054,
+      "avif": 12724
+     }
+    }
+   }
+  },
+  "hiphop": {
+   "page": "/dance-styles/hip-hop.html",
+   "lead": "cat",
+   "cat540": {
+    "codec": "h264",
+    "profile": "High",
+    "pix_fmt": "yuv420p",
+    "w": 540,
+    "h": 960,
+    "fps": 24.0,
+    "frames": 96,
+    "duration": 4.0,
+    "src": "/media/styles/hiphop/cat-dance-540.mp4",
+    "bytes": 421898,
+    "crf": 27
+   },
+   "cat360": {
+    "codec": "h264",
+    "profile": "High",
+    "pix_fmt": "yuv420p",
+    "w": 360,
+    "h": 640,
+    "fps": 24.0,
+    "frames": 96,
+    "duration": 4.0,
+    "src": "/media/styles/hiphop/cat-dance-360.mp4",
+    "bytes": 222332,
+    "crf": 28
+   },
+   "catPosterFrame": 0,
+   "catPoster": {
+    "720": {
+     "src": "/media/styles/hiphop/cat-dance-poster-720.jpg",
+     "w": 720,
+     "h": 1280,
+     "bytes": {
+      "jpg": 63870,
+      "webp": 42556,
+      "avif": 38486
+     }
+    },
+    "540": {
+     "src": "/media/styles/hiphop/cat-dance-poster-540.jpg",
+     "w": 540,
+     "h": 960,
+     "bytes": {
+      "jpg": 58050,
+      "webp": 29666,
+      "avif": 26150
+     }
+    },
+    "360": {
+     "src": "/media/styles/hiphop/cat-dance-poster-360.jpg",
+     "w": 360,
+     "h": 640,
+     "bytes": {
+      "jpg": 31754,
+      "webp": 17908,
+      "avif": 15325
+     }
+    }
+   }
+  },
+  "hula": {
+   "page": "/dance-styles/hula.html",
+   "lead": "cat",
+   "cat540": {
+    "codec": "h264",
+    "profile": "High",
+    "pix_fmt": "yuv420p",
+    "w": 540,
+    "h": 960,
+    "fps": 24.0,
+    "frames": 96,
+    "duration": 4.0,
+    "src": "/media/styles/hula/cat-dance-540.mp4",
+    "bytes": 376190,
+    "crf": 29
+   },
+   "cat360": {
+    "codec": "h264",
+    "profile": "High",
+    "pix_fmt": "yuv420p",
+    "w": 360,
+    "h": 640,
+    "fps": 24.0,
+    "frames": 96,
+    "duration": 4.0,
+    "src": "/media/styles/hula/cat-dance-360.mp4",
+    "bytes": 239800,
+    "crf": 28
+   },
+   "catPosterFrame": 0,
+   "catPoster": {
+    "720": {
+     "src": "/media/styles/hula/cat-dance-poster-720.jpg",
+     "w": 720,
+     "h": 1280,
+     "bytes": {
+      "jpg": 68497,
+      "webp": 50810,
+      "avif": 43100
+     }
+    },
+    "540": {
+     "src": "/media/styles/hula/cat-dance-poster-540.jpg",
+     "w": 540,
+     "h": 960,
+     "bytes": {
+      "jpg": 65182,
+      "webp": 35684,
+      "avif": 29090
+     }
+    },
+    "360": {
+     "src": "/media/styles/hula/cat-dance-poster-360.jpg",
+     "w": 360,
+     "h": 640,
+     "bytes": {
+      "jpg": 35012,
+      "webp": 22420,
+      "avif": 16228
+     }
+    }
+   }
+  },
+  "reggaeton": {
+   "page": "/dance-styles/reggaeton.html",
+   "lead": "dog",
+   "dog540": {
+    "codec": "h264",
+    "profile": "High",
+    "pix_fmt": "yuv420p",
+    "w": 540,
+    "h": 960,
+    "fps": 24.0,
+    "frames": 96,
+    "duration": 4.0,
+    "src": "/media/styles/reggaeton/dog-dance-540.mp4",
+    "bytes": 398535,
+    "crf": 27
+   },
+   "dog360": {
+    "codec": "h264",
+    "profile": "High",
+    "pix_fmt": "yuv420p",
+    "w": 360,
+    "h": 640,
+    "fps": 24.0,
+    "frames": 96,
+    "duration": 4.0,
+    "src": "/media/styles/reggaeton/dog-dance-360.mp4",
+    "bytes": 212710,
+    "crf": 28
+   },
+   "cat540": {
+    "codec": "h264",
+    "profile": "High",
+    "pix_fmt": "yuv420p",
+    "w": 540,
+    "h": 960,
+    "fps": 24.0,
+    "frames": 96,
+    "duration": 4.0,
+    "src": "/media/styles/reggaeton/cat-dance-540.mp4",
+    "bytes": 404995,
+    "crf": 27
+   },
+   "cat360": {
+    "codec": "h264",
+    "profile": "High",
+    "pix_fmt": "yuv420p",
+    "w": 360,
+    "h": 640,
+    "fps": 24.0,
+    "frames": 96,
+    "duration": 4.0,
+    "src": "/media/styles/reggaeton/cat-dance-360.mp4",
+    "bytes": 219317,
+    "crf": 28
+   },
+   "dogPosterFrame": 0,
+   "dogPoster": {
+    "720": {
+     "src": "/media/styles/reggaeton/dog-dance-poster-720.jpg",
+     "w": 720,
+     "h": 1280,
+     "bytes": {
+      "jpg": 91113,
+      "webp": 42604,
+      "avif": 36275
+     }
+    },
+    "540": {
+     "src": "/media/styles/reggaeton/dog-dance-poster-540.jpg",
+     "w": 540,
+     "h": 960,
+     "bytes": {
+      "jpg": 63004,
+      "webp": 30608,
+      "avif": 25027
+     }
+    },
+    "360": {
+     "src": "/media/styles/reggaeton/dog-dance-poster-360.jpg",
+     "w": 360,
+     "h": 640,
+     "bytes": {
+      "jpg": 34627,
+      "webp": 19200,
+      "avif": 14579
+     }
+    }
+   },
+   "catPosterFrame": 0,
+   "catPoster": {
+    "720": {
+     "src": "/media/styles/reggaeton/cat-dance-poster-720.jpg",
+     "w": 720,
+     "h": 1280,
+     "bytes": {
+      "jpg": 64129,
+      "webp": 37466,
+      "avif": 33083
+     }
+    },
+    "540": {
+     "src": "/media/styles/reggaeton/cat-dance-poster-540.jpg",
+     "w": 540,
+     "h": 960,
+     "bytes": {
+      "jpg": 57661,
+      "webp": 27208,
+      "avif": 22715
+     }
+    },
+    "360": {
+     "src": "/media/styles/reggaeton/cat-dance-poster-360.jpg",
+     "w": 360,
+     "h": 640,
+     "bytes": {
+      "jpg": 32650,
+      "webp": 17650,
+      "avif": 13951
+     }
+    }
+   }
+  },
+  "swing": {
+   "page": "/dance-styles/swing.html",
+   "lead": "dog",
+   "dog540": {
+    "codec": "h264",
+    "profile": "High",
+    "pix_fmt": "yuv420p",
+    "w": 540,
+    "h": 960,
+    "fps": 24.0,
+    "frames": 96,
+    "duration": 4.0,
+    "src": "/media/styles/swing/dog-dance-540.mp4",
+    "bytes": 301158,
+    "crf": 27
+   },
+   "dog360": {
+    "codec": "h264",
+    "profile": "High",
+    "pix_fmt": "yuv420p",
+    "w": 360,
+    "h": 640,
+    "fps": 24.0,
+    "frames": 96,
+    "duration": 4.0,
+    "src": "/media/styles/swing/dog-dance-360.mp4",
+    "bytes": 160853,
+    "crf": 28
+   },
+   "cat540": {
+    "codec": "h264",
+    "profile": "High",
+    "pix_fmt": "yuv420p",
+    "w": 540,
+    "h": 960,
+    "fps": 24.0,
+    "frames": 96,
+    "duration": 4.0,
+    "src": "/media/styles/swing/cat-dance-540.mp4",
+    "bytes": 365205,
+    "crf": 27
+   },
+   "cat360": {
+    "codec": "h264",
+    "profile": "High",
+    "pix_fmt": "yuv420p",
+    "w": 360,
+    "h": 640,
+    "fps": 24.0,
+    "frames": 96,
+    "duration": 4.0,
+    "src": "/media/styles/swing/cat-dance-360.mp4",
+    "bytes": 192172,
+    "crf": 28
+   },
+   "dogPosterFrame": 0,
+   "dogPoster": {
+    "720": {
+     "src": "/media/styles/swing/dog-dance-poster-720.jpg",
+     "w": 720,
+     "h": 1280,
+     "bytes": {
+      "jpg": 80454,
+      "webp": 35724,
+      "avif": 31156
+     }
+    },
+    "540": {
+     "src": "/media/styles/swing/dog-dance-poster-540.jpg",
+     "w": 540,
+     "h": 960,
+     "bytes": {
+      "jpg": 54802,
+      "webp": 24858,
+      "avif": 22031
+     }
+    },
+    "360": {
+     "src": "/media/styles/swing/dog-dance-poster-360.jpg",
+     "w": 360,
+     "h": 640,
+     "bytes": {
+      "jpg": 30048,
+      "webp": 15740,
+      "avif": 13033
+     }
+    }
+   },
+   "catPosterFrame": 0,
+   "catPoster": {
+    "720": {
+     "src": "/media/styles/swing/cat-dance-poster-720.jpg",
+     "w": 720,
+     "h": 1280,
+     "bytes": {
+      "jpg": 68641,
+      "webp": 41714,
+      "avif": 36071
+     }
+    },
+    "540": {
+     "src": "/media/styles/swing/cat-dance-poster-540.jpg",
+     "w": 540,
+     "h": 960,
+     "bytes": {
+      "jpg": 60320,
+      "webp": 29322,
+      "avif": 24529
+     }
+    },
+    "360": {
+     "src": "/media/styles/swing/cat-dance-poster-360.jpg",
+     "w": 360,
+     "h": 640,
+     "bytes": {
+      "jpg": 32727,
+      "webp": 18270,
+      "avif": 14343
+     }
+    }
+   }
+  },
+  "tango": {
+   "page": "/dance-styles/tango.html",
+   "lead": "dog",
+   "dog540": {
+    "codec": "h264",
+    "profile": "High",
+    "pix_fmt": "yuv420p",
+    "w": 540,
+    "h": 960,
+    "fps": 24.0,
+    "frames": 96,
+    "duration": 4.0,
+    "src": "/media/styles/tango/dog-dance-540.mp4",
+    "bytes": 318673,
+    "crf": 27
+   },
+   "dog360": {
+    "codec": "h264",
+    "profile": "High",
+    "pix_fmt": "yuv420p",
+    "w": 360,
+    "h": 640,
+    "fps": 24.0,
+    "frames": 96,
+    "duration": 4.0,
+    "src": "/media/styles/tango/dog-dance-360.mp4",
+    "bytes": 169078,
+    "crf": 28
+   },
+   "cat540": {
+    "codec": "h264",
+    "profile": "High",
+    "pix_fmt": "yuv420p",
+    "w": 540,
+    "h": 960,
+    "fps": 24.0,
+    "frames": 96,
+    "duration": 4.0,
+    "src": "/media/styles/tango/cat-dance-540.mp4",
+    "bytes": 317699,
+    "crf": 27
+   },
+   "cat360": {
+    "codec": "h264",
+    "profile": "High",
+    "pix_fmt": "yuv420p",
+    "w": 360,
+    "h": 640,
+    "fps": 24.0,
+    "frames": 96,
+    "duration": 4.0,
+    "src": "/media/styles/tango/cat-dance-360.mp4",
+    "bytes": 168566,
+    "crf": 28
+   },
+   "dogPosterFrame": 0,
+   "dogPoster": {
+    "720": {
+     "src": "/media/styles/tango/dog-dance-poster-720.jpg",
+     "w": 720,
+     "h": 1280,
+     "bytes": {
+      "jpg": 79886,
+      "webp": 35354,
+      "avif": 29625
+     }
+    },
+    "540": {
+     "src": "/media/styles/tango/dog-dance-poster-540.jpg",
+     "w": 540,
+     "h": 960,
+     "bytes": {
+      "jpg": 54541,
+      "webp": 24966,
+      "avif": 20463
+     }
+    },
+    "360": {
+     "src": "/media/styles/tango/dog-dance-poster-360.jpg",
+     "w": 360,
+     "h": 640,
+     "bytes": {
+      "jpg": 30356,
+      "webp": 15146,
+      "avif": 12099
+     }
+    }
+   },
+   "catPosterFrame": 0,
+   "catPoster": {
+    "720": {
+     "src": "/media/styles/tango/cat-dance-poster-720.jpg",
+     "w": 720,
+     "h": 1280,
+     "bytes": {
+      "jpg": 57763,
+      "webp": 30462,
+      "avif": 26559
+     }
+    },
+    "540": {
+     "src": "/media/styles/tango/cat-dance-poster-540.jpg",
+     "w": 540,
+     "h": 960,
+     "bytes": {
+      "jpg": 48352,
+      "webp": 21266,
+      "avif": 18281
+     }
+    },
+    "360": {
+     "src": "/media/styles/tango/cat-dance-poster-360.jpg",
+     "w": 360,
+     "h": 640,
+     "bytes": {
+      "jpg": 27319,
+      "webp": 13366,
+      "avif": 10916
+     }
+    }
+   }
+  }
+ },
+ "posters": {
+  "dog": {
+   "jinglebells": {
+    "page": "/jingle-bells-dog-cat-dance/",
+    "retouched": true,
+    "480": {
+     "src": "/media/posters/dog/jinglebells-480.jpg",
+     "w": 480,
+     "h": 854,
+     "bytes": {
+      "jpg": 29206,
+      "webp": 16880,
+      "avif": 14045
+     }
+    },
+    "360": {
+     "src": "/media/posters/dog/jinglebells-360.jpg",
+     "w": 360,
+     "h": 640,
+     "bytes": {
+      "jpg": 23924,
+      "webp": 12590,
+      "avif": 9912
+     }
+    },
+    "240": {
+     "src": "/media/posters/dog/jinglebells-240.jpg",
+     "w": 240,
+     "h": 427,
+     "bytes": {
+      "jpg": 13765,
+      "webp": 8218,
+      "avif": 6420
+     }
+    }
+   },
+   "edmshuffle": {
+    "page": "/dance-styles/edm-shuffle.html",
+    "retouched": true,
+    "480": {
+     "src": "/media/posters/dog/edmshuffle-480.jpg",
+     "w": 480,
+     "h": 854,
+     "bytes": {
+      "jpg": 32497,
+      "webp": 20408,
+      "avif": 19138
+     }
+    },
+    "360": {
+     "src": "/media/posters/dog/edmshuffle-360.jpg",
+     "w": 360,
+     "h": 640,
+     "bytes": {
+      "jpg": 27913,
+      "webp": 15398,
+      "avif": 13722
+     }
+    },
+    "240": {
+     "src": "/media/posters/dog/edmshuffle-240.jpg",
+     "w": 240,
+     "h": 427,
+     "bytes": {
+      "jpg": 15420,
+      "webp": 9488,
+      "avif": 8210
+     }
+    }
+   },
+   "salsa": {
+    "page": "/dance-styles/salsa.html",
+    "retouched": true,
+    "480": {
+     "src": "/media/posters/dog/salsa-480.jpg",
+     "w": 480,
+     "h": 854,
+     "bytes": {
+      "jpg": 36829,
+      "webp": 33072,
+      "avif": 24625
+     }
+    },
+    "360": {
+     "src": "/media/posters/dog/salsa-360.jpg",
+     "w": 360,
+     "h": 640,
+     "bytes": {
+      "jpg": 39216,
+      "webp": 23692,
+      "avif": 17739
+     }
+    },
+    "240": {
+     "src": "/media/posters/dog/salsa-240.jpg",
+     "w": 240,
+     "h": 427,
+     "bytes": {
+      "jpg": 20807,
+      "webp": 14164,
+      "avif": 9957
+     }
+    }
+   },
+   "tiktok": {
+    "page": "/dance-styles/tiktok.html",
+    "retouched": true,
+    "480": {
+     "src": "/media/posters/dog/tiktok-480.jpg",
+     "w": 480,
+     "h": 854,
+     "bytes": {
+      "jpg": 21936,
+      "webp": 10674,
+      "avif": 9961
+     }
+    },
+    "360": {
+     "src": "/media/posters/dog/tiktok-360.jpg",
+     "w": 360,
+     "h": 640,
+     "bytes": {
+      "jpg": 18508,
+      "webp": 7630,
+      "avif": 6976
+     }
+    },
+    "240": {
+     "src": "/media/posters/dog/tiktok-240.jpg",
+     "w": 240,
+     "h": 427,
+     "bytes": {
+      "jpg": 10647,
+      "webp": 4980,
+      "avif": 4582
+     }
+    }
+   },
+   "bollywood": {
+    "page": "/dance-styles/bollywood.html",
+    "retouched": true,
+    "480": {
+     "src": "/media/posters/dog/bollywood-480.jpg",
+     "w": 480,
+     "h": 854,
+     "bytes": {
+      "jpg": 32621,
+      "webp": 22590,
+      "avif": 19434
+     }
+    },
+    "360": {
+     "src": "/media/posters/dog/bollywood-360.jpg",
+     "w": 360,
+     "h": 640,
+     "bytes": {
+      "jpg": 30094,
+      "webp": 16430,
+      "avif": 13066
+     }
+    },
+    "240": {
+     "src": "/media/posters/dog/bollywood-240.jpg",
+     "w": 240,
+     "h": 427,
+     "bytes": {
+      "jpg": 17109,
+      "webp": 10388,
+      "avif": 7967
+     }
+    }
+   },
+   "samba": {
+    "page": "/dance-styles/samba.html",
+    "retouched": true,
+    "480": {
+     "src": "/media/posters/dog/samba-480.jpg",
+     "w": 480,
+     "h": 854,
+     "bytes": {
+      "jpg": 37997,
+      "webp": 35050,
+      "avif": 25363
+     }
+    },
+    "360": {
+     "src": "/media/posters/dog/samba-360.jpg",
+     "w": 360,
+     "h": 640,
+     "bytes": {
+      "jpg": 39885,
+      "webp": 25998,
+      "avif": 18137
+     }
+    },
+    "240": {
+     "src": "/media/posters/dog/samba-240.jpg",
+     "w": 240,
+     "h": 427,
+     "bytes": {
+      "jpg": 21825,
+      "webp": 16706,
+      "avif": 10739
+     }
+    }
+   },
+   "greek": {
+    "page": "/dance-styles/greek.html",
+    "retouched": true,
+    "480": {
+     "src": "/media/posters/dog/greek-480.jpg",
+     "w": 480,
+     "h": 854,
+     "bytes": {
+      "jpg": 39398,
+      "webp": 40646,
+      "avif": 27577
+     }
+    },
+    "360": {
+     "src": "/media/posters/dog/greek-360.jpg",
+     "w": 360,
+     "h": 640,
+     "bytes": {
+      "jpg": 44054,
+      "webp": 30424,
+      "avif": 20682
+     }
+    },
+    "240": {
+     "src": "/media/posters/dog/greek-240.jpg",
+     "w": 240,
+     "h": 427,
+     "bytes": {
+      "jpg": 23515,
+      "webp": 18468,
+      "avif": 11751
+     }
+    }
+   },
+   "hiphop": {
+    "page": "/dance-styles/hip-hop.html",
+    "retouched": true,
+    "480": {
+     "src": "/media/posters/dog/hiphop-480.jpg",
+     "w": 480,
+     "h": 854,
+     "bytes": {
+      "jpg": 31913,
+      "webp": 23164,
+      "avif": 21433
+     }
+    },
+    "360": {
+     "src": "/media/posters/dog/hiphop-360.jpg",
+     "w": 360,
+     "h": 640,
+     "bytes": {
+      "jpg": 29913,
+      "webp": 15964,
+      "avif": 14146
+     }
+    },
+    "240": {
+     "src": "/media/posters/dog/hiphop-240.jpg",
+     "w": 240,
+     "h": 427,
+     "bytes": {
+      "jpg": 15862,
+      "webp": 9052,
+      "avif": 7899
+     }
+    }
+   },
+   "ballet": {
+    "page": "/dance-styles/ballet.html",
+    "retouched": true,
+    "480": {
+     "src": "/media/posters/dog/ballet-480.jpg",
+     "w": 480,
+     "h": 854,
+     "bytes": {
+      "jpg": 30778,
+      "webp": 16782,
+      "avif": 14871
+     }
+    },
+    "360": {
+     "src": "/media/posters/dog/ballet-360.jpg",
+     "w": 360,
+     "h": 640,
+     "bytes": {
+      "jpg": 24955,
+      "webp": 12008,
+      "avif": 10258
+     }
+    },
+    "240": {
+     "src": "/media/posters/dog/ballet-240.jpg",
+     "w": 240,
+     "h": 427,
+     "bytes": {
+      "jpg": 13989,
+      "webp": 7312,
+      "avif": 6129
+     }
+    }
+   },
+   "tango": {
+    "page": "/dance-styles/tango.html",
+    "retouched": true,
+    "480": {
+     "src": "/media/posters/dog/tango-480.jpg",
+     "w": 480,
+     "h": 854,
+     "bytes": {
+      "jpg": 34988,
+      "webp": 20930,
+      "avif": 17893
+     }
+    },
+    "360": {
+     "src": "/media/posters/dog/tango-360.jpg",
+     "w": 360,
+     "h": 640,
+     "bytes": {
+      "jpg": 29035,
+      "webp": 14736,
+      "avif": 11773
+     }
+    },
+    "240": {
+     "src": "/media/posters/dog/tango-240.jpg",
+     "w": 240,
+     "h": 427,
+     "bytes": {
+      "jpg": 16234,
+      "webp": 8952,
+      "avif": 6951
+     }
+    }
+   },
+   "flamenco": {
+    "page": "/dance-styles/flamenco.html",
+    "retouched": true,
+    "480": {
+     "src": "/media/posters/dog/flamenco-480.jpg",
+     "w": 480,
+     "h": 854,
+     "bytes": {
+      "jpg": 28313,
+      "webp": 16078,
+      "avif": 14318
+     }
+    },
+    "360": {
+     "src": "/media/posters/dog/flamenco-360.jpg",
+     "w": 360,
+     "h": 640,
+     "bytes": {
+      "jpg": 23311,
+      "webp": 11012,
+      "avif": 9662
+     }
+    },
+    "240": {
+     "src": "/media/posters/dog/flamenco-240.jpg",
+     "w": 240,
+     "h": 427,
+     "bytes": {
+      "jpg": 13181,
+      "webp": 6642,
+      "avif": 5808
+     }
+    }
+   },
+   "reggaeton": {
+    "page": "/dance-styles/reggaeton.html",
+    "retouched": true,
+    "480": {
+     "src": "/media/posters/dog/reggaeton-480.jpg",
+     "w": 480,
+     "h": 854,
+     "bytes": {
+      "jpg": 34921,
+      "webp": 25168,
+      "avif": 20612
+     }
+    },
+    "360": {
+     "src": "/media/posters/dog/reggaeton-360.jpg",
+     "w": 360,
+     "h": 640,
+     "bytes": {
+      "jpg": 33839,
+      "webp": 18380,
+      "avif": 14211
+     }
+    },
+    "240": {
+     "src": "/media/posters/dog/reggaeton-240.jpg",
+     "w": 240,
+     "h": 427,
+     "bytes": {
+      "jpg": 18210,
+      "webp": 11252,
+      "avif": 8502
+     }
+    }
+   },
+   "swing": {
+    "page": "/dance-styles/swing.html",
+    "retouched": true,
+    "480": {
+     "src": "/media/posters/dog/swing-480.jpg",
+     "w": 480,
+     "h": 854,
+     "bytes": {
+      "jpg": 32206,
+      "webp": 20938,
+      "avif": 18355
+     }
+    },
+    "360": {
+     "src": "/media/posters/dog/swing-360.jpg",
+     "w": 360,
+     "h": 640,
+     "bytes": {
+      "jpg": 28505,
+      "webp": 14704,
+      "avif": 12336
+     }
+    },
+    "240": {
+     "src": "/media/posters/dog/swing-240.jpg",
+     "w": 240,
+     "h": 427,
+     "bytes": {
+      "jpg": 15704,
+      "webp": 8694,
+      "avif": 7209
+     }
+    }
+   },
+   "bellydance": {
+    "page": "/dance-styles/belly-dance.html",
+    "retouched": true,
+    "480": {
+     "src": "/media/posters/dog/bellydance-480.jpg",
+     "w": 480,
+     "h": 854,
+     "bytes": {
+      "jpg": 28441,
+      "webp": 15812,
+      "avif": 14359
+     }
+    },
+    "360": {
+     "src": "/media/posters/dog/bellydance-360.jpg",
+     "w": 360,
+     "h": 640,
+     "bytes": {
+      "jpg": 23483,
+      "webp": 11228,
+      "avif": 9973
+     }
+    },
+    "240": {
+     "src": "/media/posters/dog/bellydance-240.jpg",
+     "w": 240,
+     "h": 427,
+     "bytes": {
+      "jpg": 13114,
+      "webp": 7044,
+      "avif": 5925
+     }
+    }
+   },
+   "hula": {
+    "page": "/dance-styles/hula.html",
+    "retouched": true,
+    "480": {
+     "src": "/media/posters/dog/hula-480.jpg",
+     "w": 480,
+     "h": 854,
+     "bytes": {
+      "jpg": 35038,
+      "webp": 27646,
+      "avif": 23193
+     }
+    },
+    "360": {
+     "src": "/media/posters/dog/hula-360.jpg",
+     "w": 360,
+     "h": 640,
+     "bytes": {
+      "jpg": 34066,
+      "webp": 19970,
+      "avif": 15855
+     }
+    },
+    "240": {
+     "src": "/media/posters/dog/hula-240.jpg",
+     "w": 240,
+     "h": 427,
+     "bytes": {
+      "jpg": 18659,
+      "webp": 12128,
+      "avif": 9275
+     }
+    }
+   },
+   "countryline": {
+    "page": "/dance-styles/country.html",
+    "retouched": true,
+    "480": {
+     "src": "/media/posters/dog/countryline-480.jpg",
+     "w": 480,
+     "h": 854,
+     "bytes": {
+      "jpg": 38196,
+      "webp": 32428,
+      "avif": 26122
+     }
+    },
+    "360": {
+     "src": "/media/posters/dog/countryline-360.jpg",
+     "w": 360,
+     "h": 640,
+     "bytes": {
+      "jpg": 37815,
+      "webp": 22176,
+      "avif": 17856
+     }
+    },
+    "240": {
+     "src": "/media/posters/dog/countryline-240.jpg",
+     "w": 240,
+     "h": 427,
+     "bytes": {
+      "jpg": 20103,
+      "webp": 14018,
+      "avif": 10004
+     }
+    }
+   },
+   "kpop": {
+    "page": "/dance-styles/kpop.html",
+    "retouched": true,
+    "480": {
+     "src": "/media/posters/dog/kpop-480.jpg",
+     "w": 480,
+     "h": 854,
+     "bytes": {
+      "jpg": 37462,
+      "webp": 29168,
+      "avif": 23372
+     }
+    },
+    "360": {
+     "src": "/media/posters/dog/kpop-360.jpg",
+     "w": 360,
+     "h": 640,
+     "bytes": {
+      "jpg": 36017,
+      "webp": 21684,
+      "avif": 15612
+     }
+    },
+    "240": {
+     "src": "/media/posters/dog/kpop-240.jpg",
+     "w": 240,
+     "h": 427,
+     "bytes": {
+      "jpg": 19947,
+      "webp": 13218,
+      "avif": 9289
+     }
+    }
+   },
+   "irishdance": {
+    "page": "/dance-styles/irish.html",
+    "retouched": true,
+    "480": {
+     "src": "/media/posters/dog/irishdance-480.jpg",
+     "w": 480,
+     "h": 854,
+     "bytes": {
+      "jpg": 33410,
+      "webp": 18216,
+      "avif": 17496
+     }
+    },
+    "360": {
+     "src": "/media/posters/dog/irishdance-360.jpg",
+     "w": 360,
+     "h": 640,
+     "bytes": {
+      "jpg": 27350,
+      "webp": 12290,
+      "avif": 10712
+     }
+    },
+    "240": {
+     "src": "/media/posters/dog/irishdance-240.jpg",
+     "w": 240,
+     "h": 427,
+     "bytes": {
+      "jpg": 14345,
+      "webp": 7198,
+      "avif": 6028
+     }
+    }
+   }
+  },
+  "cat": {
+   "jinglebells": {
+    "page": "/jingle-bells-dog-cat-dance/",
+    "retouched": false,
+    "480": {
+     "src": "/media/posters/cat/jinglebells-480.jpg",
+     "w": 480,
+     "h": 854,
+     "bytes": {
+      "jpg": 31946,
+      "webp": 21730,
+      "avif": 17581
+     }
+    },
+    "360": {
+     "src": "/media/posters/cat/jinglebells-360.jpg",
+     "w": 360,
+     "h": 640,
+     "bytes": {
+      "jpg": 29649,
+      "webp": 16062,
+      "avif": 12481
+     }
+    },
+    "240": {
+     "src": "/media/posters/cat/jinglebells-240.jpg",
+     "w": 240,
+     "h": 427,
+     "bytes": {
+      "jpg": 16743,
+      "webp": 10486,
+      "avif": 7917
+     }
+    }
+   },
+   "edmshuffle": {
+    "page": "/dance-styles/edm-shuffle.html",
+    "retouched": false,
+    "480": {
+     "src": "/media/posters/cat/edmshuffle-480.jpg",
+     "w": 480,
+     "h": 854,
+     "bytes": {
+      "jpg": 37017,
+      "webp": 32778,
+      "avif": 23013
+     }
+    },
+    "360": {
+     "src": "/media/posters/cat/edmshuffle-360.jpg",
+     "w": 360,
+     "h": 640,
+     "bytes": {
+      "jpg": 39060,
+      "webp": 23896,
+      "avif": 16811
+     }
+    },
+    "240": {
+     "src": "/media/posters/cat/edmshuffle-240.jpg",
+     "w": 240,
+     "h": 427,
+     "bytes": {
+      "jpg": 20488,
+      "webp": 14118,
+      "avif": 9299
+     }
+    }
+   },
+   "salsa": {
+    "page": "/dance-styles/salsa.html",
+    "retouched": false,
+    "480": {
+     "src": "/media/posters/cat/salsa-480.jpg",
+     "w": 480,
+     "h": 854,
+     "bytes": {
+      "jpg": 38528,
+      "webp": 38510,
+      "avif": 26161
+     }
+    },
+    "360": {
+     "src": "/media/posters/cat/salsa-360.jpg",
+     "w": 360,
+     "h": 640,
+     "bytes": {
+      "jpg": 42891,
+      "webp": 27298,
+      "avif": 18930
+     }
+    },
+    "240": {
+     "src": "/media/posters/cat/salsa-240.jpg",
+     "w": 240,
+     "h": 427,
+     "bytes": {
+      "jpg": 22371,
+      "webp": 16410,
+      "avif": 10735
+     }
+    }
+   },
+   "tiktok": {
+    "page": "/dance-styles/tiktok.html",
+    "retouched": false,
+    "480": {
+     "src": "/media/posters/cat/tiktok-480.jpg",
+     "w": 480,
+     "h": 854,
+     "bytes": {
+      "jpg": 28486,
+      "webp": 15968,
+      "avif": 15179
+     }
+    },
+    "360": {
+     "src": "/media/posters/cat/tiktok-360.jpg",
+     "w": 360,
+     "h": 640,
+     "bytes": {
+      "jpg": 23186,
+      "webp": 11092,
+      "avif": 9880
+     }
+    },
+    "240": {
+     "src": "/media/posters/cat/tiktok-240.jpg",
+     "w": 240,
+     "h": 427,
+     "bytes": {
+      "jpg": 12630,
+      "webp": 6464,
+      "avif": 5705
+     }
+    }
+   },
+   "bollywood": {
+    "page": "/dance-styles/bollywood.html",
+    "retouched": false,
+    "480": {
+     "src": "/media/posters/cat/bollywood-480.jpg",
+     "w": 480,
+     "h": 854,
+     "bytes": {
+      "jpg": 32686,
+      "webp": 22622,
+      "avif": 18680
+     }
+    },
+    "360": {
+     "src": "/media/posters/cat/bollywood-360.jpg",
+     "w": 360,
+     "h": 640,
+     "bytes": {
+      "jpg": 30475,
+      "webp": 16462,
+      "avif": 12384
+     }
+    },
+    "240": {
+     "src": "/media/posters/cat/bollywood-240.jpg",
+     "w": 240,
+     "h": 427,
+     "bytes": {
+      "jpg": 17297,
+      "webp": 10490,
+      "avif": 7677
+     }
+    }
+   },
+   "samba": {
+    "page": "/dance-styles/samba.html",
+    "retouched": false,
+    "480": {
+     "src": "/media/posters/cat/samba-480.jpg",
+     "w": 480,
+     "h": 854,
+     "bytes": {
+      "jpg": 38449,
+      "webp": 34026,
+      "avif": 26836
+     }
+    },
+    "360": {
+     "src": "/media/posters/cat/samba-360.jpg",
+     "w": 360,
+     "h": 640,
+     "bytes": {
+      "jpg": 39381,
+      "webp": 25494,
+      "avif": 18712
+     }
+    },
+    "240": {
+     "src": "/media/posters/cat/samba-240.jpg",
+     "w": 240,
+     "h": 427,
+     "bytes": {
+      "jpg": 20923,
+      "webp": 15216,
+      "avif": 10425
+     }
+    }
+   },
+   "greek": {
+    "page": "/dance-styles/greek.html",
+    "retouched": false,
+    "480": {
+     "src": "/media/posters/cat/greek-480.jpg",
+     "w": 480,
+     "h": 854,
+     "bytes": {
+      "jpg": 36663,
+      "webp": 30346,
+      "avif": 24035
+     }
+    },
+    "360": {
+     "src": "/media/posters/cat/greek-360.jpg",
+     "w": 360,
+     "h": 640,
+     "bytes": {
+      "jpg": 35876,
+      "webp": 21844,
+      "avif": 16878
+     }
+    },
+    "240": {
+     "src": "/media/posters/cat/greek-240.jpg",
+     "w": 240,
+     "h": 427,
+     "bytes": {
+      "jpg": 19147,
+      "webp": 13302,
+      "avif": 9330
+     }
+    }
+   },
+   "hiphop": {
+    "page": "/dance-styles/hip-hop.html",
+    "retouched": false,
+    "480": {
+     "src": "/media/posters/cat/hiphop-480.jpg",
+     "w": 480,
+     "h": 854,
+     "bytes": {
+      "jpg": 32924,
+      "webp": 25336,
+      "avif": 22200
+     }
+    },
+    "360": {
+     "src": "/media/posters/cat/hiphop-360.jpg",
+     "w": 360,
+     "h": 640,
+     "bytes": {
+      "jpg": 31522,
+      "webp": 17936,
+      "avif": 14911
+     }
+    },
+    "240": {
+     "src": "/media/posters/cat/hiphop-240.jpg",
+     "w": 240,
+     "h": 427,
+     "bytes": {
+      "jpg": 17376,
+      "webp": 11246,
+      "avif": 8859
+     }
+    }
+   },
+   "ballet": {
+    "page": "/dance-styles/ballet.html",
+    "retouched": false,
+    "480": {
+     "src": "/media/posters/cat/ballet-480.jpg",
+     "w": 480,
+     "h": 854,
+     "bytes": {
+      "jpg": 35035,
+      "webp": 25854,
+      "avif": 22158
+     }
+    },
+    "360": {
+     "src": "/media/posters/cat/ballet-360.jpg",
+     "w": 360,
+     "h": 640,
+     "bytes": {
+      "jpg": 31578,
+      "webp": 17724,
+      "avif": 14456
+     }
+    },
+    "240": {
+     "src": "/media/posters/cat/ballet-240.jpg",
+     "w": 240,
+     "h": 427,
+     "bytes": {
+      "jpg": 16799,
+      "webp": 10022,
+      "avif": 7968
+     }
+    }
+   },
+   "tango": {
+    "page": "/dance-styles/tango.html",
+    "retouched": false,
+    "480": {
+     "src": "/media/posters/cat/tango-480.jpg",
+     "w": 480,
+     "h": 854,
+     "bytes": {
+      "jpg": 32150,
+      "webp": 17598,
+      "avif": 15566
+     }
+    },
+    "360": {
+     "src": "/media/posters/cat/tango-360.jpg",
+     "w": 360,
+     "h": 640,
+     "bytes": {
+      "jpg": 26317,
+      "webp": 12302,
+      "avif": 10419
+     }
+    },
+    "240": {
+     "src": "/media/posters/cat/tango-240.jpg",
+     "w": 240,
+     "h": 427,
+     "bytes": {
+      "jpg": 14750,
+      "webp": 7738,
+      "avif": 6421
+     }
+    }
+   },
+   "flamenco": {
+    "page": "/dance-styles/flamenco.html",
+    "retouched": false,
+    "480": {
+     "src": "/media/posters/cat/flamenco-480.jpg",
+     "w": 480,
+     "h": 854,
+     "bytes": {
+      "jpg": 32823,
+      "webp": 20452,
+      "avif": 18613
+     }
+    },
+    "360": {
+     "src": "/media/posters/cat/flamenco-360.jpg",
+     "w": 360,
+     "h": 640,
+     "bytes": {
+      "jpg": 29042,
+      "webp": 14626,
+      "avif": 12330
+     }
+    },
+    "240": {
+     "src": "/media/posters/cat/flamenco-240.jpg",
+     "w": 240,
+     "h": 427,
+     "bytes": {
+      "jpg": 16189,
+      "webp": 9242,
+      "avif": 7474
+     }
+    }
+   },
+   "reggaeton": {
+    "page": "/dance-styles/reggaeton.html",
+    "retouched": false,
+    "480": {
+     "src": "/media/posters/cat/reggaeton-480.jpg",
+     "w": 480,
+     "h": 854,
+     "bytes": {
+      "jpg": 35150,
+      "webp": 23492,
+      "avif": 20389
+     }
+    },
+    "360": {
+     "src": "/media/posters/cat/reggaeton-360.jpg",
+     "w": 360,
+     "h": 640,
+     "bytes": {
+      "jpg": 32469,
+      "webp": 17166,
+      "avif": 13876
+     }
+    },
+    "240": {
+     "src": "/media/posters/cat/reggaeton-240.jpg",
+     "w": 240,
+     "h": 427,
+     "bytes": {
+      "jpg": 18256,
+      "webp": 10992,
+      "avif": 8271
+     }
+    }
+   },
+   "swing": {
+    "page": "/dance-styles/swing.html",
+    "retouched": false,
+    "480": {
+     "src": "/media/posters/cat/swing-480.jpg",
+     "w": 480,
+     "h": 854,
+     "bytes": {
+      "jpg": 36051,
+      "webp": 24884,
+      "avif": 21083
+     }
+    },
+    "360": {
+     "src": "/media/posters/cat/swing-360.jpg",
+     "w": 360,
+     "h": 640,
+     "bytes": {
+      "jpg": 31756,
+      "webp": 17584,
+      "avif": 14036
+     }
+    },
+    "240": {
+     "src": "/media/posters/cat/swing-240.jpg",
+     "w": 240,
+     "h": 427,
+     "bytes": {
+      "jpg": 17239,
+      "webp": 10090,
+      "avif": 7857
+     }
+    }
+   },
+   "bellydance": {
+    "page": "/dance-styles/belly-dance.html",
+    "retouched": false,
+    "480": {
+     "src": "/media/posters/cat/bellydance-480.jpg",
+     "w": 480,
+     "h": 854,
+     "bytes": {
+      "jpg": 29399,
+      "webp": 16240,
+      "avif": 15450
+     }
+    },
+    "360": {
+     "src": "/media/posters/cat/bellydance-360.jpg",
+     "w": 360,
+     "h": 640,
+     "bytes": {
+      "jpg": 24070,
+      "webp": 11278,
+      "avif": 10180
+     }
+    },
+    "240": {
+     "src": "/media/posters/cat/bellydance-240.jpg",
+     "w": 240,
+     "h": 427,
+     "bytes": {
+      "jpg": 13271,
+      "webp": 6724,
+      "avif": 5932
+     }
+    }
+   },
+   "hula": {
+    "page": "/dance-styles/hula.html",
+    "retouched": false,
+    "480": {
+     "src": "/media/posters/cat/hula-480.jpg",
+     "w": 480,
+     "h": 854,
+     "bytes": {
+      "jpg": 33119,
+      "webp": 25736,
+      "avif": 21686
+     }
+    },
+    "360": {
+     "src": "/media/posters/cat/hula-360.jpg",
+     "w": 360,
+     "h": 640,
+     "bytes": {
+      "jpg": 31625,
+      "webp": 18050,
+      "avif": 14650
+     }
+    },
+    "240": {
+     "src": "/media/posters/cat/hula-240.jpg",
+     "w": 240,
+     "h": 427,
+     "bytes": {
+      "jpg": 17398,
+      "webp": 10864,
+      "avif": 8586
+     }
+    }
+   },
+   "countryline": {
+    "page": "/dance-styles/country.html",
+    "retouched": false,
+    "480": {
+     "src": "/media/posters/cat/countryline-480.jpg",
+     "w": 480,
+     "h": 854,
+     "bytes": {
+      "jpg": 35860,
+      "webp": 30076,
+      "avif": 24171
+     }
+    },
+    "360": {
+     "src": "/media/posters/cat/countryline-360.jpg",
+     "w": 360,
+     "h": 640,
+     "bytes": {
+      "jpg": 36293,
+      "webp": 20666,
+      "avif": 16985
+     }
+    },
+    "240": {
+     "src": "/media/posters/cat/countryline-240.jpg",
+     "w": 240,
+     "h": 427,
+     "bytes": {
+      "jpg": 19249,
+      "webp": 12894,
+      "avif": 9410
+     }
+    }
+   },
+   "kpop": {
+    "page": "/dance-styles/kpop.html",
+    "retouched": false,
+    "480": {
+     "src": "/media/posters/cat/kpop-480.jpg",
+     "w": 480,
+     "h": 854,
+     "bytes": {
+      "jpg": 28535,
+      "webp": 15454,
+      "avif": 14559
+     }
+    },
+    "360": {
+     "src": "/media/posters/cat/kpop-360.jpg",
+     "w": 360,
+     "h": 640,
+     "bytes": {
+      "jpg": 23531,
+      "webp": 11174,
+      "avif": 10160
+     }
+    },
+    "240": {
+     "src": "/media/posters/cat/kpop-240.jpg",
+     "w": 240,
+     "h": 427,
+     "bytes": {
+      "jpg": 13010,
+      "webp": 6976,
+      "avif": 6115
+     }
+    }
+   },
+   "irishdance": {
+    "page": "/dance-styles/irish.html",
+    "retouched": false,
+    "480": {
+     "src": "/media/posters/cat/irishdance-480.jpg",
+     "w": 480,
+     "h": 854,
+     "bytes": {
+      "jpg": 34567,
+      "webp": 22902,
+      "avif": 20871
+     }
+    },
+    "360": {
+     "src": "/media/posters/cat/irishdance-360.jpg",
+     "w": 360,
+     "h": 640,
+     "bytes": {
+      "jpg": 29438,
+      "webp": 15102,
+      "avif": 13013
+     }
+    },
+    "240": {
+     "src": "/media/posters/cat/irishdance-240.jpg",
+     "w": 240,
+     "h": 427,
+     "bytes": {
+      "jpg": 15404,
+      "webp": 8448,
+      "avif": 7068
+     }
+    }
+   }
+  },
+  "baby": {
+   "jinglebells": {
+    "page": "/jingle-bells-dog-cat-dance/",
+    "retouched": false,
+    "480": {
+     "src": "/media/posters/baby/jinglebells-480.jpg",
+     "w": 480,
+     "h": 854,
+     "bytes": {
+      "jpg": 30192,
+      "webp": 16296,
+      "avif": 14629
+     }
+    },
+    "360": {
+     "src": "/media/posters/baby/jinglebells-360.jpg",
+     "w": 360,
+     "h": 640,
+     "bytes": {
+      "jpg": 24887,
+      "webp": 12070,
+      "avif": 10490
+     }
+    },
+    "240": {
+     "src": "/media/posters/baby/jinglebells-240.jpg",
+     "w": 240,
+     "h": 427,
+     "bytes": {
+      "jpg": 14179,
+      "webp": 7804,
+      "avif": 6399
+     }
+    }
+   },
+   "edmshuffle": {
+    "page": "/dance-styles/edm-shuffle.html",
+    "retouched": false,
+    "480": {
+     "src": "/media/posters/baby/edmshuffle-480.jpg",
+     "w": 480,
+     "h": 854,
+     "bytes": {
+      "jpg": 14861,
+      "webp": 7282,
+      "avif": 7047
+     }
+    },
+    "360": {
+     "src": "/media/posters/baby/edmshuffle-360.jpg",
+     "w": 360,
+     "h": 640,
+     "bytes": {
+      "jpg": 13378,
+      "webp": 5160,
+      "avif": 5000
+     }
+    },
+    "240": {
+     "src": "/media/posters/baby/edmshuffle-240.jpg",
+     "w": 240,
+     "h": 427,
+     "bytes": {
+      "jpg": 7767,
+      "webp": 3244,
+      "avif": 3372
+     }
+    }
+   },
+   "salsa": {
+    "page": "/dance-styles/salsa.html",
+    "retouched": false,
+    "480": {
+     "src": "/media/posters/baby/salsa-480.jpg",
+     "w": 480,
+     "h": 854,
+     "bytes": {
+      "jpg": 35196,
+      "webp": 28462,
+      "avif": 22847
+     }
+    },
+    "360": {
+     "src": "/media/posters/baby/salsa-360.jpg",
+     "w": 360,
+     "h": 640,
+     "bytes": {
+      "jpg": 35899,
+      "webp": 20726,
+      "avif": 15986
+     }
+    },
+    "240": {
+     "src": "/media/posters/baby/salsa-240.jpg",
+     "w": 240,
+     "h": 427,
+     "bytes": {
+      "jpg": 19592,
+      "webp": 13144,
+      "avif": 9372
+     }
+    }
+   },
+   "tiktok": {
+    "page": "/dance-styles/tiktok.html",
+    "retouched": false,
+    "480": {
+     "src": "/media/posters/baby/tiktok-480.jpg",
+     "w": 480,
+     "h": 854,
+     "bytes": {
+      "jpg": 17998,
+      "webp": 8282,
+      "avif": 7993
+     }
+    },
+    "360": {
+     "src": "/media/posters/baby/tiktok-360.jpg",
+     "w": 360,
+     "h": 640,
+     "bytes": {
+      "jpg": 15692,
+      "webp": 5988,
+      "avif": 5885
+     }
+    },
+    "240": {
+     "src": "/media/posters/baby/tiktok-240.jpg",
+     "w": 240,
+     "h": 427,
+     "bytes": {
+      "jpg": 8925,
+      "webp": 3904,
+      "avif": 3824
+     }
+    }
+   },
+   "bollywood": {
+    "page": "/dance-styles/bollywood.html",
+    "retouched": false,
+    "480": {
+     "src": "/media/posters/baby/bollywood-480.jpg",
+     "w": 480,
+     "h": 854,
+     "bytes": {
+      "jpg": 32432,
+      "webp": 17732,
+      "avif": 15999
+     }
+    },
+    "360": {
+     "src": "/media/posters/baby/bollywood-360.jpg",
+     "w": 360,
+     "h": 640,
+     "bytes": {
+      "jpg": 26713,
+      "webp": 12882,
+      "avif": 10763
+     }
+    },
+    "240": {
+     "src": "/media/posters/baby/bollywood-240.jpg",
+     "w": 240,
+     "h": 427,
+     "bytes": {
+      "jpg": 15257,
+      "webp": 8364,
+      "avif": 6642
+     }
+    }
+   },
+   "samba": {
+    "page": "/dance-styles/samba.html",
+    "retouched": false,
+    "480": {
+     "src": "/media/posters/baby/samba-480.jpg",
+     "w": 480,
+     "h": 854,
+     "bytes": {
+      "jpg": 37455,
+      "webp": 36768,
+      "avif": 26035
+     }
+    },
+    "360": {
+     "src": "/media/posters/baby/samba-360.jpg",
+     "w": 360,
+     "h": 640,
+     "bytes": {
+      "jpg": 41950,
+      "webp": 27562,
+      "avif": 19233
+     }
+    },
+    "240": {
+     "src": "/media/posters/baby/samba-240.jpg",
+     "w": 240,
+     "h": 427,
+     "bytes": {
+      "jpg": 23004,
+      "webp": 17928,
+      "avif": 11380
+     }
+    }
+   },
+   "greek": {
+    "page": "/dance-styles/greek.html",
+    "retouched": false,
+    "480": {
+     "src": "/media/posters/baby/greek-480.jpg",
+     "w": 480,
+     "h": 854,
+     "bytes": {
+      "jpg": 37467,
+      "webp": 37602,
+      "avif": 26260
+     }
+    },
+    "360": {
+     "src": "/media/posters/baby/greek-360.jpg",
+     "w": 360,
+     "h": 640,
+     "bytes": {
+      "jpg": 40133,
+      "webp": 27994,
+      "avif": 19436
+     }
+    },
+    "240": {
+     "src": "/media/posters/baby/greek-240.jpg",
+     "w": 240,
+     "h": 427,
+     "bytes": {
+      "jpg": 20927,
+      "webp": 16594,
+      "avif": 10690
+     }
+    }
+   },
+   "hiphop": {
+    "page": "/dance-styles/hip-hop.html",
+    "retouched": false,
+    "480": {
+     "src": "/media/posters/baby/hiphop-480.jpg",
+     "w": 480,
+     "h": 854,
+     "bytes": {
+      "jpg": 34897,
+      "webp": 27888,
+      "avif": 23723
+     }
+    },
+    "360": {
+     "src": "/media/posters/baby/hiphop-360.jpg",
+     "w": 360,
+     "h": 640,
+     "bytes": {
+      "jpg": 33832,
+      "webp": 19764,
+      "avif": 16532
+     }
+    },
+    "240": {
+     "src": "/media/posters/baby/hiphop-240.jpg",
+     "w": 240,
+     "h": 427,
+     "bytes": {
+      "jpg": 18348,
+      "webp": 12472,
+      "avif": 9689
+     }
+    }
+   },
+   "ballet": {
+    "page": "/dance-styles/ballet.html",
+    "retouched": false,
+    "480": {
+     "src": "/media/posters/baby/ballet-480.jpg",
+     "w": 480,
+     "h": 854,
+     "bytes": {
+      "jpg": 33311,
+      "webp": 22762,
+      "avif": 20727
+     }
+    },
+    "360": {
+     "src": "/media/posters/baby/ballet-360.jpg",
+     "w": 360,
+     "h": 640,
+     "bytes": {
+      "jpg": 29294,
+      "webp": 15912,
+      "avif": 13107
+     }
+    },
+    "240": {
+     "src": "/media/posters/baby/ballet-240.jpg",
+     "w": 240,
+     "h": 427,
+     "bytes": {
+      "jpg": 15481,
+      "webp": 8786,
+      "avif": 7410
+     }
+    }
+   },
+   "tango": {
+    "page": "/dance-styles/tango.html",
+    "retouched": false,
+    "480": {
+     "src": "/media/posters/baby/tango-480.jpg",
+     "w": 480,
+     "h": 854,
+     "bytes": {
+      "jpg": 32397,
+      "webp": 19868,
+      "avif": 18053
+     }
+    },
+    "360": {
+     "src": "/media/posters/baby/tango-360.jpg",
+     "w": 360,
+     "h": 640,
+     "bytes": {
+      "jpg": 28357,
+      "webp": 14180,
+      "avif": 11985
+     }
+    },
+    "240": {
+     "src": "/media/posters/baby/tango-240.jpg",
+     "w": 240,
+     "h": 427,
+     "bytes": {
+      "jpg": 15930,
+      "webp": 8626,
+      "avif": 7219
+     }
+    }
+   },
+   "flamenco": {
+    "page": "/dance-styles/flamenco.html",
+    "retouched": false,
+    "480": {
+     "src": "/media/posters/baby/flamenco-480.jpg",
+     "w": 480,
+     "h": 854,
+     "bytes": {
+      "jpg": 31419,
+      "webp": 17826,
+      "avif": 15901
+     }
+    },
+    "360": {
+     "src": "/media/posters/baby/flamenco-360.jpg",
+     "w": 360,
+     "h": 640,
+     "bytes": {
+      "jpg": 27505,
+      "webp": 12876,
+      "avif": 10503
+     }
+    },
+    "240": {
+     "src": "/media/posters/baby/flamenco-240.jpg",
+     "w": 240,
+     "h": 427,
+     "bytes": {
+      "jpg": 15802,
+      "webp": 8164,
+      "avif": 6453
+     }
+    }
+   },
+   "reggaeton": {
+    "page": "/dance-styles/reggaeton.html",
+    "retouched": false,
+    "480": {
+     "src": "/media/posters/baby/reggaeton-480.jpg",
+     "w": 480,
+     "h": 854,
+     "bytes": {
+      "jpg": 35208,
+      "webp": 26464,
+      "avif": 21352
+     }
+    },
+    "360": {
+     "src": "/media/posters/baby/reggaeton-360.jpg",
+     "w": 360,
+     "h": 640,
+     "bytes": {
+      "jpg": 34955,
+      "webp": 19194,
+      "avif": 14782
+     }
+    },
+    "240": {
+     "src": "/media/posters/baby/reggaeton-240.jpg",
+     "w": 240,
+     "h": 427,
+     "bytes": {
+      "jpg": 18782,
+      "webp": 11720,
+      "avif": 8497
+     }
+    }
+   },
+   "swing": {
+    "page": "/dance-styles/swing.html",
+    "retouched": false,
+    "480": {
+     "src": "/media/posters/baby/swing-480.jpg",
+     "w": 480,
+     "h": 854,
+     "bytes": {
+      "jpg": 33437,
+      "webp": 20562,
+      "avif": 18376
+     }
+    },
+    "360": {
+     "src": "/media/posters/baby/swing-360.jpg",
+     "w": 360,
+     "h": 640,
+     "bytes": {
+      "jpg": 28407,
+      "webp": 15092,
+      "avif": 12139
+     }
+    },
+    "240": {
+     "src": "/media/posters/baby/swing-240.jpg",
+     "w": 240,
+     "h": 427,
+     "bytes": {
+      "jpg": 15558,
+      "webp": 9108,
+      "avif": 7254
+     }
+    }
+   },
+   "bellydance": {
+    "page": "/dance-styles/belly-dance.html",
+    "retouched": false,
+    "480": {
+     "src": "/media/posters/baby/bellydance-480.jpg",
+     "w": 480,
+     "h": 854,
+     "bytes": {
+      "jpg": 38624,
+      "webp": 37918,
+      "avif": 27396
+     }
+    },
+    "360": {
+     "src": "/media/posters/baby/bellydance-360.jpg",
+     "w": 360,
+     "h": 640,
+     "bytes": {
+      "jpg": 41193,
+      "webp": 27058,
+      "avif": 19710
+     }
+    },
+    "240": {
+     "src": "/media/posters/baby/bellydance-240.jpg",
+     "w": 240,
+     "h": 427,
+     "bytes": {
+      "jpg": 21702,
+      "webp": 16808,
+      "avif": 10915
+     }
+    }
+   },
+   "hula": {
+    "page": "/dance-styles/hula.html",
+    "retouched": false,
+    "480": {
+     "src": "/media/posters/baby/hula-480.jpg",
+     "w": 480,
+     "h": 854,
+     "bytes": {
+      "jpg": 31994,
+      "webp": 19100,
+      "avif": 17293
+     }
+    },
+    "360": {
+     "src": "/media/posters/baby/hula-360.jpg",
+     "w": 360,
+     "h": 640,
+     "bytes": {
+      "jpg": 26103,
+      "webp": 13722,
+      "avif": 11749
+     }
+    },
+    "240": {
+     "src": "/media/posters/baby/hula-240.jpg",
+     "w": 240,
+     "h": 427,
+     "bytes": {
+      "jpg": 14511,
+      "webp": 8472,
+      "avif": 7065
+     }
+    }
+   },
+   "countryline": {
+    "page": "/dance-styles/country.html",
+    "retouched": false,
+    "480": {
+     "src": "/media/posters/baby/countryline-480.jpg",
+     "w": 480,
+     "h": 854,
+     "bytes": {
+      "jpg": 35591,
+      "webp": 27608,
+      "avif": 23398
+     }
+    },
+    "360": {
+     "src": "/media/posters/baby/countryline-360.jpg",
+     "w": 360,
+     "h": 640,
+     "bytes": {
+      "jpg": 34237,
+      "webp": 19250,
+      "avif": 16371
+     }
+    },
+    "240": {
+     "src": "/media/posters/baby/countryline-240.jpg",
+     "w": 240,
+     "h": 427,
+     "bytes": {
+      "jpg": 19168,
+      "webp": 12214,
+      "avif": 9676
+     }
+    }
+   },
+   "kpop": {
+    "page": "/dance-styles/kpop.html",
+    "retouched": false,
+    "480": {
+     "src": "/media/posters/baby/kpop-480.jpg",
+     "w": 480,
+     "h": 854,
+     "bytes": {
+      "jpg": 16172,
+      "webp": 8128,
+      "avif": 7485
+     }
+    },
+    "360": {
+     "src": "/media/posters/baby/kpop-360.jpg",
+     "w": 360,
+     "h": 640,
+     "bytes": {
+      "jpg": 14326,
+      "webp": 5608,
+      "avif": 5433
+     }
+    },
+    "240": {
+     "src": "/media/posters/baby/kpop-240.jpg",
+     "w": 240,
+     "h": 427,
+     "bytes": {
+      "jpg": 8354,
+      "webp": 3672,
+      "avif": 3533
+     }
+    }
+   },
+   "irishdance": {
+    "page": "/dance-styles/irish.html",
+    "retouched": false,
+    "480": {
+     "src": "/media/posters/baby/irishdance-480.jpg",
+     "w": 480,
+     "h": 854,
+     "bytes": {
+      "jpg": 33555,
+      "webp": 17816,
+      "avif": 15589
+     }
+    },
+    "360": {
+     "src": "/media/posters/baby/irishdance-360.jpg",
+     "w": 360,
+     "h": 640,
+     "bytes": {
+      "jpg": 27449,
+      "webp": 12456,
+      "avif": 10537
+     }
+    },
+    "240": {
+     "src": "/media/posters/baby/irishdance-240.jpg",
+     "w": 240,
+     "h": 427,
+     "bytes": {
+      "jpg": 15315,
+      "webp": 7792,
+      "avif": 6216
+     }
+    }
+   }
+  }
+ },
+ "heroPosters": {
+  "jinglebells": {
+   "subject": "dog",
+   "retouched": true,
+   "720": {
+    "src": "/media/posters/dog/jinglebells-hero-720.jpg",
+    "w": 720,
+    "h": 1280,
+    "bytes": {
+     "jpg": 52806,
+     "webp": 29090,
+     "avif": 23585
+    }
+   },
+   "540": {
+    "src": "/media/posters/dog/jinglebells-hero-540.jpg",
+    "w": 540,
+    "h": 960,
+    "bytes": {
+     "jpg": 43630,
+     "webp": 21088,
+     "avif": 16844
+    }
+   },
+   "360": {
+    "src": "/media/posters/dog/jinglebells-hero-360.jpg",
+    "w": 360,
+    "h": 640,
+    "bytes": {
+     "jpg": 25013,
+     "webp": 13704,
+     "avif": 10459
+    }
+   }
+  },
+  "kpop": {
+   "subject": "dog",
+   "retouched": true,
+   "720": {
+    "src": "/media/posters/dog/kpop-hero-720.jpg",
+    "w": 720,
+    "h": 1280,
+    "bytes": {
+     "jpg": 69211,
+     "webp": 49438,
+     "avif": 39158
+    }
+   },
+   "540": {
+    "src": "/media/posters/dog/kpop-hero-540.jpg",
+    "w": 540,
+    "h": 960,
+    "bytes": {
+     "jpg": 65782,
+     "webp": 35674,
+     "avif": 26809
+    }
+   },
+   "360": {
+    "src": "/media/posters/dog/kpop-hero-360.jpg",
+    "w": 360,
+    "h": 640,
+    "bytes": {
+     "jpg": 36783,
+     "webp": 22424,
+     "avif": 16198
+    }
+   }
+  }
+ },
+ "tiles": {
+  "cat": {
+   "ballet": {
+    "video480": {
+     "codec": "h264",
+     "profile": "High",
+     "pix_fmt": "yuv420p",
+     "w": 480,
+     "h": 854,
+     "fps": 24.0,
+     "frames": 72,
+     "duration": 3.0,
+     "src": "/media/tiles/cat/ballet-480.mp4",
+     "bytes": 208932,
+     "crf": 27
+    },
+    "video360": {
+     "codec": "h264",
+     "profile": "High",
+     "pix_fmt": "yuv420p",
+     "w": 360,
+     "h": 640,
+     "fps": 24.0,
+     "frames": 72,
+     "duration": 3.0,
+     "src": "/media/tiles/cat/ballet-360.mp4",
+     "bytes": 130905,
+     "crf": 28
+    },
+    "poster": "/media/posters/cat/ballet-480.jpg"
+   }
+  },
+  "baby": {
+   "jinglebells": {
+    "video480": {
+     "codec": "h264",
+     "profile": "High",
+     "pix_fmt": "yuv420p",
+     "w": 480,
+     "h": 854,
+     "fps": 24.0,
+     "frames": 72,
+     "duration": 3.0,
+     "src": "/media/tiles/baby/jinglebells-480.mp4",
+     "bytes": 172174,
+     "crf": 27
+    },
+    "video360": {
+     "codec": "h264",
+     "profile": "High",
+     "pix_fmt": "yuv420p",
+     "w": 360,
+     "h": 640,
+     "fps": 24.0,
+     "frames": 72,
+     "duration": 3.0,
+     "src": "/media/tiles/baby/jinglebells-360.mp4",
+     "bytes": 109783,
+     "crf": 28
+    },
+    "poster": "/media/posters/baby/jinglebells-480.jpg"
+   }
+  }
+ },
+ "captures": {
+  "dog": {
+   "create": {
+    "src": "/media/captures/dog-create.jpg",
+    "w": 590,
+    "h": 1080,
+    "bytes": {
+     "jpg": 70737,
+     "webp": 36530,
+     "avif": 28288
+    }
+   },
+   "styles": {
+    "src": "/media/captures/dog-styles.jpg",
+    "w": 590,
+    "h": 894,
+    "bytes": {
+     "jpg": 63904,
+     "webp": 31758,
+     "avif": 26106
+    }
+   }
+  },
+  "cat": {
+   "create": {
+    "src": "/media/captures/cat-create.jpg",
+    "w": 590,
+    "h": 1080,
+    "bytes": {
+     "jpg": 74648,
+     "webp": 39668,
+     "avif": 29091
+    }
+   },
+   "styles": {
+    "src": "/media/captures/cat-styles.jpg",
+    "w": 590,
+    "h": 894,
+    "bytes": {
+     "jpg": 71002,
+     "webp": 37980,
+     "avif": 30393
+    }
+   }
+  },
+  "baby": {
+   "create": {
+    "src": "/media/captures/baby-create.jpg",
+    "w": 590,
+    "h": 1080,
+    "bytes": {
+     "jpg": 55499,
+     "webp": 25896,
+     "avif": 21057
+    }
+   },
+   "styles": {
+    "src": "/media/captures/baby-styles.jpg",
+    "w": 590,
+    "h": 894,
+    "bytes": {
+     "jpg": 71882,
+     "webp": 37570,
+     "avif": 30594
+    }
+   }
+  }
+ },
+ "og": {
+  "baby": {
+   "src": "/media/og/baby.jpg",
+   "bytes": 36522
+  },
+  "cat": {
+   "src": "/media/og/cat.jpg",
+   "bytes": 52940
+  },
+  "default": {
+   "src": "/media/og/default.jpg",
+   "bytes": 99362
+  },
+  "dog": {
+   "src": "/media/og/dog.jpg",
+   "bytes": 48205
+  },
+  "home": {
+   "src": "/media/og/home.jpg",
+   "bytes": 56748
+  },
+  "hub": {
+   "src": "/media/og/hub.jpg",
+   "bytes": 56884
+  },
+  "jingle-bells": {
+   "src": "/media/og/jingle-bells.jpg",
+   "bytes": 89971
+  },
+  "style-ballet": {
+   "src": "/media/og/style-ballet.jpg",
+   "bytes": 49251
+  },
+  "style-bellydance": {
+   "src": "/media/og/style-bellydance.jpg",
+   "bytes": 45337
+  },
+  "style-bollywood": {
+   "src": "/media/og/style-bollywood.jpg",
+   "bytes": 94982
+  },
+  "style-countryline": {
+   "src": "/media/og/style-countryline.jpg",
+   "bytes": 63679
+  },
+  "style-edmshuffle": {
+   "src": "/media/og/style-edmshuffle.jpg",
+   "bytes": 71826
+  },
+  "style-flamenco": {
+   "src": "/media/og/style-flamenco.jpg",
+   "bytes": 53094
+  },
+  "style-greek": {
+   "src": "/media/og/style-greek.jpg",
+   "bytes": 72855
+  },
+  "style-hiphop": {
+   "src": "/media/og/style-hiphop.jpg",
+   "bytes": 55168
+  },
+  "style-hula": {
+   "src": "/media/og/style-hula.jpg",
+   "bytes": 58024
+  },
+  "style-irishdance": {
+   "src": "/media/og/style-irishdance.jpg",
+   "bytes": 55176
+  },
+  "style-kpop": {
+   "src": "/media/og/style-kpop.jpg",
+   "bytes": 66878
+  },
+  "style-reggaeton": {
+   "src": "/media/og/style-reggaeton.jpg",
+   "bytes": 57597
+  },
+  "style-salsa": {
+   "src": "/media/og/style-salsa.jpg",
+   "bytes": 78054
+  },
+  "style-samba": {
+   "src": "/media/og/style-samba.jpg",
+   "bytes": 71963
+  },
+  "style-swing": {
+   "src": "/media/og/style-swing.jpg",
+   "bytes": 52804
+  },
+  "style-tango": {
+   "src": "/media/og/style-tango.jpg",
+   "bytes": 53256
+  },
+  "style-tiktok": {
+   "src": "/media/og/style-tiktok.jpg",
+   "bytes": 60004
+  },
+  "styles": {
+   "src": "/media/og/styles.jpg",
+   "bytes": 47661
+  },
+  "you": {
+   "src": "/media/og/you.jpg",
+   "bytes": 53156
+  }
+ },
+ "qr": {
+  "baby": {
+   "src": "/media/qr/baby.svg",
+   "bytes": 5303
+  },
+  "cat": {
+   "src": "/media/qr/cat.svg",
+   "bytes": 5072
+  },
+  "dog-en": {
+   "src": "/media/qr/dog-en.svg",
+   "bytes": 5126
+  },
+  "dog-intl": {
+   "src": "/media/qr/dog-intl.svg",
+   "bytes": 5141
+  },
+  "home": {
+   "src": "/media/qr/home.svg",
+   "bytes": 3135
+  }
+ }
+}
