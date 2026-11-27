@@ -1,0 +1,14 @@
+# The design kit files the site loads, copied byte for byte from the skill's assets/ folder by tools/kit-sync.sh.
+# One path per line, relative to assets/ (the same path in the skill and in this repo). Never copy assets/ whole:
+# the skill's assets/ holds demo pages that would become pages of this site.
+# A dealt moment adds its three files here when it is dealt: moments/<id>/moment.js, moment.css, meta.json.
+system.css
+system.js
+layout/layout.css
+layout/layout.js
+# layout.js imports ../ui/ui.js on load; without it layout.js does not run at all
+ui/ui.js
+motion/motion.css
+motion/motion.js
+moments/moments.js
+moments/lib.js

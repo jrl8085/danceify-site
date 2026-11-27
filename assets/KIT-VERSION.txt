@@ -1,0 +1,11 @@
+tasteskill 2.5.1
+files copied byte for byte from the skill's assets/ by tools/kit-sync.sh (list: tools/kit-files.txt)
+2facb5c5537a3bd44514eacc98715b04f6f19ca9ace11a92d35903941511e71c  assets/system.css
+a5d8117e85199d422166b3a9ffc639b498be03cc160641057f5be8bb96931fe1  assets/system.js
+8ae1ad2d798118433554f067d8e012bbce5646c868d154a1087284c5d32f2ac3  assets/layout/layout.css
+46c9d12b66d78b9840b0739750c1509dbc200b70d3cdf8994d34c7e5c1d94399  assets/layout/layout.js
+a32175d929ce941e69ccccc2819f90967d06c578eeab082a320c6a99c2a4f5c5  assets/ui/ui.js
+948bfb7192c908934206ef5776ac28bdd8c3499483d7347cbb24e7b6fb5c6810  assets/motion/motion.css
+e4453f1ac91d81002c5a75dccc1263285267999a8bb2453278ab63232e7062cc  assets/motion/motion.js
+5c38a832b7e7b4e561c4336c75628e36915dab6f1b64ffa7af50b6b1f49766da  assets/moments/moments.js
+22c172166ded3c0ea70925e9a04c37baac291ca6fa9b5a0e4c487a52acf69220  assets/moments/lib.js
