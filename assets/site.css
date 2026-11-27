@@ -1,0 +1,335 @@
+/*
+  site.css: Danceify's one stylesheet (the Headliner), linked after the design kit's system.css, motion/motion.css
+  and layout/layout.css. Every class it styles is the kit's, or a part the kit has no recipe for (inside a visual:
+  the film, the pair, the poster wall, the capture frame; the price band's figures; the close's mark).
+
+    1  the palette, exactly as start.mjs brand printed it
+    2  the brand layer: the app's Kinetic look (Mona Sans 900 at 75% width, mono labels, square corners, hairlines)
+    3  fonts: three self-hosted WOFF2 files and a fallback face matched to Mona Sans's metrics
+    4  type: display caps, labels, the hero's h1
+    5  the shell: header and menu sheet, buttons, the hero's split frame, films, the honest pair, chips, eyebrows,
+       the chapter heading, the poster wall, the capture frame, the price band, the FAQ, the close, the footer, the
+       language row, the phone action bar
+    6  Japanese and Korean
+
+  Never a second grid, spacing scale, radius, button, card or link look: the kit's tokens and classes do that.
+*/
+
+/* ================================================================ 1. the palette
+   node <skill>/scripts/start.mjs brand --page software --bg "#0A0A0C" --ink "#FAFAFA" --accent "#FF2D6F"
+     --surface "#111114" --muted "#8E8E8F" --type mona --radius sharp     (tasteskill 2.5.1, Nov 27, 2026)
+   muted 6.0:1 on the ground, accent 5.5:1, the accent's label #0A0A0C. Kept as printed; the brand layer follows. */
+:root {
+  --p-bg: #0a0a0c; --p-surface: #111114; --p-ink: #fafafa; --p-muted: #8e8e8f;
+  --p-accent: #ff2d6f; --p-accent-ink: #0a0a0c; --p-action: #ff2d6f; --p-action-ink: #0a0a0c;
+  --p-inv-bg: #fafafa; --p-inv-surface: #e6e6e7; --p-inv-ink: #0a0a0c; --p-inv-muted: #59595b;
+  --p-inv-accent: #ff2d6f; --p-inv-accent-ink: #0a0a0c; --p-inv-action: #ff2d6f; --p-inv-action-ink: #0a0a0c;
+  --font-display: "Mona Sans", system-ui, sans-serif;
+  --font-text: "Mona Sans", system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 500;
+  --display-tracking: -0.03em;
+  --display-tracking-xl: -0.04em;
+  --display-stretch: 104%;
+  --ly-scale: 0.96;
+}
+
+/* ================================================================ 2. the brand layer
+   The app's look: Mona Sans 900 condensed to 75% for display, set in capitals by CSS (the HTML stays in sentence
+   case); JetBrains Mono for labels (the app's mono status lines); radius 0 everywhere; one hairline at 8% white;
+   pink #FF2D6F only on the main button, the live dot, the selected state and, once a page, the h1's last words.
+   --ly-scale and --t-h2 are set for the condensed face: at 75% width the letters are narrower, so the h1 holds the
+   split hero's 45-character stress at 1.05 times the kit's token (76px at 1440, 42 at 390; spike S1, check.mjs:
+   1.25, the board's 90px, takes four lines), and every h2 sits the kit's 1.3 step under it (58px at 1440). */
+:root {
+  --font-display: "Mona Sans", "Mona Sans Fallback", system-ui, sans-serif;
+  --font-text: "Mona Sans", "Mona Sans Fallback", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 900;
+  --display-stretch: 75%;
+  --ly-scale: 1.05;
+  --t-h2: calc(var(--ly-h1) / 1.3);
+  --label-track: 0.08em;
+}
+:root[data-radius] { --r-sm: 0px; --r-md: 0px; --r-lg: 0px; --r-btn: 0px; }
+:root, .ground-base, .ground-surface, .ground-inverse { --line: rgba(255, 255, 255, 0.08); --line-strong: rgba(255, 255, 255, 0.18); }
+
+/* ================================================================ 3. fonts
+   Google Fonts' own files (monasans v4, jetbrainsmono v24), their declarations and unicode-ranges unchanged; a page
+   loads the two latin files (126 KiB), latin-ext only for a character outside latin. Licences: /assets/fonts/OFL-*.txt.
+   The fallback face is Arial resized to Mona Sans's measured metrics (upm 1000, ascent 1090, descent 320, an
+   English text's average advance 0.461 em against Arial's 0.455), so the text does not move when the font swaps in. */
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url(/assets/fonts/jetbrains-mono-latin.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Mona Sans";
+  font-style: normal;
+  font-weight: 400 900;
+  font-stretch: 75% 100%;
+  font-display: swap;
+  src: url(/assets/fonts/mona-sans-latin-ext.woff2) format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Mona Sans";
+  font-style: normal;
+  font-weight: 400 900;
+  font-stretch: 75% 100%;
+  font-display: swap;
+  src: url(/assets/fonts/mona-sans-latin.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Mona Sans Fallback";
+  src: local("Arial"), local("ArialMT");
+  size-adjust: 101.4%;
+  ascent-override: 107.5%;
+  descent-override: 31.6%;
+  line-gap-override: 0%;
+}
+
+/* ================================================================ 4. type */
+/* display: capitals, tight; the kit sets the face, the weight (900) and the width (75%) on h1, h2, h3 */
+h1, h2 { text-transform: uppercase; }
+h1 { line-height: 0.92; }
+h2, .t-h2 { line-height: 0.95; }
+.hero h1 { line-height: 0.92; letter-spacing: var(--display-tracking); }
+/* the h1's last words in the accent, once a page */
+h1 .accent { color: var(--accent); }
+/* a heading's grey second sentence keeps the heading's look */
+:is(h1, h2) .muted { color: var(--muted); }
+/* labels: the app's mono status lines, 13px at 500, in capitals by CSS (the HTML stays in sentence case) */
+.t-label {
+  font-family: var(--font-mono); font-size: var(--t-label); font-weight: 500; line-height: 1.4;
+  letter-spacing: var(--label-track); text-transform: uppercase;
+}
+.t-label b, .t-label strong { font-weight: 500; color: var(--ink); }
+/* a number and its unit never part: write them with a no-break space; the coin sign falls back to the system face */
+.coin { white-space: nowrap; }
+
+/* ================================================================ 5. the shell */
+
+/* ---- header and menu sheet (the kit's plain bar: logo, six words, the one button) */
+.nav__logo img { height: 28px; width: auto; }
+.nav__links { justify-content: flex-end; }
+.nav__link { font-family: var(--font-mono); font-size: var(--t-label); letter-spacing: var(--label-track); text-transform: uppercase; }
+/* the page you are on: its word's 2px bar in the accent (the selected state) */
+.nav__link[aria-current="page"]::after { background: var(--accent); }
+.nav__actions .btn { font-size: 17px; }
+@media (max-width: 1023px) {
+  .nav.is-open .nav__link { font-size: 17px; letter-spacing: var(--label-track); }
+}
+@media (max-width: 639px) {
+  .nav__logo img { height: 24px; }
+}
+
+/* ---- buttons: solid and flat, the label in the display face (Mona Sans 900 condensed, capitals) */
+.btn { font: var(--display-weight) condensed 17px/1 var(--font-display); letter-spacing: 0.04em; text-transform: uppercase; }
+.btn--xl { font-stretch: 75%; text-transform: uppercase; }
+.actionbar .btn { font-size: 18px; }
+@media (max-width: 639px) {
+  .btn--xl, .btn--xl.btn--wide { font: var(--display-weight) condensed 18px/1 var(--font-display); letter-spacing: 0.04em; }
+}
+
+/* ---- the hero's words (layout.css hero--split: the words on span-5, the frame on span-6 start-7) */
+/* the notice line: one link, its words wrapping inline so the motion layer's underline follows them (two lines of
+   22px make the 44px a thumb needs) */
+.hero__kicker { display: block; line-height: 22px; color: var(--muted); }
+.hero__kicker a { display: inline; color: var(--muted); }
+.hero__kicker a:hover { color: var(--ink); }
+.hero__text > .hero__kicker + h1 { margin-top: var(--s-3); }
+.hero__text > .btn-row { column-gap: var(--s-5); }
+.hero__rating { color: var(--ink); }
+.hero__text > .hero__rating { margin-top: var(--s-7); }
+/* a phone gives the first screen to the pair: the notice line and the rating step aside (Safari's Smart App Banner
+   shows the store's own stars there; the close repeats the rating), so the dog stands large enough to see */
+@media (max-width: 639px) {
+  .hero__kicker, .hero__rating { display: none; }
+}
+/* the QR code beside the button on a desktop with a mouse: a phone already is the iPhone (refs.md). From 1280: at
+   1024 the hero's words column (346px) cannot hold the 128px code and the 45-character h1 on one screen */
+.qr { display: none; align-items: center; gap: var(--s-3); }
+.qr img { flex: none; width: 128px; height: 128px; }
+.qr p { width: 8em; font-size: var(--t-small); line-height: 1.4; color: var(--muted); }
+@media (min-width: 1280px) and (hover: hover) { .qr { display: flex; } }
+
+/* ---- the film: a poster <img> (the picture people see first, with the alt text) under a muted, looping <video>
+   at the same ratio, whole (object-fit never crops a clip whose box has its own ratio), and one square 32px
+   control on a 44px target at its lower right (site.js names it and swaps its glyph) */
+.film { position: relative; overflow: hidden; background: var(--p-surface); }
+.film > :is(img, video) { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+.film__toggle {
+  position: absolute; right: 6px; bottom: 6px; z-index: 3; display: grid; place-items: center;
+  width: 44px; height: 44px; margin: 0; padding: 0; border: 0; background: none; color: var(--p-ink); cursor: pointer;
+}
+.film__toggle::before { content: ""; position: absolute; inset: 6px; background: rgba(10, 10, 12, 0.82); border: 1px solid var(--line-strong); }
+.film__toggle svg { position: relative; width: 12px; height: 12px; fill: currentColor; }
+.film__toggle .i-pause { display: none; }
+.film.is-playing .film__toggle .i-pause { display: block; }
+.film.is-playing .film__toggle .i-play { display: none; }
+@media (scripting: none) { .film__toggle { display: none; } }
+
+/* ---- chips: a style name or "Your photo", a <span> at the top left inside a picture, never under it */
+.chip {
+  position: absolute; left: 6px; top: 6px; z-index: 2; display: inline-flex; align-items: center;
+  max-width: calc(100% - 12px); min-height: 24px; padding: 3px 8px; background: rgba(10, 10, 12, 0.82); color: var(--p-ink);
+  font: 500 var(--t-label)/1.25 var(--font-mono); letter-spacing: var(--label-track); text-transform: uppercase;
+}
+.chip--new { background: var(--p-ink); color: var(--p-bg); }   /* ink, not pink: pink stays on the button, the dot, the selection */
+
+/* ---- the honest pair: the photo the app was given and the dance it made from it, side by side at the clips'
+   own 540:946 ratio, over one band ("→ 10 s", the live dot, "Now playing · Jingle Bells"). The film takes the
+   stage's height unless the stage is too narrow for the photo beside it; the photo takes what the film leaves,
+   216px at most. Both stand whole: nothing is cropped. */
+.pair.frame { display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; padding: 0; background: var(--p-surface); }
+.pair__stage {
+  flex: 1 1 0; min-height: 0; container-type: size;
+  display: flex; align-items: flex-end; justify-content: center; gap: var(--s-3); padding: var(--s-3) var(--s-3) 0;
+}
+.pair__stage > .pair__film { --fh: min(100cqh, (100cqw - 12px) * 1.121); flex: none; height: var(--fh); width: calc(var(--fh) * 540 / 946); }
+.pair__stage > .pair__photo {
+  --fh: min(100cqh, (100cqw - 12px) * 1.121);
+  position: relative; flex: none; overflow: hidden; background: var(--p-bg);
+  width: min(216px, 100cqw - var(--fh) * 540 / 946 - 12px, var(--fh) * 540 / 946 * 0.8); aspect-ratio: 540 / 946;
+}
+.pair__photo > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.pair__band {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--s-2) var(--s-4);
+  min-height: 64px; padding: var(--s-3) var(--s-4); border-top: 1px solid var(--line);
+}
+.band__now { display: flex; align-items: baseline; gap: var(--s-3); margin-left: auto; }
+.band__status { display: inline-flex; align-items: center; gap: var(--s-2); color: var(--muted); white-space: nowrap; }
+.live-dot { flex: none; width: 8px; height: 8px; background: var(--muted); }
+.live-dot.is-live { background: var(--accent); }
+.band__style {
+  font: var(--display-weight) clamp(24px, 1.2vw + 14px, 32px)/1 var(--font-display); font-stretch: 75%;
+  letter-spacing: -0.02em; text-transform: uppercase; white-space: nowrap;
+}
+@media (max-width: 639px) {
+  .pair__band { min-height: 44px; padding: var(--s-1) var(--s-3); }
+  .band__style { font-size: 22px; }
+}
+
+/* ---- eyebrow: a label, a hairline, a label (the app's status line), over a section's h2. The chapter heading of
+   the subject sections is this eyebrow ("Who dances" ... "01 / 04") over the section's plain h2 ("Dogs."), at the page's
+   one h2 size: an h2 as large as the h1 fails heading-scale, and the h1 cannot pass the split hero's 45-character
+   stress above 76px at 1440 (spike S1), so the board's 160px word becomes 58px */
+.eyebrow { display: flex; align-items: center; gap: var(--s-4); margin-bottom: var(--s-5); }
+.eyebrow > .t-label { flex: none; color: var(--muted); white-space: nowrap; }
+.eyebrow > .t-label:last-child { color: var(--ink); }
+.eyebrow > .rule-line { flex: 1 1 24px; height: 1px; background: var(--line); }
+
+/* ---- the poster wall: linked tiles 2px apart, line to line, a style chip at the top left of each */
+.wall { display: grid; grid-template-columns: repeat(var(--wall-cols, 9), minmax(0, 1fr)); gap: 2px; }
+.wall__tile { position: relative; display: block; overflow: hidden; aspect-ratio: 9 / 16; background: var(--p-surface); }
+.wall__tile > img { width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 1279px) { .wall { --wall-cols: 6; } }
+@media (max-width: 639px) { .wall { --wall-cols: 3; } }
+
+/* ---- the capture frame: a real app screen, a hairline, no drawn iPhone (refs.md) */
+.capture { position: relative; overflow: hidden; border: 1px solid var(--line); background: var(--p-surface); }
+.capture > img { display: block; width: 100%; height: auto; }
+
+/* ---- the price band: on the surface (#111114), two columns split on the page's split line, a side hairline
+   between them; the figures at the h2 size (never over it: heading-scale) */
+.price__cols { row-gap: 0; }
+.price__col { display: flex; flex-direction: column; gap: var(--s-3); padding: var(--s-6) var(--s-6) var(--s-6) 0; }
+.price__col + .price__col { border-left: 1px solid var(--line); padding-left: var(--s-6); }
+.price__col > .t-label { color: var(--muted); }
+.price__figure {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-2) var(--s-3);
+  font: var(--display-weight) var(--t-h2)/0.95 var(--font-display); font-stretch: 75%; letter-spacing: var(--display-tracking);
+}
+.price__figure .t-label { color: var(--ink); }
+.price__col > p:last-child { max-width: 34ch; }
+.price__note { margin-top: var(--s-5); color: var(--muted); }
+.price__more { margin-top: var(--s-3); }
+@media (max-width: 639px) {
+  .price__col { padding: var(--s-3) 0; }
+  .price__col + .price__col { border-left: 0; border-top: 1px solid var(--line); padding-left: 0; }
+  .price__note { margin-top: var(--s-2); }
+  .price__more { margin-top: 0; }
+}
+
+/* ---- the open FAQ: the kit's .faq (every answer open); the question in the text face */
+.faq :is(.faq__item > h3, summary) { font-weight: 500; }
+
+/* ---- the close (footer.closing row 1, close-word): the wordmark across the .wrap as the h2, the facts in one
+   mono line, then the button with the QR code and the app's name and rating */
+.closing__cta .close-mark { max-width: none; margin: 0; line-height: 0; }
+.close-mark img { display: block; width: 100%; height: auto; }
+.closing__cta .close-bill { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-6); font-size: var(--t-label); color: var(--muted); }
+.closing__cta.close--word { gap: var(--s-5); }
+.closing__cta > .eyebrow { margin-bottom: 0; }
+.close-act { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-5); margin-top: auto; }
+.close-act__go { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-5); }
+.app-line { display: flex; align-items: center; gap: var(--s-4); }
+.app-line img { flex: none; width: 56px; height: 56px; }
+.app-line__name { font-weight: 500; line-height: 1.3; }
+
+/* ---- the footer (footer.closing row 2, footer-columns): the column heads as labels, the style list in columns */
+.footer :is(h3, h4):not(.closing__cta *) { font-family: var(--font-mono); font-size: var(--t-label); letter-spacing: var(--label-track); text-transform: uppercase; }
+.footer .footer__list-cols { display: block; columns: 3; column-gap: var(--gutter); }
+.footer__list-cols > li { break-inside: avoid; padding-bottom: var(--s-3); }
+.footer__legal { align-items: baseline; }
+.footer__legal p { margin: 0; }
+.footer__ai { flex-basis: 100%; max-width: 72ch; }
+/* the language row (build-site-meta fills <!-- footer-langs:start --> with <div class="links footer-langs">): four to a
+   row on the page's columns 1, 4, 7 and 10 */
+.footer-langs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--gutter); font-size: var(--t-small); }
+.footer-langs > :is(a, span) { display: inline-flex; align-items: center; min-height: 44px; color: var(--muted); }
+.footer-langs > a:hover { color: var(--ink); }
+.footer-langs > span[aria-current] { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+/* a tablet: the three short columns side by side, the styles under them across the row in four columns */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .closing__links .footer__col { grid-column: auto / span 4; }
+  .closing__links .footer__col--styles { grid-column: 1 / -1; }
+  .footer .footer__list-cols { columns: 4; }
+}
+/* a phone: two screens of two groups. The first: the close, then the three short columns three across; the second:
+   the styles in three columns, the languages, the legal row, held to the foot by an empty row that takes what the
+   two screens leave (the directory runs past one screen at a thumb's 44px a row, so no fixed halves) */
+@media (max-width: 639px) {
+  footer.closing.g2 > .wrap { grid-template-rows: auto minmax(0, 1fr); row-gap: var(--s-7); }
+  footer.closing.g2 > .wrap > .closing__links { align-self: stretch; }
+  .closing__links { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto minmax(0, 1fr) auto auto auto; column-gap: var(--gutter); }
+  .closing__links > .grid { display: contents; }
+  .closing__links .footer__col { grid-column: auto; grid-row: 1; }
+  .closing__links .footer__col--styles { grid-column: 1 / -1; grid-row: 3; }
+  .closing__links > .footer__langs { grid-column: 1 / -1; grid-row: 4; }
+  .closing__links > .footer__legal { grid-column: 1 / -1; grid-row: 5; }
+  .footer .footer__list-cols { columns: 3; column-gap: var(--gutter); }
+  .footer__list-cols > li { padding-bottom: 0; }
+  .closing__links .footer__col a { line-height: 1.25; }
+  .closing__cta .close-bill { display: none; }
+}
+
+/* ---- the phone action bar: the kit's nav.actionbar, one 342x48 button (system.js shows and hides it) */
+
+/* ================================================================ 6. Japanese and Korean
+   System faces (Hiragino Sans, Noto Sans JP, Yu Gothic; Apple SD Gothic Neo, Noto Sans KR, Malgun Gothic) at 800 to
+   900 where the face has it; no condensed width, no capitals, no negative tracking; Japanese breaks strictly,
+   Korean keeps its words whole; headings balance their lines. */
+:root:is(:lang(ja), :lang(ko)) {
+  --display-stretch: 100%; --display-tracking: 0em; --display-tracking-xl: 0em; --display-weight: 800; --label-track: 0.04em;
+}
+:root:lang(ja) {
+  --font-display: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", "YuGothic", "Meiryo", sans-serif;
+  --font-text: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", "YuGothic", "Meiryo", sans-serif;
+  --font-mono: "JetBrains Mono", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", monospace;
+}
+:root:lang(ko) {
+  --font-display: "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  --font-text: "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  --font-mono: "JetBrains Mono", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", monospace;
+}
+:lang(ja) :is(h1, h2, .btn, .band__style, .price__figure), :lang(ko) :is(h1, h2, .btn, .band__style, .price__figure) { text-transform: none; font-stretch: 100%; }
+:lang(ja) :is(h1, h2), :lang(ko) :is(h1, h2) { line-height: 1.15; text-wrap: balance; }
+:lang(ja) { line-break: strict; }
+:lang(ko) { word-break: keep-all; overflow-wrap: anywhere; }
