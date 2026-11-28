@@ -14,7 +14,10 @@ Writes (stable names, never content-hashed; see manifest.json for sizes and post
                                               film's own poster frame, in Apple's video tone; see shipped_frame)
   media/pairs/you/frame-{a,b,c}-{480,360}     three Belly Dance frames of the green-top pair
   media/styles/<id>/dog-dance-{540,360}.mp4   the retouched dog hero loop (only the 6 styles whose retouch passed)
-  media/styles/<id>/cat-dance-{540,360}.mp4   the cat hero loop (the 9 dog-led styles; it leads on the 3 cat-led ones)
+  media/styles/<id>/cat-dance-{540,360}.mp4   the cat hero loop (the 9 dog-led styles; it leads on the 3 cat-led ones;
+                                              and the 8 dancer-led styles, where it moves beside the dog's still under
+                                              the dancer, so the wall's own tile can show the cat's poster, another
+                                              picture)
   media/posters/{dog,cat,baby}/<id>-{480,360,240}   catalog posters, dog ones retouched (walls, sections); each dog
                                               still's clean/wallOnly flag comes from phase3/retouch-settings.json
   media/posters/dog/{jinglebells,kpop}-hero-{720,540,360}   retouched dog hero posters
@@ -224,6 +227,17 @@ for st in DOG_LED:
         e["dog540"] = later(encode, m, os.path.join(base, "dog-dance-540.mp4"), 540, 27, cap=460_800, crf_max=29)
         e["dog360"] = later(encode, m, os.path.join(base, "dog-dance-360.mp4"), 360, 28, cap=307_200, crf_max=30)
         e["_dog"] = m
+    c = os.path.join(CAT, f"cat_{st}_hero.mp4")
+    e["cat540"] = later(encode, c, os.path.join(base, "cat-dance-540.mp4"), 540, 27, cap=460_800, crf_max=29)
+    e["cat360"] = later(encode, c, os.path.join(base, "cat-dance-360.mp4"), 360, 28, cap=307_200, crf_max=30)
+    e["_catPoster"] = os.path.join(CAT, f"cat_{st}_heroPoster.jpg")
+    manifest["styles"][st] = e
+
+# 3b. dancer-led style pages (T4a): the dancer leads, the dog's retouched still stands directly under it, and the cat's
+#     hero loop moves beside it; the wall's own tile then shows the cat's catalog poster, a different picture
+for st in DANCERS:
+    base = os.path.join(OUT, "media", "styles", st)
+    e = {"page": PAGE[st], "lead": "dancer"}
     c = os.path.join(CAT, f"cat_{st}_hero.mp4")
     e["cat540"] = later(encode, c, os.path.join(base, "cat-dance-540.mp4"), 540, 27, cap=460_800, crf_max=29)
     e["cat360"] = later(encode, c, os.path.join(base, "cat-dance-360.mp4"), 360, 28, cap=307_200, crf_max=30)

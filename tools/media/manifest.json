@@ -1938,6 +1938,510 @@
      }
     }
    }
+  },
+  "bollywood": {
+   "page": "/dance-styles/bollywood.html",
+   "lead": "dancer",
+   "cat540": {
+    "codec": "h264",
+    "profile": "High",
+    "pix_fmt": "yuv420p",
+    "w": 540,
+    "h": 960,
+    "fps": 24.0,
+    "frames": 96,
+    "duration": 4.0,
+    "src": "/media/styles/bollywood/cat-dance-540.mp4",
+    "bytes": 454410,
+    "crf": 27
+   },
+   "cat360": {
+    "codec": "h264",
+    "profile": "High",
+    "pix_fmt": "yuv420p",
+    "w": 360,
+    "h": 640,
+    "fps": 24.0,
+    "frames": 96,
+    "duration": 4.0,
+    "src": "/media/styles/bollywood/cat-dance-360.mp4",
+    "bytes": 245389,
+    "crf": 28
+   },
+   "catPosterFrame": 0,
+   "catPoster": {
+    "720": {
+     "src": "/media/styles/bollywood/cat-dance-poster-720.jpg",
+     "w": 720,
+     "h": 1280,
+     "bytes": {
+      "jpg": 66352,
+      "webp": 37310,
+      "avif": 30147
+     }
+    },
+    "540": {
+     "src": "/media/styles/bollywood/cat-dance-poster-540.jpg",
+     "w": 540,
+     "h": 960,
+     "bytes": {
+      "jpg": 55182,
+      "webp": 26692,
+      "avif": 20836
+     }
+    },
+    "360": {
+     "src": "/media/styles/bollywood/cat-dance-poster-360.jpg",
+     "w": 360,
+     "h": 640,
+     "bytes": {
+      "jpg": 31134,
+      "webp": 16824,
+      "avif": 12500
+     }
+    }
+   }
+  },
+  "edmshuffle": {
+   "page": "/dance-styles/edm-shuffle.html",
+   "lead": "dancer",
+   "cat540": {
+    "codec": "h264",
+    "profile": "High",
+    "pix_fmt": "yuv420p",
+    "w": 540,
+    "h": 960,
+    "fps": 24.0,
+    "frames": 96,
+    "duration": 4.0,
+    "src": "/media/styles/edmshuffle/cat-dance-540.mp4",
+    "bytes": 384268,
+    "crf": 29
+   },
+   "cat360": {
+    "codec": "h264",
+    "profile": "High",
+    "pix_fmt": "yuv420p",
+    "w": 360,
+    "h": 640,
+    "fps": 24.0,
+    "frames": 96,
+    "duration": 4.0,
+    "src": "/media/styles/edmshuffle/cat-dance-360.mp4",
+    "bytes": 247904,
+    "crf": 28
+   },
+   "catPosterFrame": 0,
+   "catPoster": {
+    "720": {
+     "src": "/media/styles/edmshuffle/cat-dance-poster-720.jpg",
+     "w": 720,
+     "h": 1280,
+     "bytes": {
+      "jpg": 73508,
+      "webp": 58266,
+      "avif": 44303
+     }
+    },
+    "540": {
+     "src": "/media/styles/edmshuffle/cat-dance-poster-540.jpg",
+     "w": 540,
+     "h": 960,
+     "bytes": {
+      "jpg": 76085,
+      "webp": 43192,
+      "avif": 30694
+     }
+    },
+    "360": {
+     "src": "/media/styles/edmshuffle/cat-dance-poster-360.jpg",
+     "w": 360,
+     "h": 640,
+     "bytes": {
+      "jpg": 40885,
+      "webp": 27266,
+      "avif": 18020
+     }
+    }
+   }
+  },
+  "greek": {
+   "page": "/dance-styles/greek.html",
+   "lead": "dancer",
+   "cat540": {
+    "codec": "h264",
+    "profile": "High",
+    "pix_fmt": "yuv420p",
+    "w": 540,
+    "h": 960,
+    "fps": 24.0,
+    "frames": 96,
+    "duration": 4.0,
+    "src": "/media/styles/greek/cat-dance-540.mp4",
+    "bytes": 386049,
+    "crf": 27
+   },
+   "cat360": {
+    "codec": "h264",
+    "profile": "High",
+    "pix_fmt": "yuv420p",
+    "w": 360,
+    "h": 640,
+    "fps": 24.0,
+    "frames": 96,
+    "duration": 4.0,
+    "src": "/media/styles/greek/cat-dance-360.mp4",
+    "bytes": 209007,
+    "crf": 28
+   },
+   "catPosterFrame": 0,
+   "catPoster": {
+    "720": {
+     "src": "/media/styles/greek/cat-dance-poster-720.jpg",
+     "w": 720,
+     "h": 1280,
+     "bytes": {
+      "jpg": 69351,
+      "webp": 50354,
+      "avif": 43443
+     }
+    },
+    "540": {
+     "src": "/media/styles/greek/cat-dance-poster-540.jpg",
+     "w": 540,
+     "h": 960,
+     "bytes": {
+      "jpg": 65297,
+      "webp": 35452,
+      "avif": 29228
+     }
+    },
+    "360": {
+     "src": "/media/styles/greek/cat-dance-poster-360.jpg",
+     "w": 360,
+     "h": 640,
+     "bytes": {
+      "jpg": 36079,
+      "webp": 21854,
+      "avif": 16955
+     }
+    }
+   }
+  },
+  "irishdance": {
+   "page": "/dance-styles/irish.html",
+   "lead": "dancer",
+   "cat540": {
+    "codec": "h264",
+    "profile": "High",
+    "pix_fmt": "yuv420p",
+    "w": 540,
+    "h": 960,
+    "fps": 24.0,
+    "frames": 96,
+    "duration": 4.0,
+    "src": "/media/styles/irishdance/cat-dance-540.mp4",
+    "bytes": 395735,
+    "crf": 27
+   },
+   "cat360": {
+    "codec": "h264",
+    "profile": "High",
+    "pix_fmt": "yuv420p",
+    "w": 360,
+    "h": 640,
+    "fps": 24.0,
+    "frames": 96,
+    "duration": 4.0,
+    "src": "/media/styles/irishdance/cat-dance-360.mp4",
+    "bytes": 194228,
+    "crf": 28
+   },
+   "catPosterFrame": 0,
+   "catPoster": {
+    "720": {
+     "src": "/media/styles/irishdance/cat-dance-poster-720.jpg",
+     "w": 720,
+     "h": 1280,
+     "bytes": {
+      "jpg": 66351,
+      "webp": 42324,
+      "avif": 39457
+     }
+    },
+    "540": {
+     "src": "/media/styles/irishdance/cat-dance-poster-540.jpg",
+     "w": 540,
+     "h": 960,
+     "bytes": {
+      "jpg": 58984,
+      "webp": 28866,
+      "avif": 25753
+     }
+    },
+    "360": {
+     "src": "/media/styles/irishdance/cat-dance-poster-360.jpg",
+     "w": 360,
+     "h": 640,
+     "bytes": {
+      "jpg": 30984,
+      "webp": 15952,
+      "avif": 13933
+     }
+    }
+   }
+  },
+  "kpop": {
+   "page": "/dance-styles/kpop.html",
+   "lead": "dancer",
+   "cat540": {
+    "codec": "h264",
+    "profile": "High",
+    "pix_fmt": "yuv420p",
+    "w": 540,
+    "h": 960,
+    "fps": 24.0,
+    "frames": 96,
+    "duration": 4.0,
+    "src": "/media/styles/kpop/cat-dance-540.mp4",
+    "bytes": 379872,
+    "crf": 29
+   },
+   "cat360": {
+    "codec": "h264",
+    "profile": "High",
+    "pix_fmt": "yuv420p",
+    "w": 360,
+    "h": 640,
+    "fps": 24.0,
+    "frames": 96,
+    "duration": 4.0,
+    "src": "/media/styles/kpop/cat-dance-360.mp4",
+    "bytes": 239346,
+    "crf": 28
+   },
+   "catPosterFrame": 0,
+   "catPoster": {
+    "720": {
+     "src": "/media/styles/kpop/cat-dance-poster-720.jpg",
+     "w": 720,
+     "h": 1280,
+     "bytes": {
+      "jpg": 53975,
+      "webp": 29222,
+      "avif": 26585
+     }
+    },
+    "540": {
+     "src": "/media/styles/kpop/cat-dance-poster-540.jpg",
+     "w": 540,
+     "h": 960,
+     "bytes": {
+      "jpg": 44904,
+      "webp": 20328,
+      "avif": 18172
+     }
+    },
+    "360": {
+     "src": "/media/styles/kpop/cat-dance-poster-360.jpg",
+     "w": 360,
+     "h": 640,
+     "bytes": {
+      "jpg": 25035,
+      "webp": 12738,
+      "avif": 11236
+     }
+    }
+   }
+  },
+  "salsa": {
+   "page": "/dance-styles/salsa.html",
+   "lead": "dancer",
+   "cat540": {
+    "codec": "h264",
+    "profile": "High",
+    "pix_fmt": "yuv420p",
+    "w": 540,
+    "h": 960,
+    "fps": 24.0,
+    "frames": 96,
+    "duration": 4.0,
+    "src": "/media/styles/salsa/cat-dance-540.mp4",
+    "bytes": 418553,
+    "crf": 29
+   },
+   "cat360": {
+    "codec": "h264",
+    "profile": "High",
+    "pix_fmt": "yuv420p",
+    "w": 360,
+    "h": 640,
+    "fps": 24.0,
+    "frames": 96,
+    "duration": 4.0,
+    "src": "/media/styles/salsa/cat-dance-360.mp4",
+    "bytes": 270475,
+    "crf": 28
+   },
+   "catPosterFrame": 0,
+   "catPoster": {
+    "720": {
+     "src": "/media/styles/salsa/cat-dance-poster-720.jpg",
+     "w": 720,
+     "h": 1280,
+     "bytes": {
+      "jpg": 73231,
+      "webp": 71660,
+      "avif": 50101
+     }
+    },
+    "540": {
+     "src": "/media/styles/salsa/cat-dance-poster-540.jpg",
+     "w": 540,
+     "h": 960,
+     "bytes": {
+      "jpg": 87314,
+      "webp": 52682,
+      "avif": 38426
+     }
+    },
+    "360": {
+     "src": "/media/styles/salsa/cat-dance-poster-360.jpg",
+     "w": 360,
+     "h": 640,
+     "bytes": {
+      "jpg": 46357,
+      "webp": 33240,
+      "avif": 21081
+     }
+    }
+   }
+  },
+  "samba": {
+   "page": "/dance-styles/samba.html",
+   "lead": "dancer",
+   "cat540": {
+    "codec": "h264",
+    "profile": "High",
+    "pix_fmt": "yuv420p",
+    "w": 540,
+    "h": 960,
+    "fps": 24.0,
+    "frames": 96,
+    "duration": 4.0,
+    "src": "/media/styles/samba/cat-dance-540.mp4",
+    "bytes": 402110,
+    "crf": 29
+   },
+   "cat360": {
+    "codec": "h264",
+    "profile": "High",
+    "pix_fmt": "yuv420p",
+    "w": 360,
+    "h": 640,
+    "fps": 24.0,
+    "frames": 96,
+    "duration": 4.0,
+    "src": "/media/styles/samba/cat-dance-360.mp4",
+    "bytes": 263699,
+    "crf": 28
+   },
+   "catPosterFrame": 0,
+   "catPoster": {
+    "720": {
+     "src": "/media/styles/samba/cat-dance-poster-720.jpg",
+     "w": 720,
+     "h": 1280,
+     "bytes": {
+      "jpg": 71874,
+      "webp": 58724,
+      "avif": 48451
+     }
+    },
+    "540": {
+     "src": "/media/styles/samba/cat-dance-poster-540.jpg",
+     "w": 540,
+     "h": 960,
+     "bytes": {
+      "jpg": 74252,
+      "webp": 42520,
+      "avif": 34590
+     }
+    },
+    "360": {
+     "src": "/media/styles/samba/cat-dance-poster-360.jpg",
+     "w": 360,
+     "h": 640,
+     "bytes": {
+      "jpg": 40330,
+      "webp": 27408,
+      "avif": 19706
+     }
+    }
+   }
+  },
+  "tiktok": {
+   "page": "/dance-styles/tiktok.html",
+   "lead": "dancer",
+   "cat540": {
+    "codec": "h264",
+    "profile": "High",
+    "pix_fmt": "yuv420p",
+    "w": 540,
+    "h": 960,
+    "fps": 24.0,
+    "frames": 96,
+    "duration": 4.0,
+    "src": "/media/styles/tiktok/cat-dance-540.mp4",
+    "bytes": 354115,
+    "crf": 27
+   },
+   "cat360": {
+    "codec": "h264",
+    "profile": "High",
+    "pix_fmt": "yuv420p",
+    "w": 360,
+    "h": 640,
+    "fps": 24.0,
+    "frames": 96,
+    "duration": 4.0,
+    "src": "/media/styles/tiktok/cat-dance-360.mp4",
+    "bytes": 178952,
+    "crf": 28
+   },
+   "catPosterFrame": 0,
+   "catPoster": {
+    "720": {
+     "src": "/media/styles/tiktok/cat-dance-poster-720.jpg",
+     "w": 720,
+     "h": 1280,
+     "bytes": {
+      "jpg": 57704,
+      "webp": 30888,
+      "avif": 28210
+     }
+    },
+    "540": {
+     "src": "/media/styles/tiktok/cat-dance-poster-540.jpg",
+     "w": 540,
+     "h": 960,
+     "bytes": {
+      "jpg": 47007,
+      "webp": 21304,
+      "avif": 19393
+     }
+    },
+    "360": {
+     "src": "/media/styles/tiktok/cat-dance-poster-360.jpg",
+     "w": 360,
+     "h": 640,
+     "bytes": {
+      "jpg": 25092,
+      "webp": 12672,
+      "avif": 11146
+     }
+    }
+   }
   }
  },
  "posters": {
