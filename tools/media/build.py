@@ -113,10 +113,12 @@ def probe(p):
 
 def encode(inp, outp, width, crf, cap=None, crf_max=31):
     """H.264 High, yuv420p, 24 fps, a keyframe every second, faststart, no audio. With cap (bytes): raise the CRF by 2
-    until the file fits or crf_max is reached."""
+    until the file fits or crf_max is reached. Square pixels (setsar=1): scale's even height (946 x 360 / 540 = 630.7,
+    written 630) would otherwise keep the source's shape in a 945:946 sample aspect, which Chrome draws 360x631, off the
+    630-tall photo and poster cut at the encode's own size."""
     os.makedirs(os.path.dirname(outp), exist_ok=True)
     while True:
-        cmd = ["ffmpeg", "-v", "error", "-y", "-i", inp, "-an", "-vf", f"scale={width}:-2:flags=lanczos,fps=24,format=yuv420p",
+        cmd = ["ffmpeg", "-v", "error", "-y", "-i", inp, "-an", "-vf", f"scale={width}:-2:flags=lanczos,setsar=1,fps=24,format=yuv420p",
                "-c:v", "libx264", "-profile:v", "high", "-preset", "slow", "-crf", str(crf), "-g", "24", "-keyint_min", "24",
                "-sc_threshold", "0", "-pix_fmt", "yuv420p", "-color_primaries", "bt709", "-color_trc", "bt709",
                "-colorspace", "bt709", "-movflags", "+faststart", "-tag:v", "avc1", outp]
