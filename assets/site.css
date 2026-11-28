@@ -144,6 +144,7 @@ h1 .accent { color: var(--accent); }
 .hero__kicker { display: block; line-height: 22px; color: var(--muted); }
 .hero__kicker a { display: inline; color: var(--muted); }
 .hero__kicker a:hover { color: var(--ink); }
+@media (min-width: 640px) and (max-width: 1023px) { .hero__kicker { max-width: 50%; } }
 .hero__text > .hero__kicker + h1 { margin-top: var(--s-3); }
 .hero__text > .btn-row { column-gap: var(--s-5); }
 .hero__rating { color: var(--ink); }
@@ -176,10 +177,12 @@ h1 .accent { color: var(--accent); }
 .film.is-playing .film__toggle .i-play { display: none; }
 @media (scripting: none) { .film__toggle { display: none; } }
 
-/* ---- chips: a style name or "Your photo", a <span> at the top left inside a picture, never under it */
+/* ---- chips: a style name or "Your photo", a <span> in the top left corner inside a picture, never under it. Flush
+   with the picture's corner (a tab: its edge is the picture's edge, so it never sits a few px off the page's lines) and
+   on the solid ground, so its words read at full contrast over any picture */
 .chip {
-  position: absolute; left: 6px; top: 6px; z-index: 2; display: inline-flex; align-items: center;
-  max-width: calc(100% - 12px); min-height: 24px; padding: 3px 8px; background: rgba(10, 10, 12, 0.82); color: var(--p-ink);
+  position: absolute; left: 0; top: 0; z-index: 2; display: inline-flex; align-items: center;
+  max-width: 100%; min-height: 24px; padding: 3px 8px; background: var(--p-bg); color: var(--p-ink);
   font: 500 var(--t-label)/1.25 var(--font-mono); letter-spacing: var(--label-track); text-transform: uppercase;
 }
 .chip--new { background: var(--p-ink); color: var(--p-bg); }   /* ink, not pink: pink stays on the button, the dot, the selection */
@@ -187,7 +190,8 @@ h1 .accent { color: var(--accent); }
 /* ---- the honest pair: the photo the app was given and the dance it made from it, side by side at the clips'
    own 540:946 ratio, over one band ("→ 10 s", the live dot, "Now playing · Jingle Bells"). The film takes the
    stage's height unless the stage is too narrow for the photo beside it; the photo takes what the film leaves,
-   216px at most. Both stand whole: nothing is cropped. */
+   216px at most. Both stand whole: nothing is cropped. Under 1024, where the frame runs the whole column, the box
+   holds only the two pictures and the band runs under it on the page ground, its words on the left line. */
 .pair.frame { display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; padding: 0; background: var(--p-surface); }
 .pair__stage {
   flex: 1 1 0; min-height: 0; container-type: size;
@@ -212,8 +216,13 @@ h1 .accent { color: var(--accent); }
   font: var(--display-weight) clamp(24px, 1.2vw + 14px, 32px)/1 var(--font-display); font-stretch: 75%;
   letter-spacing: -0.02em; text-transform: uppercase; white-space: nowrap;
 }
+@media (max-width: 1023px) {
+  .hero__media.pair.frame { background: none; border: 0; }
+  .pair__stage { background: var(--p-surface); border: 1px solid var(--line); }
+  .pair__band { border-top: 0; padding-inline: 0; }
+}
 @media (max-width: 639px) {
-  .pair__band { min-height: 44px; padding: var(--s-1) var(--s-3); }
+  .pair__band { min-height: 44px; padding-block: var(--s-1); }
   .band__style { font-size: 22px; }
 }
 
@@ -240,7 +249,8 @@ h1 .accent { color: var(--accent); }
 .capture > img { display: block; width: 100%; height: auto; }
 
 /* ---- the price band: on the surface (#111114), two columns split on the page's split line, a side hairline
-   between them; the figures at the h2 size (never over it: heading-scale) */
+   between them; the figures at the h2 size, and on a desktop screen 860px tall or more at the h1's (the board's
+   large prices: a price may stand as large as the headline, never larger; heading-scale) with room above and below */
 .price__cols { row-gap: 0; }
 .price__col { display: flex; flex-direction: column; gap: var(--s-3); padding: var(--s-6) var(--s-6) var(--s-6) 0; }
 .price__col + .price__col { border-left: 1px solid var(--line); padding-left: var(--s-6); }
@@ -253,9 +263,18 @@ h1 .accent { color: var(--accent); }
 .price__col > p:last-child { max-width: 34ch; }
 .price__note { margin-top: var(--s-5); color: var(--muted); }
 .price__more { margin-top: var(--s-3); }
-@media (max-width: 639px) {
-  .price__col { padding: var(--s-3) 0; }
+@media (min-width: 1024px) and (min-height: 860px) {
+  .price__col { padding-block: var(--s-7); }
+  .price__figure { font-size: var(--ly-h1); }
+}
+@media (min-width: 640px) and (max-width: 1023px) { .price__figure { font-size: min(var(--t-h2), 38px); } }
+/* stacked under 1024 (the kit's spans start at 1024): the second offer under the first, a row rule between, its words
+   on the left line */
+@media (max-width: 1023px) {
   .price__col + .price__col { border-left: 0; border-top: 1px solid var(--line); padding-left: 0; }
+}
+@media (max-width: 639px) {
+  .price__col { gap: var(--s-2); padding: var(--s-2) 0; }
   .price__note { margin-top: var(--s-2); }
   .price__more { margin-top: 0; }
 }
@@ -285,9 +304,9 @@ h1 .accent { color: var(--accent); }
 .footer :is(h3, h4):not(.closing__cta *) { font-family: var(--font-mono); font-size: var(--t-label); letter-spacing: var(--label-track); text-transform: uppercase; }
 .footer .footer__list-cols { display: block; columns: 3; column-gap: var(--gutter); }
 .footer__list-cols > li { break-inside: avoid; padding-bottom: var(--s-3); }
-.footer__legal { align-items: baseline; }
+.footer__legal { flex-direction: column; align-items: flex-start; gap: var(--s-2); }
 .footer__legal p { margin: 0; }
-.footer__ai { flex-basis: 100%; max-width: 72ch; }
+.footer__ai { max-width: 72ch; }
 /* the language row (build-site-meta fills <!-- footer-langs:start --> with <div class="links footer-langs">): four to a
    row on the page's columns 1, 4, 7 and 10 */
 .footer-langs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--gutter); font-size: var(--t-small); }
@@ -316,6 +335,147 @@ h1 .accent { color: var(--accent); }
   .footer__list-cols > li { padding-bottom: 0; }
   .closing__links .footer__col a { line-height: 1.25; }
   .closing__cta .close-bill { display: none; }
+}
+
+/* ---- the chapters (the home's Who dances 01 to 04; the subject pages' sections): the words on span-5, the pictures
+   on span-6 start-7 (the page's one split line, x 732, as the hero's), both from the section's top; the button row
+   closes the words, level with the pictures' foot. Under 1024 the kit stacks them: the words, then the pictures. On a
+   phone the section's button stays (the board's), full width over its link, and the phone bar steps away while it is
+   on the screen (system.js) */
+.chapter__grid { row-gap: var(--head-gap); }
+.chapter__text { display: flex; flex-direction: column; min-width: 0; }
+.chapter__text > .eyebrow { margin-bottom: var(--s-5); }
+.chapter__line { margin-top: var(--s-5); font-size: var(--t-lead); line-height: 1.5; max-width: 32ch; }
+.chapter__act { margin-top: auto; padding-top: var(--s-6); column-gap: var(--s-5); }
+.chapter__media { container-type: inline-size; min-width: 0; }
+@media (max-width: 639px) {
+  .chapter__line { margin-top: var(--s-4); }
+  .chapter__act { padding-top: var(--s-3); row-gap: var(--s-2); }
+}
+
+/* ---- the trio: three pictures of one subject, each whole at its own ratio (never cropped past a pixel), 2px apart
+   like the wall. The column is a size container, so the trio measures its column (100cqw), never the window.
+     .trio--big    one large picture and two stacked beside it: as tall as the screen allows (--fit, the content box
+                   of one screen) and as wide as the column allows (--th), ending on the right line
+     .trio--flip   the large one on the right
+     .trio--stage  a large picture between two small ones standing on one floor (the board's babies)
+   A tablet sets the three side by side at one size across the column (their row runs line to line). A phone shows
+   two of them side by side, each 170px wide (two of three at a size a thumb can see beats three thumbnails): the
+   large one and the first small one; the subject's page shows the rest */
+.trio { --g: 2px; --arn: 0.5625; --fit: var(--ly-fit); display: grid; gap: var(--g); justify-content: end; }
+.trio--pair { --arn: 0.5708; }   /* the honest pair's photo and frames: 540 x 946 */
+.trio > * { position: relative; overflow: hidden; min-width: 0; background: var(--p-surface); }
+.trio > * > img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+.trio__big { grid-area: b; }
+.trio__s1 { grid-area: s1; }
+.trio__s2 { grid-area: s2; }
+.trio--big {
+  --th: min(var(--fit), (100cqw - var(--g) + var(--g) * var(--arn) / 2) / (1.5 * var(--arn)));
+  grid-template-columns: calc(var(--th) * var(--arn)) calc((var(--th) - var(--g)) / 2 * var(--arn));
+  grid-template-rows: repeat(2, calc((var(--th) - var(--g)) / 2));
+  grid-template-areas: "b s1" "b s2";
+}
+.trio--big.trio--flip { grid-template-columns: calc((var(--th) - var(--g)) / 2 * var(--arn)) calc(var(--th) * var(--arn)); grid-template-areas: "s1 b" "s2 b"; }
+.trio--stage {
+  --tw: min((100cqw - 2 * var(--g)) / 4, var(--fit) * var(--arn) / 2);
+  grid-template-columns: var(--tw) calc(2 * var(--tw)) var(--tw);
+  grid-template-areas: "s1 b s2"; align-items: end;
+}
+.trio--stage > * { aspect-ratio: 9 / 16; }
+@media (min-width: 640px) and (max-width: 1023px) {
+  .trio.trio, .trio--big.trio--flip { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: none; grid-template-areas: "b s1 s2"; justify-content: stretch; align-items: start; }
+  .trio--stage.trio--stage { grid-template-areas: "s1 b s2"; }
+  .trio > * { aspect-ratio: 9 / 16; }
+  .trio--pair > * { aspect-ratio: 540 / 946; }
+}
+@media (max-width: 639px) {
+  .trio.trio, .trio--big.trio--flip, .trio--stage.trio--stage {
+    grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; grid-template-areas: "b s1";
+    justify-content: stretch; align-items: start;
+  }
+  .trio > * { aspect-ratio: 9 / 16; }
+  .trio--pair > * { aspect-ratio: 540 / 946; }
+  .trio > .trio__s2 { display: none; }
+}
+
+/* ---- a section's head as a split (the words beside the heading): the h2 on span-5, its line and actions from the
+   split line, top-aligned; stacked under 1024 */
+.head-split { row-gap: var(--s-4); margin-bottom: var(--head-gap); }
+.head-split > h2 { margin: 0; }
+.head-split__side { display: grid; gap: var(--s-4); align-content: start; }
+.head-split__side > p { font-size: var(--t-lead); line-height: 1.5; max-width: 46ch; }
+.head-split__side > .btn-row { column-gap: var(--s-5); }
+
+/* ---- the statement (a dealt word-highlight section): the one statement in the display face, condensed capitals
+   like the headings, at the kit's size (moment.css: the h2 size) */
+.statement .mo-wh__text { font-stretch: var(--display-stretch); text-transform: uppercase; max-width: 30ch; }
+:is(:lang(ja), :lang(ko)) .statement .mo-wh__text { text-transform: none; font-stretch: 100%; }
+
+/* ---- the home's wall: every row full and every poster at least 120px wide (a smaller one reads as a thumbnail, not a
+   picture), so it shows as many of the 18 as one screen holds: two rows of nine from 1280 (one row on a screen under
+   880px tall), one row of six from 1024, two rows of five on a tablet, two on a phone. "All dance styles" (above the
+   wall) and the footer list every style on every screen. A chip group stacks the name and New */
+.wall--home { --wall-cols: 9; }
+.wall--home > .wall__tile:nth-child(n + 19) { display: none; }
+@media (min-width: 1280px) and (max-height: 879px) { .wall--home > .wall__tile:nth-child(n + 10) { display: none; } }
+@media (min-width: 1024px) and (max-width: 1279px) { .wall--home { --wall-cols: 6; } .wall--home > .wall__tile:nth-child(n + 7) { display: none; } }
+@media (min-width: 640px) and (max-width: 1023px) { .wall--home { --wall-cols: 5; } .wall--home > .wall__tile:nth-child(n + 11) { display: none; } }
+@media (max-width: 639px) { .wall--home { --wall-cols: 2; } .wall--home > .wall__tile:nth-child(n + 3) { display: none; } }
+.chips { position: absolute; left: 0; top: 0; z-index: 2; display: flex; flex-direction: column; align-items: flex-start; max-width: 100%; }
+.chips > .chip { position: static; max-width: 100%; }
+
+/* ---- How it works: three steps in one 12-column grid of two lists, each in its column box: steps 1 and 2 on span-8
+   (two columns) and step 3 on span-4, one row of three. A phone gives each list a screen of its own: the section is two screens (--hm: 2) and
+   the grid's second row is exactly one screen's content box, a screen's padding below the first, so step 3 opens
+   --padt under the second screen's top as any section does. Each step: a frame on the surface holding its picture
+   whole (the app's own screens, the film the app made), then its label, title and line; the frames take what the
+   screen leaves */
+.how__steps { align-content: stretch; }
+.how__col { grid-column: auto / span 8; display: flex; flex-direction: column; min-height: 0; }
+.how__col:last-child { grid-column: auto / span 4; }
+.how__col > .steps { flex: 1 1 auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--s-6); list-style: none; margin: 0; padding: 0; }
+.how__col > .steps[start] { grid-template-columns: minmax(0, 1fr); }
+.step { display: flex; flex-direction: column; min-height: 0; min-width: 0; }
+.step__frame { position: relative; flex: 1 1 0; min-height: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; background: var(--p-surface); border: 1px solid var(--line); }
+.step__frame > .step__pic { display: block; height: 100%; width: auto; max-width: 100%; object-fit: contain; }
+.step__frame { container-type: size; }
+.step__frame > .step__film { width: min(100cqw, 100cqh * 540 / 946); height: auto; aspect-ratio: 540 / 946; max-width: none; }
+.step__num { margin-top: var(--s-5); color: var(--muted); }
+.step > h3 { margin-top: var(--s-2); font: var(--display-weight) 28px/1 var(--font-display); font-stretch: var(--display-stretch); letter-spacing: -0.02em; text-transform: uppercase; }
+.step > h3 + p { margin-top: var(--s-2); max-width: 36ch; }
+@media (max-width: 639px) {
+  #how { --hm: 2; }
+  .how__steps { grid-template-rows: minmax(0, 1fr) calc(100lvh - var(--padt) - var(--padb) - var(--bar)); row-gap: calc(var(--padt) + var(--padb) + var(--bar)); }
+  .how__steps > .how__col, .how__steps > .how__col:last-child { grid-column: 1 / -1; }
+  .how .section-head--row > .btn { display: none; }
+  .step > h3 { font-size: 22px; }
+}
+
+/* ---- the FAQ: the kit's .faq (every answer open) in the board's two columns, questions 1 to 3 and 4 to 6. A phone
+   gives it two screens (.g2m) of two groups: the heading with questions 1 to 3, then 4 to 6 with the facts line and
+   "All questions" under them; from 640 the groups dissolve into one grid, the columns side by side on the page's
+   split line, "All questions" at the heading's right, the facts line under the columns (the date that keeps the
+   page's lastmod, and the facts page) */
+@media (min-width: 640px) {
+  #faq > .wrap { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gutter); align-content: start; }
+  #faq > .wrap > .group { display: contents; }
+  #faq > .wrap > .group > :is(.eyebrow, .facts-line) { grid-column: 1 / -1; }
+  #faq .section-head { grid-column: 1; grid-row: 2; }
+  #faq .faq__all { grid-column: 2; grid-row: 2; align-self: start; text-align: right; }   /* its box from the split line, the link at the right */
+  #faq .faq--a { grid-column: 1; grid-row: 3; }
+  #faq .faq--b { grid-column: 2; grid-row: 3; }
+  #faq .facts-line { grid-row: 4; }
+}
+@media (max-width: 639px) { #faq .faq__all { margin-top: var(--s-3); } }
+.facts-line { margin-top: var(--s-6); color: var(--muted); }
+.facts-line a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 4px; }
+
+/* ---- the close's app line: the app's App Store name links its listing */
+.app-line__name a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 4px; }
+@media (max-width: 639px) {
+  .app-line { flex-direction: column; align-items: flex-start; gap: var(--s-2); }
+  .app-line > div { align-self: stretch; }
+  .app-line__name a { display: flex; align-items: center; min-height: 44px; }
 }
 
 /* ---- the phone action bar: the kit's nav.actionbar, one 342x48 button (system.js shows and hides it) */
