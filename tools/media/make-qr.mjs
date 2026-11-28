@@ -6,7 +6,8 @@
 // No App Store address is written here: each target is read from the page that carries it, so a QR always encodes
 // exactly that page's link (the link with the page's ppid where the page has one, else the plain link), and every page
 // of a group must carry the same one. Error correction M, a 4-module quiet zone, one path of whole modules,
-// shape-rendering crispEdges, #0A0A0C on #FAFAFA. Prints each target's page group; writes nothing else.
+// shape-rendering crispEdges, #0A0A0C on #FAFAFA, 128x128 intrinsic (the size the pages show it). Prints each target's
+// page group; writes nothing else.
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
@@ -17,6 +18,7 @@ if (!LIB) { console.error('make-qr: --lib <qrcode package folder> is required');
 const QRCode = createRequire(import.meta.url)(path.resolve(LIB));
 if (JSON.parse(fs.readFileSync(path.join(LIB, 'package.json'), 'utf8')).version !== '1.5.4') console.warn('make-qr: qrcode is not 1.5.4');
 
+const SHOWN = 128;   // the px size every page shows a code at (<img class="qr" width="128" height="128">)
 const LOCALES = ['de', 'es', 'fr', 'it', 'ja', 'ko', 'pt-br'];
 const loc = (p) => LOCALES.map((l) => `${l}/${p}`);
 // target: the pages whose own App Store link it encodes (all must agree)
@@ -50,7 +52,9 @@ function svgFor(text) {
     }
   }
   const s = n + 2 * q;
-  return { version: qr.version, size: n, svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${s} ${s}" width="${s}" height="${s}" shape-rendering="crispEdges"><rect width="${s}" height="${s}" fill="#FAFAFA"/><path fill="#0A0A0C" d="${p}"/></svg>\n` };
+  // drawn at 128 px on the pages (img width/height 128): the file's own size says so too, so a browser never reads the
+  // code as a 37 px picture upscaled 3.5 times (perf.mjs "upscaled"); the viewBox keeps one unit a module
+  return { version: qr.version, size: n, svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${s} ${s}" width="${SHOWN}" height="${SHOWN}" shape-rendering="crispEdges"><rect width="${s}" height="${s}" fill="#FAFAFA"/><path fill="#0A0A0C" d="${p}"/></svg>\n` };
 }
 
 fs.mkdirSync(OUT, { recursive: true });
