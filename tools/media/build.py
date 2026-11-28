@@ -20,6 +20,9 @@ Writes (stable names, never content-hashed; see manifest.json for sizes and post
   media/posters/dog/{jinglebells,kpop}-hero-{720,540,360}   retouched dog hero posters
   media/tiles/{cat,baby}/<id>-{480,360}.mp4   catalog tile loops used on the home and the Jingle Bells page
   media/captures/<subject>-{create,styles}    app captures cropped to the board's windows (no coin counts)
+  media/tips/<subject>-{540,360}              a subject page's tips photo (the example of a good photo): the dog's is
+                                              the North Pole pair's before photo with the sheath's tip blurred
+                                              (phase4/tips/retouch.json in the durable folder)
 Every still is written as .jpg, .webp and .avif with the same basename.
 """
 import argparse, concurrent.futures as cf, json, os, subprocess, sys
@@ -72,7 +75,7 @@ manifest = {"note": "Made by tools/media/build.py. Paths are site paths. posterF
                           "Verdicts: phase3/retouch-settings.json 'stills' in the durable media folder.",
             "wallSizeOnly": [],
             "catalogRev": json.load(open(os.path.join(CAT, "catalog.json")))["rev"],
-            "dancers": {}, "pairs": {}, "styles": {}, "posters": {"dog": {}, "cat": {}, "baby": {}}, "heroPosters": {}, "tiles": {}, "captures": {}}
+            "dancers": {}, "pairs": {}, "styles": {}, "posters": {"dog": {}, "cat": {}, "baby": {}}, "heroPosters": {}, "tiles": {}, "captures": {}, "tips": {}}
 
 
 def src(p):
@@ -305,6 +308,18 @@ for subj in CAPTURE_SUBJECTS:
             sys.exit(f"capture size changed: ui/{prefix}_{subj}.jpg {im.size}")
         c = im.crop((0, y0, 590, y1))
         manifest["captures"].setdefault(subj, {})[kind] = still(c, os.path.join(OUT, "media", "captures", f"{subj}-{kind}"), 590, y1 - y0)
+
+# the subject pages' tips photo: the other honest pair's before photo as the example of a good photo, shown up to the
+# screen's height, so the dog's has the sheath's tip blurred (phase 3's v2 script, a hand-placed ellipse, SAT 0.7; the
+# verdict and the check in phase4/tips/retouch.json). media/pairs/dog-northpole/photo-* stays the app's untouched input.
+TIPS = json.load(open(src("phase4/tips/retouch.json")))
+for subj in ("dog",):
+    t = TIPS[subj]
+    if t["verdict"] != "clean":
+        sys.exit(f"the {subj} tips photo is not clean: show it at wall size only, or fix it (phase4/tips/retouch.json)")
+    im = Image.open(src(t["file"])).convert("RGB")
+    manifest["tips"][subj] = {"from": t["source"], "retouch": t["method"], "clean": True,
+                              **{str(w): still(im, os.path.join(OUT, "media", "tips", f"{subj}-{w}"), w) for w in (540, 360)}}
 
 # the share cards (a render kept outside the repo) and the QR set (make-qr.mjs), listed when present
 for key, folder, ext in (("og", "og", ".jpg"), ("qr", "qr", ".svg")):

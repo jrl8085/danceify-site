@@ -4046,6 +4046,33 @@
    }
   }
  },
+ "tips": {
+  "dog": {
+   "from": "dogfix/np_dog_before.jpg (540x946, sha256 22b8ae594a353103e295af2a8bcc1f122e51b0f6797bfa23bf6bfd0c99d96311)",
+   "retouch": "scripts/v2/retouch_dog.py, SAT=0.7, SHAPES_IN one hand-placed ellipse",
+   "clean": true,
+   "540": {
+    "src": "/media/tips/dog-540.jpg",
+    "w": 540,
+    "h": 946,
+    "bytes": {
+     "jpg": 61130,
+     "webp": 33446,
+     "avif": 29135
+    }
+   },
+   "360": {
+    "src": "/media/tips/dog-360.jpg",
+    "w": 360,
+    "h": 631,
+    "bytes": {
+     "jpg": 33883,
+     "webp": 19838,
+     "avif": 15767
+    }
+   }
+  }
+ },
  "og": {
   "baby": {
    "src": "/media/og/baby.jpg",
