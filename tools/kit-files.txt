@@ -32,3 +32,8 @@ moments/liquid-type/meta.json
 moments/pinned-chapters/moment.js
 moments/pinned-chapters/moment.css
 moments/pinned-chapters/meta.json
+# dealt: letters-assemble (the T4a Irish Dance page: the statement that opens #about, the style's story; moments.mjs
+# pick, history .taste-skill/history.json, seed 3b50c45c)
+moments/letters-assemble/moment.js
+moments/letters-assemble/moment.css
+moments/letters-assemble/meta.json
