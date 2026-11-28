@@ -16,6 +16,8 @@
        line, the page's own FAQ, the other subjects
     9  the style pages (T4b): the hero's one film, the style's story on the band, the steps beside the app's style
        grid, the page's own three questions, the wall's own tile
+   10  the dancer-led style pages (T4a): the dancer's square film, the other subjects with the dog large, the style's
+       story opened by the dealt statement
 
   Never a second grid, spacing scale, radius, button, card or link look: the kit's tokens and classes do that.
 */
@@ -976,3 +978,66 @@ main > section.section.doc:not(.hero) > .wrap { height: auto; }
 /* ---- the wall's own tile: this page's style, not a link, marked as the selected one (the accent's 2px line, as the
    nav marks the page you are on) */
 .wall__tile--here { outline: 2px solid var(--accent); outline-offset: -2px; }
+
+/* ================================================================ 10. the dancer-led style pages (T4a: Irish Dance; the other
+   seven dancer-led pages, Bollywood, EDM Shuffle, Greek, K-Pop, Salsa, Samba and TikTok, port onto the same sections by
+   swapping media and copy, so nothing here names a style or a subject). Section 9 carries the rest (#steps, #questions,
+   the wall's own tile)
+     .hero--dancer   the style hero (.solo, section 9) holding the app's square themed dancer clip
+     .who--trio      the same style danced by the dog (large, directly under the dancer), the cat (a film) and the
+                     baby: the home's chapter and its trio (section 8), the subject pages linked under the words
+     .about--statement  the style's story on the band, opened by the dealt letters-assemble: the section's own h2 is
+                     the statement; two screens, the statement and the first paragraph, then the other three */
+
+/* ---- the dancer's film: square, whole, as tall as the stage allows (section 9's .solo takes the ratio) */
+.solo__stage > .film--square { --arw: 1; --arh: 1; }
+
+/* ---- the other subjects (#who.who--trio): the words on span-5 (the heading, the live paragraph, the three subject
+   pages as links at the column's foot, level with the pictures' foot), the trio on the split line's span-6: the dog
+   large, the cat's film and the baby beside it, each whole at 9:16 (section 8). From 1024 to 1279 the paragraph takes
+   the body size, so the column holds on a 768-tall screen; a tablet stands the words over the three pictures (a row
+   of three short links would stop short of the right line: they stay one under another); a phone holds the heading, the paragraph and two pictures (the dog and the cat) on one screen, and the
+   links step aside there (the nav and the footer carry them) */
+.who__line { margin-top: var(--s-5); font-size: var(--t-lead); line-height: 1.5; max-width: 46ch; }
+.who__links { display: flex; flex-direction: column; align-items: flex-start; margin-top: auto; padding-top: var(--s-6); }
+.who__links a { display: inline-flex; align-items: center; min-height: 44px; }
+@media (min-width: 1024px) and (max-width: 1279px) { .who__line { font-size: var(--t-body); } }
+@media (min-width: 640px) and (max-width: 1023px) { .who__links { padding-top: var(--s-4); } }
+@media (max-width: 639px) {
+  .who__line { margin-top: var(--s-4); font-size: var(--t-body); }
+  .who__links { display: none; }
+}
+
+/* ---- the style's story (#about.about--statement), the band's two screens (.g2; .g2m on a phone). Two groups, each one
+   screen on a phone and a tablet: the dealt statement (the h2, set very large by letters-assemble's own CSS), the first
+   paragraph at the lead size and the second; then the third and fourth. From 1024 the groups open into one grid of
+   the two screens: the statement at the top of the first and its first paragraph at the foot of it, the other three
+   side by side on the second, from the left line. Every paragraph 62 characters wide at most. On a phone the
+   statement stands at the page's h2 size (the moment rests there): the four paragraphs, word for word, fill the two
+   phone screens. Section 9's #about rules name .about__col and .about__grid, not these */
+#about.about--statement .about__lead { font-size: var(--t-lead); line-height: 1.5; max-width: 60ch; }
+/* the statement opens the section (top-aligned), so its scattered letters would start up to 1.8em above it, over the
+   section before: the band clips them as the moment's own CSS clips them sideways, and they come in from its edges */
+#about.about--statement.mo-la.is-live { overflow: clip; }
+#about.about--statement .about__para { max-width: 62ch; }
+#about.about--statement .group { gap: var(--s-5); }
+#about.about--statement .mo-la__type + .about__lead { margin-top: calc(var(--head-gap) - var(--s-5)); }
+@media (min-width: 1024px) {
+  #about.about--statement > .wrap { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
+  #about.about--statement .group { display: contents; }
+  #about.about--statement .mo-la__type { grid-column: 1 / -1; grid-row: 1; align-self: start; }
+  #about.about--statement .mo-la__type + .about__lead { grid-column: 1 / span 8; grid-row: 1; align-self: end; margin-top: 0; }
+  #about.about--statement .about__para { grid-row: 2; grid-column: auto / span 4; }
+}
+@media (min-width: 1280px) {
+  #about.about--statement .about__para { font-size: var(--t-lead); line-height: 1.5; }
+}
+@media (max-width: 639px) {
+  /* the statement as written at the h2 size (section 7's long-form phone size would take four lines here); the four
+     paragraphs at 16px on a line of 1.45, the one place under the system's 1.5: at 1.5 the live text, word for word,
+     runs 19px past the two phone screens (the first group 655px of a screen's 636) */
+  #about.about--statement .mo-la__type { font-size: var(--t-h2); line-height: 1.1; max-width: none; }
+  #about.about--statement :is(.about__lead, .about__para) { font-size: var(--t-body); line-height: 1.45; }
+  #about.about--statement .group { gap: var(--s-3); }
+  #about.about--statement .mo-la__type + .about__lead { margin-top: calc(var(--s-5) - var(--s-3)); }
+}
