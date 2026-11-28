@@ -411,16 +411,17 @@ h1 .accent { color: var(--accent); }
 .statement .mo-wh__text { font-stretch: var(--display-stretch); text-transform: uppercase; max-width: 30ch; }
 :is(:lang(ja), :lang(ko)) .statement .mo-wh__text { text-transform: none; font-stretch: 100%; }
 
-/* ---- the home's wall: every row full and every poster at least 120px wide (a smaller one reads as a thumbnail, not a
+/* ---- the home's wall, and a subject page's (.wall--subject: the dog, cat, baby and photo pages' 18 posters of their
+   subject): every row full and every poster at least 120px wide (a smaller one reads as a thumbnail, not a
    picture), so it shows as many of the 18 as one screen holds: two rows of nine from 1280 (one row on a screen under
    880px tall), one row of six from 1024, two rows of five on a tablet, two on a phone. "All dance styles" (above the
    wall) and the footer list every style on every screen. A chip group stacks the name and New */
-.wall--home { --wall-cols: 9; }
-.wall--home > .wall__tile:nth-child(n + 19) { display: none; }
-@media (min-width: 1280px) and (max-height: 879px) { .wall--home > .wall__tile:nth-child(n + 10) { display: none; } }
-@media (min-width: 1024px) and (max-width: 1279px) { .wall--home { --wall-cols: 6; } .wall--home > .wall__tile:nth-child(n + 7) { display: none; } }
-@media (min-width: 640px) and (max-width: 1023px) { .wall--home { --wall-cols: 5; } .wall--home > .wall__tile:nth-child(n + 11) { display: none; } }
-@media (max-width: 639px) { .wall--home { --wall-cols: 2; } .wall--home > .wall__tile:nth-child(n + 3) { display: none; } }
+:is(.wall--home, .wall--subject) { --wall-cols: 9; }
+:is(.wall--home, .wall--subject) > .wall__tile:nth-child(n + 19) { display: none; }
+@media (min-width: 1280px) and (max-height: 879px) { :is(.wall--home, .wall--subject) > .wall__tile:nth-child(n + 10) { display: none; } }
+@media (min-width: 1024px) and (max-width: 1279px) { :is(.wall--home, .wall--subject) { --wall-cols: 6; } :is(.wall--home, .wall--subject) > .wall__tile:nth-child(n + 7) { display: none; } }
+@media (min-width: 640px) and (max-width: 1023px) { :is(.wall--home, .wall--subject) { --wall-cols: 5; } :is(.wall--home, .wall--subject) > .wall__tile:nth-child(n + 11) { display: none; } }
+@media (max-width: 639px) { :is(.wall--home, .wall--subject) { --wall-cols: 2; } :is(.wall--home, .wall--subject) > .wall__tile:nth-child(n + 3) { display: none; } }
 .chips { position: absolute; left: 0; top: 0; z-index: 2; display: flex; flex-direction: column; align-items: flex-start; max-width: 100%; }
 .chips > .chip { position: static; max-width: 100%; }
 
@@ -444,7 +445,7 @@ h1 .accent { color: var(--accent); }
 .step > h3 { margin-top: var(--s-2); font: var(--display-weight) 28px/1 var(--font-display); font-stretch: var(--display-stretch); letter-spacing: -0.02em; text-transform: uppercase; }
 .step > h3 + p { margin-top: var(--s-2); max-width: 36ch; }
 @media (max-width: 639px) {
-  #how { --hm: 2; }
+  #how.how { --hm: 2; }
   .how__steps { grid-template-rows: minmax(0, 1fr) calc(100lvh - var(--padt) - var(--padb) - var(--bar)); row-gap: calc(var(--padt) + var(--padb) + var(--bar)); }
   .how__steps > .how__col, .how__steps > .how__col:last-child { grid-column: 1 / -1; }
   .how .section-head--row > .btn { display: none; }
@@ -457,8 +458,8 @@ h1 .accent { color: var(--accent); }
    split line, "All questions" at the heading's right, the facts line under the columns (the date that keeps the
    page's lastmod, and the facts page) */
 @media (min-width: 640px) {
-  #faq > .wrap { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gutter); align-content: start; }
-  #faq > .wrap > .group { display: contents; }
+  #faq:not(.faqs--split) > .wrap { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gutter); align-content: start; }
+  #faq:not(.faqs--split) > .wrap > .group { display: contents; }
   #faq > .wrap > .group > :is(.eyebrow, .facts-line) { grid-column: 1 / -1; }
   #faq .section-head { grid-column: 1; grid-row: 2; }
   #faq .faq__all { grid-column: 2; grid-row: 2; align-self: start; text-align: right; }   /* its box from the split line, the link at the right */
@@ -566,3 +567,241 @@ main > section.section.doc:not(.hero) > .wrap { height: auto; }
 /* the dealt statement, when a long-form page is dealt letters-assemble: on a phone it is set larger, so its screen
    is not three quarters empty (S2, the layout check's sparse at 390) */
 @media (max-width: 639px) { [data-moment="letters-assemble"] .mo-la__type { font-size: 25vw; max-width: 6ch; } }
+
+/* ================================================================ 8. the subject pages (T2: the dog page; the cat, baby and
+   photo pages port onto the same sections by swapping media and copy, so nothing here names a subject)
+     #styles   the subject's 18 posters (.wall--subject, section 5)
+     #sitting  the dealt statement (liquid-type): the subject's one fact, set large
+     #tips     one good photo: the tips beside the other honest pair's photo
+     #how      How it works on the dealt pinned-chapters: three steps beside one frame
+     #price    the price band (as the home's), with the App Store listing line
+     #faq      the page's own questions, every answer open, two screens from 640 (.faqs--split)
+     #more     the other three subjects, each a linked picture */
+
+/* ---- the hero (.hero--subject): the home's split hero; on a tablet its pair ends a step above the fold, so the air
+   to the next section matches the page's other seams */
+@media (min-width: 640px) and (max-width: 1023px) { .hero--subject .hero__media.pair { margin-bottom: var(--s-6); } }
+
+/* ---- the statement (liquid-type, moments.md): the headline at the moment's own size in the display face's condensed
+   capitals (the h2 rules), its one line under it at the lead size */
+.statement .mo-lt__type { font-stretch: var(--display-stretch); }
+.statement__line { margin-top: var(--s-6); font-size: var(--t-lead); line-height: 1.5; max-width: 44ch; }
+:is(:lang(ja), :lang(ko)) .statement .mo-lt__type { font-stretch: 100%; }
+
+/* ---- tips: the words (eyebrow, h2, line, four numbered tips, each row closed by a hairline) on span-6; the photo in
+   the split line's column, whole at its own 540:946 and as tall as the screen's content box, ending on the right
+   line. Under 1024 it follows the words: on a tablet at a set height, on a phone the column's width */
+.tips__list { list-style: none; margin: var(--s-6) 0 0; padding: 0; }
+.tip { padding: var(--s-4) 0; border-bottom: 1px solid var(--line); }
+.tip:first-child { padding-top: 0; }
+@media (min-width: 640px) {
+  .tips__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gutter); }
+  .tip:nth-child(2) { padding-top: 0; }
+}
+.tip > h3 { display: flex; align-items: baseline; gap: var(--s-4); font: var(--display-weight) 28px/1 var(--font-display); font-stretch: var(--display-stretch); letter-spacing: -0.02em; text-transform: uppercase; }
+.tip__num { flex: none; color: var(--muted); }
+.tip > p { margin-top: var(--s-2); max-width: 46ch; }
+.tips__media { display: flex; justify-content: flex-end; align-items: flex-start; min-height: 0; }
+.tips__photo { display: block; flex: none; width: auto; height: var(--ly-fit); max-width: 100%; aspect-ratio: 540 / 946; object-fit: cover; background: var(--p-surface); }
+@media (max-width: 1023px) { .tips__media { justify-content: flex-start; } }
+/* a tablet keeps the split on one screen, the words and the photo on the page's two halves: stacked, the photo either runs
+   past a screen or stands half empty beside nothing; the tips run in one column there */
+@media (min-width: 640px) and (max-width: 1023px) {
+  #tips .chapter__text { grid-column: 1 / span 6; }
+  #tips .chapter__media { grid-column: 7 / span 6; }
+  .tips__list { grid-template-columns: minmax(0, 1fr); }
+  .tip:nth-child(2) { padding-top: var(--s-4); }
+  .tips__photo { width: 100%; height: auto; }
+}
+@media (max-width: 639px) {
+  .tip { padding: var(--s-3) 0; }
+  .tip > h3 { font-size: 22px; }
+  .tips__photo { width: 100%; height: auto; }
+}
+
+/* ---- How it works on the dealt pinned-chapters (moments.md): the words and the three steps on the left half, the one
+   frame on the right half (the page's split line, x 732 at 1440), as tall as the screen allows. Each step's picture
+   stands whole in it at its own ratio on the surface (an app screen, the style preview's film), sized to the box it is
+   given (a size container), never cut to the frame's shape: the moment's own 4:3 cover would cut a standing dog. The
+   style grid's screen shows down to its first row of tiles (the next row, cut by the phone's screen, stays out). At
+   rest (a tablet, a phone, Reduce Motion) each step stands with its picture: from 640 a row per step, the picture at
+   the right; on a phone the picture at the left of its words, 9:16. A picture the step has not reached is hidden as
+   it fades, so its controls take no focus */
+#how .mo-pc__text { row-gap: var(--s-5); }
+#how .mo-pc__text > .eyebrow { margin-bottom: 0; }
+#how .mo-pc__text > h2 { margin: 0; }
+#how .mo-pc__step h3 { font: var(--display-weight) 28px/1 var(--font-display); font-stretch: var(--display-stretch); letter-spacing: -0.02em; text-transform: uppercase; }
+#how .step__num { color: var(--muted); }
+#how .how__act { margin-top: var(--s-2); column-gap: var(--s-5); align-items: center; }
+#how .how__act > .t-label { color: var(--muted); }
+#how .mo-pc__visual { container-type: size; display: grid; place-items: center; background: var(--p-surface); border: 1px solid var(--line); }
+#how .shot { position: relative; display: block; overflow: hidden; width: min(100cqw, 100cqh * var(--ar)); aspect-ratio: var(--ar); }
+#how .shot > img { display: block; width: 100%; height: auto; }
+#how .shot--crop { --ar: 590 / 505; }
+#how .shot--app { --ar: 590 / 1080; }
+#how .shot--clip { --ar: 540 / 960; }
+#how.is-live .mo-pc__visuals { aspect-ratio: auto; height: min(calc(100svh - var(--nav) - 2 * var(--s-6)), 860px); max-height: none; background: var(--p-surface); border: 1px solid var(--line); }
+/* the stage stays one screen tall: from 640 to 1279 the kit lets a section's .wrap grow to fill it (flex), which would
+   stretch the sticky stage over both screens and leave the steps in the middle of the second */
+#how.is-live > .mo-pc__grid { flex: none; }
+#how.is-live .mo-pc__visual { border: 0; background: none; visibility: hidden; transition: opacity 480ms ease, transform 900ms cubic-bezier(.16, 1, .3, 1), visibility 0s linear 480ms; }
+#how.is-live .mo-pc__visual.is-on { visibility: visible; transition-delay: 0s; }
+/* the words in two groups: the heading with steps 1 and 2, then step 3 with the button row. From 1024 they dissolve into
+   the moment's one column; at rest under 1024 the section takes exactly two screens, one group a screen (each row one
+   screen's content box, the second --padt under its screen's top), the button row at the foot of the second */
+.how__g { display: contents; }
+@media (max-width: 1023px) {
+  #how .how__g { display: flex; flex-direction: column; gap: var(--s-5); min-height: 0; }
+  #how .how__g--2 > .how__act { margin-top: auto; }
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  /* the steps as rows told apart by air and one rule under step 1 (never a rule across the top of a screen); step 3, the
+     result, fills the second screen with its film */
+  #how:not(.is-live) .mo-pc__step { border-top: 0; padding-top: 0; }
+  #how:not(.is-live) .how__g--1 .mo-pc__step:first-child { border-bottom: 1px solid var(--line); padding-bottom: var(--s-6); }
+  #how:not(.is-live) .how__g--2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto auto auto auto 1fr; column-gap: var(--gutter); align-content: start; }
+  #how:not(.is-live) .how__g--2 > .mo-pc__steps, #how:not(.is-live) .how__g--2 .mo-pc__step { display: contents; }
+  #how:not(.is-live) .how__g--2 .mo-pc__step > :not(.mo-pc__visual) { grid-column: 1; margin-top: var(--s-2); }
+  #how:not(.is-live) .how__g--2 .mo-pc__step > .mo-pc__visual { grid-column: 2; grid-row: 1 / span 5; height: min(58svh, 640px); }
+  #how:not(.is-live) .how__g--2 > .how__act { grid-column: 1; grid-row: 4; margin-top: var(--s-6); align-self: start; }
+  #how:not(.is-live) { min-height: calc(2 * 100svh); }
+  #how:not(.is-live) .mo-pc__text { grid-template-rows: repeat(2, calc(100svh - var(--padt) - var(--padb) - var(--bar))); row-gap: calc(var(--padt) + var(--padb) + var(--bar)); }
+}
+@media (max-width: 639px) {
+  #how:not(.is-live) { min-height: calc(2 * 100lvh); }
+  #how:not(.is-live) .mo-pc__text { grid-template-rows: repeat(2, calc(100lvh - var(--padt) - var(--padb) - var(--bar))); row-gap: calc(var(--padt) + var(--padb) + var(--bar)); }
+  #how .how__g { gap: var(--s-4); }
+}
+@media (min-width: 640px) {
+  #how:not(.is-live) .mo-pc__step { grid-template-rows: auto auto 1fr; }
+  #how:not(.is-live) .mo-pc__step > .step__num { grid-column: 1; grid-row: 1; }
+  #how:not(.is-live) .mo-pc__step > h3 { grid-row: 2; align-self: start; }
+  #how:not(.is-live) .mo-pc__step > p { grid-row: 3; }
+  #how:not(.is-live) .mo-pc__step > .mo-pc__visual { grid-column: 2; grid-row: 1 / span 3; width: 100%; height: min(26svh, 300px); }
+}
+@media (max-width: 639px) {
+  #how .mo-pc__step { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.25fr); grid-template-rows: auto auto 1fr; column-gap: var(--gutter); padding-left: 0; border-left: 0; }
+  #how .mo-pc__step > :not(.mo-pc__visual) { grid-column: 2; }
+  #how .mo-pc__step > .step__num { grid-row: 1; }
+  #how .mo-pc__step > h3 { grid-row: 2; font-size: 22px; }
+  #how .mo-pc__step > p { grid-row: 3; }
+  #how .mo-pc__step > .mo-pc__visual { grid-column: 1; grid-row: 1 / span 3; margin: 0; width: 100%; height: auto; aspect-ratio: 9 / 16; }
+  #how .how__act > .btn { width: 100%; }
+  #how .chip__style { display: none; }   /* the 150px film holds "style preview" on one line; its alt names the style */
+}
+
+/* ---- the price band's App Store listing line: the app's own icon, its App Store name and where it runs (what the
+   prices are for), on the split line beside the heading */
+.price__head { margin-bottom: var(--head-gap); row-gap: var(--s-5); align-items: start; }
+.price__head > .section-head { margin-bottom: 0; }
+.listing { display: flex; align-items: center; gap: var(--s-4); }
+.listing img { flex: none; width: 56px; height: 56px; }
+.listing__name { display: block; font-weight: 500; line-height: 1.3; }
+.listing__where { display: block; margin-top: var(--s-1); color: var(--muted); }
+/* the plain band (.price--g: no moment's panel round it) in two groups, one a phone screen each (.g2m): the heading, the
+   listing and the coin packs; then Creation Weekly, the note and the link. From 640 the groups dissolve into one grid of
+   two columns, the offers side by side on the page's split line: the hairline between them sits in the gutter, closing
+   the first, so the second's words start on the split line like every other column (the home's band keeps the board's
+   inner padding inside its dealt moment's panel) */
+@media (min-width: 640px) {
+  #price.price--g > .wrap { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gutter); align-content: start; }   /* the id outranks the kit's flex .wrap */
+  #price.price--g > .wrap > .group { display: contents; }
+  #price.price--g > .wrap > .group > :not(.price__col) { grid-column: 1 / -1; }
+  .price--g .price__col--a { border-right: 1px solid var(--line); }
+}
+.price--g .price__figure { display: block; }
+@media (max-width: 639px) {
+  .price--g .price__col--b { padding-top: 0; }
+  .price--g .group > .price__note { margin-top: auto; }
+  /* the listing's words on the left line, the icon at the right */
+  .listing { justify-content: space-between; }
+  .listing img { order: 2; width: 40px; height: 40px; }
+}
+
+/* ---- the subject pages' FAQ (.faqs--split): the page's own questions, every answer open (the kit's .faq), in pairs
+   across two columns from 640 so each pair's rules line up; two screens (.g2): the heading with the first four, then
+   the rest; "All questions" at the heading's right */
+.faqs--split .faq--pairs { display: grid; grid-template-columns: minmax(0, 1fr); column-gap: var(--gutter); }
+.faqs--split .faq--pairs > details { align-content: start; }   /* a pair's taller answer sets the row; the shorter one keeps its question tight */
+@media (min-width: 640px) {
+  .faqs--split .faq--pairs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .faqs--split .faq--pairs > details:nth-child(2) { padding-top: 0; }
+}
+.faqs__head { margin-bottom: var(--head-gap); row-gap: var(--s-3); align-items: end; }
+/* the second screen, on a screen 1280 wide and 880 tall or more: the last four questions in one column on span-6 beside
+   one picture the answers name (a dog dancing TikTok, as a style preview) whole in a box on span-6 from the split line,
+   as tall as the screen's content box; both one row height. Elsewhere the last four run in pairs across the width like
+   the first four, and the picture stays out (the price band's listing is the page's other picture-bearing calm section) */
+.faqs--split .faq > details { padding-block: var(--s-4); }
+.faqs--split .faq > details:first-child { padding-top: 0; }
+.faqs__more { align-items: stretch; }
+.faqs__more > .faq { align-content: start; }
+.faqs__pic { position: relative; overflow: hidden; height: var(--ly-fit); background: var(--p-surface); }
+.faqs__pic > img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: contain; }
+@media (min-width: 640px) and (max-width: 1023px) {
+  .faqs--split .faqs__late { grid-template-columns: minmax(0, 1fr); }
+  .faqs--split .faqs__late > details { padding-block: var(--s-5); }
+  .faqs--split .faqs__late > details:first-child { padding-top: 0; }
+  /* the first screen's pairs share the screen (a tall tablet would leave a hole under them) */
+  .faqs__screen:first-child > .faq { flex: 1 1 auto; align-content: space-between; }
+}
+/* from 1024 where the last four stay in pairs (no picture), the two rows share the screen: the last ends at its foot */
+@media (min-width: 1024px) and (max-width: 1279px), (min-width: 1280px) and (max-height: 879px) {
+  .faqs--split .faqs__late { align-content: space-between; }
+}
+@media (min-width: 1280px) and (min-height: 880px) {
+  .faqs--split .faqs__late { grid-template-columns: minmax(0, 1fr); }
+  .faqs--split .faqs__late > details:nth-child(2) { padding-top: var(--s-4); }
+}
+@media not ((min-width: 1280px) and (min-height: 880px)) {
+  .faqs__pic { display: none; }
+  .faqs__more > .faq { grid-column: 1 / -1; }
+}
+/* a phone: the page's eight answers, word for word, take three screens (exactly three, so every section after it stays on
+   the screen grid) */
+/* from 640: two screens, one .faqs__screen each (each row one screen's content box, the second --padt under its screen's
+   top) */
+@media (min-width: 640px) {
+  #faq.faqs--split > .wrap { display: grid; grid-template-rows: repeat(2, calc(100svh - var(--padt) - var(--padb) - var(--bar))); row-gap: calc(var(--padt) + var(--padb) + var(--bar)); }
+  .faqs__screen { display: flex; flex-direction: column; min-height: 0; }
+  .faqs__screen > .faqs__more { flex: 1 1 auto; }
+}
+@media (max-width: 639px) {
+  #faq.faqs--split { --hm: 3; }
+  /* the three screens' air shared out between the questions, so the last answer ends at the section's foot */
+  #faq.faqs--split > .wrap { justify-content: space-between; }
+  #faq.faqs--split .faqs__screen, #faq.faqs--split .faqs__more, #faq.faqs--split .faq { display: contents; }
+}
+.faqs__head > h2 { margin: 0; }
+@media (min-width: 1024px) { .faqs__all { text-align: right; } }
+
+/* ---- the other subjects: the heading on span-3, then each subject the kit's open tile (.tile: the picture on top, its
+   words on the page ground under it, no box) on span-3: the picture whole at 9:16 with its style's chip at the top
+   left, its name and its page under it, the whole tile one link (the link's own words, not a caption). A tablet sets
+   the three side by side under the heading; a phone gives each a row, the picture at the left */
+.more__grid { align-items: stretch; }
+.more__head > h2 { margin: 0; }
+.more__head > p { margin-top: var(--s-5); font-size: var(--t-lead); line-height: 1.5; max-width: 40ch; }
+.more__card { --tile-ratio: 9 / 16; gap: var(--s-3); text-decoration: none; }
+.more__card > h3 { margin-top: var(--s-5); font: var(--display-weight) 28px/1 var(--font-display); font-stretch: var(--display-stretch); letter-spacing: -0.02em; text-transform: uppercase; }
+.more__go { display: flex; align-items: center; min-height: 44px; color: var(--ink); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 4px; }
+@media (min-width: 1024px) and (max-width: 1279px) { .more__card > h3 { margin-top: var(--s-7); } }
+@media (min-width: 640px) and (max-width: 1023px) {
+  #more .more__grid > a.tile.more__card { grid-column: auto / span 4; }   /* the id outranks the kit's odd-last-tile rule */
+}
+/* a phone: two screens, each a composition of its own, never a card on the seam: the heading over the cat on the first,
+   the baby over the people on the second (rows of one screen's content box, the second --padt under its screen's top,
+   as the kit's g2m). Each picture takes half a screen's row, so a short phone shrinks the pictures, never lays one on
+   the next */
+@media (max-width: 639px) {
+  #more { --hm: 2; --more-row: calc(100lvh - var(--padt) - var(--padb) - var(--bar)); }
+  #more > .wrap > .more__grid { flex: none; grid-template-rows: repeat(2, var(--more-row)); row-gap: calc(var(--padt) + var(--padb) + var(--bar)); align-content: start; }
+  #more .more__grid > .more__head { grid-column: 1 / -1; grid-row: 1; align-self: start; }
+  #more .more__grid > a.tile.more__card { grid-column: 1 / -1; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto 1fr; column-gap: var(--gutter); row-gap: var(--s-2); }
+  #more .more__grid > a.tile.more__card:nth-of-type(1) { grid-row: 1; align-self: end; }
+  #more .more__grid > a.tile.more__card:nth-of-type(2) { grid-row: 2; align-self: start; }
+  #more .more__grid > a.tile.more__card:nth-of-type(3) { grid-row: 2; align-self: end; }
+  .more__card > .tile__media { grid-column: 1; grid-row: 1 / span 3; justify-self: start; width: auto; height: calc((var(--more-row) - var(--s-6)) / 2); }
+  .more__card > :not(.tile__media) { grid-column: 2; }
+  .more__card > h3 { margin-top: 0; align-self: end; font-size: 22px; }
+}
