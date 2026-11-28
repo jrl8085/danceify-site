@@ -24,3 +24,11 @@ moments/word-highlight/meta.json
 moments/iris-opens/moment.js
 moments/iris-opens/moment.css
 moments/iris-opens/meta.json
+# dealt: liquid-type and pinned-chapters (the T2 dog page: the statement section and How it works; moments.mjs pick,
+# history .taste-skill/history.json, seed 3125d737)
+moments/liquid-type/moment.js
+moments/liquid-type/moment.css
+moments/liquid-type/meta.json
+moments/pinned-chapters/moment.js
+moments/pinned-chapters/moment.css
+moments/pinned-chapters/meta.json
