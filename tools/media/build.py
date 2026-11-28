@@ -19,7 +19,8 @@ Writes (stable names, never content-hashed; see manifest.json for sizes and post
                                               still's clean/wallOnly flag comes from phase3/retouch-settings.json
   media/posters/dog/{jinglebells,kpop}-hero-{720,540,360}   retouched dog hero posters
   media/tiles/{cat,baby}/<id>-{480,360}.mp4   catalog tile loops used on the home and the Jingle Bells page
-  media/captures/<subject>-{create,styles}    app captures cropped to the board's windows (no coin counts)
+  media/captures/<subject>-{create,styles}    app captures cropped to the board's windows (no coin counts); the dog's
+                                              style grid from its retouched copy (phase4/captures/retouch.json)
   media/tips/<subject>-{540,360}              a subject page's tips photo (the example of a good photo): the dog's is
                                               the North Pole pair's before photo with the sheath's tip blurred
                                               (phase4/tips/retouch.json in the durable folder)
@@ -301,9 +302,15 @@ for st in ("jinglebells", "kpop"):
     manifest["heroPosters"][st] = {"subject": "dog", **dog_flags(f"{st} heroPoster", f"/media/posters/dog/{st}-hero-{{720,540,360}}"),
                                    **{str(w): still(im, os.path.join(OUT, "media", "posters", "dog", f"{st}-hero-{w}"), w) for w in (720, 540, 360)}}
 
+# a capture whose dog shows the sheath at native resolution is read from its retouched copy (phase4/captures/retouch.json:
+# the Dog tab's style grid, its Ballet tile)
+CAPTURE_CLEAN = {k: v for k, v in json.load(open(src("phase4/captures/retouch.json"))).items() if k != "note"}
 for subj in CAPTURE_SUBJECTS:
     for kind, (prefix, y0, y1) in CAPTURE_WINDOWS.items():
-        im = Image.open(src(f"ui/{prefix}_{subj}.jpg")).convert("RGB")
+        clean = CAPTURE_CLEAN.get(f"{subj}-{kind}")
+        if clean and clean["verdict"] != "clean":
+            sys.exit(f"the {subj}-{kind} capture's retouch is not clean (phase4/captures/retouch.json)")
+        im = Image.open(src(clean["file"] if clean else f"ui/{prefix}_{subj}.jpg")).convert("RGB")
         if im.size != (590, 1282):
             sys.exit(f"capture size changed: ui/{prefix}_{subj}.jpg {im.size}")
         c = im.crop((0, y0, 590, y1))
