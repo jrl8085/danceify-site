@@ -539,7 +539,7 @@
     "frames": 111,
     "duration": 4.625,
     "src": "/media/pairs/dog-northpole/dance-360.mp4",
-    "bytes": 233461,
+    "bytes": 233457,
     "crf": 28
    },
    "photo540": {
@@ -612,7 +612,7 @@
     "frames": 180,
     "duration": 7.5,
     "src": "/media/pairs/dog-livingroom/dance-360.mp4",
-    "bytes": 253704,
+    "bytes": 253700,
     "crf": 30
    },
    "photo540": {
@@ -685,7 +685,7 @@
     "frames": 168,
     "duration": 7.0,
     "src": "/media/pairs/cat-northpole/dance-360.mp4",
-    "bytes": 260993,
+    "bytes": 260989,
     "crf": 30
    },
    "photo540": {
@@ -758,7 +758,7 @@
     "frames": 168,
     "duration": 7.0,
     "src": "/media/pairs/cat-livingroom/dance-360.mp4",
-    "bytes": 280523,
+    "bytes": 280519,
     "crf": 30
    },
    "photo540": {
@@ -831,7 +831,7 @@
     "frames": 106,
     "duration": 4.417,
     "src": "/media/pairs/baby/dance-360.mp4",
-    "bytes": 103514,
+    "bytes": 103510,
     "crf": 28
    },
    "photo540": {
@@ -904,7 +904,7 @@
     "frames": 149,
     "duration": 6.208,
     "src": "/media/pairs/you/dance-360.mp4",
-    "bytes": 276422,
+    "bytes": 276418,
     "crf": 28
    },
    "photo540": {
@@ -3940,7 +3940,7 @@
      "frames": 72,
      "duration": 3.0,
      "src": "/media/tiles/cat/ballet-360.mp4",
-     "bytes": 130905,
+     "bytes": 130901,
      "crf": 28
     },
     "poster": "/media/posters/cat/ballet-480.jpg"
@@ -3971,7 +3971,7 @@
      "frames": 72,
      "duration": 3.0,
      "src": "/media/tiles/baby/jinglebells-360.mp4",
-     "bytes": 109783,
+     "bytes": 109779,
      "crf": 28
     },
     "poster": "/media/posters/baby/jinglebells-480.jpg"
@@ -4049,31 +4049,31 @@
  "og": {
   "baby": {
    "src": "/media/og/baby.jpg",
-   "bytes": 36522
+   "bytes": 35436
   },
   "cat": {
    "src": "/media/og/cat.jpg",
-   "bytes": 52940
+   "bytes": 52298
   },
   "default": {
    "src": "/media/og/default.jpg",
-   "bytes": 99362
+   "bytes": 97937
   },
   "dog": {
    "src": "/media/og/dog.jpg",
-   "bytes": 48205
+   "bytes": 46765
   },
   "home": {
    "src": "/media/og/home.jpg",
-   "bytes": 56748
+   "bytes": 56096
   },
   "hub": {
    "src": "/media/og/hub.jpg",
-   "bytes": 56884
+   "bytes": 55969
   },
   "jingle-bells": {
    "src": "/media/og/jingle-bells.jpg",
-   "bytes": 89971
+   "bytes": 88487
   },
   "style-ballet": {
    "src": "/media/og/style-ballet.jpg",
@@ -4149,29 +4149,29 @@
   },
   "you": {
    "src": "/media/og/you.jpg",
-   "bytes": 53156
+   "bytes": 52705
   }
  },
  "qr": {
   "baby": {
    "src": "/media/qr/baby.svg",
-   "bytes": 5303
+   "bytes": 5305
   },
   "cat": {
    "src": "/media/qr/cat.svg",
-   "bytes": 5072
+   "bytes": 5074
   },
   "dog-en": {
    "src": "/media/qr/dog-en.svg",
-   "bytes": 5126
+   "bytes": 5128
   },
   "dog-intl": {
    "src": "/media/qr/dog-intl.svg",
-   "bytes": 5141
+   "bytes": 5143
   },
   "home": {
    "src": "/media/qr/home.svg",
-   "bytes": 3135
+   "bytes": 3137
   }
  }
 }
