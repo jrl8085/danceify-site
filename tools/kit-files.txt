@@ -16,3 +16,11 @@ moments/lib.js
 moments/line-carries-colour/moment.js
 moments/line-carries-colour/moment.css
 moments/line-carries-colour/meta.json
+# dealt: word-highlight and iris-opens (the T1 home: the statement section and the price band; moments.mjs pick,
+# history .taste-skill/history.json, seed cf8ced4f)
+moments/word-highlight/moment.js
+moments/word-highlight/moment.css
+moments/word-highlight/meta.json
+moments/iris-opens/moment.js
+moments/iris-opens/moment.css
+moments/iris-opens/meta.json
