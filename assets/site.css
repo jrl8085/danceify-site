@@ -289,7 +289,10 @@ h1 .accent { color: var(--accent); }
 .faq :is(.faq__item > h3, summary) { font-weight: 500; }
 
 /* ---- the close (footer.closing row 1, close-word): the wordmark across the .wrap as the h2, the facts in one
-   mono line, then the button with the QR code and the app's name and rating */
+   mono line, then the button with the QR code and the app's name and rating. The rating line is
+   <p class="t-label" data-rating> (the hero's too): tools/build-site-meta.js writes it from tools/rating.json with the
+   day it was read ("… 12 ratings · as of Nov 27, 2026"), and --check fails a close without it or a line written by
+   hand; on a phone it is the only rating line shown (the hero's steps aside) */
 .closing__cta .close-mark { max-width: none; margin: 0; line-height: 0; }
 .close-mark img { display: block; width: 100%; height: auto; }
 .closing__cta .close-bill { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-6); font-size: var(--t-label); color: var(--muted); }

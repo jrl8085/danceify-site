@@ -13,7 +13,7 @@
  *                          the sitemap, llms.txt, feed.xml and the hreflang groups of other
  *                          pages). Use it while someone else is editing those directories;
  *                          the final run should go without it.
- *   --schema | --hreflang | --icons | --sitemap | --llms | --feed
+ *   --schema | --hreflang | --icons | --rating | --sitemap | --llms | --feed
  *                          run only the named step(s) instead of all of them.
  *   --check --strict       hold every page to the new templates' rules (below), not only the
  *                          pages already built on them: the run before launch.
@@ -43,6 +43,10 @@
  *   icons     The favicon set's block between <!-- icons:start --> / <!-- icons:end --> on every
  *             page (404.html too): right after the hreflang block, else the canonical link, else
  *             the robots meta, else the <title>.
+ *   rating    The App Store rating line in every element marked data-rating (the hero's and the
+ *             shared close's <p class="t-label" data-rating>), written from tools/rating.json
+ *             (tools/rating.mjs) in the page's language: "5.0 ★ App Store (US) · 12 ratings · as of
+ *             Nov 27, 2026". Text only, never AggregateRating.
  *   schema    Rewrites the Organization (#org) and MobileApplication (#app) nodes of each
  *             page's JSON-LD @graph from the single definition below (marked with
  *             <!-- schema:org --> above the script), sets inLanguage/dateModified and, from the
@@ -70,14 +74,15 @@
  * only), and no segment of its path starts with "." or is shots or node_modules (.work/,
  * .taste-skill/, .git/: never part of the site); every App Store link of the dog, cat and baby
  * page groups carries the group's ppid first, no unknown ppid, a sound <video data-vo> and
- * <img data-primary>, no VideoObject URL with a #fragment; a site URL is the site's in any spelling a browser
- * takes for it (//danceifyapp.com/x as https, http://, the host in any letter case, www.), and the App Store's host
- * likewise; the same file rules for the generated
+ * <img data-primary>, no VideoObject URL with a #fragment, every data-rating line as tools/rating.json says it; a
+ * site URL is the site's in any spelling a browser takes for it (//danceifyapp.com/x as https, http://, the host in
+ * any letter case, www.), and the App Store's host likewise; the same file rules for the generated
  * files' URLs, site.css's url()s, the web manifest's icons, logo.png and the icon files, and the
  * sitemap's coverage. On a page on the new system (every page with --strict) also: robots
  * max-image-preview:large (noindex on 404.html), no HowTo, every FAQPage question visible in
  * <main>, a data-event naming "appstore" on every App Store link, og:image width, height and alt,
- * nothing between </header> and <main>, no lang-switch, a footer language row; the media rules (no
+ * nothing between </header> and <main>, no lang-switch, a footer language row, no rating line written by hand and
+ * one in the close (footer.closing); the media rules (no
  * watermarked dancer clip of the 9, no catalog adult or dog preview, no v1 retouch file: dogfix,
  * fixed_, superseded); and every film whose poster is a later frame than its first (the honest
  * pairs; tools/media/manifest.json's posterFrame) carries data-start inside that frame, so
@@ -623,6 +628,50 @@ function applyIcons(html) {
     if (re.test(head)) return head.replace(re, (m) => m + iconBlock() + '\n') + rest;
   }
   return head + iconBlock() + '\n' + rest;
+}
+
+// ---------------------------------------------------------------------------
+// Step: rating
+// ---------------------------------------------------------------------------
+// The App Store rating line (the hero's and the close's) is written from tools/rating.json, which tools/rating.mjs
+// reads from Apple's iTunes Lookup API, into every element marked data-rating: <p class="t-label" data-rating>…</p>.
+// So every page, and every template still to come that copies the shared close, says the same figures and the day
+// they were read, and a refresh of rating.json (launch day) moves them all at once. English: the line rating.mjs
+// prints, "5.0 ★ App Store (US) · 12 ratings · as of Nov 27, 2026". A language without its own wording here keeps
+// what it says and --check names it (the seven languages come with the string table, plan 6). Text only: never an
+// AggregateRating.
+const MON_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const RATING_LINES = {
+  en: (r) => {
+    const [y, mo, d] = r.asOf.split('-').map(Number);
+    const n = r.userRatingCount;
+    return `${r.rating} ★ App Store (${r.country.toUpperCase()}) · ${n} rating${n === 1 ? '' : 's'} · as of ${MON_SHORT[mo - 1]} ${d}, ${y}`;
+  },
+};
+let ratingMemo;
+function ratingData() {
+  if (ratingMemo === undefined) {
+    ratingMemo = null;
+    try {
+      const r = JSON.parse(read('tools/rating.json'));
+      if (r && /^\d\.\d$/.test(r.rating) && Number.isInteger(r.userRatingCount) && /^[a-z]{2}$/.test(r.country) && /^\d{4}-(0[1-9]|1[0-2])-\d{2}$/.test(r.asOf)) ratingMemo = r;
+    } catch {
+      /* no file, or not JSON: no line */
+    }
+  }
+  return ratingMemo;
+}
+// The line for a page's language, or null (no rating.json, or no wording for that language yet).
+function ratingLine(locale) {
+  const r = ratingData();
+  return r && RATING_LINES[locale] ? RATING_LINES[locale](r) : null;
+}
+// A marked element: its opening tag, its name and its content (written by the step; text only).
+const RATING_EL = /(<(p|span|div|dd|li)\b[^>]*\sdata-rating(?=[\s=>/])[^>]*>)([\s\S]*?)(<\/\2>)/g;
+function applyRating(html, locale) {
+  const line = ratingLine(locale);
+  if (!line) return html;
+  return html.replace(RATING_EL, (m, open, tag, inner, close) => open + escapeXml(line) + close);
 }
 
 // ---------------------------------------------------------------------------
@@ -1269,6 +1318,21 @@ function check(pages, groups, exclude, opts = {}) {
       if (wantPpid && !href.startsWith(`${APP_STORE_URL}?ppid=${wantPpid}`)) problems.push(`${p.rel}: App Store link ${href} lacks this page group's ppid=${wantPpid} as its first parameter`);
       if (strict && !/\sdata-event="[^"]*appstore[^"]*"/.test(a[0])) problems.push(`${p.rel}: App Store link ${href} has no data-event naming "appstore" (GA4 counts it as app_store_click)`);
     }
+    // the rating line: every element marked data-rating says what tools/rating.json says, in the page's language (the
+    // build writes it); on a page on the new system no rating line is written by hand, and the shared close carries one
+    const ratingWant = ratingLine(p.locale);
+    let unmarked = p.html.replace(/<!--[\s\S]*?-->/g, '');
+    for (const r of p.html.matchAll(RATING_EL)) {
+      unmarked = unmarked.replace(r[0], '');
+      const got = decodeEntities(r[3].replace(/<[^>]*>/g, '')).replace(/\s+/g, ' ').trim();
+      if (!ratingWant) problems.push(`${p.rel}: a data-rating line, but ${ratingData() ? `the tool has no ${p.locale} wording for it yet (RATING_LINES)` : 'tools/rating.json is missing or unreadable'}`);
+      else if (got !== ratingWant || /</.test(r[3])) problems.push(`${p.rel}: the rating line says "${got}" where tools/rating.json says "${ratingWant}"; run the build`);
+    }
+    if (strict) {
+      if (/★\s*App Store/i.test(decodeEntities(unmarked))) problems.push(`${p.rel}: a rating line written by hand (★ App Store …): mark its element data-rating, so the build writes it from tools/rating.json with its date`);
+      const close = p.html.match(/<footer\b[^>]*\bclass="[^"]*\bclosing\b[^"]*"[^>]*>[\s\S]*?<\/footer>/);
+      if (close && !new RegExp(RATING_EL.source).test(close[0])) problems.push(`${p.rel}: the close (footer.closing) has no rating line (<p class="t-label" data-rating>, written from tools/rating.json)`);
+    }
     // the hero film a style page's VideoObject reads, and the hero poster WebPage.primaryImageOfPage reads
     for (const v of p.html.matchAll(/<video\b[^>]*\sdata-vo(?=[\s=>])[^>]*>/g)) {
       if (!isStylePage(p.rel)) problems.push(`${p.rel}: <video data-vo> is read only on a style page (its VideoObject); this page writes its own`);
@@ -1446,7 +1510,7 @@ function main(argv) {
   const flags = new Set(argv.filter((a) => a.startsWith('--')).map((a) => a.split('=')[0]));
   const excludeArg = argv.find((a) => a.startsWith('--exclude='));
   const exclude = new Set(excludeArg ? excludeArg.slice('--exclude='.length).split(',').filter(Boolean) : []);
-  const stepFlags = ['--schema', '--hreflang', '--icons', '--sitemap', '--llms', '--feed'];
+  const stepFlags = ['--schema', '--hreflang', '--icons', '--rating', '--sitemap', '--llms', '--feed'];
   const only = stepFlags.filter((f) => flags.has(f));
   const run = (f) => only.length === 0 || only.includes(f);
 
@@ -1466,7 +1530,7 @@ function main(argv) {
   };
 
   const changed = [];
-  if (run('--schema') || run('--hreflang') || run('--icons')) {
+  if (run('--schema') || run('--hreflang') || run('--icons') || run('--rating')) {
     for (const p of pages) {
       const editable = !exclude.has(topDir(p.rel));
       let html = p.html;
@@ -1476,6 +1540,7 @@ function main(argv) {
         if (!editable) continue;
         if (run('--hreflang')) html = applyFooterLangs(html, p, {}, groups.get('index.html') || {});
         if (run('--icons')) html = applyIcons(html);
+        if (run('--rating')) html = applyRating(html, p.locale);
         if (writeIfChanged(p.rel, html)) changed.push(p.rel);
         continue;
       }
@@ -1484,6 +1549,7 @@ function main(argv) {
       if (editable && run('--schema')) html = applySchema({ ...p, html }, ctx);
       if (editable && run('--hreflang')) html = applyHreflang({ ...p, html }, groups.get(p.key) || { [p.locale]: p }, groups.get('index.html'));
       if (editable && run('--icons')) html = applyIcons(html);
+      if (editable && run('--rating')) html = applyRating(html, p.locale);
       if (!editable && rssOnly && run('--schema') && !/type="application\/rss\+xml"/.test(html)) {
         html = html.replace(/^([ \t]*<link rel="canonical" href="[^"]*">[ \t]*\r?\n)/m, (m) => m + `<link rel="alternate" type="application/rss+xml" title="Danceify guides" href="${SITE}/feed.xml">\n`);
       }
