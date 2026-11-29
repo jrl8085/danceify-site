@@ -18,6 +18,7 @@
        grid, the page's own three questions, the wall's own tile
    10  the dancer-led style pages (T4a): the dancer's square film, the other subjects with the dog large, the style's
        story opened by the dealt statement
+   11  the hub (T3): the four subjects under one large headline, the facts at a glance, the ten questions
 
   Never a second grid, spacing scale, radius, button, card or link look: the kit's tokens and classes do that.
 */
@@ -1044,3 +1045,131 @@ main > section.section.doc:not(.hero) > .wrap { height: auto; }
   #about.about--statement .group { gap: var(--s-3); }
   #about.about--statement .mo-la__type + .about__lead { margin-top: calc(var(--s-5) - var(--s-3)); }
 }
+
+/* ================================================================ 11. the hub (T3: ai-dance-video-app; the seven locale hubs
+   port onto the same sections by swapping the copy, so nothing here names a language or a subject)
+     #dancers  who can dance: one large headline (the dealt liquid-type, its h2) and the four subjects, each a linked
+               picture to its page
+     #choreo   the dealt word-highlight statement (section 5's .statement)
+     #styles   every style on the wall (section 5, .wall--home)
+     #glance   the facts at a glance, word for word: a ruled list of labels and values in two columns
+     #how      How it works (section 5)
+     #price    the plain band (section 8, .price--g)
+     #faq      the page's ten questions, every answer open, in pairs; the app's App Store listing at the heading's right */
+
+/* ---- #dancers: the heading on the left line beside its line on the split line (from 1024), then the four subjects
+   side by side, each picture whole at its own ratio in a box that takes the height the screen leaves (the boxes on the
+   surface, never a crop of a dancer). A tablet stands them two by two on two screens; a phone gives each screen two of
+   them, side by side, each picture at its own ratio */
+#dancers .who4__head > h2 { margin: 0; }
+.who4__line { margin-top: var(--s-4); font-size: var(--t-lead); line-height: 1.5; max-width: 46ch; }
+.who4__card { display: flex; flex-direction: column; gap: 0; min-height: 0; text-decoration: none; }
+.who4__card > .who4__pic { flex: 1 1 0; min-height: 0; aspect-ratio: auto; }
+.who4__card > .who4__pic > img { object-fit: contain; }
+.who4__card > h3 { margin-top: var(--s-4); font: var(--display-weight) 28px/1 var(--font-display); font-stretch: var(--display-stretch); letter-spacing: -0.02em; text-transform: uppercase; }
+.who4__card > .more__go { margin-top: var(--s-1); }
+@media (min-width: 640px) {
+  #dancers.who4 > .wrap { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: auto minmax(0, 1fr); column-gap: var(--gutter); row-gap: var(--head-gap); }
+  #dancers.who4 > .wrap > .group, #dancers .who4__row { display: contents; }
+  #dancers .who4__head { grid-column: 1 / -1; }
+}
+@media (min-width: 1024px) {
+  #dancers .who4__head { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
+  #dancers .who4__line { margin-top: 0; }
+  #dancers .who4__head > :is(h2, p) { text-box: trim-start cap alphabetic; }
+}
+/* a tablet: two screens, the heading and its line over the dog and the cat, then the baby and the person (each row one
+   screen's content box, the second --padt under its screen's top, as the kit's g2) */
+@media (min-width: 640px) and (max-width: 1023px) {
+  #dancers.who4 { --h: 2; }
+  #dancers.who4 > .wrap { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto minmax(0, 1fr) calc(100svh - var(--padt) - var(--padb) - var(--bar)); row-gap: var(--head-gap); }
+  #dancers .who4__row--b > .who4__card { margin-top: calc(var(--padt) + var(--padb) + var(--bar) - var(--head-gap)); }
+}
+/* a phone: one screen holds all four, two by two, each picture whole in its box (the boxes share what the heading and its
+   line leave), each named by its page's link; the subjects' names step aside here (the link says it, as the style
+   pages' tiles do) */
+@media (max-width: 639px) {
+  #dancers.who4 > .wrap { display: grid; height: calc(100lvh - var(--padt) - var(--padb) - var(--bar)); grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--gutter); row-gap: var(--gutter); }
+  #dancers.who4 > .wrap > .group, #dancers .who4__row { display: contents; }
+  #dancers .who4__head { grid-column: 1 / -1; margin-bottom: calc(var(--head-gap) - var(--gutter)); }
+  #dancers .who4__card > h3 { display: none; }
+  #dancers .who4__card > .more__go { margin-top: var(--s-1); }
+}
+
+/* ---- #glance: the facts, word for word (labels in the mono face, values in the text face), each row closed by the
+   hairline. Its heading is the dealt liquid-type (moments.md: a headline of 2 to 6 words, set large; it ripples under the
+   pointer, the facts stay still): the facts' name on the left half, the facts' date on the split line, then the rows
+   in two lists on the page's two text lines (from 1024; the short facts left, the long ones right), sharing the
+   screen's height. Stacked under 1024: two groups, one screen each on a tablet and a phone (.g2m), the heading with the
+   short facts, then the long ones. A phone rests the headline at the page's h2 size (the moment does not run there) */
+#glance .mo-lt__type { font-size: clamp(52px, 6.6vw, 96px); font-stretch: var(--display-stretch); margin: 0; max-width: none; }
+.glance__head { margin-bottom: var(--head-gap); row-gap: var(--s-4); align-items: end; }
+.glance__note { max-width: 46ch; }
+.glance__list { margin: 0; }
+.glance__row { padding-block: var(--s-3); border-bottom: 1px solid var(--line); }
+.glance__row:first-child { padding-top: 0; }
+.glance__row > dt { color: var(--muted); }
+.glance__row > dd { margin: var(--s-1) 0 0; max-width: 62ch; }
+.glance__app { display: flex; align-items: center; gap: var(--s-3); }
+.glance__app > img { flex: none; width: 40px; height: 40px; }
+/* the App Store ID: a link on its own, so a thumb's 44px (the row keeps its rhythm: the target overhangs into the row's air) */
+.glance__id { display: inline-flex; align-items: center; min-height: 44px; margin-block: -10px; }
+@media (max-width: 1279px) { .glance__row { padding-block: var(--s-2); } .glance__row:first-child { padding-top: 0; } }
+@media (min-width: 640px) {
+  #glance.glance > .wrap { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto minmax(0, 1fr); column-gap: var(--gutter); align-content: stretch; }
+  #glance.glance > .wrap > .group { display: contents; }
+  #glance .glance__head { grid-column: 1 / -1; }
+  #glance .glance__list { display: flex; flex-direction: column; justify-content: space-between; }
+  #glance .glance__list--a { grid-column: 1; grid-row: 2; }
+  #glance .glance__list--b { grid-column: 2; grid-row: 2; }
+}
+/* a tablet: the heading over the two lists (its date under it), the lists side by side as on a desktop */
+@media (min-width: 640px) and (max-width: 1023px) {
+  #glance .glance__head > .glance__note { grid-column: 1 / -1; }
+}
+@media (max-width: 639px) { #glance .mo-lt__type { font-size: var(--t-h2); line-height: 0.95; } }
+
+/* ---- How it works (section 5) with the hub's own steps, two to six lines each (.how--long; the home's short steps keep
+   section 5 as it is): every step's line keeps room for four, so the three frames end on one line from 640 */
+@media (min-width: 640px) { #how.how--long .step > h3 + p { min-height: calc(4 * 1.5em); } }
+/* from 640 to 1279 (a 1024x768 screen holds 576px; a tablet stacks the columns) the three long steps would leave their
+   pictures a sliver: two screens, steps 1 and 2 on the first (their titles kept to two lines' room, so the frames end on
+   one line), step 3 on the second as a split, its words on the left half and the film whole in its frame on the right
+   half, as tall as the screen (each row one screen's content box, the second --padt under its screen's top, as the
+   kit's g2). Section 8's at-rest rules for the dog page's pinned How (#how:not(.is-live)) give a tablet's #how two
+   screens already; this fills them */
+@media (min-width: 640px) and (max-width: 1279px) {
+  #how.how--long { --h: 2; }
+  #how.how--long .how__steps { grid-template-rows: minmax(0, 1fr) calc(100svh - var(--padt) - var(--padb) - var(--bar)); row-gap: calc(var(--padt) + var(--padb) + var(--bar)); }
+  #how.how--long .how__steps > .how__col, #how.how--long .how__steps > .how__col:last-child { grid-column: 1 / -1; }
+  #how.how--long .how__col:first-child .step > h3 { min-height: 2em; }
+  #how.how--long .how__col:last-child .step { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto auto minmax(0, 1fr); column-gap: var(--gutter); }
+  #how.how--long .how__col:last-child .step > .step__frame { grid-column: 2; grid-row: 1 / span 3; }
+  #how.how--long .how__col:last-child .step > :not(.step__frame) { grid-column: 1; }
+  #how.how--long .how__col:last-child .step > .step__num { margin-top: 0; }
+}
+
+/* ---- the price band's line on cancelling and restoring (the live hub's, word for word); on a tablet the hub's band shares
+   out its screen between its rows, so its last line ends at the screen's foot */
+@media (min-width: 640px) and (max-width: 1023px) { #price.price--hub > .wrap { align-content: space-between; } }
+.price__support { margin-top: var(--s-3); max-width: 46ch; }
+/* a link inside a sentence (the facts' date line, the support line): the text link's underline, no arrow (the arrow is
+   the .link of a line of its own) */
+:is(.glance__note, .price__support) a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 4px; }
+@media (max-width: 639px) { .price__support { margin-top: 0; } }
+
+/* ---- #faq (.faqs--ten): ten questions, two screens from 640 in pairs (the first four, then six), three on a phone
+   (section 8's .faqs--split); the app's own listing at the heading's right (its icon, App Store name and ID: what the
+   last question asks for); "All questions" closes the list */
+.faqs--ten .faqs__late { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 640px) {
+  .faqs--ten .faqs__late { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .faqs--ten .faqs__late > details:nth-child(2) { padding-top: 0; }
+}
+.faqs__side { display: flex; align-items: center; }
+.faqs--ten .faqs__all { margin-top: var(--s-5); text-align: left; }
+/* from 640 the six later answers share the second screen, the last pair ending above "All questions" at its foot */
+@media (min-width: 640px) {
+  .faqs--ten .faqs__screen:last-child > .faqs__late { flex: 1 1 auto; align-content: space-between; }
+}
+.faq__url { overflow-wrap: anywhere; }
