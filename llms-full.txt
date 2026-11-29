@@ -3580,31 +3580,34 @@ There is no Android version and no announced release date. This page is updated 
 
 ---
 
-# How to Make a TikTok Dance Video From a Photo on iPhone (November 2026)
+# How to Make a TikTok Dance Video From a Photo on iPhone | Danceify
 
 URL: https://danceifyapp.com/blog/tiktok-dance-video-from-a-photo.html
 Updated: 2026-11-10
 
 Make a TikTok dance video from one photo with Danceify, an iPhone app: pick the TikTok style (or K-Pop, Hip-hop, Reggaeton), add a track, save the 10-second video and post it to TikTok. Photo tips and what it costs.
 
-## How to Make a TikTok Dance Video From a Photo on iPhone
-
 Step-by-step guide · Published November 10, 2026 · Updated November 10, 2026 · 6 min read
 
-Short answer
-Danceify: AI Dog & Cat Dance, an iPhone app, turns one photo of a person, a baby, a dog or a cat into a 10-second vertical dance video. As of November 10, 2026, you pick the TikTok style (or one of 16 others), pick a track, tap CREATE, save the video and upload it in TikTok. Free to download; a Regular video uses 250 coins.
+## How to make a TikTok dance video from a photo
 
-Key facts
+Danceify: AI Dog & Cat Dance, an iPhone app, turns one photo of a person, a baby, a dog or a cat into a 10-second vertical dance video.
+
+Download for iPhone
+
+5.0 ★ App Store (US) · 12 ratings · as of Nov 27, 2026
+
+As of November 10, 2026, you pick the TikTok style (or one of 16 others), pick a track, tap CREATE, save the video and upload it in TikTok. Free to download; a Regular video uses 250 coins.
+
+A TikTok dance video normally needs someone to learn the dance and film it. Danceify skips both: you give it one photo and it makes a short clip of that person (or pet) dancing. This guide covers the whole path from photo to posted video, which photos work, where the music comes from, and what it costs. It does not cover filming yourself; for that, TikTok's own camera is the tool.
+
+### Key facts
 
 - App: Danceify: AI Dog & Cat Dance, App Store ID 6760788471. iPhone and iPad only; no Android.
 - Input: one photo. Output: a 10-second vertical video that saves to your phone.
 - Styles for TikTok: TikTok Viral first; K-Pop, Hip-hop and Reggaeton also suit short vertical video. 17 styles in all.
 - Music: pick a track in the app before CREATE; change it on the player; add a TikTok sound when you post.
 - Cost: free download, no account. Coin packs from $3.99 (US); Creation Weekly $11.99 a week (US) with 4,000 coins. No free trial; eligible new subscribers may get the first week for $2.99 with 1,200 coins. A Regular video uses 250 coins in app version 5.38 and later.
-
-A TikTok dance video normally needs someone to learn the dance and film it. Danceify skips both: you give it one photo and it makes a short clip of that person (or pet) dancing. This guide covers the whole path from photo to posted video, which photos work, where the music comes from, and what it costs. It does not cover filming yourself; for that, TikTok's own camera is the tool.
-
-Download Danceify Free
 
 ### How do I make the video, step by step?
 
@@ -3647,13 +3650,16 @@ The other styles (EDM Shuffle, Salsa, Bollywood, Samba, Greek, Ballet, Tango, Fl
 
 The photo decides most of the result. Three rules cover almost everything:
 
-One person or pet
+#### One person or pet
+
 The app expects a single subject. Crop a group photo down to one person before you pick it.
 
-Whole body visible
+#### Whole body visible
+
 Head to feet in the frame, with a little space around. Whole-body photos dance best; the app warns you when only part of a person's body is showing. For a dog or cat, a photo showing the whole animal, sitting or standing, is enough: the app stands them up for the dance.
 
-Good light, facing the camera
+#### Good light, facing the camera
+
 Daylight or a bright room, no backlighting, no sunglasses, no heavy filters. A front-facing or slightly angled shot gives the app a clear face to keep.
 
 Avoid screenshots of screenshots and very small images; use the original photo from your camera roll. For more on photos, see photo to dance video.
@@ -3675,8 +3681,6 @@ Danceify is free to download, with no account. Videos use coins (◆): one-time 
 ### Does it work on Android?
 
 No. Danceify is an iPhone app (it also runs on iPad). The finished video is an ordinary video file, so an Android user can receive and post it, but the app itself only runs on iOS. See Is Danceify on Android?
-
-Download Danceify on the App Store
 
 Facts current as of November 26, 2026. Danceify is available on iOS. Creation Weekly: $11.99/week (US), no free trial; eligible new subscribers may get the first week for $2.99. Cancel anytime. TikTok is a trademark of its owner; Danceify is not affiliated with TikTok.
 
@@ -3718,6 +3722,10 @@ No. Danceify is an iPhone app (it also runs on iPad). The finished video is a no
 - How to Make an AI Dance Video in 2026
 - Danceify pricing explained (November 2026)
 - Christmas dance video from a photo
+
+### Photo in. Dance out.
+
+Save the 10-second video to your camera roll and upload it in TikTok.
 
 ---
 
