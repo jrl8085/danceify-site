@@ -21,6 +21,7 @@
    11  the hub (T3): the four subjects under one large headline, the facts at a glance, the ten questions
    12  the holiday page (T2h): a second honest pair beside its words, the dealt statement set very large, the band on
        its dealt line, the questions with the app's listing
+   13  the styles index (T5): the wall under the app's own tabs, one subject's posters at a time, two screens
 
   Never a second grid, spacing scale, radius, button, card or link look: the kit's tokens and classes do that.
 */
@@ -1256,3 +1257,98 @@ main > section.section.doc:not(.hero) > .wrap { height: auto; }
 /* ---- #faq on a tablet: the second screen's four answers share it, the last ending at its foot (section 8 does it from
    1024 and on the first screen) */
 @media (min-width: 640px) and (max-width: 1023px) { .faqs--jb .faqs__late { align-content: space-between; } }
+
+/* ================================================================ 13. the styles index (T5: dance-styles/, English only;
+   nothing here names a subject or a style). The rest is the shared parts: the hero's one-picture frame (section 9's .solo,
+   here holding a still: .solo__stage > .film sizes it, whole at 9:16), the statement (section 5), the poster wall
+   (section 5), the page's own three questions (section 9's #questions) and the app's listing line (section 8)
+     #choreo     the dealt word-highlight statement (section 5's .statement)
+     #styles     the wall under the app's own tabs: one panel a subject, every poster to its style's page, two screens at
+                 every width. A hidden panel holds its posters in a <template> that site.js mounts the first time its
+                 tab is chosen, so the page shows, and loads, one subject's posters at a time
+     #questions  the page's three questions, the app's App Store listing under the heading (the last section in main is
+                 read as the close, and a text-only one fails there: T1's finding)
+   Everything in #styles stands on the wall's own columns (six from 1024, four on a tablet, two on a phone): its heading,
+   line and tabs on the left line and each tab at a column's start, so nothing sits a few pixels off a poster's edge */
+
+/* ---- the heading, its line and the tabs, one under another on the left line (a split's right half would stand on the
+   page's split line, 11px off the wall's fourth column at 1440 and 1024) */
+#styles.index { --h: 2; --hm: 2; }   /* two screens at every width (set here, not inline) */
+#styles .index__head > h2 { margin: 0; }
+.index__line { margin-top: var(--s-4); font-size: var(--t-lead); line-height: 1.5; max-width: 46ch; }
+
+/* ---- the tabs, drawn as the app draws its own (DOG · CAT · BABY, media/captures/dog-styles): the mono labels, the
+   chosen one in the accent over a 2px accent bar (the selected state, as the nav marks the page you are on). They stand on
+   the wall's columns, one a column (four columns on a phone), each a 44px tall target as wide as its label, so the bar
+   spans the word as the app's does. The bar is the kit's own indicator (motion.js), drawn as a bar, sliding by transform
+   alone (it is absolute, so it takes no cell) */
+.tabs--app {
+  --tab-cols: 6;
+  display: grid; grid-template-columns: repeat(var(--tab-cols), minmax(0, 1fr)); column-gap: 2px; align-items: center;
+  margin: var(--s-5) 0 var(--s-5);
+}
+.tabs--app .tab {
+  justify-self: start; height: 44px; min-width: 24px; padding: 0; border: 0; border-radius: 0; background: none;
+  color: var(--muted); font: 500 var(--t-label)/1 var(--font-mono); letter-spacing: var(--label-track);
+  text-transform: uppercase; text-align: left;
+}
+.tabs--app .tab:hover { color: var(--ink); }
+.tabs--app .tab[aria-selected="true"] { color: var(--accent); background: none; }
+.tabs--app > .m-tab-ind { top: calc(var(--h, 0px) - 2px); height: 2px; border-radius: 0; background: var(--accent); }
+
+/* ---- the wall (.wall--index, section 5's .wall: posters 2px apart, line to line, each whole at 9:16 with its chip at
+   the top left): six across from 1024 (three rows, 212x376 at 1440), four on a tablet (five rows: the last two posters
+   open the last one on the left line and the subject's page fills its other two cells, a tile on the surface with its
+   link at its foot, so the row is full and starts and ends on the lines), two on a phone (the first eight in four rows:
+   a poster under 120px wide reads as a thumbnail; the first answer and the footer list every style). The subject's own
+   page closes each panel; on a phone its link runs line to line, a row. Two screens at every width; every panel one
+   height a width */
+.wall--index { --wall-cols: 6; }
+.wall__foot { grid-column: 1 / -1; padding-top: var(--s-5); }
+@media (min-width: 640px) and (max-width: 1023px) {
+  .tabs--app { --tab-cols: 4; }
+  .wall--index { --wall-cols: 4; }
+  .wall--index > .wall__foot {
+    grid-column: 3 / span 2; grid-row: 5; align-self: stretch; display: flex; align-items: flex-end;
+    padding: var(--s-6); background: var(--p-surface);
+  }
+}
+@media (max-width: 639px) {
+  #styles .index__eyebrow, #styles .index__line { display: none; }
+  .tabs--app { --tab-cols: 4; margin-top: var(--s-4); }
+  .wall--index { --wall-cols: 2; }
+  .wall--index > .wall__tile:nth-of-type(n + 9) { display: none; }
+  .wall__foot > .link { display: flex; width: 100%; justify-content: space-between; }
+}
+/* a short desktop screen (under 800px tall from 1280): three rows of large posters outgrow two screens there, so the
+   section grows with them, as every section does under 1280 (the kit), rather than run into the questions */
+@media (min-width: 1280px) and (max-height: 799px) {
+  #styles.index { height: auto; min-height: calc(2 * 100svh); }
+}
+
+/* ---- YOU (the nine styles with a clean person: the app's eight dancers, each square still whole in its tile's centred
+   9:16 window, and the green-top woman's dance). The same wall and the same poster size from 1024: its words take the
+   first three columns of the first three rows and the nine fill the other three, three full rows. A tablet stands the
+   words across the top and the nine three across under them (larger posters, so the panel fills its two screens as the
+   others do); a phone shows eight under the tabs, as the other panels do (the words step aside there) */
+.you__words { grid-column: 1 / span 3; grid-row: 1 / span 3; padding-right: var(--s-6); }
+.you__words > h3 { margin: 0; font: var(--display-weight) 28px/1 var(--font-display); font-stretch: var(--display-stretch); letter-spacing: -0.02em; text-transform: uppercase; }
+.you__words > p { margin-top: var(--s-4); font-size: var(--t-lead); line-height: 1.5; max-width: 34ch; }
+@media (min-width: 640px) and (max-width: 1023px) {
+  .wall--you { --wall-cols: 3; }
+  .you__words { grid-column: 1 / -1; grid-row: 1; padding: 0 0 var(--s-5); }
+  .wall--you > .wall__foot { grid-column: 1 / -1; grid-row: auto; display: block; padding: var(--s-5) 0 0; background: none; }
+}
+@media (max-width: 639px) {
+  .you__words { display: none; }
+}
+
+/* ---- the hero on a tablet (.hero--index): the words stand over the frame, and the notice line steps aside there, as on
+   a phone, so the still keeps a quarter of the hero (the wall's first tile and the footer carry Jingle Bells' link) */
+@media (min-width: 640px) and (max-width: 1023px) { .hero--index .hero__kicker { display: none; } }
+
+/* ---- a number and its unit never part (the lead's "10-second" broke at its hyphen at 1440) */
+.nobr { white-space: nowrap; }
+
+/* ---- #questions on this page: the app's listing under "All questions" (section 9 lays out the rest) */
+#questions .qa__listing { margin-top: var(--s-6); }

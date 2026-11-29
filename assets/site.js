@@ -26,6 +26,12 @@
   - A refused play() (iOS Low Power Mode) leaves the poster and turns the button to Play.
   - [data-film-status] (the hero band's "Now playing" line: data-label-playing, data-label-paused) and .live-dot
     follow the film in the same .frame, else the hero's.
+
+  And one thing more, for the styles index's tabs (the addendum's critic fix: "T5 renders only the visible tab's
+  images"): system.js shows and hides each [role=tabpanel] and, once the page has loaded, turns every lazy picture eager,
+  so a hidden panel's posters would load with the rest. A panel that waits holds them in a <template data-mount>; the
+  first time system.js shows it, this puts the template's content in its place. Nothing else changes: the tabs, their
+  keys and the panel's fade are system.js's, and a panel shown at load is plain markup.
 */
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
 const phone = window.matchMedia('(max-width: 639px)');
@@ -181,8 +187,28 @@ function setup() {
   phone.addEventListener?.('change', again);
 }
 
+// a tab's panel mounts its pictures the first time it is shown (it is shown by system.js taking its hidden attribute off)
+function panels() {
+  document.querySelectorAll('[role="tabpanel"] > template[data-mount]').forEach((tpl) => {
+    const panel = tpl.parentElement;
+    const mount = () => {
+      if (panel.hidden || !tpl.parentNode) return false;
+      tpl.replaceWith(tpl.content.cloneNode(true));
+      return true;
+    };
+    if (mount()) return;
+    const watch = new MutationObserver(() => { if (mount()) watch.disconnect(); });
+    watch.observe(panel, { attributes: true, attributeFilter: ['hidden'] });
+  });
+}
+
 try {
   setup();
 } catch (e) {
   console.warn('site.js: films', e);
+}
+try {
+  panels();
+} catch (e) {
+  console.warn('site.js: panels', e);
 }
