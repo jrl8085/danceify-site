@@ -323,6 +323,10 @@ h1 .accent { color: var(--accent); }
 .footer__legal { flex-direction: column; align-items: flex-start; gap: var(--s-2); }
 .footer__legal p { margin: 0; }
 .footer__ai { max-width: 72ch; }
+/* a directory link that wraps shares its words out over its lines, never one word alone on the last (the checker's
+   orphan: "AI dance video app" left "app" alone at 390 and 1024); balance keeps each link's line count, so no column
+   grows (T9) */
+.closing__links .footer__col a { text-wrap: balance; }
 /* the language row (build-site-meta fills <!-- footer-langs:start --> with <div class="links footer-langs">): four to a
    row on the page's columns 1, 4, 7 and 10 */
 .footer-langs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--gutter); font-size: var(--t-small); }
@@ -1788,3 +1792,28 @@ main > section.section.doc:not(.hero) > .wrap { height: auto; }
   .guide__text { justify-content: center; gap: var(--s-1); padding: var(--s-2) var(--s-4); }
   .guide__title { font-size: 17px; }
 }
+
+/* ================================================================ 17. the guides (T9: the ten blog/*.html guides, English
+   only; plan 7.4, addendum default 7). The hero is the subject pages' split hero (section 8) with the guide's own
+   picture; the text is section 7's document (.doc): every h2 on the left line, the text from the split line in a
+   62-character column, word for word; the visible FAQ (the kit's .faq, every answer open) and the related guides as a
+   second document section; then the dealt statement; then the shared close and footer.
+     #guide      the guide's text, one document section (section 7), its screen-rhythm findings accepted (plan 7.4)
+     #questions  the guide's own questions and its related guides (section 7's rows)
+     #statement  the dealt letters-assemble statement (section 5's .statement), its one line under it */
+
+/* ---- #statement: the statement at the moment's own size (moment.css), two balanced lines from 1024, its line under
+   it at the lead size (section 8's .statement__line). Top-aligned, so the letters' scattered start (up to 1.8em above
+   their line) would fall over the section above: the section clips them while the moment is live (as section 12's
+   #hat), and they come in from its edges. A phone keeps section 7's long-form size (25vw, a word a line) */
+.guide-statement.mo-la.is-live { overflow: clip; }
+.guide-statement .mo-la__type { max-width: 12ch; }
+
+/* ---- #questions: the FAQ's and the related guides' ruled rows run the split's right column to the container's line
+   (SR-8: a split runs edge to edge); the answers keep the 62-character measure */
+.doc__body:has(> :is(.faq, ul.doc__links)) { max-width: none; }
+.doc__body > .faq p { max-width: 62ch; }
+
+/* ---- the hero's lead: a guide's answer-first paragraph links the page it answers for; each link phrase stays on one
+   line (one tap target, never two pieces of one link: a wrapped link's box spans the column, SR-6), as in the text */
+.hero--guide .hero__lead > a { white-space: nowrap; }
