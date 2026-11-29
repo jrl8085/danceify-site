@@ -70,7 +70,9 @@
  * only), and no segment of its path starts with "." or is shots or node_modules (.work/,
  * .taste-skill/, .git/: never part of the site); every App Store link of the dog, cat and baby
  * page groups carries the group's ppid first, no unknown ppid, a sound <video data-vo> and
- * <img data-primary>, no VideoObject URL with a #fragment; the same file rules for the generated
+ * <img data-primary>, no VideoObject URL with a #fragment; a site URL is the site's in any spelling a browser
+ * takes for it (//danceifyapp.com/x as https, http://, the host in any letter case, www.), and the App Store's host
+ * likewise; the same file rules for the generated
  * files' URLs, site.css's url()s, the web manifest's icons, logo.png and the icon files, and the
  * sitemap's coverage. On a page on the new system (every page with --strict) also: robots
  * max-image-preview:large (noindex on 404.html), no HowTo, every FAQPage question visible in
@@ -668,7 +670,8 @@ function refOf(page, raw) {
   if (!h) return null;
   // the file's own URL, never a #fragment (a media fragment such as #t=3.8 is no part of the file's address; site.js
   // reads data-start instead)
-  if (/^https?:\/\//i.test(h) && !h.startsWith(SITE + '/')) return { url: h.replace(/#.*$/, ''), rel: null };
+  // (the site's own address in any spelling, //danceifyapp.com/x or https://DanceifyApp.com/x, is a local file)
+  if (OTHER_ORIGIN.test(h) && !SITE_ORIGIN.test(h)) return { url: h.replace(/^\/\//, 'https://').replace(/#.*$/, ''), rel: null };
   const p = resolveInternal(page.rel, h);
   if (!p) return null;
   return { url: SITE + p.replace(/(^|\/)index\.html$/, '$1'), rel: p.slice(1) };
@@ -1049,12 +1052,19 @@ function buildFeed(pages) {
 // ---------------------------------------------------------------------------
 // --check
 // ---------------------------------------------------------------------------
+// The site's own address as a browser reads it in a link, before the path: https or http (GitHub Pages sends http to
+// https), or protocol-relative (//host/ takes the page's https), the host in any letter case (a host is
+// case-insensitive: DanceifyApp.com is danceifyapp.com), with or without www. (redirected to the bare host), a
+// fully qualified trailing dot or the scheme's own port. A link that reads as the site is a site path and is checked
+// like /media/x.jpg; any other //host/ or scheme:// address is outside.
+const SITE_ORIGIN = /^(?:https?:)?\/\/(?:www\.)?danceifyapp\.com\.?(?::(?:443|80))?(?=[/?#]|$)/i;
+const OTHER_ORIGIN = /^(?:[a-z][a-z0-9+.-]*:)?\/\//i;
 function resolveInternal(pageRel, href) {
   let h = href.trim();
   if (!h || /^(#|mailto:|tel:|javascript:|data:)/i.test(h)) return null;
-  if (h.startsWith(SITE + '/')) h = h.slice(SITE.length);
-  else if (h === SITE) h = '/';
-  else if (/^([a-z]+:)?\/\//i.test(h)) return null;
+  const site = h.match(SITE_ORIGIN);
+  if (site) h = h.slice(site[0].length).replace(/^(?=[?#]|$)/, '/');
+  else if (OTHER_ORIGIN.test(h)) return null;
   h = h.replace(/[?#].*$/, '');
   if (!h) return null;
   const base = '/' + path.posix.dirname(pageRel) + '/';
@@ -1221,11 +1231,12 @@ function check(pages, groups, exclude, opts = {}) {
       if (no) problems.push(`${p.rel}: hreflang ${m[1]} points to ${m[2]}, which ${no}`);
     }
     // internal links, sources, posters, srcset and imagesrcset entries (data-src and the like too), url() in a style
-    // attribute or block, and site URLs anywhere in the file (JSON-LD included)
+    // attribute or block, and site URLs anywhere in the file (JSON-LD included), the site's address in any spelling
+    // a browser takes for it (SITE_ORIGIN: //danceifyapp.com/x, http://, any letter case, www.)
     const seen = new Set();
-    const re = /\b(href|src|poster|srcset|imagesrcset)="([^"]*)"|"(https:\/\/danceifyapp\.com\/[^"\s<)]*)"|\burl\(\s*(?:&quot;|["'])?([^"'()\s]+?)(?:&quot;|["'])?\s*\)/g;
+    const re = /\b(href|src|poster|srcset|imagesrcset)="([^"]*)"|"((?:https?:)?\/\/(?:www\.)?danceifyapp\.com\.?(?::(?:443|80))?\/[^"\s<)]*)"|\burl\(\s*(?:&quot;|["'])?([^"'()\s]+?)(?:&quot;|["'])?\s*\)/gi;
     while ((m = re.exec(p.html))) {
-      const raws = m[4] !== undefined ? [m[4]] : m[3] !== undefined ? [m[3]] : /srcset$/.test(m[1]) ? srcsetUrls(m[2]) : [m[2]];
+      const raws = m[4] !== undefined ? [m[4]] : m[3] !== undefined ? [m[3]] : /srcset$/i.test(m[1]) ? srcsetUrls(m[2]) : [m[2]];
       for (const raw of raws) {
         if (seen.has(raw)) continue;
         seen.add(raw);
@@ -1248,9 +1259,10 @@ function check(pages, groups, exclude, opts = {}) {
       }
     }
     // App Store links: a page group's ppid on every one, first in the query (/check-app reads [?&]ppid=), and no ppid
-    // the site does not know
+    // the site does not know; the store's host in any spelling a browser takes for it (//apps.apple.com/, http://, any
+    // letter case), so a link written another way still meets the rules (and fails the ppid rule's exact shape)
     const wantPpid = ppidFor(p);
-    for (const a of p.html.matchAll(/<a\b[^>]*\shref="(https:\/\/apps\.apple\.com\/[^"]*)"[^>]*>/g)) {
+    for (const a of p.html.matchAll(/<a\b[^>]*\shref="((?:https?:)?\/\/apps\.apple\.com\.?(?::(?:443|80))?\/[^"]*)"[^>]*>/gi)) {
       const href = decodeEntities(a[1]);
       const got = (href.match(/[?&]ppid=([0-9a-f-]{36})/) || [])[1];
       if (got && !KNOWN_PPIDS.has(got)) problems.push(`${p.rel}: App Store link with an unknown ppid ${got}`);
@@ -1356,7 +1368,7 @@ function check(pages, groups, exclude, opts = {}) {
     const own = served('/' + f);
     if (own) problems.push(`${f} ${own}`);
     const text = read(f);
-    const re = /https:\/\/danceifyapp\.com\/[^"'\s<)]*/g;
+    const re = /(?:https?:)?\/\/(?:www\.)?danceifyapp\.com\.?(?::(?:443|80))?\/[^"'\s<)]*/gi;
     let m;
     const seen = new Set();
     while ((m = re.exec(text))) {
@@ -1371,7 +1383,8 @@ function check(pages, groups, exclude, opts = {}) {
   // The one stylesheet's own files (the fonts): each url() is a file the site serves, letter case included.
   if (exists('assets/site.css')) {
     for (const u of read('assets/site.css').matchAll(/url\(\s*["']?([^"')]+)["']?\s*\)/g)) {
-      if (/^(data:|https?:|#)/i.test(u[1])) continue;
+      // (a full URL is checked when it is the site's own, in any spelling: resolveInternal leaves other hosts alone)
+      if (/^(data:|#)/i.test(u[1])) continue;
       const target = resolveInternal('assets/site.css', u[1]);
       const no = target && served(target);
       if (no) problems.push(`assets/site.css: url(${u[1]}) ${no}`);
