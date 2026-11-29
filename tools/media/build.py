@@ -8,7 +8,7 @@ uv venv /tmp/media-venv && VIRTUAL_ENV=/tmp/media-venv uv pip install pillow. De
 
 Writes (stable names, never content-hashed; see manifest.json for sizes and poster frames):
   videos/<id>.mp4, videos/<id>-480.mp4        the 8 clean dancer clips as H.264 (720 CRF 26, 1 MB cap; 480 CRF 28)
-  media/dancers/<id>-poster-{720,480,360}     dancer posters (square)
+  media/dancers/<id>-poster-{720,480,360}     dancer posters (square): the shipped film's poster frame (G3, below)
   media/pairs/<pair>/photo-{540,360}          the photo each honest pair was made from
   media/pairs/<pair>/dance-{540,360}.mp4      the clip the app made from it (+ dance-poster-{540,360}: that shipped
                                               film's own poster frame, in Apple's video tone; see shipped_frame)
@@ -19,7 +19,9 @@ Writes (stable names, never content-hashed; see manifest.json for sizes and post
                                               the dancer, so the wall's own tile can show the cat's poster, another
                                               picture)
   media/posters/{dog,cat,baby}/<id>-{480,360,240}   catalog posters, dog ones retouched (walls, sections); each dog
-                                              still's clean/wallOnly flag comes from phase3/retouch-settings.json
+                                              still's clean/wallOnly flag comes from phase3/retouch-settings.json;
+                                              cat/ballet and baby/jinglebells are also the home tile films' posters,
+                                              so they are cut from those films (G3)
   media/posters/dog/{jinglebells,kpop}-hero-{720,540,360}   retouched dog hero posters
   media/tiles/{cat,baby}/<id>-{480,360}.mp4   catalog tile loops used on the home and the Jingle Bells page
   media/captures/<subject>-{create,styles}    app captures cropped to the board's windows (no coin counts); the dog's
@@ -28,6 +30,9 @@ Writes (stable names, never content-hashed; see manifest.json for sizes and post
                                               the North Pole pair's before photo with the sheath's tip blurred
                                               (phase4/tips/retouch.json in the durable folder)
 Every still is written as .jpg, .webp and .avif with the same basename.
+G3: every film's poster (pairs, dancers, style dog and cat loops, home tiles) is that film's own frame, cut from the
+shipped encode it precedes (film_posters), in Apple's video tone by default (--poster-tone); posterTime in the manifest
+is the poster frame's middle. G4: every film is tagged BT.709 without converting its pixels (encode).
 """
 import argparse, concurrent.futures as cf, json, os, subprocess, sys
 from PIL import Image
@@ -46,8 +51,10 @@ DOG_LED = ["ballet", "bellydance", "countryline", "flamenco", "hiphop", "hula", 
 DOG_PASSED = ["ballet", "bellydance", "countryline", "reggaeton", "swing", "tango"]   # phase3/retouch-settings.json
 CAT_LEADS = ["flamenco", "hiphop", "hula"]                    # their dog loops could not be cleaned: the cat leads
 # pair: photo, dance clip, the frame the poster shows (the frame the paywall/canvas posters were cut from), subject, scene
+# The North Pole dog's photo is the app's input photo with the sheath's tip blurred (phase4/tips/retouch.json, G1): the
+# untouched photo shows the tip and its opening at native resolution, and the home hero shows the card 378 px tall.
 PAIRS = {
-    "dog-northpole":  ("dogfix/np_dog_before.jpg", "phase3/retouched/pairs/np_dog_after.mp4", 92, "dog", "North Pole, Jingle Bells"),
+    "dog-northpole":  ("phase4/tips/np_dog_before_clean.jpg", "phase3/retouched/pairs/np_dog_after.mp4", 92, "dog", "North Pole, Jingle Bells"),
     "dog-livingroom": ("dogfix/lr_dog_before.jpg", "phase3/retouched/pairs/lr_dog_after.mp4", 84, "dog", "living room, Jingle Bells"),
     "cat-northpole":  ("pairs/np-g2/cat_before.jpg", "pairs/np-g2/cat_after.mp4", 130, "cat", "North Pole, Jingle Bells"),
     "cat-livingroom": ("pairs/g2/cat_before.jpg", "pairs/g2/cat_after.mp4", 152, "cat", "living room, Jingle Bells"),
@@ -63,15 +70,17 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--src", required=True); ap.add_argument("--app-videos", required=True); ap.add_argument("--out", required=True)
 ap.add_argument("--jobs", type=int, default=6)
 ap.add_argument("--poster-tone", choices=("apple", "none"), default="apple",
-                help="how a pair poster cut from its shipped film is drawn (see shipped_frame); 'none' = the plain decode")
+                help="how a poster cut from its shipped film is drawn (see shipped_frame); 'none' = the plain decode")
 A = ap.parse_args()
 SRC, APPV, OUT = A.src, A.app_videos, A.out
 CAT = os.path.join(SRC, "phase3", "catalog-2026-11-24.1")
 manifest = {"note": "Made by tools/media/build.py. Paths are site paths. posterFrame: the frame the poster shows. posterTime: "
                     "the seconds to seek to before the first play() (site.js data-start) so that frame is the first one "
-                    "on screen: the middle of the frame, (posterFrame + 0.5) / fps, 0 when the poster is frame 0. "
-                    "(frame / fps rounded to 3 decimals lands one frame early in Chrome for frames 92 and 152, and the "
-                    "exact 130/24 lands on 129.) Pair posters are frames of the shipped films: see posterFrom.",
+                    "on screen: the middle of the frame, (posterFrame + 0.5) / fps, for every film (frame 0: 0.021; a film "
+                    "whose poster is frame 0 may also start at 0). (frame / fps rounded to 3 decimals lands one frame early "
+                    "in Chrome for frames 92 and 152, and the exact 130/24 lands on 129.) Every film's poster is that "
+                    "shipped film's own frame, cut from the encode it precedes, in Apple's video tone (G3): see posterFrom. "
+                    "Every film is tagged BT.709 without converting its pixels (G4): tools/media/colour-check.py.",
             "stillsNote": "Dog stills (posters.dog, heroPosters): retouched = a blur patch was applied; clean = the close-up "
                           "check at native resolution found nothing of the sheath, so the still may be shown at any size; "
                           "wallOnly = not clean: show it only at wall size (300 px tall or less at every width, incl. 6 "
@@ -118,39 +127,50 @@ def probe(p):
             "fps": round(float(n) / float(d), 3), "frames": int(s.get("nb_frames", 0) or 0), "duration": round(float(j["format"]["duration"]), 3)}
 
 
-def encode(inp, outp, width, crf, cap=None, crf_max=31):
+def encode(inp, outp, width, crf, cap=None, crf_max=31, x264=None):
     """H.264 High, yuv420p, 24 fps, a keyframe every second, faststart, no audio. With cap (bytes): raise the CRF by 2
     until the file fits or crf_max is reached. Square pixels (setsar=1): scale's even height (946 x 360 / 540 = 630.7,
     written 630) would otherwise keep the source's shape in a 945:946 sample aspect, which Chrome draws 360x631, off the
-    630-tall photo and poster cut at the encode's own size."""
+    630-tall photo and poster cut at the encode's own size.
+    Colour (G4): every source is untagged; the film is TAGGED BT.709 (primaries, transfer, matrix, limited range) by
+    setparams at the end of the filter chain, which only labels the frames and leaves their pixels as decoded. Passing
+    -colorspace/-color_primaries/-color_trc as output options instead made ffmpeg 8.1 CONVERT the pixels (every film 1-3
+    levels darker, SATAVG 7-8% lower than its source). tools/media/colour-check.py proves each film against its source.
+    x264: extra libx264 parameters (the dancers' 480 phone files keep their chroma at chroma-qp-offset=-2: at CRF 28
+    the HEVC sources' corner saturation otherwise fell up to 0.32 below the source; +2.6% bytes)."""
     os.makedirs(os.path.dirname(outp), exist_ok=True)
     while True:
-        cmd = ["ffmpeg", "-v", "error", "-y", "-i", inp, "-an", "-vf", f"scale={width}:-2:flags=lanczos,setsar=1,fps=24,format=yuv420p",
+        cmd = ["ffmpeg", "-v", "error", "-y", "-i", inp, "-an", "-vf",
+               f"scale={width}:-2:flags=lanczos,setsar=1,fps=24,format=yuv420p,"
+               "setparams=range=tv:color_primaries=bt709:color_trc=bt709:colorspace=bt709",
                "-c:v", "libx264", "-profile:v", "high", "-preset", "slow", "-crf", str(crf), "-g", "24", "-keyint_min", "24",
-               "-sc_threshold", "0", "-pix_fmt", "yuv420p", "-color_primaries", "bt709", "-color_trc", "bt709",
-               "-colorspace", "bt709", "-movflags", "+faststart", "-tag:v", "avc1", outp]
+               "-sc_threshold", "0", *(["-x264-params", x264] if x264 else []), "-pix_fmt", "yuv420p", "-movflags", "+faststart",
+               "-tag:v", "avc1", outp]
         subprocess.run(cmd, check=True)
         size = os.path.getsize(outp)
         if cap is None or size <= cap or crf >= crf_max:
             break
         crf += 2
-    info = probe(outp); info.update({"src": site(outp), "bytes": size, "crf": crf})
+    info = probe(outp); info.update({"src": site(outp), "bytes": size, "crf": crf, "from": source_label(inp)})
+    if x264:
+        info["x264"] = x264
     return info
 
 
-def frame(inp, n):
-    """Frame n of a video (or the still itself) as a PIL image at full size."""
-    if inp.lower().endswith((".jpg", ".jpeg", ".png")):
-        return Image.open(inp).convert("RGB")
-    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", inp, "-vf", f"select=eq(n\\,{n})", "-frames:v", "1",
-                          "-f", "image2pipe", "-vcodec", "png", "-"], capture_output=True, check=True).stdout
-    from io import BytesIO
-    return Image.open(BytesIO(raw)).convert("RGB")
+def source_label(p):
+    """Where a film was encoded from, without the machine's folders: 'media-src/<path in --src>' or 'app/<file in
+    --app-videos>' (tools/media/colour-check.py resolves these against the same two folders)."""
+    for root, tag in ((SRC, "media-src"), (APPV, "app")):
+        r = os.path.relpath(p, root)
+        if not r.startswith(".."):
+            return f"{tag}/{r.replace(os.sep, '/')}"
+    sys.exit(f"a source outside --src and --app-videos: {p}")
 
 
 def poster_time(n, fps):
-    """The data-start for a poster on frame n: the frame's middle, so no rounding lands on a neighbour (0 for frame 0)."""
-    return 0 if n == 0 else round((n + 0.5) / fps, 3)
+    """The data-start for a poster on frame n: the frame's middle, so no rounding lands on a neighbour. Every film gets
+    one (G3), frame 0 too (0.021 at 24 fps; a film whose poster is frame 0 may also start at 0)."""
+    return round((n + 0.5) / fps, 3)
 
 
 def _srgb(lin):
@@ -179,6 +199,19 @@ def shipped_frame(film, n, w, h):
     return im.point(APPLE_TONE * 3) if A.poster_tone == "apple" else im
 
 
+def film_posters(film, n, outbase, sizes):
+    """G3: a film's poster in every size, cut from that SHIPPED film (a dict from manifest.json: src, w, h) at frame n in
+    the poster tone (shipped_frame), each size resized from that one frame (Lanczos): sizes = [(w, h), ...]. The picture
+    on screen before play() and the film's first frame are then the same picture, in the same tone."""
+    im = shipped_frame(os.path.join(OUT, film["src"].lstrip("/")), n, film["w"], film["h"])
+    return {str(w): still(im, f"{outbase}-{w}", w, h) for w, h in sizes}
+
+
+def poster_from(film, n):
+    return (f"frame {n} of the shipped {film['src']}, BT.709 decode, "
+            + ("Apple video tone (gamma 1.961 shown as sRGB)" if A.poster_tone == "apple" else "plain"))
+
+
 def still(im, outbase, w, h=None):
     """outbase.{jpg,webp,avif} at w x h (h from the ratio when None)."""
     os.makedirs(os.path.dirname(outbase), exist_ok=True)
@@ -204,7 +237,7 @@ for d in DANCERS:
     if not os.path.exists(inp):
         sys.exit(f"missing dancer clip: {inp}")
     v720 = later(encode, inp, os.path.join(OUT, "videos", d + ".mp4"), 720, 26, cap=1_048_576)
-    v480 = later(encode, inp, os.path.join(OUT, "videos", d + "-480.mp4"), 480, 28)
+    v480 = later(encode, inp, os.path.join(OUT, "videos", d + "-480.mp4"), 480, 28, x264="chroma-qp-offset=-2")
     manifest["dancers"][d] = {"page": PAGE[d], "video720": v720, "video480": v480, "posterFrame": DANCER_POSTER_FRAME.get(d, 0)}
 
 # 2. the honest pairs
@@ -226,11 +259,9 @@ for st in DOG_LED:
         m = src(f"phase3/retouched/styles/dog_{st}_hero.mp4")
         e["dog540"] = later(encode, m, os.path.join(base, "dog-dance-540.mp4"), 540, 27, cap=460_800, crf_max=29)
         e["dog360"] = later(encode, m, os.path.join(base, "dog-dance-360.mp4"), 360, 28, cap=307_200, crf_max=30)
-        e["_dog"] = m
     c = os.path.join(CAT, f"cat_{st}_hero.mp4")
     e["cat540"] = later(encode, c, os.path.join(base, "cat-dance-540.mp4"), 540, 27, cap=460_800, crf_max=29)
     e["cat360"] = later(encode, c, os.path.join(base, "cat-dance-360.mp4"), 360, 28, cap=307_200, crf_max=30)
-    e["_catPoster"] = os.path.join(CAT, f"cat_{st}_heroPoster.jpg")
     manifest["styles"][st] = e
 
 # 3b. dancer-led style pages (T4a): the dancer leads, the dog's retouched still stands directly under it, and the cat's
@@ -241,16 +272,16 @@ for st in DANCERS:
     c = os.path.join(CAT, f"cat_{st}_hero.mp4")
     e["cat540"] = later(encode, c, os.path.join(base, "cat-dance-540.mp4"), 540, 27, cap=460_800, crf_max=29)
     e["cat360"] = later(encode, c, os.path.join(base, "cat-dance-360.mp4"), 360, 28, cap=307_200, crf_max=30)
-    e["_catPoster"] = os.path.join(CAT, f"cat_{st}_heroPoster.jpg")
     manifest["styles"][st] = e
 
-# 4. tile loops for the home and the Jingle Bells page
+# 4. tile loops for the home and the Jingle Bells page; their posters are the wall posters of the same name
+#    (media/posters/<subj>/<id>-480/360/240), cut from these films (G3)
 for subj, st in TILES:
     t = os.path.join(CAT, f"{subj}_{st}_tile.mp4")
     manifest["tiles"].setdefault(subj, {})[st] = {
         "video480": later(encode, t, os.path.join(OUT, "media", "tiles", subj, f"{st}-480.mp4"), 480, 27),
         "video360": later(encode, t, os.path.join(OUT, "media", "tiles", subj, f"{st}-360.mp4"), 360, 28),
-        "poster": f"/media/posters/{subj}/{st}-480.jpg"}
+        "poster": f"/media/posters/{subj}/{st}-480.jpg", "posterFrame": 0, "posterTime": poster_time(0, 24)}
 
 # wait for the encodes, then cut the stills to each video's exact size
 for f in todo:
@@ -268,15 +299,20 @@ def resolve(x):
 manifest = resolve(manifest)
 stills = []
 
+# G3: every film's poster is cut from the shipped encode it precedes, at its poster frame, in the poster tone. The dancer
+# posters: 720 before the 720 film (wider screens), 480 and 360 before the 480 film (phones).
 for d, e in manifest["dancers"].items():
-    im = frame(os.path.join(APPV, d + ".mp4"), e["posterFrame"])
-    e["posterTime"] = poster_time(e["posterFrame"], 24)
-    e["poster"] = {str(w): still(im, os.path.join(OUT, "media", "dancers", f"{d}-poster-{w}"), w, w) for w in (720, 480, 360)}
+    pf, base = e["posterFrame"], os.path.join(OUT, "media", "dancers", f"{d}-poster")
+    e["posterTime"] = poster_time(pf, 24)
+    e["poster"] = {**film_posters(e["video720"], pf, base, [(720, 720)]), **film_posters(e["video480"], pf, base, [(480, 480), (360, 360)])}
+    e["posterFrom"] = {"720": poster_from(e["video720"], pf), "480": poster_from(e["video480"], pf), "360": poster_from(e["video480"], pf)}
 
 for name, e in manifest["pairs"].items():
     base = os.path.join(OUT, "media", "pairs", name)
     ph = Image.open(e.pop("_photo")).convert("RGB")
     e.pop("_dance")
+    if name == "dog-northpole":
+        e["photoFrom"] = "the app's input photo (dogfix/np_dog_before.jpg) with the sheath's tip blurred: phase4/tips/np_dog_before_clean.jpg (G1)"
     for k in ("540", "360"):
         v = e["dance" + k]
         e["photo" + k] = still(ph, os.path.join(base, f"photo-{k}"), v["w"], v["h"])
@@ -289,22 +325,31 @@ for name, e in manifest["pairs"].items():
             im = Image.open(src(p)).convert("RGB")
             e["frames"][key] = {str(w): still(im, os.path.join(base, f"frame-{key}-{w}"), w) for w in (480, 360)}
 
+# the style pages' dog and cat loops: poster frame 0; 720 and 540 before the 540 film (the 720 is that frame enlarged,
+# as a 2x screen shows the 540 film), 360 before the 360 film (phones)
 for st, e in manifest["styles"].items():
     base = os.path.join(OUT, "media", "styles", st)
-    if "_dog" in e:
-        im = frame(e.pop("_dog"), 0)
-        e["dogPosterFrame"] = 0
-        e["dogPoster"] = {"720": still(im, os.path.join(base, "dog-dance-poster-720"), 720, 1280)}
-        for k in ("540", "360"):
-            v = e["dog" + k]; e["dogPoster"][k] = still(im, os.path.join(base, f"dog-dance-poster-{k}"), v["w"], v["h"])
-    cim = Image.open(e.pop("_catPoster")).convert("RGB")
-    e["catPosterFrame"] = 0
-    e["catPoster"] = {"720": still(cim, os.path.join(base, "cat-dance-poster-720"), 720, 1280)}
-    for k in ("540", "360"):
-        v = e["cat" + k]; e["catPoster"][k] = still(cim, os.path.join(base, f"cat-dance-poster-{k}"), v["w"], v["h"])
+    for who in ("dog", "cat"):
+        if who + "540" not in e:
+            continue
+        v540, v360, pb = e[who + "540"], e[who + "360"], os.path.join(base, f"{who}-dance-poster")
+        e[who + "PosterFrame"] = 0
+        e[who + "PosterTime"] = poster_time(0, 24)
+        e[who + "Poster"] = {**film_posters(v540, 0, pb, [(720, 1280), (v540["w"], v540["h"])]), **film_posters(v360, 0, pb, [(v360["w"], v360["h"])])}
+        e[who + "PosterFrom"] = {"720": poster_from(v540, 0) + ", enlarged to 720x1280", "540": poster_from(v540, 0), "360": poster_from(v360, 0)}
 
+TILE_SET = set(TILES)
 for subj in ("dog", "cat", "baby"):
     for st in STYLES:
+        if (subj, st) in TILE_SET:
+            # this wall poster is also the poster of the home's tile film: cut from that film (480 from the 480 film,
+            # 360 and 240 from the 360 film), the catalog's own poster being the same picture in another tone
+            t = manifest["tiles"][subj][st]; v480, v360 = t["video480"], t["video360"]
+            pb = os.path.join(OUT, "media", "posters", subj, st)
+            ps = {**film_posters(v480, 0, pb, [(480, v480["h"])]), **film_posters(v360, 0, pb, [(360, v360["h"]), (240, round(240 * v360["h"] / 360))])}
+            t["posterFrom"] = {"480": poster_from(v480, 0), "360": poster_from(v360, 0), "240": poster_from(v360, 0) + ", reduced to 240"}
+            manifest["posters"][subj][st] = {"page": PAGE[st], "retouched": False, "posterFrom": f"the tile film's frame 0: tiles.{subj}.{st}.posterFrom", **ps}
+            continue
         p = (os.path.join(SRC, "phase3", "retouched", "posters", f"dog_{st}_poster.jpg") if subj == "dog"
              else os.path.join(CAT, f"{subj}_{st}_poster.jpg"))
         im = Image.open(p).convert("RGB")
