@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-type="software" data-radius="sharp" data-buttons="solid" data-motion>
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Blog — Danceify AI Dance Video Maker</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI dance video guides for iPhone | Danceify</title>
 <meta name="description" content="Danceify blog: guides and comparisons for AI dance video creation. Learn how to make dance videos from photos, compare tools, and make pets dance.">
+<meta name="robots" content="max-image-preview:large, max-video-preview:-1">
 <link rel="canonical" href="https://danceifyapp.com/blog/">
 <!-- icons:start -->
 <link rel="icon" href="/favicon.ico" sizes="32x32">
@@ -17,147 +18,249 @@
 <!-- icons:end -->
 <link rel="alternate" type="application/rss+xml" title="Danceify guides" href="https://danceifyapp.com/feed.xml">
 <meta name="apple-itunes-app" content="app-id=6760788471">
-
-<!-- Open Graph -->
-<meta property="og:title" content="Blog — Danceify AI Dance Video Maker">
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<meta property="og:title" content="AI dance video guides for iPhone | Danceify">
 <meta property="og:description" content="Guides and comparisons for AI dance video creation. Learn how to make dance videos from photos.">
-<meta property="og:image" content="https://danceifyapp.com/og-image.png">
-<meta property="og:url" content="https://danceifyapp.com/blog/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Danceify">
-
-<!-- Twitter Card -->
+<meta property="og:image" content="https://danceifyapp.com/media/og/default.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Danceify, iPhone app: a dog and a cat in Santa hats dancing on their hind legs in the snow, a toddler and a woman dancing">
+<meta property="og:url" content="https://danceifyapp.com/blog/">
+<meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Blog — Danceify AI Dance Video Maker">
+<meta name="twitter:title" content="AI dance video guides for iPhone | Danceify">
 <meta name="twitter:description" content="Guides and comparisons for AI dance video creation.">
-<meta name="twitter:image" content="https://danceifyapp.com/og-image.png">
-
+<meta name="twitter:image" content="https://danceifyapp.com/media/og/default.jpg">
+<link rel="preload" href="/assets/fonts/mona-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="/media/pairs/dog-livingroom/dance-poster-540.jpg" imagesrcset="/media/pairs/dog-livingroom/dance-poster-360.jpg 360w, /media/pairs/dog-livingroom/dance-poster-540.jpg 540w" imagesizes="(max-width: 639px) 210px, (max-width: 1023px) 320px, (max-width: 1279px) 310px, 370px" fetchpriority="high">
+<link rel="stylesheet" href="/assets/system.css">
+<link rel="stylesheet" href="/assets/motion/motion.css">
+<link rel="stylesheet" href="/assets/layout/layout.css">
+<link rel="stylesheet" href="/assets/site.css?v=20261128">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="/assets/moments/moments.js"><link rel="modulepreload" href="/assets/moments/lib.js"><link rel="modulepreload" href="/assets/moments/liquid-type/moment.js">
 <!-- Google Analytics 4 -->
 <script>if (location.hostname === "danceifyapp.com") { document.head.appendChild(Object.assign(document.createElement('script'),{async:true,src:'https://www.googletagmanager.com/gtag/js?id=G-S0LME60XS4'}));window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-S0LME60XS4');document.addEventListener('click',function(e){var el=e.target.closest('[data-event]');if(!el)return;var ev=el.getAttribute('data-event');var isAS=ev.indexOf('appstore')!==-1;gtag('event',isAS?'app_store_click':ev,{event_label:ev,link_url:el.href||''});}); }</script>
-
-<link rel="stylesheet" href="../style.css">
-
-<style>
-  .blog-grid{display:grid;grid-template-columns:1fr;gap:0;margin-top:14px;}
-  .blog-card{display:block;padding:28px 24px;border:1px solid var(--line);border-bottom:0;transition:border-color .15s;}
-  .blog-card:last-child{border-bottom:1px solid var(--line);}
-  .blog-card:hover{border-color:var(--accent);}
-  .blog-card__title{font-family:'Inter',sans-serif;font-weight:900;font-stretch:75%;font-size:1.1rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);display:block;margin-bottom:8px;}
-  .blog-card__desc{font-size:.9rem;color:var(--dim);font-weight:400;line-height:1.55;display:block;}
-  .blog-card__arrow{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);display:block;margin-top:12px;}
-  .blog-card__date{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--faint);display:block;margin-bottom:8px;}
-</style>
 </head>
 <body>
-<div class="container">
-
-  <header class="topbar">
-    <a href="../index.html" style="border:0;">
-      <div class="brand">
-        <span class="dot"></span>
-        <span class="tag">Danceify</span>
-      </div>
-    </a>
-    <nav class="nav">
-      <a href="../dance-styles/">Styles</a>
-      <a href="../faq.html">FAQ</a>
-      <a href="../support.html">Support</a>
-      <a href="../privacy.html">Privacy</a>
-      <a href="../terms.html">Terms</a>
+<!-- type: software (an iPhone app)
+     deal: the client's board (Dog-page.dc.html: its split hero with the honest pair, its #more cards, its close), built
+           as drawn, not re-dealt (plan 3.3): hero split, the kit's plain nav bar, close close-word, footer footer-columns,
+           rhythm space, buttons solid, mark: the client's wordmark; palette and type: the client's own (start.mjs brand)
+     moment: liquid-type on #photo (the statement every guide explains), dealt by moments.mjs pick --page software
+           --count 1 --fits section,statement --exclude marquee-row,counter-rolls,giant-type-pass,iris-opens, history
+           .taste-skill/history.json, seed 10733b3a
+     cards: the ten guides of main's blog index, in its order, each its title word for word: the kit's .card (a linked
+           card lifts 2px; its picture grows 3% inside its box), a picture whole at 9:16, the date it was first published
+     media: the living-room dog's honest pair in the hero (the photo beside the dance the app made from it); every card
+           picture is a style preview or the app's own screen, never beside a "Your photo" card. Never the woman in blue
+           or the watermarked clips -->
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="/"><img src="/media/brand/wordmark.svg" alt="Danceify" width="94" height="28"></a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="/make-my-dog-dance-video/">Dogs</a></div>
+      <div class="nav__item"><a class="nav__link" href="/ai-cat-dance/">Cats</a></div>
+      <div class="nav__item"><a class="nav__link" href="/dancing-baby-video/">Babies</a></div>
+      <div class="nav__item"><a class="nav__link" href="/photo-to-dance-video/">People</a></div>
+      <div class="nav__item"><a class="nav__link" href="/dance-styles/">Styles</a></div>
+      <div class="nav__item"><a class="nav__link" href="/faq.html">FAQ</a></div>
     </nav>
-  </header>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="https://apps.apple.com/app/id6760788471" data-event="blog_page_nav_appstore_click">Download for iPhone<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+  </div>
+</header>
 
-  <section class="hero">
-    <h1 class="display">Blog</h1>
-    <p class="subcaption">Guides, prices and answers about Danceify, the iPhone app that turns one photo into a 10-second dance video. Newest first. Updated November 10, 2026.</p>
+<main id="top">
+  <section class="hero hero--split hero--subject hero--blog" data-enter aria-labelledby="hero-h">
+    <div class="wrap">
+      <div class="hero-text grid hero__grid">
+        <div class="hero__text span-5">
+          <p class="hero__kicker">Updated November 10, 2026</p>
+          <h1 id="hero-h">AI dance video guides <span class="accent">for iPhone</span></h1>
+          <p class="hero__lead">Guides, prices and answers about Danceify, the iPhone app that turns one photo into a 10-second dance video.</p>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="https://apps.apple.com/app/id6760788471" data-event="blog_page_hero_appstore_click">Download for iPhone<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+            <div class="qr" data-llms="skip"><img src="/media/qr/home.svg" width="128" height="128" alt=""><p>Scan with your iPhone camera</p></div>
+          </div>
+          <p class="hero__rating t-label" data-rating>5.0 ★ App Store (US) · 12 ratings · as of Nov 27, 2026</p>
+        </div>
+        <div class="hero__media frame pair span-6 start-7">
+          <div class="pair__stage">
+            <div class="pair__photo">
+              <img src="/media/pairs/dog-livingroom/photo-360.jpg" srcset="/media/pairs/dog-livingroom/photo-360.jpg 360w, /media/pairs/dog-livingroom/photo-540.jpg 540w" sizes="(max-width: 639px) 110px, (max-width: 1023px) 216px, (max-width: 1279px) 150px, 216px" width="540" height="946" alt="Your photo: an AI-made picture of a golden retriever standing on four legs in a bright living room">
+              <span class="chip" data-llms="skip">Your photo</span>
+            </div>
+            <div class="film pair__film" data-film>
+              <img src="/media/pairs/dog-livingroom/dance-poster-540.jpg" srcset="/media/pairs/dog-livingroom/dance-poster-360.jpg 360w, /media/pairs/dog-livingroom/dance-poster-540.jpg 540w" sizes="(max-width: 639px) 210px, (max-width: 1023px) 320px, (max-width: 1279px) 310px, 370px" width="540" height="946" alt="The dance Danceify made from that photo: the same golden retriever in a Santa hat, up on its hind legs, dancing Jingle Bells in the living room" fetchpriority="high" data-primary>
+              <video muted loop playsinline preload="none" poster="/media/pairs/dog-livingroom/dance-poster-540.jpg" data-start="3.521" width="540" height="946" aria-hidden="true">
+                <source media="(max-width: 699px)" src="/media/pairs/dog-livingroom/dance-360.mp4" type="video/mp4">
+                <source src="/media/pairs/dog-livingroom/dance-540.mp4" type="video/mp4">
+              </video>
+              <button class="film__toggle" type="button" aria-label="Play the video" data-label-pause="Pause the video" data-label-play="Play the video"><svg class="i-pause" viewBox="0 0 12 12" aria-hidden="true"><rect x="1.5" y="1" width="3" height="10"/><rect x="7.5" y="1" width="3" height="10"/></svg><svg class="i-play" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 1v10l8.5-5z"/></svg></button>
+            </div>
+          </div>
+          <div class="pair__band" data-llms="skip">
+            <p class="t-label"><span aria-hidden="true">→ 10 s</span><span class="sr-only">Your photo becomes a 10-second video.</span></p>
+            <p class="band__now" data-film-status data-label-playing="Now playing" data-label-paused="Paused"><span class="band__status t-label"><span class="live-dot" aria-hidden="true"></span><span data-film-status-text>Paused</span> ·</span><span class="band__style">Jingle Bells</span></p>
+          </div>
+        </div>
+      </div>
+    </div>
   </section>
 
-  <div class="blog-grid">
-    <a href="danceify-pricing-explained.html" class="blog-card">
-      <span class="blog-card__date">November 10, 2026</span>
-      <span class="blog-card__title">Danceify Pricing Explained (November 2026)</span>
-      <span class="blog-card__desc">Free to download; videos use coins. Coin packs from $3.99 (US), Creation Weekly $11.99 a week with 4,000 coins, the $2.99 first week, no free trial, local prices, how to cancel.</span>
-      <span class="blog-card__arrow">Read &rarr;</span>
-    </a>
-    <a href="is-danceify-on-android.html" class="blog-card">
-      <span class="blog-card__date">November 10, 2026</span>
-      <span class="blog-card__title">Is Danceify on Android?</span>
-      <span class="blog-card__desc">No: iPhone and iPad only, no web version. What to do instead, and how to find the real app on the App Store (ID 6760788471).</span>
-      <span class="blog-card__arrow">Read &rarr;</span>
-    </a>
-    <a href="tiktok-dance-video-from-a-photo.html" class="blog-card">
-      <span class="blog-card__date">November 10, 2026</span>
-      <span class="blog-card__title">How to Make a TikTok Dance Video From a Photo on iPhone</span>
-      <span class="blog-card__desc">Pick the TikTok style (or K-Pop, Hip-hop, Reggaeton), add a track, save the 10-second video and post it to TikTok. Photo tips and what it costs.</span>
-      <span class="blog-card__arrow">Read &rarr;</span>
-    </a>
-    <a href="christmas-dance-video-from-a-photo.html" class="blog-card">
-      <span class="blog-card__date">November 10, 2026</span>
-      <span class="blog-card__title">Christmas Dance Video From a Photo</span>
-      <span class="blog-card__desc">A holiday card or group-chat clip from one photo: the Jingle Bells style puts a Santa hat on your dog, cat, baby or you; other styles that fit, time, cost and what happens to the photo.</span>
-      <span class="blog-card__arrow">Read &rarr;</span>
-    </a>
-    <a href="how-to-make-ai-dance-video.html" class="blog-card">
-      <span class="blog-card__date">September 15, 2026 &middot; updated November 10, 2026</span>
-      <span class="blog-card__title">How to Make an AI Dance Video in 2026</span>
-      <span class="blog-card__desc">Step-by-step guide: pick who is dancing, one of 17 styles, a photo and a track, then save and share. Photo tips and common mistakes.</span>
-      <span class="blog-card__arrow">Read &rarr;</span>
-    </a>
-    <a href="ai-dance-video-from-photo-free.html" class="blog-card">
-      <span class="blog-card__date">September 15, 2026 &middot; updated November 10, 2026</span>
-      <span class="blog-card__title">How to Make an AI Dance Video From a Photo — Free Download, Coin Packs From $3.99</span>
-      <span class="blog-card__desc">Free to download, no account. The steps, the photo tips and what coins and Creation Weekly cost.</span>
-      <span class="blog-card__arrow">Read &rarr;</span>
-    </a>
-    <a href="make-dog-dance-video.html" class="blog-card">
-      <span class="blog-card__date">September 15, 2026 &middot; updated November 10, 2026</span>
-      <span class="blog-card__title">Dog Dance Video Tips: Best Photos and Styles</span>
-      <span class="blog-card__desc">Which dog photos work, which dance styles suit dogs, and how to share the video.</span>
-      <span class="blog-card__arrow">Read &rarr;</span>
-    </a>
-    <a href="make-baby-dance-video.html" class="blog-card">
-      <span class="blog-card__date">September 15, 2026 &middot; updated November 10, 2026</span>
-      <span class="blog-card__title">Baby Dance Video Tips: Best Photos and Styles</span>
-      <span class="blog-card__desc">Photo tips for babies, the dance styles that suit them, and ideas for sharing with family.</span>
-      <span class="blog-card__arrow">Read &rarr;</span>
-    </a>
-    <a href="best-ai-dance-generators.html" class="blog-card">
-      <span class="blog-card__date">September 1, 2026 &middot; updated November 10, 2026</span>
-      <span class="blog-card__title">Best AI Dance Video Generators in 2026: 5 Tools Compared</span>
-      <span class="blog-card__desc">Danceify, Viggle AI, Kling AI, Gaga AI and AI Baby Dancer by platform, styles, pet support and price model. Written by the Danceify team.</span>
-      <span class="blog-card__arrow">Read &rarr;</span>
-    </a>
-    <a href="ai-pet-dance-video.html" class="blog-card">
-      <span class="blog-card__date">September 1, 2026 &middot; updated November 10, 2026</span>
-      <span class="blog-card__title">AI Pet Dance Videos: How Dogs and Cats Dance in Danceify</span>
-      <span class="blog-card__desc">How pet dance videos work, the best pet photos, which styles suit dogs and cats, and ways to use the videos.</span>
-      <span class="blog-card__arrow">Read &rarr;</span>
-    </a>
-  </div>
-
-  <div class="cta-section">
-    <p class="cta-section__headline">Ready to make someone dance?</p>
-    <a data-event="index_appstore_click" href="https://apps.apple.com/app/id6760788471" class="cta-badge cta-badge--large" aria-label="Download Danceify on the App Store">
-      <svg class="cta-badge__icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
-      <span class="cta-badge__text">
-        <span class="cta-badge__pre">Download on the</span>
-        <span class="cta-badge__title">App Store</span>
-      </span>
-    </a>
-  </div>
-
-  <footer class="footer">
-    <div class="links">
-      <a href="../index.html">Home</a>
-      <a href="../dance-styles/">Dance Styles</a>
-      <a href="../faq.html">FAQ</a>
-      <a href="../support.html">Support</a>
-      <a href="../privacy.html">Privacy</a>
-      <a href="../terms.html">Terms</a>
+  <section class="section guides g2 g2m" id="guides" aria-labelledby="guides-h">
+    <div class="wrap">
+      <div class="group guides__g guides__g--a">
+        <div class="grid guides__grid">
+          <div class="guides__head">
+            <div class="eyebrow" data-llms="skip"><span class="t-label">Guides</span><span class="rule-line" aria-hidden="true"></span><span class="t-label">Newest first</span></div>
+            <h2 id="guides-h">10 guides.</h2>
+            <p class="guides__line">Prices, Android, TikTok and Christmas videos, photo tips for dogs and babies, and 5 tools compared.</p>
+          </div>
+          <ul class="guides__list guides__list--a">
+            <li><a class="card guide" href="/blog/danceify-pricing-explained.html" data-event="blog_page_guide_pricing_click"><span class="guide__text"><time class="guide__date t-label" datetime="2026-11-10">November 10, 2026</time><span class="guide__title">Danceify Pricing Explained (November 2026)</span></span><span class="guide__pic"><img class="frame__img" src="/media/posters/cat/kpop-240.jpg" srcset="/media/posters/cat/kpop-240.jpg 240w, /media/posters/cat/kpop-360.jpg 360w, /media/posters/cat/kpop-480.jpg 480w" sizes="(max-width: 639px) 52px, (max-width: 1023px) 140px, (max-width: 1279px) calc((100vw - 280px) / 6), 189px" width="480" height="854" alt="A tabby cat up on its hind legs, dancing K-Pop" loading="lazy" decoding="async"><span class="chip" aria-hidden="true">K-Pop</span></span></a></li>
+            <li><a class="card guide" href="/blog/is-danceify-on-android.html" data-event="blog_page_guide_android_click"><span class="guide__text"><time class="guide__date t-label" datetime="2026-11-10">November 10, 2026</time><span class="guide__title">Is Danceify on Android?</span></span><span class="guide__pic guide__pic--app"><img class="frame__img guide__app" src="/media/captures/dog-styles.jpg" width="590" height="1080" alt="Danceify’s style grid on an iPhone, with the Dog tab picked and 17 styles: Hip-hop and Ballet in view" loading="lazy" decoding="async"></span></a></li>
+            <li><a class="card guide" href="/blog/tiktok-dance-video-from-a-photo.html" data-event="blog_page_guide_tiktok_click"><span class="guide__text"><time class="guide__date t-label" datetime="2026-11-10">November 10, 2026</time><span class="guide__title">How to Make a TikTok Dance Video From a Photo on iPhone</span></span><span class="guide__pic"><img class="frame__img" src="/media/posters/dog/tiktok-240.jpg" srcset="/media/posters/dog/tiktok-240.jpg 240w, /media/posters/dog/tiktok-360.jpg 360w, /media/posters/dog/tiktok-480.jpg 480w" sizes="(max-width: 639px) 52px, (max-width: 1023px) 140px, (max-width: 1279px) calc((100vw - 280px) / 6), 189px" width="480" height="854" alt="A golden retriever up on its hind legs, dancing TikTok in a white room with neon shapes" loading="lazy" decoding="async"><span class="chip" aria-hidden="true">TikTok</span></span></a></li>
+            <li><a class="card guide" href="/blog/christmas-dance-video-from-a-photo.html" data-event="blog_page_guide_christmas_click"><span class="guide__text"><time class="guide__date t-label" datetime="2026-11-10">November 10, 2026</time><span class="guide__title">Christmas Dance Video From a Photo</span></span><span class="guide__pic"><img class="frame__img" src="/media/posters/dog/jinglebells-240.jpg" srcset="/media/posters/dog/jinglebells-240.jpg 240w, /media/posters/dog/jinglebells-360.jpg 360w, /media/posters/dog/jinglebells-480.jpg 480w" sizes="(max-width: 639px) 52px, (max-width: 1023px) 140px, (max-width: 1279px) calc((100vw - 280px) / 6), 189px" width="480" height="854" alt="A golden retriever in a Santa hat, up on its hind legs, dancing Jingle Bells by a Christmas tree" loading="lazy" decoding="async"><span class="chip" aria-hidden="true">Jingle Bells</span></span></a></li>
+            <li><a class="card guide" href="/blog/how-to-make-ai-dance-video.html" data-event="blog_page_guide_howto_click"><span class="guide__text"><time class="guide__date t-label" datetime="2026-09-15">September 15, 2026</time><span class="guide__title">How to Make an AI Dance Video in 2026</span></span><span class="guide__pic guide__pic--app"><img class="frame__img guide__app" src="/media/captures/cat-create.jpg" width="590" height="1080" alt="Danceify’s Create screen: Salsa picked, a photo of a tabby cat added, and the note “Cat detected. Sitting is fine — we stand them up for the dance.”" loading="lazy" decoding="async"></span></a></li>
+            <li><a class="card guide" href="/blog/ai-dance-video-from-photo-free.html" data-event="blog_page_guide_photofree_click"><span class="guide__text"><time class="guide__date t-label" datetime="2026-09-15">September 15, 2026</time><span class="guide__title">How to Make an AI Dance Video From a Photo — Free Download, Coin Packs From $3.99</span></span><span class="guide__pic"><img class="frame__img" src="/media/pairs/you/dance-poster-360.jpg" srcset="/media/pairs/you/dance-poster-360.jpg 360w, /media/pairs/you/dance-poster-540.jpg 540w" sizes="(max-width: 639px) 52px, (max-width: 1023px) 140px, (max-width: 1279px) calc((100vw - 280px) / 6), 189px" width="540" height="946" alt="A woman in a green top and black trousers belly dancing in a bright living room" loading="lazy" decoding="async"><span class="chip" aria-hidden="true">Belly Dance</span></span></a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="group guides__g guides__g--b">
+        <ul class="guides__list guides__list--b">
+          <li><a class="card guide" href="/blog/make-dog-dance-video.html" data-event="blog_page_guide_dogtips_click"><span class="guide__text"><time class="guide__date t-label" datetime="2026-09-15">September 15, 2026</time><span class="guide__title">Dog Dance Video Tips: Best Photos and Styles</span></span><span class="guide__pic"><img class="frame__img" src="/media/posters/dog/reggaeton-240.jpg" srcset="/media/posters/dog/reggaeton-240.jpg 240w, /media/posters/dog/reggaeton-360.jpg 360w, /media/posters/dog/reggaeton-480.jpg 480w" sizes="(max-width: 639px) 52px, (max-width: 1023px) 140px, (max-width: 1279px) calc((100vw - 232px) / 4), 302px" width="480" height="854" alt="A golden retriever up on its hind legs, dancing Reggaeton on a wet street of coloured houses" loading="lazy" decoding="async"><span class="chip" aria-hidden="true">Reggaeton</span></span></a></li>
+          <li><a class="card guide" href="/blog/make-baby-dance-video.html" data-event="blog_page_guide_babytips_click"><span class="guide__text"><time class="guide__date t-label" datetime="2026-09-15">September 15, 2026</time><span class="guide__title">Baby Dance Video Tips: Best Photos and Styles</span></span><span class="guide__pic"><img class="frame__img" src="/media/posters/baby/hiphop-240.jpg" srcset="/media/posters/baby/hiphop-240.jpg 240w, /media/posters/baby/hiphop-360.jpg 360w, /media/posters/baby/hiphop-480.jpg 480w" sizes="(max-width: 639px) 52px, (max-width: 1023px) 140px, (max-width: 1279px) calc((100vw - 232px) / 4), 302px" width="480" height="854" alt="A toddler in a light blue T-shirt dancing Hip-hop in front of a paint-splattered wall" loading="lazy" decoding="async"><span class="chip" aria-hidden="true">Hip-hop</span></span></a></li>
+          <li><a class="card guide" href="/blog/best-ai-dance-generators.html" data-event="blog_page_guide_generators_click"><span class="guide__text"><time class="guide__date t-label" datetime="2026-09-01">September 1, 2026</time><span class="guide__title">Best AI Dance Video Generators in 2026: 5 Tools Compared</span></span><span class="guide__pic"><img class="frame__img" src="/media/posters/cat/greek-240.jpg" srcset="/media/posters/cat/greek-240.jpg 240w, /media/posters/cat/greek-360.jpg 360w, /media/posters/cat/greek-480.jpg 480w" sizes="(max-width: 639px) 52px, (max-width: 1023px) 140px, (max-width: 1279px) calc((100vw - 232px) / 4), 302px" width="480" height="854" alt="A tabby cat up on its hind legs, dancing Greek on a seaside terrace at sunset" loading="lazy" decoding="async"><span class="chip" aria-hidden="true">Greek</span></span></a></li>
+          <li><a class="card guide" href="/blog/ai-pet-dance-video.html" data-event="blog_page_guide_petdance_click"><span class="guide__text"><time class="guide__date t-label" datetime="2026-09-01">September 1, 2026</time><span class="guide__title">AI Pet Dance Videos: How Dogs and Cats Dance in Danceify</span></span><span class="guide__pic"><img class="frame__img" src="/media/posters/dog/countryline-240.jpg" srcset="/media/posters/dog/countryline-240.jpg 240w, /media/posters/dog/countryline-360.jpg 360w, /media/posters/dog/countryline-480.jpg 480w" sizes="(max-width: 639px) 52px, (max-width: 1023px) 140px, (max-width: 1279px) calc((100vw - 232px) / 4), 302px" width="480" height="854" alt="A golden retriever up on its hind legs, dancing Country Line in a barn strung with lights" loading="lazy" decoding="async"><span class="chip" aria-hidden="true">Country Line</span></span></a></li>
+        </ul>
+      </div>
     </div>
-    <div class="meta">&copy;2026 Danceify &middot; NYC</div>
-  </footer>
+  </section>
 
-</div>
+  <section class="section statement" id="photo" data-moment="liquid-type" aria-labelledby="photo-h">
+    <div class="wrap">
+      <h2 id="photo-h" class="mo-lt__type">Photo in. Dance out.</h2>
+      <p class="statement__line">Pick who is dancing, one of 17 styles, a photo and a track, then save and share the 10-second video.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing g2" id="get" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--word">
+      <div class="eyebrow" data-llms="skip"><span class="t-label">Free on the App Store</span><span class="rule-line" aria-hidden="true"></span><span class="t-label">iPhone</span></div>
+      <h2 id="close-h" class="close-mark"><img src="/media/brand/wordmark.svg" alt="Danceify" width="681" height="202" loading="lazy" decoding="async"></h2>
+      <p class="close-bill t-label">One photo · 10-second video · 17 styles + Jingle Bells · Dog, cat, baby or you · iOS&nbsp;17.2 or later</p>
+      <div class="close-act">
+        <div class="close-act__go">
+          <a class="btn btn--primary" href="https://apps.apple.com/app/id6760788471" data-event="index_appstore_click">Download for iPhone<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+          <div class="qr" data-llms="skip"><img src="/media/qr/home.svg" width="128" height="128" alt="" loading="lazy" decoding="async"><p>Scan with your iPhone camera</p></div>
+        </div>
+        <div class="app-line">
+          <img src="/media/brand/app-icon-256.png" width="56" height="56" alt="" loading="lazy" decoding="async">
+          <div>
+            <p class="app-line__name"><a href="https://apps.apple.com/app/id6760788471" data-event="blog_page_footer_appstore_click">Danceify: AI Dog &amp; Cat Dance</a></p>
+            <p class="t-label" data-rating>5.0 ★ App Store (US) · 12 ratings · as of Nov 27, 2026</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="footer__col span-2">
+          <h3>Who dances</h3>
+          <ul>
+            <li><a href="/make-my-dog-dance-video/">Dog dance video</a></li>
+            <li><a href="/ai-cat-dance/">AI cat dance</a></li>
+            <li><a href="/dancing-baby-video/">Dancing baby video</a></li>
+            <li><a href="/photo-to-dance-video/">Photo to dance video</a></li>
+            <li><a href="/ai-dance-video-app/">AI dance video app</a></li>
+          </ul>
+        </div>
+        <div class="footer__col span-2">
+          <h3>Guides</h3>
+          <ul>
+            <li><a href="/ai-dance-app-without-subscription/">Without a subscription</a></li>
+            <li><a href="/viggle-alternative/">Viggle alternative</a></li>
+            <li><a href="/blog/christmas-dance-video-from-a-photo.html">Christmas dance video</a></li>
+            <li><a href="/blog/danceify-pricing-explained.html">Pricing explained</a></li>
+            <li><a href="/blog/" aria-current="page">All guides</a></li>
+          </ul>
+        </div>
+        <div class="footer__col span-2">
+          <h3>Help</h3>
+          <ul>
+            <li><a href="/faq.html">FAQ</a></li>
+            <li><a href="/support.html">Support</a></li>
+            <li><a href="/about/">Danceify facts</a></li>
+            <li><a href="/privacy.html">Privacy</a></li>
+            <li><a href="/terms.html">Terms</a></li>
+          </ul>
+        </div>
+        <div class="footer__col footer__col--styles span-6 start-7">
+          <h3>Dance styles</h3>
+          <ul class="footer__list-cols">
+            <li><a href="/dance-styles/edm-shuffle.html">EDM Shuffle</a></li>
+            <li><a href="/dance-styles/salsa.html">Salsa</a></li>
+            <li><a href="/dance-styles/tiktok.html">TikTok</a></li>
+            <li><a href="/dance-styles/bollywood.html">Bollywood</a></li>
+            <li><a href="/dance-styles/samba.html">Samba</a></li>
+            <li><a href="/dance-styles/greek.html">Greek</a></li>
+            <li><a href="/dance-styles/hip-hop.html">Hip-hop</a></li>
+            <li><a href="/dance-styles/ballet.html">Ballet</a></li>
+            <li><a href="/dance-styles/tango.html">Tango</a></li>
+            <li><a href="/dance-styles/flamenco.html">Flamenco</a></li>
+            <li><a href="/dance-styles/reggaeton.html">Reggaeton</a></li>
+            <li><a href="/dance-styles/swing.html">Swing</a></li>
+            <li><a href="/dance-styles/belly-dance.html">Belly Dance</a></li>
+            <li><a href="/dance-styles/hula.html">Hula</a></li>
+            <li><a href="/dance-styles/country.html">Country Line</a></li>
+            <li><a href="/dance-styles/kpop.html">K-Pop</a></li>
+            <li><a href="/dance-styles/irish.html">Irish</a></li>
+            <li><a href="/jingle-bells-dog-cat-dance/">Jingle Bells</a></li>
+            <li><a href="/dance-styles/">All dance styles</a></li>
+          </ul>
+        </div>
+      </div>
+      <nav class="footer__langs" aria-label="Language">
+        <!-- footer-langs:start home -->
+        <div class="links footer-langs">
+          <a href="/" hreflang="en" lang="en">English</a>
+          <a href="/de/" hreflang="de" lang="de">Deutsch</a>
+          <a href="/es/" hreflang="es" lang="es">Español</a>
+          <a href="/fr/" hreflang="fr" lang="fr">Français</a>
+          <a href="/it/" hreflang="it" lang="it">Italiano</a>
+          <a href="/ja/" hreflang="ja" lang="ja">日本語</a>
+          <a href="/ko/" hreflang="ko" lang="ko">한국어</a>
+          <a href="/pt-br/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a>
+        </div>
+        <!-- footer-langs:end -->
+      </nav>
+      <div class="footer__legal">
+        <p>© 2026 Danceify</p>
+        <p>App Store ID 6760788471 · iPhone and iPad · iOS&nbsp;17.2 or later</p>
+        <p class="footer__ai">The pets, babies and people on this page were made with AI; each dance was made from its photo with Danceify.</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<nav class="actionbar" aria-label="Get the app">
+  <a class="btn btn--primary" href="https://apps.apple.com/app/id6760788471" data-event="blog_page_sticky_appstore_click">Download for iPhone<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+</nav>
+<script type="module" src="/assets/system.js"></script>
+<script type="module" src="/assets/motion/motion.js"></script>
+<script type="module" src="/assets/layout/layout.js"></script>
+<script type="module" src="/assets/site.js?v=20261128"></script>
 </body>
 </html>
