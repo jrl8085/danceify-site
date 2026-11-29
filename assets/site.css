@@ -22,6 +22,7 @@
    12  the holiday page (T2h): a second honest pair beside its words, the dealt statement set very large, the band on
        its dealt line, the questions with the app's listing
    13  the styles index (T5): the wall under the app's own tabs, one subject's posters at a time, two screens
+   14  the FAQ page (T7): every question open under four topic headings, in two columns beside the topic's picture
 
   Never a second grid, spacing scale, radius, button, card or link look: the kit's tokens and classes do that.
 */
@@ -1352,3 +1353,126 @@ main > section.section.doc:not(.hero) > .wrap { height: auto; }
 
 /* ---- #questions on this page: the app's listing under "All questions" (section 9 lays out the rest) */
 #questions .qa__listing { margin-top: var(--s-6); }
+
+/* ================================================================ 14. the FAQ page (T7: faq.html, English; the seven locale
+   FAQs port onto the same sections by swapping the copy, so nothing here names a language or a topic). Every question is
+   the kit's .faq row (its h3 and the answer open under it, closed by the hairline), under four topic headings, each topic a
+   section of its own (.faqs .topic):
+     #how-it-works  two screens: the heading and the first answers beside the app's Create screen, then two columns
+     #price         the band (#111114): the app's App Store listing on the split line beside the heading (what the prices
+                    are for), the answers in two columns
+     #photos        the heading and the answers beside the green-top woman's honest pair
+     #devices       the dealt liquid-type on its heading, the answers in two columns
+   From 640 the columns stand side by side on the page's two text lines (the left line and the split line); a phone stacks
+   them. The rows sit 16px apart, as the subject pages' questions do (section 8). */
+
+/* ---- an answer's own list (the steps, the styles, the photo tips): lines on the column's left line, no marker and no
+   indent (a third text line would break the page's two) */
+.topic .faq > .faq__item { padding-block: var(--s-4); }
+.topic .faq > .faq__item:first-child { padding-top: 0; }
+.topic .faq__item > ul { display: grid; gap: var(--s-1); }
+.topic .faq__item strong { font-weight: 500; }
+/* a link in an answer's list (EDM Shuffle's page) takes the motion layer's link look (.m-link), and a thumb's 44px through a
+   transparent layer past its box, so its row keeps its own height */
+.topic .faq__item li a { position: relative; }
+.topic .faq__item li a::before { content: ""; position: absolute; inset: -11px -4px; }
+/* the App Store address written out in an answer breaks where it must, so it never runs past a phone's column (anywhere:
+   its width then never props the column open at 320) */
+.topic .faq__item p { overflow-wrap: anywhere; }
+
+/* ---- the heading: the eyebrow over it, the answers a head-gap under it; a heading row holds the listing on the split line */
+.topic h2 { margin: 0 0 var(--head-gap); }
+.topic__head { align-items: start; }
+.topic__row { align-items: start; }
+.topic__words { min-width: 0; }
+@media (min-width: 640px) and (max-width: 1023px) {
+  :is(.topic__row, .topic__head) > .span-6 { grid-column: auto / span 6; }
+  :is(.topic__row, .topic__head) > .start-7 { grid-column-start: 7; }
+}
+
+/* ---- a picture beside the words, from the split line, as tall as the row, whole at its own ratio, ending on the right
+   line (the app's screen; the honest pair in the hero's frame) */
+.topic__pic { display: flex; justify-content: flex-end; min-width: 0; min-height: 0; align-self: stretch; }
+.topic__shot { flex: none; height: 100%; max-width: 100%; aspect-ratio: 590 / 1080; }
+.topic__shot > img { width: 100%; height: 100%; object-fit: contain; }
+.topic__pair { flex: 1 1 auto; min-height: 0; }
+@media (min-width: 640px) {
+  #how-it-works .topic__g--1 > .topic__row, #photos > .wrap > .topic__row { flex: 1 1 auto; min-height: 0; }
+}
+/* How's two screens from 1280, as the kit's .g2 lays them out (each group one screen's content box, the second --padt under
+   its screen's top): written here, not as .g2, because under 1280 the two groups are no layout of their own (they stack
+   on a 1024 laptop and a tablet and open into one column of rows on a phone), so the kit's two-group test does not apply */
+@media (min-width: 1280px) {
+  #how-it-works.topic { --h: 2; }
+  #how-it-works > .wrap { display: grid; grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); row-gap: calc(var(--padt) + var(--padb) + var(--bar)); }
+  #how-it-works > .wrap > .topic__g { align-self: stretch; min-height: 0; }
+  #how-it-works > .wrap > .topic__g > .topic__row:last-child { align-self: stretch; flex: 1 1 auto; min-height: 0; }
+}
+
+/* ---- #devices: the dealt liquid-type heading at the moment's own size, across the wrap on two lines from 1024 */
+#devices .mo-lt__type { font-stretch: var(--display-stretch); line-height: 0.95; max-width: none; text-wrap: balance; }
+
+/* ---- from 640 to 1279 (a tablet, a 1024 laptop) every section grows with what it holds (the kit); a topic keeps whole
+   screens (--h, set per width from its content), its two screens' groups stacked (How's, no fixed halves there) and each
+   column's rows shared out down to the section's foot, so no screen stands empty and no row sits on the seam alone; the
+   pictures keep their own size, top-aligned with the words */
+@media (min-width: 640px) and (max-width: 1279px) {
+  .topic > .wrap { display: flex; flex-direction: column; row-gap: var(--s-6); }
+  .topic .topic__g { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0; }
+  .topic .topic__row { flex: 1 1 auto; align-items: stretch; }
+  .topic .topic__list { display: flex; flex-direction: column; justify-content: space-between; }
+  .topic .topic__words { display: flex; flex-direction: column; }
+  .topic .topic__words > .topic__list { flex: 1 1 auto; }
+  .topic__pic { align-self: start; }
+  .topic__shot { height: auto; width: 100%; }
+  .topic__pair { flex: none; width: 100%; height: min(var(--ly-fit), 640px); }
+}
+/* a 1024 laptop (576px of content a screen): How's seven answers run down two balanced columns under the heading, two
+   screens, each answer whole in its column (the rows 12px apart there); the app's screen steps aside (420px columns leave it
+   no room beside the words), as the home's trio shows two of its three pictures on a phone; the topic's eyebrow steps aside
+   as on a tablet. Price and Photos take two screens */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .topic .eyebrow { display: none; }
+  #how-it-works.topic { --h: 2; }
+  #how-it-works > .wrap { display: block; columns: 2; column-gap: var(--gutter); }
+  #how-it-works .topic__g, #how-it-works .topic__row, #how-it-works .topic__words, #how-it-works .topic__list { display: contents; }
+  #how-it-works h2 { column-span: all; }
+  #how-it-works .topic__pic { display: none; }
+  #how-it-works .faq > .faq__item { break-inside: avoid; padding-block: var(--s-3); }
+  #how-it-works .topic__words .faq > .faq__item:first-child { padding-top: 0; }
+  #price.topic, #photos.topic { --h: 2; }
+}
+/* a tablet held upright (832px of content a screen at 768x1024, 988 at 820x1180): the topic's eyebrow steps aside, as on a
+   phone; Price takes two screens on the shorter one */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .topic .eyebrow { display: none; }
+  #how-it-works.topic { --h: 2; }
+}
+@media (min-width: 640px) and (max-width: 1023px) and (max-height: 1099px) {
+  #price.topic { --h: 2; }
+}
+
+/* ---- under 1024 the pair's frame holds only the two pictures on the surface, its band under it on the page ground (the
+   hero's pair, section 5) */
+@media (max-width: 1023px) {
+  .topic__pair.pair.frame { background: none; border: 0; }
+}
+
+/* ---- a phone: the topic's eyebrow steps aside (the heading names the topic); each topic is whole screens (--hm), its rows
+   shared out down to its foot (the columns and groups open into one column of rows, as the subject pages' FAQ on a phone);
+   the pair stands at its own size (two pictures side by side across the column: 400px with its band); the listing steps
+   aside (the close's app line under the questions shows the same icon, name and ID). A row standing alone in its column on
+   a desktop (the styles) keeps no rule of its own here, where it runs line to line between other rows */
+@media (max-width: 639px) {
+  .topic .eyebrow { display: none; }
+  .topic > .wrap { justify-content: space-between; }
+  .topic .topic__g, .topic .topic__row, .topic .topic__head, .topic .topic__words, .topic .topic__list { display: contents; }
+  .topic .topic__list + .topic__list > .faq__item:first-child { padding-top: var(--s-4); }
+  .topic .faq > .faq__item:only-child { border-bottom: 0; }
+  .topic .topic__pic { margin-top: var(--s-4); }
+  .topic__pair { flex: none; width: 100%; height: 400px; }
+  .topic__listing { display: none; }
+  #devices .mo-lt__type { font-size: var(--t-h2); }
+  #how-it-works { --hm: 5; }
+  #price, #photos { --hm: 2; }
+}
