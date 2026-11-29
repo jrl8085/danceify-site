@@ -1807,7 +1807,8 @@ main > section.section.doc:not(.hero) > .wrap { height: auto; }
    picture; the text is section 7's document (.doc): every h2 on the left line, the text from the split line in a
    62-character column, word for word; the visible FAQ (the kit's .faq, every answer open) and the related guides as a
    second document section; then the dealt statement; then the shared close and footer.
-     #guide      the guide's text, one document section (section 7), its screen-rhythm findings accepted (plan 7.4)
+     #guide      the guide's text, one document section (section 7), its screen-rhythm findings accepted (plan 7.4);
+                 a part of steps or tips (.doc__part--rows) sets each step's or tip's h3 on the left line beside its text
      #questions  the guide's own questions and its related guides (section 7's rows)
      #statement  the dealt letters-assemble statement (section 5's .statement), its one line under it */
 
@@ -1826,3 +1827,21 @@ main > section.section.doc:not(.hero) > .wrap { height: auto; }
 /* ---- the hero's lead: a guide's answer-first paragraph links the page it answers for; each link phrase stays on one
    line (one tap target, never two pieces of one link: a wrapped link's box spans the column, SR-6), as in the text */
 .hero--guide .hero__lead > a { white-space: nowrap; }
+
+/* ---- a part of steps or tips (.doc__part--rows; the addendum's phase 4B results: the empty left column beside a long
+   part was a hole, fixed in the template). The part's h2 runs across the top on the left line; then one row (.doc__row)
+   a step or tip: its h3 on the left line (span-5) beside its own text from the split line (span-6 start-7), the two
+   first lines on one line (both trimmed to their capitals, SR-8), so the left column holds a heading beside every block
+   of text. Where the live part opens with its own paragraph, that stands first from the split line (.doc__lead, not a
+   row of the list: the rows start on the left line). Stacked (under 1024) each h3 stands over its text, as it did
+   inside the text column. The h3 keeps section 7's document look */
+#guide .doc__part--rows > h2 + * { margin-top: var(--head-gap); }
+#guide .doc__part--rows > :is(.doc__lead, .doc__row) + .doc__row { margin-top: var(--s-7); }
+#guide .doc__row > h3 { font-family: var(--font-text); font-size: var(--t-card); font-weight: 500; font-stretch: 100%;
+  line-height: 1.3; letter-spacing: -0.01em; text-transform: none; }
+#guide .doc__row > h3 .t-label { margin-right: var(--s-2); color: var(--muted); }
+@media (min-width: 1024px) { #guide .doc__row > h3 { text-box: trim-start cap alphabetic; } }
+@media (max-width: 1023px) {
+  #guide .doc__part--rows > h2 + * { margin-top: var(--s-5); }
+  #guide .doc__row { row-gap: var(--s-3); }
+}
