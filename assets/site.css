@@ -19,6 +19,8 @@
    10  the dancer-led style pages (T4a): the dancer's square film, the other subjects with the dog large, the style's
        story opened by the dealt statement
    11  the hub (T3): the four subjects under one large headline, the facts at a glance, the ten questions
+   12  the holiday page (T2h): a second honest pair beside its words, the dealt statement set very large, the band on
+       its dealt line, the questions with the app's listing
 
   Never a second grid, spacing scale, radius, button, card or link look: the kit's tokens and classes do that.
 */
@@ -1173,3 +1175,84 @@ main > section.section.doc:not(.hero) > .wrap { height: auto; }
   .faqs--ten .faqs__screen:last-child > .faqs__late { flex: 1 1 auto; align-content: space-between; }
 }
 .faq__url { overflow-wrap: anywhere; }
+
+/* ================================================================ 12. the holiday page (T2h: jingle-bells-dog-cat-dance, English
+   only; nothing here names a subject or a holiday, so a later seasonal page ports onto the same sections). The rest is
+   the shared parts: the hero's pair (section 5), the other subjects (section 9's #who), the wall (sections 5 and 9),
+   How it works (sections 5 and 11), the plain band (sections 8 and 11), the page's own questions (section 8)
+     #cats    a second honest pair: the words on span-5, the pair's frame on the split line
+     #hat     the dealt letters-assemble statement (section 5's .statement), its one line under it
+     #price   the plain band (.price--g) on the dealt line-carries-colour, with the support line (section 11)
+     #faq     the page's own questions (.faqs--split), the app's App Store listing over "All questions" on the
+              split line beside the heading
+   Tall tablets (820x1180) and 1024-wide screens get a few rules of their own, so each section fills its screen there */
+
+/* ---- #cats (.cats names this page's section: the home's #cats is a chapter of its own): the words on span-5 (the h2,
+   its line, the subject page's link at the column's foot, level with the frame's foot), the honest pair's frame
+   (section 5: the photo and the film whole at 540:946 over the band) on span-6 start-7, as tall as the screen's
+   content box. Under 1024 the words stand over the pair and the pair takes what they leave of one screen, its band
+   under it on the page ground as the hero's */
+#cats.cats .chapter__text > h2 { margin: 0; }
+#cats.cats .cats__go { margin-top: auto; padding-top: var(--s-6); }
+#cats.cats .pair.frame { height: var(--ly-fit); }
+@media (max-width: 1023px) {
+  #cats.cats .pair.frame { height: 100%; min-height: 0; background: none; border: 0; }
+  #cats.cats .cats__go { margin-top: var(--s-3); padding-top: 0; }
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  #cats.cats > .wrap.chapter__grid { height: calc(100svh - var(--padt) - var(--padb) - var(--bar)); grid-template-rows: auto minmax(0, 1fr); }
+}
+@media (max-width: 639px) {
+  #cats.cats > .wrap.chapter__grid { height: calc(100lvh - var(--padt) - var(--padb) - var(--bar)); grid-template-rows: auto minmax(0, 1fr); }
+}
+
+/* ---- #hat: the statement at the moment's own size (moment.css: clamp(56px, 12.5vw, 208px), two balanced lines from
+   1024), its line under it at the lead size (section 8's .statement__line). Top-aligned, so the letters' scattered
+   start (up to 1.8em above their line) would fall over the section above: the section clips them while the moment is
+   live (as section 10's band does), and they come in from its edges. A phone rests the moment: the statement as
+   written, at the size its longest word fits the column at (section 7's long-form 25vw would break it in two) */
+#hat.mo-la.is-live { overflow: clip; }
+#hat .mo-la__type { max-width: 12ch; }
+@media (max-width: 639px) { #hat .mo-la__type { font-size: 17vw; line-height: 0.98; max-width: none; } }
+
+/* ---- #price: the plain band (section 8, .price--g: two groups, one a phone screen each) on its dealt moment, with
+   the live page's line on cancelling and restoring (section 11's .price__support); on a tablet the band shares out its
+   screen between its rows, so its last line ends at the screen's foot (as the hub's) */
+@media (min-width: 640px) and (max-width: 1023px) { #price.price--jb > .wrap { align-content: space-between; } }
+
+/* ---- #faq (.faqs--jb): the heading on the left half; from the split line the app's own App Store listing (its icon,
+   name and ID, what the first answer names) over "All questions", both on the split line, top-aligned with the
+   heading. The listing's icon is the section's one picture on every screen (the last section in main is read as the
+   close: a text-only one fails there); at 1280x880 and up the last four answers stand beside a picture the answers
+   name (section 8's .faqs__pic) */
+.faqs--jb .faqs__head { align-items: start; }   /* a split's two columns top-aligned (SR-8) */
+.faqs__side--jb { flex-direction: column; align-items: stretch; gap: var(--s-3); }
+.faqs__side--jb > .faqs__all { margin: 0; text-align: left; }   /* on the split line under the listing, not off it (SR-6) */
+
+/* ---- #price on a 1024 to 1279 screen (768 tall: 576px of content): the heading and its line across the row, so the
+   band stays one screen there */
+@media (min-width: 1024px) and (max-width: 1279px) { #price.price--jb .price__head > .section-head { grid-column: 1 / -1; } }
+
+/* ---- the hero on a tablet (.hero--season): the words stand over the pair, and this page's three-line heading leaves
+   the pair less of the screen than the subject pages' one-line one, so the rating line steps aside there as on a phone
+   and on the style pages (section 9; the close repeats it), and the pair takes its room */
+@media (min-width: 640px) and (max-width: 1023px) { .hero--season .hero__rating { display: none; } }
+
+/* ---- #who on a tall tablet (.who--tall, 820x1180): the two pictures at their own 9:16 (section 9's square boxes
+   are for the 1024-tall screen), so the heading and the two fill the screen */
+@media (min-width: 640px) and (max-width: 1023px) and (min-height: 1100px) {
+  #who.who--tall .more__card { --tile-ratio: 9 / 16; }   /* the id outranks section 9's square boxes */
+  #who.who--tall .more__card > .tile__media > :is(img, video) { object-fit: cover; }
+}
+
+/* ---- #styles on a tall tablet (820x1180; .related names this page's wall, not the home's, the hub's or the dog page's
+   #styles): three rows of five posters, the wall's own count (section 5) taking the screen's height, so the section
+   ends at its foot like the others; the 1024-tall tablet keeps two rows */
+@media (min-width: 640px) and (max-width: 1023px) and (min-height: 1100px) {
+  #styles.related .wall--styles > .wall__tile:nth-child(n + 11):nth-child(-n + 15) { display: block; }
+  #styles.related .head-split { margin-bottom: var(--s-6); }
+}
+
+/* ---- #faq on a tablet: the second screen's four answers share it, the last ending at its foot (section 8 does it from
+   1024 and on the first screen) */
+@media (min-width: 640px) and (max-width: 1023px) { .faqs--jb .faqs__late { align-content: space-between; } }
