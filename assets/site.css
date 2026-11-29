@@ -1409,6 +1409,15 @@ main > section.section.doc:not(.hero) > .wrap { height: auto; }
   #how-it-works > .wrap > .topic__g > .topic__row:last-child { align-self: stretch; flex: 1 1 auto; min-height: 0; }
 }
 
+/* ---- a desktop screen under 900px tall (a 1366x768 laptop, a 13-inch MacBook's browser window): the answers need more
+   than its screens, so each topic grows with what it holds there, as every section does under 1280 (the kit), rather than
+   run into the next section (T5's wall does the same on a short desktop screen) */
+@media (min-width: 1280px) and (max-height: 899px) {
+  main > .topic.section { height: auto; min-height: calc(var(--h, 1) * 100svh); }
+  #how-it-works > .wrap { grid-template-rows: auto auto; }
+  #how-it-works .topic__shot { height: var(--ly-fit); }
+}
+
 /* ---- #devices: the dealt liquid-type heading at the moment's own size, across the wrap on two lines from 1024 */
 #devices .mo-lt__type { font-stretch: var(--display-stretch); line-height: 0.95; max-width: none; text-wrap: balance; }
 
