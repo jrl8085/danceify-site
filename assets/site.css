@@ -1810,7 +1810,8 @@ main > section.section.doc:not(.hero) > .wrap { height: auto; }
      #guide      the guide's text, one document section (section 7), its screen-rhythm findings accepted (plan 7.4);
                  a part of steps or tips (.doc__part--rows) sets each step's or tip's h3 on the left line beside its text
      #questions  the guide's own questions and its related guides (section 7's rows)
-     #statement  the dealt letters-assemble statement (section 5's .statement), its one line under it */
+     #statement  the dealt statement (section 5's .statement), its one line under it: letters-assemble on the page's
+                 ground, or, when a guide is dealt line-carries-colour, on the page's one #111114 band (.guide-band) */
 
 /* ---- #statement: the statement at the moment's own size (moment.css), two balanced lines from 1024, its line under
    it at the lead size (section 8's .statement__line). Top-aligned, so the letters' scattered start (up to 1.8em above
@@ -1845,3 +1846,16 @@ main > section.section.doc:not(.hero) > .wrap { height: auto; }
   #guide .doc__part--rows > h2 + * { margin-top: var(--s-5); }
   #guide .doc__row { row-gap: var(--s-3); }
 }
+
+/* ---- #statement on the band (.guide-band): a guide dealt line-carries-colour (a section on a new ground, moments.md)
+   sets its statement on the page's one #111114 band (.ground-surface, the site's surface-pairs rhythm), its words shown
+   whole once the line has climbed past them. The statement keeps the other guides' look: letters-assemble's own size
+   (its moment.css: clamp(56px, 12.5vw, 208px), two balanced lines from 1024, 12 characters a line), and on a phone
+   section 7's long-form size, a word a line, so its screen is not three quarters empty */
+.guide-band .guide-band__type { font-size: clamp(56px, 12.5vw, 208px); line-height: 0.98; letter-spacing: -0.04em; max-width: 12ch; }
+@media (max-width: 639px) { .guide-band .guide-band__type { font-size: 25vw; max-width: 6ch; } }
+/* the band holds its screen whole: the statement opens it and its line closes it at the band's foot, on the left line
+   (top-aligned, never centred), so the band never stands on an empty foot over the close. The section is a grid so its
+   one row (the .wrap) fills the band at every width, the tablets' and the small laptop's min-height screens too */
+.guide-band { display: grid; }
+.guide-band > .wrap { justify-content: space-between; }
