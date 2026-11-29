@@ -1890,3 +1890,64 @@ main > section.section.doc:not(.hero) > .wrap { height: auto; }
    one row (the .wrap) fills the band at every width, the tablets' and the small laptop's min-height screens too */
 .guide-band { display: grid; }
 .guide-band > .wrap { justify-content: space-between; }
+
+/* ---- a guide's two style previews (.duo, the hero's frame; T9b): the pet guide's dog and cat in one style, the TikTok
+   guide's TikTok dog and the clean TikTok dancer (the adult catalog posters are the woman in blue). The honest pair's
+   frame and band (section 5) with two style previews in it: never a "Your photo" card, never the "→ 10 s" arrow, never
+   a "same dog" claim. Each picture stands whole at its own ratio (--arw / --arh: 9:16, the dancer's 1:1), and the two
+   share one top line (top-stagger: two pictures of one kind side by side start level; the honest pair's photo and film
+   are two kinds). Two 9:16 previews (.duo--even) stand at one size side by side, one floor and one ceiling. The dog
+   and a square dancer (.duo--square): the dog as tall as the stage allows on the right, the dancer as wide as what is
+   left beside it, both hung from the stage's top line. Under 1024 the frame runs the column and the band runs under it
+   on the page ground (the pair's and the solo frame's tablet and phone form); see the rule below */
+.hero--guide .duo.frame { display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; padding: 0; background: var(--p-surface); }
+.hero--guide .duo__stage { flex: 1 1 0; min-height: 0; container-type: size; display: flex; align-items: flex-end; justify-content: center; gap: var(--s-3); padding: var(--s-3) var(--s-3) 0; }
+.hero--guide .duo__stage > .film { --arw: 9; --arh: 16; --fh: min(100cqh, (100cqw - 12px) * 1.138); flex: none; aspect-ratio: var(--arw) / var(--arh); }
+.hero--guide .duo--even .duo__stage > .film { width: min((100cqw - 12px) / 2, 100cqh * 9 / 16); }
+.hero--guide .duo--square .duo__stage { align-items: flex-start; }
+.hero--guide .duo--square .duo__lead { height: var(--fh); width: calc(var(--fh) * 9 / 16); }
+.hero--guide .duo--square .duo__side { --arw: 1; --arh: 1; width: min(100cqw - var(--fh) * 9 / 16 - 12px, var(--fh) * 9 / 16 * 0.8); }
+.hero--guide .duo > .pair__band > .t-label:first-child { color: var(--muted); }
+/* stacked (under 1024) the two previews are one row across the column (SR-7: its first item on the left line, its last
+   on the right line, one height): two panels on the surface, each framed by the hairline the one-picture stage takes
+   under 1024 and holding its picture whole (contain: a picture narrower than its panel stands centred on the surface,
+   as in the one-picture frame), on one floor under the button row. Two 9:16 previews take half the column each, as
+   tall as the stage allows (on a phone both fill their panels); the dog and the square dancer stand at one height, the
+   dog's panel its own 9:16 and the dancer's the rest of the column */
+@media (max-width: 1023px) {
+  .hero--guide .hero__media.duo.frame { background: none; border: 0; }
+  .hero--guide .duo__stage { padding: 0; justify-content: space-between; align-items: flex-end; }
+  .hero--guide .duo__stage > .film { aspect-ratio: auto; border: 1px solid var(--line); }
+  .hero--guide .duo__stage > .film > img { object-fit: contain; }
+  .hero--guide .duo--even .duo__stage > .film { --h: min(100cqh, (100cqw - 12px) / 2 * 16 / 9); width: calc((100cqw - 12px) / 2); height: var(--h); }
+  .hero--guide .duo--square .duo__stage { align-items: flex-end; }
+  .hero--guide .duo--square .duo__stage > .film { --h: min(100cqh, (100cqw - 12px) / 1.5625); height: var(--h); }
+  .hero--guide .duo--square .duo__lead { width: calc(var(--h) * 9 / 16); }
+  .hero--guide .duo--square .duo__side { width: calc(100cqw - 12px - var(--h) * 9 / 16); }
+}
+@media (min-width: 640px) and (max-width: 1023px) { .hero--guide .hero__media.duo { margin-bottom: var(--s-6); } }
+
+/* ---- the use cards (the pet guide's "Fun Ways to Use Pet Dance Videos"; T9b): each card's title and text are a row of
+   the part (.doc__part--rows, above), as a tip's are: its h3 on the left line beside its own text, word for word, no
+   box (sections and parts are parted by air, SR-3). The rows' h3 look is #guide's (above); nothing more is needed */
+
+/* ---- Key facts (the TikTok and Android guides' "Key facts" block; T9c's Christmas and pricing guides): a part of its
+   own after the guide's opening words, its live label as the h2 on the left line, the facts as section 7's list rows
+   from the split line, each fact's bold label kept as written */
+
+/* ---- a fact table (the Android guide's App Store names by country; T9c reuses it): the column names in the label face
+   over a stronger hairline, each row closed by the hairline, the first column at 500; no fill, no vertical rules, on
+   the column's line (its first cell flush with the text above it). Two or three columns keep their places on a phone */
+#guide .doc__body .fact-table { width: 100%; border-collapse: collapse; font-size: var(--t-body); line-height: 1.5; }
+#guide .doc__body .fact-table th {
+  padding: 0 var(--s-4) var(--s-3) 0; border-bottom: 1px solid var(--line-strong); text-align: left; vertical-align: bottom;
+  font: 500 var(--t-label)/1.4 var(--font-mono); letter-spacing: var(--label-track); text-transform: uppercase; color: var(--muted);
+}
+#guide .doc__body .fact-table td { padding: var(--s-3) var(--s-4) var(--s-3) 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+#guide .doc__body .fact-table td:first-child { font-weight: 500; }
+#guide .doc__body .fact-table :is(th, td):last-child { padding-right: 0; }
+@media (max-width: 639px) { #guide .doc__body .fact-table { font-size: var(--t-small); } }
+
+/* ---- a related row of several links (the TikTok guide's "K-Pop, Hip-hop, Reggaeton"): the links stay in their line
+   with the commas between them, each a 44px row tall, so the row reads as written and every link is a thumb's target */
+:is(#guide, #questions).doc .doc__body ul.doc__links > li:has(> a ~ a) > a { display: inline-flex; }
