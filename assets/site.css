@@ -1484,8 +1484,8 @@ main > section.section.doc:not(.hero) > .wrap { height: auto; }
   .topic__pair { flex: none; width: 100%; height: 400px; }
   .topic__listing { display: none; }
   #devices .mo-lt__type { font-size: var(--t-h2); }
-  #how-it-works { --hm: 5; }
-  #price, #photos { --hm: 2; }
+  #how-it-works.topic { --hm: 5; }
+  :is(#price, #photos).topic { --hm: 2; }   /* .topic: these ids are this page's sections only (T6 scoped them) */
 }
 
 /* ================================================================ 15. the facts pages (T6: about/, ai-dance-app-without-
@@ -1528,7 +1528,7 @@ main > section.section.doc:not(.hero) > .wrap { height: auto; }
    the last ends at the section's foot (nine facts with their words run past one screen's 636px; T7's topics do the
    same); the head's line at the body size */
 @media (max-width: 639px) {
-  main > .section.facts { --hm: 2; }
+  main > .section.facts:not(.facts--band) { --hm: 2; }
   main > .section.facts > .wrap { display: flex; flex-direction: column; justify-content: space-between; }
   .facts .group, .facts .facts__list { display: contents; }
   .facts .facts__line { font-size: var(--t-body); }
@@ -1539,9 +1539,13 @@ main > section.section.doc:not(.hero) > .wrap { height: auto; }
    right half, the support line under them; a tablet and a phone run the three rows in one column, where the rule closing
    the price moves to the top of the second list (a lone rule across the column reads as a divider, SR-3). The values at
    the lead size on a 40-character measure, as the board's band sets its prices larger than the page's text */
-.facts--band .facts__head > .facts__side { grid-column: 1 / span 6; }
+@media (min-width: 1024px) { .facts--band .facts__head > .facts__side { grid-column: 1 / span 6; } }
 .facts--band .facts__list > li > p { font-size: var(--t-lead); line-height: 1.5; max-width: 40ch; }
-@media (min-width: 640px) { .facts--band .price__support { grid-column: 2; grid-row: 3; align-self: start; margin-top: var(--s-4); } }
+/* from 640 the support line closes the band at its foot (the rows from its top), so the band fills its screen */
+@media (min-width: 640px) {
+  main > .section.facts--band:not(.facts--prices) > .wrap { grid-template-rows: auto auto minmax(0, 1fr); align-content: stretch; }
+  .facts--band .price__support { grid-column: 2; grid-row: 3; align-self: end; margin-top: var(--s-4); }
+}
 @media (max-width: 1023px) {
   .facts--band .facts__list--a > li { border-bottom: 0; padding-bottom: var(--s-3); }
   .facts--band .facts__list--b > li:first-child { border-top: 1px solid var(--line); padding-top: var(--s-3); }
@@ -1550,7 +1554,62 @@ main > section.section.doc:not(.hero) > .wrap { height: auto; }
   .facts--band .facts__list--a, .facts--band .facts__list--b, .facts--band .price__support { grid-column: 1 / -1; grid-row: auto; }
 }
 @media (max-width: 639px) {
-  .facts--band .facts__list > li > p { font-size: var(--t-body); max-width: none; }
+  /* one phone screen: the rows 8px apart and their lines at 1.45 (the one place under the system's 1.5, as T4a's phone
+     story), so the live price sentence, word for word, and its two neighbours stand on one screen with the heading */
+  .facts--band .facts__head { margin-bottom: var(--s-5); }
+  .facts--band .facts__list > li { padding-block: var(--s-2); }
+  .facts--band .facts__list--a > li:first-child, .facts--band .facts__list--prices > li:first-child { padding-top: 0; }
+  .facts--band .facts__list > li > p { font-size: var(--t-body); line-height: 1.45; max-width: none; }
+}
+
+/* ---- a hero whose live lead runs long (.hero--long: two sentences, 66 words): on a 1024 laptop (346px of words beside the
+   pair) the notice line and the rating step aside, as on a tablet (the close repeats the rating; the date stays in the
+   page), and the lead takes the body size, so the hero holds its screen */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .hero--long .hero__kicker, .hero--long .hero__rating { display: none; }
+  .hero--long .hero__lead { font-size: var(--t-body); line-height: 1.5; }
+}
+/* on a phone the same lead runs seven lines: its gaps close a step and its lines to 1.45 (T4a's phone measure), so the
+   honest pair keeps a quarter of the hero, both pictures whole */
+@media (max-width: 639px) {
+  .hero.hero--long .hero__text > h1 { margin-top: 0; }
+  .hero.hero--long .hero__text > .hero__lead { margin-top: var(--s-4); line-height: 1.45; }
+  .hero.hero--long .hero__text > .btn-row { margin-top: var(--s-5); }
+  .hero.hero--long .hero__grid > .hero__media { margin-top: var(--s-5); }
+}
+
+/* ---- the quick answer beside a comparison's heading (.facts__quick: three short rows on the split line) and a link that
+   closes the second list (.facts__more) */
+.facts__quick { margin: 0; padding: 0; }
+.facts__quick > li { padding-block: var(--s-2); }
+.facts__quick > li:first-child { padding-top: 0; }
+.facts__more { margin-top: var(--s-5); }
+@media (max-width: 639px) { .facts__more { margin-top: 0; } }
+
+/* ---- a price list on the band (.facts--prices): one list of the options, each row its name and line on the left and its
+   price on the right (the kit's .rows as it is), across the band, the note under it; names and prices at the lead size */
+.facts--prices .facts__list > li { padding-block: var(--s-4); }
+.facts--prices .facts__list > li:first-child { padding-top: 0; }
+.facts--prices :is(.rows__name, .rows__value) { font-size: var(--t-lead); line-height: 1.4; }
+.facts--prices .rows__value { max-width: 28ch; white-space: normal; text-wrap: balance; }
+.facts__note { max-width: 62ch; }
+.facts__foot { display: grid; gap: var(--s-3); justify-items: start; margin-top: var(--s-5); }
+/* from 640 the list takes what the screen leaves, its rows shared out down to the note and the link at the section's foot */
+@media (min-width: 640px) {
+  main > .section.facts--prices > .wrap { grid-template-rows: auto minmax(0, 1fr) auto; align-content: stretch; }
+  .facts--prices .facts__list--prices { grid-column: 1 / -1; grid-row: 2; display: flex; flex-direction: column; justify-content: space-between; }
+  .facts--prices .facts__foot { grid-column: 1 / -1; grid-row: 3; }
+}
+@media (min-width: 1024px) and (max-width: 1279px) { .facts--prices .facts__list > li { padding-block: var(--s-3); } .facts--prices .facts__list > li:first-child { padding-top: 0; } }
+@media (max-width: 639px) {
+  .facts__foot { margin-top: 0; gap: var(--s-1); }
+  .facts--prices .facts__head { margin-bottom: var(--s-5); }
+  .facts--prices .facts__list > li { padding-block: var(--s-3); }
+  .facts--prices .facts__list > li:first-child { padding-top: 0; }
+  .facts--prices :is(.rows__name, .rows__value) { font-size: var(--t-body); line-height: 1.3; }
+  .facts--prices .rows > li > p { grid-column: 1 / -1; }
+  .facts--prices .rows__value { max-width: 14ch; }
+  .facts__note { margin-top: 0; }
 }
 
 /* ---- #id: the dealt letters-assemble statement at the moment's own size (moment.css: clamp(56px, 12.5vw, 208px)), the
@@ -1575,19 +1634,59 @@ main > section.section.doc:not(.hero) > .wrap { height: auto; }
 @media (min-width: 1280px) { .styles--facts .wall--home > .wall__tile:nth-child(n + 10) { display: none; } }
 @media (max-width: 639px) { .styles--facts .head-split__side > .styles__line { font-size: var(--t-body); line-height: 1.5; } }
 
+/* ---- #dancers on a facts page: the heading's line and a link to every style beside the heading (section 11's head,
+   its second column a group) */
+.who4__side > .who4__all { margin-top: var(--s-3); }
+@media (min-width: 1024px) { #dancers .who4__side > .who4__line { margin-top: 0; text-box: trim-start cap alphabetic; } }
+
+/* ---- #steps.steps-app (a facts page's How it works): the words (the h2, the live steps as section 8's numbered rows, one
+   column) on span-6; the app's Create screen in the split line's column, whole at its own 590:1080 and as tall as the
+   screen's content box, ending on the right line (T2's tips photo). A tablet keeps the split, the screen the column's
+   width; a phone gives the words and the screen a screen each (.g2m) */
+.steps-app .chapter__text > h2 { margin: 0 0 var(--head-gap); }
+.steps-app .chapter__text > h2:has(+ .steps-app__line) { margin-bottom: var(--s-4); }
+.steps-app__line { margin-bottom: var(--s-6); font-size: var(--t-lead); line-height: 1.5; max-width: 46ch; }
+@media (max-width: 639px) { .steps-app__line { margin-bottom: var(--s-4); } }
+.steps-app .tips__list { margin-top: 0; grid-template-columns: minmax(0, 1fr); }
+.steps-app__media { display: flex; flex-direction: row; justify-content: flex-end; align-items: flex-start; min-height: 0; }
+.steps-app__shot { flex: none; height: var(--ly-fit); width: auto; max-width: 100%; aspect-ratio: 590 / 1080; }
+.steps-app__shot > img { width: 100%; height: 100%; object-fit: contain; }
+@media (min-width: 640px) { .steps-app .tips__list > .tip:nth-child(2) { padding-top: var(--s-4); } }
+@media (min-width: 640px) and (max-width: 1023px) {
+  .steps-app .chapter__text { grid-column: 1 / span 6; }
+  .steps-app .chapter__media { grid-column: 7 / span 6; }
+  .steps-app__shot { height: auto; width: 100%; }
+}
+@media (max-width: 1023px) { .steps-app__media { justify-content: flex-start; } }
+@media (max-width: 639px) {
+  #steps.steps-app > .wrap > .chapter__text { align-self: start; }
+  .steps-app__shot { height: auto; width: 100%; }
+}
+
 /* ---- .faqs--six: six questions in pairs across two columns from 640 (each pair's rules on one line), the heading on
    the left half, the listing over "All questions" on the split line beside it. A phone runs them in one column over two
    screens, the air they leave shared out between them, so the last answer ends at the section's foot */
 .faqs--six .faqs__head { margin-bottom: var(--head-gap); row-gap: var(--s-4); align-items: start; }
 .faqs--six .faqs__head > h2 { margin: 0; }
 .faq--six { display: grid; grid-template-columns: minmax(0, 1fr); column-gap: var(--gutter); align-content: start; }
-.faq--six > details { padding-block: var(--s-4); align-content: start; }
+.faq.faq--six > details { padding-block: var(--s-4); align-content: start; }
 .faq--six > details:first-child { padding-top: 0; }
 .faq--six > details > p { max-width: 62ch; }
 @media (min-width: 640px) {
   .faq--six { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .faq--six > details:nth-child(2) { padding-top: 0; }
 }
+/* a tablet keeps the head split (the listing beside the heading, as from 1024), so the six answers hold one screen */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .faqs--six .faqs__head > h2 { grid-column: 1 / span 6; }
+  .faqs--six .faqs__head > .faqs__side { grid-column: 7 / span 6; }
+  .faq.faq--six > details { padding-block: var(--s-3); }
+  .faq--six > details:first-child, .faq--six > details:nth-child(2) { padding-top: 0; }
+  .facts .facts__list > li { padding-block: var(--s-2); }
+  .facts .facts__list > li:first-child { padding-top: 0; }
+}
+/* from 1024 the three pairs share out the screen the heading leaves, so the last pair ends at the section's foot */
+@media (min-width: 1024px) { .faq--six { flex: 1 1 auto; align-content: space-between; } }
 @media (max-width: 639px) {
   #questions.faqs--six { --hm: 2; }
   #questions.faqs--six > .wrap { justify-content: space-between; }
