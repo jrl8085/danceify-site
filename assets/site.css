@@ -1819,11 +1819,29 @@ main > section.section.doc:not(.hero) > .wrap { height: auto; }
    #hat), and they come in from its edges. A phone keeps section 7's long-form size (25vw, a word a line) */
 .guide-statement.mo-la.is-live { overflow: clip; }
 .guide-statement .mo-la__type { max-width: 12ch; }
+/* a guide dealt liquid-type keeps the same two balanced lines, at that moment's own size (its moment.css) */
+.guide-statement .mo-lt__type { max-width: 12ch; }
 
 /* ---- #questions: the FAQ's and the related guides' ruled rows run the split's right column to the container's line
    (SR-8: a split runs edge to edge); the answers keep the 62-character measure */
 .doc__body:has(> :is(.faq, ul.doc__links)) { max-width: none; }
 .doc__body > .faq p { max-width: 62ch; }
+
+/* ---- #intro: a short answer's own link line (one link alone) is a 44px link row on the column's line, with no rule under
+   it: a lone hairline at the top of the text would part it like a divider (sections and parts are parted by air, SR-3) */
+#guide #intro ul.doc__links > li:only-child { border-bottom: 0; }
+/* a link row (a list item's link: the related guides, a short answer's link line) answers the pointer as a link in a
+   sentence does: its resting hairline underline turns to the ink (the motion layer draws only the links in a paragraph) */
+:is(#guide, #questions).doc li > a:not(.btn) { transition: text-decoration-color var(--m-out) var(--m-ease); }
+:is(#guide, #questions).doc li > a:not(.btn):is(:hover, :focus-visible) { text-decoration-color: currentColor; transition-duration: var(--m-in); }
+
+/* ---- a guide's one-picture hero (.hero--guide.hero--style: a style preview, plan 2.1 "others = a poster") on a tablet:
+   the long lead and a two-line h1 leave the stacked frame a third of the screen and its 9:16 still a seventh of the
+   hero (no-visual at 768), so the frame takes the step the style pages leave under it and comes a step nearer the
+   button: the still stands 48px taller, whole, the frame still ending on the hero's foot line */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .hero--guide.hero--style .hero__media.solo { margin-top: var(--s-4); margin-bottom: 0; }
+}
 
 /* ---- the hero's lead: a guide's answer-first paragraph links the page it answers for; each link phrase stays on one
    line (one tap target, never two pieces of one link: a wrapped link's box spans the column, SR-6), as in the text */
@@ -1836,15 +1854,25 @@ main > section.section.doc:not(.hero) > .wrap { height: auto; }
    of text. Where the live part opens with its own paragraph, that stands first from the split line (.doc__lead, not a
    row of the list: the rows start on the left line). Stacked (under 1024) each h3 stands over its text, as it did
    inside the text column. The h3 keeps section 7's document look */
-#guide .doc__part--rows > h2 + * { margin-top: var(--head-gap); }
+#guide .doc__part--rows > h2 + *, #questions .doc__part--rows > h2 + * { margin-top: var(--head-gap); }
 #guide .doc__part--rows > :is(.doc__lead, .doc__row) + .doc__row { margin-top: var(--s-7); }
 #guide .doc__row > h3 { font-family: var(--font-text); font-size: var(--t-card); font-weight: 500; font-stretch: 100%;
   line-height: 1.3; letter-spacing: -0.01em; text-transform: none; }
 #guide .doc__row > h3 .t-label { margin-right: var(--s-2); color: var(--muted); }
 @media (min-width: 1024px) { #guide .doc__row > h3 { text-box: trim-start cap alphabetic; } }
 @media (max-width: 1023px) {
-  #guide .doc__part--rows > h2 + * { margin-top: var(--s-5); }
+  #guide .doc__part--rows > h2 + *, #questions .doc__part--rows > h2 + * { margin-top: var(--s-5); }
   #guide .doc__row { row-gap: var(--s-3); }
+}
+/* the guide's questions as rows (.faq--rows; the same hole beside the open answers, 700 to 830px tall under a one-line
+   h2): the FAQ part's h2 across the top, then each question (the kit's .faq > details > summary, every answer open) on
+   the left line beside its answer from the split line, the kit's hairline closing each row across the container. The
+   answer takes its column's width (628px at 1440, the kit's own 64-character FAQ measure). Stacked, the kit's FAQ */
+@media (min-width: 1024px) {
+  #questions .faq--rows > details { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
+  #questions .faq--rows > details > summary { grid-column: 1 / span 5; }
+  #questions .faq--rows > details::details-content { grid-column: 7 / span 6; grid-row: 1; }
+  #questions .faq--rows > details p { max-width: none; }
 }
 
 /* ---- #statement on the band (.guide-band): a guide dealt line-carries-colour (a section on a new ground, moments.md)
