@@ -200,11 +200,11 @@ All 17 style pages
 
 ### Price and account.
 
+To cancel a subscription or restore purchases, see Support.
+
 - PriceVideos use coins (◆): one-time coin packs start at $3.99 (US), and Creation Weekly is $11.99 a week in the US with 4,000 coins a week; eligible new subscribers may get the first week for $2.99 (US) with 1,200 coins. A Regular video uses 250 coins in app version 5.38 and later (150 coins in earlier versions). The App Store shows the price for your country.
 - Free trialNone. Eligible new Creation Weekly subscribers get the first week for $2.99 (US) with 1,200 coins, then $11.99 a week; one introductory offer per Apple Account
 - AccountNo account, sign-up or email; purchases go through your Apple Account. See the privacy policy.
-
-To cancel a subscription or restore purchases, see Support.
 
 ### Questions.
 
