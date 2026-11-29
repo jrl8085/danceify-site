@@ -1909,21 +1909,19 @@ main > section.section.doc:not(.hero) > .wrap { height: auto; }
 .hero--guide .duo--square .duo__side { --arw: 1; --arh: 1; width: min(100cqw - var(--fh) * 9 / 16 - 12px, var(--fh) * 9 / 16 * 0.8); }
 .hero--guide .duo > .pair__band > .t-label:first-child { color: var(--muted); }
 /* stacked (under 1024) the two previews are one row across the column (SR-7: its first item on the left line, its last
-   on the right line, one height): two panels on the surface, each framed by the hairline the one-picture stage takes
-   under 1024 and holding its picture whole (contain: a picture narrower than its panel stands centred on the surface,
-   as in the one-picture frame), on one floor under the button row. Two 9:16 previews take half the column each, as
-   tall as the stage allows (on a phone both fill their panels); the dog and the square dancer stand at one height, the
-   dog's panel its own 9:16 and the dancer's the rest of the column */
+   on the right line, one height): two panels on the surface, each half the column and framed by the hairline the
+   one-picture stage takes under 1024, as tall as a 9:16 picture of that width while the stage allows, on one floor
+   under the button row. Each holds its picture whole (contain: a picture narrower or shorter than its panel stands
+   centred on the surface, as in the one-picture frame): on a phone a 9:16 preview fills its panel, so the dog leads at
+   the full half and the square dancer stands whole in the middle of the other half */
 @media (max-width: 1023px) {
   .hero--guide .hero__media.duo.frame { background: none; border: 0; }
-  .hero--guide .duo__stage { padding: 0; justify-content: space-between; align-items: flex-end; }
-  .hero--guide .duo__stage > .film { aspect-ratio: auto; border: 1px solid var(--line); }
-  .hero--guide .duo__stage > .film > img { object-fit: contain; }
-  .hero--guide .duo--even .duo__stage > .film { --h: min(100cqh, (100cqw - 12px) / 2 * 16 / 9); width: calc((100cqw - 12px) / 2); height: var(--h); }
-  .hero--guide .duo--square .duo__stage { align-items: flex-end; }
-  .hero--guide .duo--square .duo__stage > .film { --h: min(100cqh, (100cqw - 12px) / 1.5625); height: var(--h); }
-  .hero--guide .duo--square .duo__lead { width: calc(var(--h) * 9 / 16); }
-  .hero--guide .duo--square .duo__side { width: calc(100cqw - 12px - var(--h) * 9 / 16); }
+  .hero--guide .duo .duo__stage { padding: 0; justify-content: space-between; align-items: flex-end; }
+  .hero--guide .duo .duo__stage > .film {
+    --h: min(100cqh, (100cqw - 12px) / 2 * 16 / 9);
+    width: calc((100cqw - 12px) / 2); height: var(--h); aspect-ratio: auto; border: 1px solid var(--line);
+  }
+  .hero--guide .duo .duo__stage > .film > img { object-fit: contain; }
 }
 @media (min-width: 640px) and (max-width: 1023px) { .hero--guide .hero__media.duo { margin-bottom: var(--s-6); } }
 
