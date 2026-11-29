@@ -3,10 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <title>KI-Tanzvideo-App für iPhone — Danceify</title>
 <meta name="description" content="Danceify: AI Dog &amp; Cat Dance ist eine iPhone-App: Ein Foto von einer Person, einem Baby, einem Hund oder einer Katze wird zu einem Tanzvideo von etwa 10 Sekunden, in 17 Stilen oder mit Premium-Vorlagen.">
 <link rel="canonical" href="https://danceifyapp.com/de/ai-dance-video-app/">
 <!-- hreflang:start -->
+<meta http-equiv="content-language" content="de">
 <link rel="alternate" hreflang="en" href="https://danceifyapp.com/ai-dance-video-app/">
 <link rel="alternate" hreflang="de" href="https://danceifyapp.com/de/ai-dance-video-app/">
 <link rel="alternate" hreflang="es" href="https://danceifyapp.com/es/ai-dance-video-app/">
@@ -46,6 +50,8 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-S0LME60XS4"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-S0LME60XS4');document.addEventListener('click',function(e){var el=e.target.closest('[data-event]');if(!el)return;var ev=el.getAttribute('data-event');var isAS=ev.indexOf('appstore')!==-1;gtag('event',isAS?'app_store_click':ev,{event_label:ev,link_url:el.href||''});});</script>
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="/style.css">
 <style>
   .lede{font-size:1.08rem;color:var(--dim);max-width:720px;margin:20px auto 0;line-height:1.7;}
@@ -103,6 +109,15 @@
       },
       "sameAs": [
         "https://apps.apple.com/app/id6760788471"
+      ],
+      "email": "danceify.app@gmail.com",
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "contactType": "customer support",
+          "email": "danceify.app@gmail.com",
+          "url": "https://danceifyapp.com/support.html"
+        }
       ]
     },
     {
@@ -164,6 +179,7 @@
           "name": "Coin packs (one-time)",
           "price": "3.99",
           "priceCurrency": "USD",
+          "eligibleRegion": "US",
           "description": "One-time coin packs start at $3.99 (US)."
         },
         {
@@ -171,10 +187,21 @@
           "name": "Creation Weekly",
           "price": "11.99",
           "priceCurrency": "USD",
+          "eligibleRegion": "US",
+          "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": "11.99",
+            "priceCurrency": "USD",
+            "referenceQuantity": {
+              "@type": "QuantitativeValue",
+              "value": 1,
+              "unitCode": "WEE"
+            }
+          },
           "description": "$11.99 a week in the US with 4,000 coins a week. No free trial; eligible new subscribers may get the first week for $2.99 (US) with 1,200 coins, then $11.99 a week."
         }
       ],
-      "dateModified": "2026-11-26"
+      "dateModified": "2026-11-29"
     },
     {
       "@type": "WebPage",
@@ -188,7 +215,78 @@
       "about": {
         "@id": "https://danceifyapp.com/#app"
       },
-      "dateModified": "2026-11-10"
+      "dateModified": "2026-11-29",
+      "description": "Danceify: AI Dog & Cat Dance ist eine iPhone-App: Ein Foto von einer Person, einem Baby, einem Hund oder einer Katze wird zu einem Tanzvideo von etwa 10 Sekunden, in 17 Stilen oder mit Premium-Vorlagen.",
+      "video": [
+        {
+          "@id": "https://danceifyapp.com/de/ai-dance-video-app/#video-1"
+        },
+        {
+          "@id": "https://danceifyapp.com/de/ai-dance-video-app/#video-2"
+        },
+        {
+          "@id": "https://danceifyapp.com/de/ai-dance-video-app/#video-3"
+        },
+        {
+          "@id": "https://danceifyapp.com/de/ai-dance-video-app/#video-4"
+        }
+      ]
+    },
+    {
+      "@type": "VideoObject",
+      "@id": "https://danceifyapp.com/de/ai-dance-video-app/#video-1",
+      "name": "Hund tanzt Hip-Hop in Danceify",
+      "description": "Vorschau: Hund tanzt Hip-Hop in Danceify",
+      "thumbnailUrl": [
+        "https://storage.googleapis.com/danceify-assets/regular/previews/dog/hiphop/tile-48efb4ad.jpg"
+      ],
+      "contentUrl": "https://storage.googleapis.com/danceify-assets/regular/previews/dog/hiphop/tile-e002760f.mp4",
+      "uploadDate": "2026-10-26T18:09:36-05:00",
+      "publisher": {
+        "@id": "https://danceifyapp.com/#org"
+      }
+    },
+    {
+      "@type": "VideoObject",
+      "@id": "https://danceifyapp.com/de/ai-dance-video-app/#video-2",
+      "name": "Katze tanzt Hula in Danceify",
+      "description": "Vorschau: Katze tanzt Hula in Danceify",
+      "thumbnailUrl": [
+        "https://storage.googleapis.com/danceify-assets/regular/previews/cat/hula/tile-738260e4.jpg"
+      ],
+      "contentUrl": "https://storage.googleapis.com/danceify-assets/regular/previews/cat/hula/tile-13893289.mp4",
+      "uploadDate": "2026-10-26T18:09:36-05:00",
+      "publisher": {
+        "@id": "https://danceifyapp.com/#org"
+      }
+    },
+    {
+      "@type": "VideoObject",
+      "@id": "https://danceifyapp.com/de/ai-dance-video-app/#video-3",
+      "name": "Baby tanzt K-Pop in Danceify",
+      "description": "Vorschau: Baby tanzt K-Pop in Danceify",
+      "thumbnailUrl": [
+        "https://storage.googleapis.com/danceify-assets/regular/previews/baby/kpop/tile-28fd5bc4.jpg"
+      ],
+      "contentUrl": "https://storage.googleapis.com/danceify-assets/regular/previews/baby/kpop/tile-c57b58fa.mp4",
+      "uploadDate": "2026-10-26T18:09:36-05:00",
+      "publisher": {
+        "@id": "https://danceifyapp.com/#org"
+      }
+    },
+    {
+      "@type": "VideoObject",
+      "@id": "https://danceifyapp.com/de/ai-dance-video-app/#video-4",
+      "name": "Person tanzt Salsa in Danceify",
+      "description": "Vorschau: Person tanzt Salsa in Danceify",
+      "thumbnailUrl": [
+        "https://storage.googleapis.com/danceify-assets/regular/previews/adult/salsa/tile-8d45ed7b.jpg"
+      ],
+      "contentUrl": "https://storage.googleapis.com/danceify-assets/regular/previews/adult/salsa/tile-a2cfa2f8.mp4",
+      "uploadDate": "2026-10-26T18:09:36-05:00",
+      "publisher": {
+        "@id": "https://danceifyapp.com/#org"
+      }
     }
   ]
 }
@@ -203,7 +301,7 @@
       "name": "Was ist Danceify?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Danceify: AI Dog & Cat Dance ist eine iPhone- und iPad-App im App Store (App Store ID 6760788471). Sie verwandelt ein Foto von einer Person, einem Baby, einem Hund oder einer Katze in ein 10-Sekunden-Tanzvideo in einem von 17 Tanzstilen; außerdem gibt es Premium-Vorlagen mit Thema."
+        "text": "Danceify: AI Dog & Cat Dance ist eine iPhone-App (läuft auch auf dem iPad) im App Store (App Store ID 6760788471). Sie verwandelt ein Foto von einer Person, einem Baby, einem Hund oder einer Katze in ein 10-Sekunden-Tanzvideo in einem von 17 Tanzstilen; außerdem gibt es Premium-Vorlagen mit Thema."
       }
     },
     {
@@ -243,7 +341,7 @@
       "name": "Auf welchen Geräten läuft die App?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Danceify läuft auf iPhone und iPad. Es gibt keine Android- und keine Web-Version. Lade die App aus dem App Store."
+        "text": "Danceify ist eine iPhone-App und läuft auch auf dem iPad. Es gibt keine Android- und keine Web-Version. Lade die App aus dem App Store."
       }
     },
     {
@@ -275,7 +373,7 @@
       "name": "Wie finde ich die richtige App im App Store?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Ihr Name im App Store ist Danceify: AI Dog & Cat Dance und ihre App Store ID ist 6760788471 (https://apps.apple.com/app/id6760788471). Zeigt eine App-Store-Seite eine andere ID, ist es eine andere App."
+        "text": "Im deutschen App Store heißt sie „Danceify - KI-Tanzvideos“ (englischer Name: Danceify: AI Dog & Cat Dance), und ihre App Store ID ist 6760788471 (https://apps.apple.com/app/id6760788471). Zeigt eine App-Store-Seite eine andere ID, ist es eine andere App."
       }
     }
   ]
@@ -286,7 +384,7 @@
   "@context": "https://schema.org",
   "@type": "HowTo",
   "name": "So machst du mit Danceify ein KI-Tanzvideo",
-  "description": "Danceify: AI Dog & Cat Dance ist eine iPhone- und iPad-App im App Store, die ein Foto von einer Person, einem Baby, einem Hund oder einer Katze in ein Tanzvideo von etwa 10 Sekunden verwandelt – in einem von 17 Tanzstilen oder mit einer Premium-Vorlage. Kostenlos zu laden, ohne Konto, Anmeldung oder E-Mail.",
+  "description": "Danceify: AI Dog & Cat Dance ist eine iPhone-App (läuft auch auf dem iPad) im App Store, die ein Foto von einer Person, einem Baby, einem Hund oder einer Katze in ein Tanzvideo von etwa 10 Sekunden verwandelt – in einem von 17 Tanzstilen oder mit einer Premium-Vorlage. Kostenlos zu laden, ohne Konto, Anmeldung oder E-Mail.",
   "totalTime": "PT5M",
   "tool": [
     {
@@ -368,7 +466,7 @@
 
   <section class="hero hero--home">
     <h1 class="hero__headline">KI-Tanzvideo-App</h1>
-    <p class="lede"><strong>Danceify: AI Dog &amp; Cat Dance</strong> ist eine iPhone- und iPad-App im App Store, die ein Foto von einer Person, einem Baby, einem Hund oder einer Katze in ein Tanzvideo von etwa 10 Sekunden verwandelt – in einem von 17 Tanzstilen oder mit einer Premium-Vorlage. Kostenlos zu laden, ohne Konto, Anmeldung oder E-Mail.</p>
+    <p class="lede"><strong>Danceify: AI Dog &amp; Cat Dance</strong> ist eine iPhone-App (läuft auch auf dem iPad) im App Store, die ein Foto von einer Person, einem Baby, einem Hund oder einer Katze in ein Tanzvideo von etwa 10 Sekunden verwandelt – in einem von 17 Tanzstilen oder mit einer Premium-Vorlage. Kostenlos zu laden, ohne Konto, Anmeldung oder E-Mail.</p>
     <a href="https://apps.apple.com/app/id6760788471" class="cta-badge cta-badge--hero" data-event="de_hub_page_hero_appstore_click" aria-label="Danceify im App Store laden"><svg class="cta-badge__icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg><span class="cta-badge__text"><span class="cta-badge__pre">Laden im</span><span class="cta-badge__title">App Store</span></span></a>
     <p class="hero__proof">Kein Konto &middot; iPhone &middot; etwa 10 Sekunden &middot; 17 Stile + Premium-Vorlagen</p>
   </section>
@@ -376,9 +474,9 @@
   <section class="section-block narrow">
     <h2 data-num="01">Danceify auf einen Blick</h2>
     <dl class="glance">
-      <dt>Name im App Store</dt><dd>Danceify: AI Dog &amp; Cat Dance</dd>
+      <dt>Name im App Store</dt><dd>Danceify - KI-Tanzvideos (englischer Name: Danceify: AI Dog &amp; Cat Dance)</dd>
       <dt>App Store ID</dt><dd><a href="https://apps.apple.com/app/id6760788471" data-event="de_hub_page_glance_appstore_click">6760788471</a></dd>
-      <dt>Plattform</dt><dd>iPhone und iPad, im App Store</dd>
+      <dt>Plattform</dt><dd>iPhone (läuft auch auf dem iPad), im App Store</dd>
       <dt>Wer tanzen kann</dt><dd>Eine Person, ein Baby, ein Hund oder eine Katze – aus einem Foto</dd>
       <dt>Was du bekommst</dt><dd>Ein Tanzvideo von etwa 10 Sekunden, das auf dem Handy gespeichert und geteilt werden kann</dd>
       <dt>Stile</dt><dd>17 Tanzstile plus Premium-Vorlagen mit Thema</dd>
@@ -386,7 +484,7 @@
       <dt>Konto</dt><dd>Keins (kein Konto, keine Anmeldung, keine E-Mail); Käufe laufen über deinen Apple Account</dd>
       <dt>Sprachen</dt><dd>Englisch, Japanisch, Spanisch, Portugiesisch (Brasilien), Koreanisch, Deutsch, Französisch und Italienisch; die App folgt der Sprache deines iPhones</dd>
     </dl>
-    <p class="glance-note">Stand der Angaben: 10. November 2026. Alle Fakten auf einer Seite: <a href="/about/" hreflang="en">Danceify-Fakten (auf Englisch)</a>.</p>
+    <p class="glance-note">Stand der Angaben: 29. November 2026. Alle Fakten auf einer Seite: <a href="/about/" hreflang="en">Danceify-Fakten (auf Englisch)</a>.</p>
   </section>
 
   <section class="section-block">
@@ -491,7 +589,7 @@
     <h2 data-num="07">Häufige Fragen</h2>
     <div class="faq-item">
       <h3>Was ist Danceify?</h3>
-      <p>Danceify: AI Dog &amp; Cat Dance ist eine iPhone- und iPad-App im App Store (App Store ID 6760788471). Sie verwandelt ein Foto von einer Person, einem Baby, einem Hund oder einer Katze in ein 10-Sekunden-Tanzvideo in einem von 17 Tanzstilen; außerdem gibt es Premium-Vorlagen mit Thema.</p>
+      <p>Danceify: AI Dog &amp; Cat Dance ist eine iPhone-App (läuft auch auf dem iPad) im App Store (App Store ID 6760788471). Sie verwandelt ein Foto von einer Person, einem Baby, einem Hund oder einer Katze in ein 10-Sekunden-Tanzvideo in einem von 17 Tanzstilen; außerdem gibt es Premium-Vorlagen mit Thema.</p>
     </div>
     <div class="faq-item">
       <h3>Für wen ist die App?</h3>
@@ -511,7 +609,7 @@
     </div>
     <div class="faq-item">
       <h3>Auf welchen Geräten läuft die App?</h3>
-      <p>Danceify läuft auf iPhone und iPad. Es gibt keine Android- und keine Web-Version. Lade die App aus dem <a href="https://apps.apple.com/app/id6760788471" data-event="de_hub_page_faq_appstore_click">App Store</a>.</p>
+      <p>Danceify ist eine iPhone-App und läuft auch auf dem iPad. Es gibt keine Android- und keine Web-Version. Lade die App aus dem <a href="https://apps.apple.com/app/id6760788471" data-event="de_hub_page_faq_appstore_click">App Store</a>.</p>
     </div>
     <div class="faq-item">
       <h3>Welche Tanzstile gibt es?</h3>
@@ -527,7 +625,7 @@
     </div>
     <div class="faq-item">
       <h3>Wie finde ich die richtige App im App Store?</h3>
-      <p>Ihr Name im App Store ist Danceify: AI Dog &amp; Cat Dance und ihre App Store ID ist 6760788471 (<a href="https://apps.apple.com/app/id6760788471" data-event="de_hub_page_faq_rightapp_appstore_click">https://apps.apple.com/app/id6760788471</a>). Zeigt eine App-Store-Seite eine andere ID, ist es eine andere App.</p>
+      <p>Im deutschen App Store heißt sie „Danceify - KI-Tanzvideos“ (englischer Name: Danceify: AI Dog &amp; Cat Dance), und ihre App Store ID ist 6760788471 (<a href="https://apps.apple.com/app/id6760788471" data-event="de_hub_page_faq_rightapp_appstore_click">https://apps.apple.com/app/id6760788471</a>). Zeigt eine App-Store-Seite eine andere ID, ist es eine andere App.</p>
     </div>
   </section>
 

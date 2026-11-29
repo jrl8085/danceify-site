@@ -3,10 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <title>写真を踊らせるアプリ｜写真1枚からAIダンス動画（iPhone）｜Danceify</title>
-<meta name="description" content="写真を踊らせるなら、iPhoneアプリ「Danceify - AIダンス動画」。人・赤ちゃん・犬・猫の写真1枚から10秒のダンス動画を作れます。17種類のスタイル。ダウンロード無料。">
+<meta name="description" content="写真を踊らせるなら、iPhoneアプリ「Danceify - AIダンス動画」。人の写真（画像）1枚から、17種類のダンススタイルで10秒のダンス動画を作れます。赤ちゃん・犬・猫の写真でも作れます。ダウンロードは無料で、アカウント登録も不要です。">
 <link rel="canonical" href="https://danceifyapp.com/ja/photo-to-dance-video/">
 <!-- hreflang:start -->
+<meta http-equiv="content-language" content="ja">
 <link rel="alternate" hreflang="en" href="https://danceifyapp.com/photo-to-dance-video/">
 <link rel="alternate" hreflang="de" href="https://danceifyapp.com/de/photo-to-dance-video/">
 <link rel="alternate" hreflang="es" href="https://danceifyapp.com/es/photo-to-dance-video/">
@@ -29,7 +33,7 @@
 
 <!-- Open Graph -->
 <meta property="og:title" content="写真を踊らせるアプリ｜写真1枚からAIダンス動画（iPhone）｜Danceify">
-<meta property="og:description" content="写真を踊らせるなら、iPhoneアプリ「Danceify - AIダンス動画」。人・赤ちゃん・犬・猫の写真1枚から10秒のダンス動画を作れます。17種類のスタイル。ダウンロード無料。">
+<meta property="og:description" content="写真を踊らせるなら、iPhoneアプリ「Danceify - AIダンス動画」。人の写真（画像）1枚から、17種類のダンススタイルで10秒のダンス動画を作れます。赤ちゃん・犬・猫の写真でも作れます。ダウンロードは無料で、アカウント登録も不要です。">
 <meta property="og:image" content="https://storage.googleapis.com/danceify-assets/regular/previews/adult/salsa/hero-cb9c833e.jpg">
 <meta property="og:url" content="https://danceifyapp.com/ja/photo-to-dance-video/">
 <meta property="og:type" content="website">
@@ -39,13 +43,15 @@
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="写真を踊らせるアプリ｜写真1枚からAIダンス動画（iPhone）｜Danceify">
-<meta name="twitter:description" content="写真を踊らせるなら、iPhoneアプリ「Danceify - AIダンス動画」。人・赤ちゃん・犬・猫の写真1枚から10秒のダンス動画を作れます。17種類のスタイル。ダウンロード無料。">
+<meta name="twitter:description" content="写真を踊らせるなら、iPhoneアプリ「Danceify - AIダンス動画」。人の写真（画像）1枚から、17種類のダンススタイルで10秒のダンス動画を作れます。赤ちゃん・犬・猫の写真でも作れます。ダウンロードは無料で、アカウント登録も不要です。">
 <meta name="twitter:image" content="https://storage.googleapis.com/danceify-assets/regular/previews/adult/salsa/hero-cb9c833e.jpg">
 
 <!-- Google Analytics 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-S0LME60XS4"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-S0LME60XS4');document.addEventListener('click',function(e){var el=e.target.closest('[data-event]');if(!el)return;var ev=el.getAttribute('data-event');var isAS=ev.indexOf('appstore')!==-1;gtag('event',isAS?'app_store_click':ev,{event_label:ev,link_url:el.href||''});});</script>
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="/style.css">
 <style>
   .lede{font-size:1.08rem;color:var(--dim);max-width:720px;margin:20px auto 0;line-height:1.7;}
@@ -109,6 +115,15 @@
       },
       "sameAs": [
         "https://apps.apple.com/app/id6760788471"
+      ],
+      "email": "danceify.app@gmail.com",
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "contactType": "customer support",
+          "email": "danceify.app@gmail.com",
+          "url": "https://danceifyapp.com/support.html"
+        }
       ]
     },
     {
@@ -170,6 +185,7 @@
           "name": "Coin packs (one-time)",
           "price": "3.99",
           "priceCurrency": "USD",
+          "eligibleRegion": "US",
           "description": "One-time coin packs start at $3.99 (US)."
         },
         {
@@ -177,10 +193,21 @@
           "name": "Creation Weekly",
           "price": "11.99",
           "priceCurrency": "USD",
+          "eligibleRegion": "US",
+          "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": "11.99",
+            "priceCurrency": "USD",
+            "referenceQuantity": {
+              "@type": "QuantitativeValue",
+              "value": 1,
+              "unitCode": "WEE"
+            }
+          },
           "description": "$11.99 a week in the US with 4,000 coins a week. No free trial; eligible new subscribers may get the first week for $2.99 (US) with 1,200 coins, then $11.99 a week."
         }
       ],
-      "dateModified": "2026-11-26"
+      "dateModified": "2026-11-29"
     },
     {
       "@type": "WebPage",
@@ -194,7 +221,78 @@
       "about": {
         "@id": "https://danceifyapp.com/#app"
       },
-      "dateModified": "2026-11-10"
+      "dateModified": "2026-11-29",
+      "description": "写真を踊らせるなら、iPhoneアプリ「Danceify - AIダンス動画」。人の写真（画像）1枚から、17種類のダンススタイルで10秒のダンス動画を作れます。赤ちゃん・犬・猫の写真でも作れます。ダウンロードは無料で、アカウント登録も不要です。",
+      "video": [
+        {
+          "@id": "https://danceifyapp.com/ja/photo-to-dance-video/#video-1"
+        },
+        {
+          "@id": "https://danceifyapp.com/ja/photo-to-dance-video/#video-2"
+        },
+        {
+          "@id": "https://danceifyapp.com/ja/photo-to-dance-video/#video-3"
+        },
+        {
+          "@id": "https://danceifyapp.com/ja/photo-to-dance-video/#video-4"
+        }
+      ]
+    },
+    {
+      "@type": "VideoObject",
+      "@id": "https://danceifyapp.com/ja/photo-to-dance-video/#video-1",
+      "name": "DanceifyでSalsaを踊る人",
+      "description": "プレビュー：DanceifyでSalsaを踊る人",
+      "thumbnailUrl": [
+        "https://storage.googleapis.com/danceify-assets/regular/previews/adult/salsa/tile-8d45ed7b.jpg"
+      ],
+      "contentUrl": "https://storage.googleapis.com/danceify-assets/regular/previews/adult/salsa/tile-a2cfa2f8.mp4",
+      "uploadDate": "2026-10-26T18:09:36-05:00",
+      "publisher": {
+        "@id": "https://danceifyapp.com/#org"
+      }
+    },
+    {
+      "@type": "VideoObject",
+      "@id": "https://danceifyapp.com/ja/photo-to-dance-video/#video-2",
+      "name": "DanceifyでHip-hopを踊る人",
+      "description": "プレビュー：DanceifyでHip-hopを踊る人",
+      "thumbnailUrl": [
+        "https://storage.googleapis.com/danceify-assets/regular/previews/adult/hiphop/tile-60c48d99.jpg"
+      ],
+      "contentUrl": "https://storage.googleapis.com/danceify-assets/regular/previews/adult/hiphop/tile-c7a1d880.mp4",
+      "uploadDate": "2026-10-26T18:09:36-05:00",
+      "publisher": {
+        "@id": "https://danceifyapp.com/#org"
+      }
+    },
+    {
+      "@type": "VideoObject",
+      "@id": "https://danceifyapp.com/ja/photo-to-dance-video/#video-3",
+      "name": "DanceifyでTikTokを踊る人",
+      "description": "プレビュー：DanceifyでTikTokを踊る人",
+      "thumbnailUrl": [
+        "https://storage.googleapis.com/danceify-assets/regular/previews/adult/tiktok/tile-bcfe7423.jpg"
+      ],
+      "contentUrl": "https://storage.googleapis.com/danceify-assets/regular/previews/adult/tiktok/tile-aa95028a.mp4",
+      "uploadDate": "2026-10-26T18:09:36-05:00",
+      "publisher": {
+        "@id": "https://danceifyapp.com/#org"
+      }
+    },
+    {
+      "@type": "VideoObject",
+      "@id": "https://danceifyapp.com/ja/photo-to-dance-video/#video-4",
+      "name": "DanceifyでEDM Shuffleを踊る人",
+      "description": "プレビュー：DanceifyでEDM Shuffleを踊る人",
+      "thumbnailUrl": [
+        "https://storage.googleapis.com/danceify-assets/regular/previews/adult/edmshuffle/tile-cb15678b.jpg"
+      ],
+      "contentUrl": "https://storage.googleapis.com/danceify-assets/regular/previews/adult/edmshuffle/tile-2a3cc98b.mp4",
+      "uploadDate": "2026-10-26T18:09:36-05:00",
+      "publisher": {
+        "@id": "https://danceifyapp.com/#org"
+      }
     }
   ]
 }
@@ -303,6 +401,12 @@
     {
       "@type": "ListItem",
       "position": 3,
+      "name": "AIダンス動画アプリ",
+      "item": "https://danceifyapp.com/ja/ai-dance-video-app/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
       "name": "写真を踊らせるアプリ",
       "item": "https://danceifyapp.com/ja/photo-to-dance-video/"
     }

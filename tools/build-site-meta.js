@@ -21,20 +21,42 @@
  *             under de/ fr/ it/ es/ pt-br/ ko/ ja/) with 2+ members, writes the full set of
  *             <link rel="alternate" hreflang> tags (+ x-default = the English page, + the
  *             og:locale:alternate tags) between <!-- hreflang:start --> / <!-- hreflang:end -->
- *             right after the canonical link, and a <nav class="lang-switch"> between
+ *             right after the canonical link (the block starts with a content-language meta,
+ *             which Bing reads as a language signal), and a <nav class="lang-switch"> between
  *             <!-- lang-switch:start --> / <!-- lang-switch:end --> right after </header>.
  *             Older hreflang links and hand-written lang-switch navs are removed.
  *             Pages with no translation get neither block.
+ *             Every English page also gets <!-- footer-langs:start home --> in its footer
+ *             (before <div class="meta">), which lists the home page of each language.
  *   schema    Rewrites the Organization (#org) and MobileApplication (#app) nodes of each
  *             page's JSON-LD @graph from the single definition below (marked with
- *             <!-- schema:org --> above the script), sets inLanguage/dateModified on the
- *             page's WebPage node, and on dance-style pages adds the @graph, BreadcrumbList,
- *             og:image and a VideoObject (when the page's clip exists in videos/).
+ *             <!-- schema:org --> above the script), sets name/description (from <title> and
+ *             the meta description), inLanguage and dateModified on the page's WebPage node,
+ *             and on dance-style pages adds the @graph, BreadcrumbList, og:image and a
+ *             VideoObject "#video" for the hero clip (a file in videos/ or an https URL):
+ *             thumbnail = the <video> poster, duration read from the MP4 (REMOTE_CLIP_SECONDS
+ *             for clips on other hosts), uploadDate = when the clip was first published here.
+ *             A hero clip under 9.5 s is a preview: "<Style> dance preview made with Danceify"
+ *             with its own description, which gives its length; a 10-second clip is
+ *             "<Style> AI dance video made with Danceify" with the page's meta description.
+ *             Labelled preview clips (<video aria-label poster>) get "#video-1", "#video-2" ...
+ *             on every page except the home pages and the style index.
  *             Pages that have og:title but no og:image get the site's og-image.
  *             index.html and blog/index.html get the RSS <link>.
  *   sitemap   sitemap.xml: every HTML page except 404.html, with xhtml:link hreflang entries
- *             and <lastmod> from the page's "Updated <Month D, YYYY>" line, its
- *             "Facts current as of" line, its JSON-LD dateModified, else its git date.
+ *             and <lastmod> = the page's date: the latest of its "Updated <Month D, YYYY>" and
+ *             "Facts current as of <Month D, YYYY>" lines (any case) and the date of the last
+ *             commit that changed what the page says (today while the working copy differs
+ *             from HEAD that way). What this tool generates (hreflang, language lists, dates)
+ *             and site-wide <head> plumbing (icons, preconnects, robots) do not count, so a
+ *             rebuild never moves a date. A page that shows such a date line is dated by
+ *             the text a reader sees (the --check fingerprint), so a new <title>, meta
+ *             description, link target or JSON-LD alone never dates it past its line: the
+ *             line, the WebPage dateModified, the sitemap and llms-full.txt keep one date.
+ *             Without git history: the page's JSON-LD date.
+ *             Commit on the day you build, or build again after the commit: the dates of
+ *             pages edited before the commit become the commit's date.
+ *             --check warns when a page's text changed after its visible date line.
  *   llms      llms.txt: regenerates the "Pages in other languages" and "Guides" sections
  *             (between [//]: # (generated:start ...) / (generated:end) lines) and writes
  *             llms-full.txt with the plain text of the English pages.
@@ -83,6 +105,16 @@ const ORG = {
     height: 1024,
   },
   sameAs: [APP_STORE_URL],
+  // The support address printed on support.html, faq.html, privacy.html and terms.html.
+  email: 'danceify.app@gmail.com',
+  contactPoint: [
+    {
+      '@type': 'ContactPoint',
+      contactType: 'customer support',
+      email: 'danceify.app@gmail.com',
+      url: `${SITE}/support.html`,
+    },
+  ],
 };
 
 const WEBSITE = {
@@ -133,6 +165,7 @@ function appNode(dateModified) {
         name: 'Coin packs (one-time)',
         price: '3.99',
         priceCurrency: 'USD',
+        eligibleRegion: 'US', // the USD prices are the US store's; other stores show their own
         description: 'One-time coin packs start at $3.99 (US).',
       },
       {
@@ -140,6 +173,14 @@ function appNode(dateModified) {
         name: 'Creation Weekly',
         price: '11.99',
         priceCurrency: 'USD',
+        eligibleRegion: 'US',
+        // A price per week, not a one-time price.
+        priceSpecification: {
+          '@type': 'UnitPriceSpecification',
+          price: '11.99',
+          priceCurrency: 'USD',
+          referenceQuantity: { '@type': 'QuantitativeValue', value: 1, unitCode: 'WEE' },
+        },
         description:
           '$11.99 a week in the US with 4,000 coins a week. No free trial; eligible new subscribers may get the first week for $2.99 (US) with 1,200 coins, then $11.99 a week.',
       },
@@ -218,6 +259,14 @@ function gitAddedDate(rel) {
   return lines.length ? lines[lines.length - 1] : gitDate(rel);
 }
 
+// Named entities beyond the fixed list below (accented letters and quotes in the style essays).
+const NAMED_ENTITIES = {
+  aacute: 'á', eacute: 'é', iacute: 'í', oacute: 'ó', uacute: 'ú', ntilde: 'ñ', uuml: 'ü', ouml: 'ö', auml: 'ä', ccedil: 'ç',
+  Aacute: 'Á', Eacute: 'É', Iacute: 'Í', Oacute: 'Ó', Uacute: 'Ú', Ntilde: 'Ñ',
+  amacr: 'ā', emacr: 'ē', imacr: 'ī', omacr: 'ō', umacr: 'ū',
+  lsquo: '‘', rsquo: '’', ldquo: '“', rdquo: '”', laquo: '«', raquo: '»', times: '×', deg: '°', trade: '™', reg: '®',
+};
+
 function decodeEntities(s) {
   return s
     .replace(/&#x([0-9a-f]+);/gi, (m, h) => String.fromCodePoint(parseInt(h, 16)))
@@ -234,6 +283,7 @@ function decodeEntities(s) {
     .replace(/&apos;/g, "'")
     .replace(/&lt;/g, '<')
     .replace(/&gt;/g, '>')
+    .replace(/&([a-z]+);/gi, (m, n) => NAMED_ENTITIES[n] || m)
     .replace(/&amp;/g, '&');
 }
 
@@ -262,12 +312,99 @@ function ldBlocks(html) {
   return out;
 }
 
+// What a page says, for dating it: its HTML without what this tool generates or re-dates on
+// every build (the hreflang block, the language lists, the auto-added og/twitter image tags,
+// the RSS link), without the JSON-LD date fields and without the "Updated …" / "Facts current
+// as of …" dates themselves, so a rebuild or a date-line edit alone never counts as an edit
+// while a real change to the text, the title, the description or the structured data does.
+// readerOnly: only the <body> text a reader sees (no JSON-LD), which dates a page that shows a
+// date line and drives the visible-date warning.
+function contentFingerprint(html, readerOnly) {
+  let h = html;
+  if (readerOnly) {
+    h = (h.match(/<body[^>]*>([\s\S]*)<\/body>/i) || [null, h])[1];
+    h = h.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, '');
+  }
+  h = h
+    .replace(/\b(?:[Uu]pdated|[Ff]acts current as of) (?:January|February|March|April|May|June|July|August|September|October|November|December) \d{1,2}, \d{4}/g, '')
+    .replace(/"(?:dateModified|uploadDate)":\s*"[^"]*",?/g, '')
+    .replace(/<!-- schema:org -->/g, '')
+    .replace(/<!-- hreflang:start -->[\s\S]*?<!-- hreflang:end -->/g, '')
+    .replace(/<link rel="alternate" hreflang="[^"]*" href="[^"]*">/g, '')
+    .replace(/<meta property="og:locale:alternate" content="[^"]*">/g, '')
+    .replace(/<meta http-equiv="content-language" content="[^"]*">/g, '')
+    .replace(/<!-- lang-switch:start -->[\s\S]*?<!-- lang-switch:end -->/g, '')
+    .replace(/<nav class="lang-switch"[\s\S]*?<\/nav>/g, '')
+    .replace(/<!-- footer-langs:start(?: home)? -->[\s\S]*?<!-- footer-langs:end -->/g, '')
+    .replace(/<div class="links footer-langs">[\s\S]*?<\/div>/g, '')
+    .replace(/<link rel="alternate" type="application\/rss\+xml"[^>]*>/g, '')
+    .replace(/<meta (?:property="og:(?:image(?::width|:height|:alt)?|site_name)"|name="twitter:image") content="[^"]*">/g, '')
+    // Site-wide <head> plumbing that says nothing about the page: icons, preconnects, robots.
+    .replace(/<link rel="(?:icon|apple-touch-icon|preconnect)"[^>]*>/g, '')
+    .replace(/<meta name="robots" content="[^"]*">/g, '');
+  // For the reader: the words only, not the markup (a changed link target or poster is not new text).
+  if (readerOnly) h = h.replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, ' ').replace(/<[^>]+>/g, ' ');
+  return h.replace(/\s+/g, ' ').trim();
+}
+
+function localToday() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+
+// The date of the last commit that changed the page's fingerprint; today when the working copy
+// differs from HEAD that way (or the page is new); null when there is no git history.
+const contentDateCache = new Map();
+function contentDate(rel, html, readerOnly) {
+  const fingerprint = (h) => contentFingerprint(h, readerOnly);
+  const fp = fingerprint(html);
+  const cacheKey = `${readerOnly ? 'reader' : 'page'}\0${rel}\0${fp}`;
+  if (contentDateCache.has(cacheKey)) return contentDateCache.get(cacheKey);
+  const git = (args) => spawnSync('git', args, { cwd: ROOT, encoding: 'utf8', maxBuffer: 1 << 26 });
+  let date = null;
+  const head = git(['show', `HEAD:${rel}`]);
+  if (head.status !== 0) {
+    if (git(['rev-parse', '--is-inside-work-tree']).status === 0) date = localToday();
+  } else if (fingerprint(head.stdout) !== fp) {
+    date = localToday();
+  } else {
+    const log = git(['log', '--format=%H %cs', '--', rel]).stdout.trim().split('\n').filter(Boolean);
+    for (const line of log) {
+      const [hash, d] = line.split(' ');
+      const prev = git(['show', `${hash}^:${rel}`]);
+      if (prev.status !== 0 || fingerprint(git(['show', `${hash}:${rel}`]).stdout) !== fingerprint(prev.stdout)) {
+        date = d; // the commit that added the page, or the last one that changed what it says
+        break;
+      }
+    }
+  }
+  contentDateCache.set(cacheKey, date);
+  return date;
+}
+
+// Every "Updated <Month D, YYYY>" and "Facts current as of <Month D, YYYY>" date on the page.
+function visibleDates(html) {
+  const out = [];
+  const re = /\b(?:Updated|[Ff]acts current as of) (January|February|March|April|May|June|July|August|September|October|November|December) (\d{1,2}), (\d{4})/g;
+  for (const m of html.matchAll(re)) {
+    const d = isoFromLongDate(m[1], m[2], m[3]);
+    if (d) out.push(d);
+  }
+  return out.sort();
+}
+
 function pageDate(rel, html) {
-  let m = html.match(/Updated (January|February|March|April|May|June|July|August|September|October|November|December) (\d{1,2}), (\d{4})/);
-  if (m) return isoFromLongDate(m[1], m[2], m[3]);
-  m = html.match(/Facts current as of (January|February|March|April|May|June|July|August|September|October|November|December) (\d{1,2}), (\d{4})/);
-  if (m) return isoFromLongDate(m[1], m[2], m[3]);
-  // JSON-LD: the page's own node first, then any other node except the shared #app node.
+  // The later of the page's visible date lines and the last commit that changed what it says.
+  // Not the page's JSON-LD dateModified: this tool writes that field from this very date, so
+  // reading it back first froze lastmod at the date of the first build.
+  // A page with a visible date line counts only what a reader sees (the fingerprint --check
+  // uses), so a new title, meta description, link target or JSON-LD alone does not date it
+  // past the line it shows (the legal pages and guides keep their "Updated" date).
+  const dates = visibleDates(html);
+  const c = contentDate(rel, html, dates.length > 0);
+  if (c) dates.push(c);
+  if (dates.length) return dates.sort().pop();
+  // No git history (a copy of the files): the page's own JSON-LD date, else the file's time.
   let other = null;
   for (const b of ldBlocks(html)) {
     if (!b.json) continue;
@@ -320,7 +457,8 @@ function buildGroups(pages) {
 // Step: hreflang + language switcher
 // ---------------------------------------------------------------------------
 function hreflangBlock(group, page) {
-  const lines = ['<!-- hreflang:start -->'];
+  // Bing reads the content-language meta as a language signal (it calls hreflang a weak one).
+  const lines = ['<!-- hreflang:start -->', `<meta http-equiv="content-language" content="${LOCALES[page.locale].hreflang}">`];
   for (const loc of LOCALE_ORDER) {
     if (group[loc]) lines.push(`<link rel="alternate" hreflang="${LOCALES[loc].hreflang}" href="${group[loc].url}">`);
   }
@@ -365,6 +503,12 @@ function footerLangs(group, page, indent) {
 }
 
 function applyFooterLangs(html, page, group, homeGroup) {
+  // Every English page links the home page of each language from its footer (pages with
+  // translations keep the switcher under the header too), so a crawler that reaches any English
+  // page reaches /de/, /es/, /fr/, /it/, /ja/, /ko/ and /pt-br/ in one step.
+  if (page.locale === 'en' && !html.includes('<!-- footer-langs:start') && !/<div class="links footer-langs">/.test(html)) {
+    html = html.replace(/(<footer class="footer">[\s\S]*?)(\n([ \t]*)<div class="meta">)/, (m, before, meta, indent) => `${before}\n${indent}<!-- footer-langs:start home -->\n${indent}<!-- footer-langs:end -->${meta}`);
+  }
   html = html.replace(/^([ \t]*)<!-- footer-langs:start( home)? -->[\s\S]*?<!-- footer-langs:end -->/gm, (m, indent, home) => {
     const g = home ? homeGroup : group;
     const block = footerLangs(g, page, indent);
@@ -386,6 +530,7 @@ function applyHreflang(page, group, homeGroup) {
   head = head.replace(/^[ \t]*<!-- hreflang:start -->[\s\S]*?<!-- hreflang:end -->[ \t]*\r?\n/m, '');
   head = head.replace(/^[ \t]*<link rel="alternate" hreflang="[^"]*" href="[^"]*">[ \t]*\r?\n/gm, '');
   head = head.replace(/^[ \t]*<meta property="og:locale:alternate" content="[^"]*">[ \t]*\r?\n/gm, '');
+  head = head.replace(/^[ \t]*<meta http-equiv="content-language" content="[^"]*">[ \t]*\r?\n/gm, '');
   head = head.replace(/\n{3,}/g, '\n\n');
 
   // Strip the old switcher (generated or hand-written) from <body>.
@@ -438,11 +583,161 @@ function pageNodeOf(graph) {
   return graph.find((n) => typeof n['@id'] === 'string' && n['@id'].endsWith('#webpage'));
 }
 
+// ---------------------------------------------------------------------------
+// Videos: one VideoObject per clip a page shows
+// ---------------------------------------------------------------------------
+
+// Length of an MP4 file in seconds, from its moov/mvhd box; null when it cannot be read.
+function mp4Seconds(abs) {
+  let buf;
+  try {
+    buf = fs.readFileSync(abs);
+  } catch (e) {
+    return null;
+  }
+  const walk = (start, end) => {
+    for (let i = start; i + 8 <= end; ) {
+      let size = buf.readUInt32BE(i);
+      const type = buf.toString('latin1', i + 4, i + 8);
+      let hdr = 8;
+      if (size === 1) {
+        size = Number(buf.readBigUInt64BE(i + 8));
+        hdr = 16;
+      } else if (size === 0) size = end - i;
+      if (size < hdr) return null;
+      if (type === 'moov') return walk(i + hdr, i + size);
+      if (type === 'mvhd') {
+        const v = buf[i + hdr];
+        const timescale = buf.readUInt32BE(i + hdr + (v === 1 ? 20 : 12));
+        const duration = v === 1 ? Number(buf.readBigUInt64BE(i + hdr + 24)) : buf.readUInt32BE(i + hdr + 16);
+        return timescale ? duration / timescale : null;
+      }
+      i += size;
+    }
+    return null;
+  };
+  return walk(0, buf.length);
+}
+
+// Clips that are not in this repo (storage.googleapis.com): their length, measured with ffprobe.
+const REMOTE_CLIP_SECONDS = {
+  'https://storage.googleapis.com/danceify-assets/regular/previews/adult/edmshuffle/hero-5b7541dc.mp4': 4, // 4.000 s (2026-11-29)
+};
+
+function isoDuration(seconds) {
+  return `PT${Math.max(1, Math.round(seconds))}S`;
+}
+
+// The commit time (ISO 8601 with its UTC offset) of the commit that added rel; null without history.
+function gitAddedTime(rel) {
+  const r = spawnSync('git', ['log', '--diff-filter=A', '--format=%cI', '--', rel], { cwd: ROOT, encoding: 'utf8' });
+  const lines = (r.stdout || '').trim().split('\n').filter(Boolean);
+  return lines.length ? lines[lines.length - 1] : null;
+}
+
+// A clip on another host: the commit time when a page of this site first showed it (one pass
+// over the history of the HTML files, cached); null when no commit has it yet.
+let firstShownCache = null;
+function firstShownTime(url) {
+  if (!firstShownCache) {
+    firstShownCache = new Map();
+    const r = spawnSync('git', ['log', '--reverse', '--format=%x00%cI', '-p', '--unified=0', '--no-color', '--', '*.html'], { cwd: ROOT, encoding: 'utf8', maxBuffer: 1 << 28 });
+    let when = null;
+    for (const line of (r.stdout || '').split('\n')) {
+      if (line.startsWith('\0')) {
+        when = line.slice(1).trim(); // the commit's time (a NUL marks the format line)
+        continue;
+      }
+      if (!when || !line.startsWith('+') || line.startsWith('+++')) continue;
+      for (const m of line.matchAll(/https:\/\/storage\.googleapis\.com\/[^"'\s<>)]+\.mp4/g)) {
+        if (!firstShownCache.has(m[0])) firstShownCache.set(m[0], when);
+      }
+    }
+  }
+  return firstShownCache.get(url) || null;
+}
+
+function absoluteUrl(page, href) {
+  return new URL(href, page.url).href;
+}
+
+// A local /videos/ URL or path → its file; null for other URLs.
+function localVideoFile(url) {
+  const prefix = `${SITE}/videos/`;
+  return url.startsWith(prefix) ? path.join(ROOT, 'videos', decodeURIComponent(url.slice(prefix.length))) : null;
+}
+
+// The hero clip of a dance-style page: the first <video> after <div class="style-hero-video">.
+// Its poster is the thumbnail (the site's share image when it has none).
 function videoFor(page) {
-  const m = page.html.match(/<source src="\.\.\/videos\/([^"]+\.mp4)"/);
+  const at = page.html.indexOf('<div class="style-hero-video">');
+  if (at < 0) return null;
+  const m = page.html.slice(at).match(/<video\b([^>]*)>([\s\S]*?)<\/video>/);
   if (!m) return null;
-  if (!fs.existsSync(path.join(ROOT, 'videos', m[1]))) return null;
-  return `${SITE}/videos/${m[1]}`;
+  const src = (m[2].match(/<source src="([^"]+\.mp4)"/) || [])[1];
+  if (!src) return null;
+  const contentUrl = absoluteUrl(page, src);
+  const file = localVideoFile(contentUrl);
+  if (file && !fs.existsSync(file)) return null;
+  if (!file && !contentUrl.startsWith('https://')) return null;
+  const poster = (m[1].match(/\bposter="([^"]+)"/) || [])[1];
+  const seconds = file ? mp4Seconds(file) : REMOTE_CLIP_SECONDS[contentUrl] || null;
+  return {
+    contentUrl,
+    thumbnailUrl: poster ? absoluteUrl(page, poster) : OG_IMAGE,
+    uploadDate: (file ? gitAddedTime(path.relative(ROOT, file).split(path.sep).join('/')) : firstShownTime(contentUrl)) || page.date,
+    seconds: seconds || null,
+    duration: seconds ? isoDuration(seconds) : null,
+  };
+}
+
+// A hero clip shorter than this is a cut of a dance video, not a whole one (the app makes
+// 10-second videos; the full clips here are 10.04 s, the cuts 4 to 6 s).
+const PREVIEW_UNDER_SECONDS = 9.5;
+
+// "Ballet dance", "EDM Shuffle dance", but "Belly Dance" (not "Belly Dance dance").
+function danceOf(style) {
+  return /\bdance$/i.test(style) ? style : `${style} dance`;
+}
+
+// "a Ballet dance", "an EDM Shuffle dance".
+function withArticle(name) {
+  return `${/^[aeiou]/i.test(name) ? 'an' : 'a'} ${name}`;
+}
+
+// The labelled preview clips (<video aria-label poster> with a <source>) of every page except the
+// home pages and the style index, in page order.
+function previewClipsOf(page) {
+  if (page.key === 'index.html' || page.rel === STYLE_DIR + 'index.html') return [];
+  const out = [];
+  for (const m of page.html.matchAll(/<video\b([^>]*)>([\s\S]*?)<\/video>/g)) {
+    const label = (m[1].match(/\baria-label="([^"]+)"/) || [])[1];
+    const poster = (m[1].match(/\bposter="([^"]+)"/) || [])[1];
+    const src = (m[2].match(/<source src="([^"]+)"/) || [])[1];
+    if (!label || !poster || !src) continue;
+    const description = decodeEntities(label).trim();
+    // "Preview: a dog dancing Hip-Hop in Danceify" → "A dog dancing Hip-Hop in Danceify" (any language's prefix).
+    const bare = description.replace(/^[^:：]{1,20}[:：]\s*/, '');
+    out.push({
+      name: bare.charAt(0).toUpperCase() + bare.slice(1),
+      description,
+      thumbnailUrl: absoluteUrl(page, poster),
+      contentUrl: absoluteUrl(page, src),
+    });
+  }
+  return out;
+}
+
+function blogItemList(page, ctx) {
+  const urls = [];
+  for (const m of page.html.matchAll(/<a href="([^"#?]+)"[^>]*\bclass="blog-card"/g)) {
+    const url = absoluteUrl(page, m[1]);
+    if (ctx.titles.has(url) && !urls.includes(url)) urls.push(url);
+  }
+  return {
+    '@type': 'ItemList',
+    itemListElement: urls.map((url, i) => ({ '@type': 'ListItem', position: i + 1, url, name: ctx.titles.get(url) })),
+  };
 }
 
 function serializeLd(obj) {
@@ -459,29 +754,78 @@ function applySchema(page, ctx) {
   const blocks = ldBlocks(html);
   let graphBlock = blocks.find((b) => b.json && Array.isArray(b.json['@graph']) && b.json['@graph'].some((n) => n['@id'] === `${SITE}/#org`));
 
+  // VideoObjects: "#video" for a style page's hero clip, "#video-1", "#video-2" ... for the
+  // labelled preview clips, all listed on the WebPage node's "video". uploadDate is when the clip
+  // was first published here (not the page's last edit); a clip already described by a
+  // hand-written VideoObject elsewhere on the page is linked by that node's @id, not repeated.
   const upsertVideo = (graph) => {
-    const contentUrl = stylePage ? videoFor(page) : null;
-    const idx = graph.findIndex((n) => n['@type'] === 'VideoObject' && n['@id'] === `${page.url}#video`);
-    if (!contentUrl) {
-      if (idx >= 0) graph.splice(idx, 1);
-      return;
+    const ids = [];
+    const hero = stylePage ? videoFor(page) : null;
+    const heroIdx = graph.findIndex((n) => n['@type'] === 'VideoObject' && n['@id'] === `${page.url}#video`);
+    if (hero) {
+      // A clip under PREVIEW_UNDER_SECONDS is named and described as a preview with its own
+      // length, not with the page's meta description, which speaks of the app's 10-second videos.
+      const style = styleName || page.title;
+      const preview = hero.seconds !== null && hero.seconds < PREVIEW_UNDER_SECONDS;
+      const node = {
+        '@type': 'VideoObject',
+        '@id': `${page.url}#video`,
+        name: preview ? `${danceOf(style)} preview made with Danceify` : `${style} AI dance video made with Danceify`,
+        description: preview
+          ? `A ${Math.max(1, Math.round(hero.seconds))}-second preview of ${withArticle(danceOf(style))} made with Danceify, an iPhone app that turns one photo into a 10-second dance video.`
+          : page.description,
+        thumbnailUrl: [hero.thumbnailUrl],
+        contentUrl: hero.contentUrl,
+        uploadDate: hero.uploadDate,
+        ...(hero.duration ? { duration: hero.duration } : {}),
+        inLanguage: lang,
+        publisher: { '@id': `${SITE}/#org` },
+      };
+      if (heroIdx >= 0) graph[heroIdx] = node;
+      else graph.push(node);
+      ids.push(node['@id']);
+    } else if (heroIdx >= 0) graph.splice(heroIdx, 1);
+
+    const elsewhere = new Map(); // contentUrl → @id of a VideoObject in another JSON-LD block
+    for (const b of ldBlocks(html)) {
+      if (!b.json || Array.isArray(b.json['@graph'])) continue;
+      if (b.json['@type'] === 'VideoObject' && b.json.contentUrl) elsewhere.set(b.json.contentUrl, b.json['@id'] || null);
     }
-    const node = {
-      '@type': 'VideoObject',
-      '@id': `${page.url}#video`,
-      name: `${styleName || page.title} AI dance video made with Danceify`,
-      description: page.description,
-      thumbnailUrl: [OG_IMAGE],
-      contentUrl,
-      uploadDate: page.date,
-      duration: 'PT10S',
-      inLanguage: lang,
-      publisher: { '@id': `${SITE}/#org` },
-    };
-    if (idx >= 0) graph[idx] = node;
-    else graph.push(node);
+    const clipId = (n) => `${page.url}#video-${n}`;
+    const wanted = new Set();
+    previewClipsOf(page).forEach((clip, i) => {
+      if (elsewhere.has(clip.contentUrl)) {
+        if (elsewhere.get(clip.contentUrl)) ids.push(elsewhere.get(clip.contentUrl));
+        return;
+      }
+      const node = {
+        '@type': 'VideoObject',
+        '@id': clipId(i + 1),
+        name: clip.name,
+        description: clip.description,
+        thumbnailUrl: [clip.thumbnailUrl],
+        contentUrl: clip.contentUrl,
+        uploadDate: firstShownTime(clip.contentUrl) || page.date,
+        publisher: { '@id': `${SITE}/#org` },
+      };
+      wanted.add(node['@id']);
+      const idx = graph.findIndex((n) => n['@id'] === node['@id']);
+      if (idx >= 0) graph[idx] = node;
+      else graph.push(node);
+      ids.push(node['@id']);
+    });
+    // Drop preview-clip nodes whose clip is gone.
+    for (let i = graph.length - 1; i >= 0; i--) {
+      const id = graph[i]['@id'];
+      if (typeof id === 'string' && id.startsWith(`${page.url}#video-`) && !wanted.has(id)) graph.splice(i, 1);
+    }
+
     const wp = pageNodeOf(graph);
-    if (wp) wp.video = { '@id': node['@id'] };
+    if (wp) {
+      if (ids.length === 1) wp.video = { '@id': ids[0] };
+      else if (ids.length > 1) wp.video = ids.map((id) => ({ '@id': id }));
+      else delete wp.video;
+    }
   };
 
   if (graphBlock) {
@@ -495,8 +839,13 @@ function applySchema(page, ctx) {
     else graph.splice(orgIdx + 1, 0, appNode(ctx.appDate));
     const wp = pageNodeOf(graph);
     if (wp) {
+      // The page's own <title> and meta description, so they cannot drift from the page.
+      wp.name = page.title;
+      if (page.description) wp.description = page.description;
       wp.inLanguage = lang;
       wp.dateModified = page.date;
+      // The blog index: its guides, in the order of its cards, under their own titles.
+      if (page.rel === 'blog/index.html') wp.mainEntity = blogItemList(page, ctx);
     }
     upsertVideo(graph);
     const before = html.slice(0, graphBlock.start).replace(/[ \t]*<!-- schema:org -->[ \t]*\r?\n?$/, '');
@@ -674,15 +1023,19 @@ function fullTextOrder(pages) {
   const fixed = new Set(['index.html', 'about/index.html', 'faq.html', 'support.html', 'privacy.html', 'terms.html', '404.html']);
   const answers = en.filter((p) => /^[^/]+\/index\.html$/.test(p.rel) && !fixed.has(p.rel) && !p.rel.startsWith(STYLE_DIR) && !p.rel.startsWith('blog/'));
   const styles = en.filter((p) => isStylePage(p.rel)).sort((a, b) => a.rel.localeCompare(b.rel));
+  // The facts, the answer pages and the guides (pricing, Android ...) come before the long
+  // dance-style essays, so a reader that cuts the file short still gets them. Terms stay out:
+  // they list legacy plan prices.
   return [
     ...pick('index.html'),
     ...pick('about/index.html'),
     ...pick('faq.html'),
     ...pick('support.html'),
     ...answers.sort((a, b) => a.rel.localeCompare(b.rel)),
+    ...blogPosts(pages),
+    ...pick('privacy.html'),
     ...pick(STYLE_DIR + 'index.html'),
     ...styles,
-    ...blogPosts(pages),
   ];
 }
 
@@ -761,6 +1114,7 @@ function deepEqual(a, b) {
 function check(pages, groups, exclude) {
   const problems = [];
   const drift = [];
+  const staleDates = [];
   const exists = (p) => fs.existsSync(path.join(ROOT, p));
   let ldCount = 0;
   let linkCount = 0;
@@ -781,6 +1135,9 @@ function check(pages, groups, exclude) {
       typesSeen.set(t, (typesSeen.get(t) || 0) + 1);
     }
     for (const [t, n] of typesSeen) if (n > 1) problems.push(`${p.rel}: ${n} JSON-LD blocks of type ${t}`);
+    const shown = visibleDates(p.html).pop();
+    const edited = shown ? contentDate(p.rel, p.html, true) : null;
+    if (edited && edited > shown) staleDates.push(`${p.rel} (text changed ${edited}, page says ${shown})`);
     if (p.rel !== '404.html') {
       if (!p.canonical) problems.push(`${p.rel}: no canonical link`);
       else if (p.canonical !== p.url) problems.push(`${p.rel}: canonical is ${p.canonical}, expected ${p.url}`);
@@ -852,6 +1209,7 @@ function check(pages, groups, exclude) {
   console.log(`check: ${pages.length} pages (${skipped} skipped by --exclude), ${ldCount} JSON-LD blocks, ${linkCount} internal links, ${groups.size} page groups (${groupsWithTranslations} with translations)`);
   const drifted = [...new Set(drift)];
   if (drifted.length) console.log(`  warning: Organization/MobileApplication schema differs from the tool's definition on ${drifted.length} page(s); run the build to rewrite it: ${drifted.join(', ')}`);
+  if (staleDates.length) console.log(`  warning: ${staleDates.length} page(s) changed after their visible "Updated"/"Facts current as of" date; update that line if the change matters to readers: ${staleDates.join(', ')}`);
   for (const e of problems) console.log(`  PROBLEM: ${e}`);
   console.log(problems.length ? `check: ${problems.length} problem(s)` : 'check: OK');
   return problems.length === 0;
@@ -875,29 +1233,38 @@ function main(argv) {
     process.exit(check(pages, groups, exclude) ? 0 : 1);
   }
 
-  const ctx = {
-    styleNames: styleNames(),
-    appDate: pages.filter((p) => p.locale === 'en').reduce((d, p) => (p.date > d ? p.date : d), '2026-01-01'),
-  };
-
   const changed = [];
   if (run('--schema') || run('--hreflang')) {
-    for (const p of pages) {
-      if (p.rel === '404.html') continue;
-      const editable = !exclude.has(topDir(p.rel));
-      const rssOnly = p.rel === 'blog/index.html'; // the RSS link is wanted even when blog/ is excluded
-      if (!editable && !rssOnly) continue;
-      let html = p.html;
-      if (editable && run('--schema')) html = applySchema({ ...p, html }, ctx);
-      if (editable && run('--hreflang')) html = applyHreflang({ ...p, html }, groups.get(p.key) || { [p.locale]: p }, groups.get('index.html'));
-      if (!editable && rssOnly && run('--schema') && !/type="application\/rss\+xml"/.test(html)) {
-        html = html.replace(/^([ \t]*<link rel="canonical" href="[^"]*">[ \t]*\r?\n)/m, (m) => m + `<link rel="alternate" type="application/rss+xml" title="Danceify guides" href="${SITE}/feed.xml">\n`);
+    // A pass can change what a page says (new schema from the one definition), which moves the
+    // page's date, which the next pass writes into its dateModified: repeat until nothing changes.
+    for (let pass = 1; pass <= 3; pass++) {
+      const ctx = {
+        styleNames: styleNames(),
+        titles: new Map(pages.map((p) => [p.url, p.title])),
+        appDate: pages.filter((p) => p.locale === 'en').reduce((d, p) => (p.date > d ? p.date : d), '2026-01-01'),
+      };
+      let wrote = false;
+      for (const p of pages) {
+        if (p.rel === '404.html') continue;
+        const editable = !exclude.has(topDir(p.rel));
+        const rssOnly = p.rel === 'blog/index.html'; // the RSS link is wanted even when blog/ is excluded
+        if (!editable && !rssOnly) continue;
+        let html = p.html;
+        if (editable && run('--schema')) html = applySchema({ ...p, html }, ctx);
+        if (editable && run('--hreflang')) html = applyHreflang({ ...p, html }, groups.get(p.key) || { [p.locale]: p }, groups.get('index.html'));
+        if (!editable && rssOnly && run('--schema') && !/type="application\/rss\+xml"/.test(html)) {
+          html = html.replace(/^([ \t]*<link rel="canonical" href="[^"]*">[ \t]*\r?\n)/m, (m) => m + `<link rel="alternate" type="application/rss+xml" title="Danceify guides" href="${SITE}/feed.xml">\n`);
+        }
+        if (writeIfChanged(p.rel, html)) {
+          wrote = true;
+          if (!changed.includes(p.rel)) changed.push(p.rel);
+        }
       }
-      if (writeIfChanged(p.rel, html)) changed.push(p.rel);
+      // Re-read so the next pass and the generated files see the edited pages.
+      pages = listHtml().map(loadPage);
+      groups = buildGroups(pages);
+      if (!wrote) break;
     }
-    // Re-read so the generated files see the edited pages.
-    pages = listHtml().map(loadPage);
-    groups = buildGroups(pages);
   }
   if (run('--sitemap') && writeIfChanged('sitemap.xml', buildSitemap(pages, groups))) changed.push('sitemap.xml');
   if (run('--llms')) {

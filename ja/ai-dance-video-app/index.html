@@ -3,10 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <title>AIダンス動画アプリ（iPhone）｜Danceify</title>
-<meta name="description" content="「Danceify - AIダンス動画」は、人・赤ちゃん・犬・猫の写真1枚から約10秒のダンス動画を作るiPhoneアプリ。17種類のダンススタイルとプレミアムのテーマ別テンプレート。ダウンロード無料、アカウント登録不要。">
+<meta name="description" content="「Danceify - AIダンス動画」は、人・赤ちゃん・犬・猫の写真1枚から約10秒のダンス動画を作るiPhoneアプリです。17種類のダンススタイルとプレミアムのテーマ別テンプレートから選べます。ダウンロード無料、アカウント登録もメールアドレスも不要です。">
 <link rel="canonical" href="https://danceifyapp.com/ja/ai-dance-video-app/">
 <!-- hreflang:start -->
+<meta http-equiv="content-language" content="ja">
 <link rel="alternate" hreflang="en" href="https://danceifyapp.com/ai-dance-video-app/">
 <link rel="alternate" hreflang="de" href="https://danceifyapp.com/de/ai-dance-video-app/">
 <link rel="alternate" hreflang="es" href="https://danceifyapp.com/es/ai-dance-video-app/">
@@ -29,7 +33,7 @@
 
 <!-- Open Graph -->
 <meta property="og:title" content="AIダンス動画アプリ（iPhone）｜Danceify">
-<meta property="og:description" content="「Danceify - AIダンス動画」は、人・赤ちゃん・犬・猫の写真1枚から約10秒のダンス動画を作るiPhoneアプリ。17種類のダンススタイルとプレミアムのテーマ別テンプレート。ダウンロード無料、アカウント登録不要。">
+<meta property="og:description" content="「Danceify - AIダンス動画」は、人・赤ちゃん・犬・猫の写真1枚から約10秒のダンス動画を作るiPhoneアプリです。17種類のダンススタイルとプレミアムのテーマ別テンプレートから選べます。ダウンロード無料、アカウント登録もメールアドレスも不要です。">
 <meta property="og:image" content="https://storage.googleapis.com/danceify-assets/regular/previews/dog/hiphop/hero-5f92758b.jpg">
 <meta property="og:url" content="https://danceifyapp.com/ja/ai-dance-video-app/">
 <meta property="og:type" content="website">
@@ -39,13 +43,15 @@
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="AIダンス動画アプリ（iPhone）｜Danceify">
-<meta name="twitter:description" content="「Danceify - AIダンス動画」は、人・赤ちゃん・犬・猫の写真1枚から約10秒のダンス動画を作るiPhoneアプリ。17種類のダンススタイルとプレミアムのテーマ別テンプレート。ダウンロード無料、アカウント登録不要。">
+<meta name="twitter:description" content="「Danceify - AIダンス動画」は、人・赤ちゃん・犬・猫の写真1枚から約10秒のダンス動画を作るiPhoneアプリです。17種類のダンススタイルとプレミアムのテーマ別テンプレートから選べます。ダウンロード無料、アカウント登録もメールアドレスも不要です。">
 <meta name="twitter:image" content="https://storage.googleapis.com/danceify-assets/regular/previews/dog/hiphop/hero-5f92758b.jpg">
 
 <!-- Google Analytics 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-S0LME60XS4"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-S0LME60XS4');document.addEventListener('click',function(e){var el=e.target.closest('[data-event]');if(!el)return;var ev=el.getAttribute('data-event');var isAS=ev.indexOf('appstore')!==-1;gtag('event',isAS?'app_store_click':ev,{event_label:ev,link_url:el.href||''});});</script>
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="/style.css">
 <style>
   .lede{font-size:1.08rem;color:var(--dim);max-width:720px;margin:20px auto 0;line-height:1.7;}
@@ -106,6 +112,15 @@
       },
       "sameAs": [
         "https://apps.apple.com/app/id6760788471"
+      ],
+      "email": "danceify.app@gmail.com",
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "contactType": "customer support",
+          "email": "danceify.app@gmail.com",
+          "url": "https://danceifyapp.com/support.html"
+        }
       ]
     },
     {
@@ -167,6 +182,7 @@
           "name": "Coin packs (one-time)",
           "price": "3.99",
           "priceCurrency": "USD",
+          "eligibleRegion": "US",
           "description": "One-time coin packs start at $3.99 (US)."
         },
         {
@@ -174,10 +190,21 @@
           "name": "Creation Weekly",
           "price": "11.99",
           "priceCurrency": "USD",
+          "eligibleRegion": "US",
+          "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": "11.99",
+            "priceCurrency": "USD",
+            "referenceQuantity": {
+              "@type": "QuantitativeValue",
+              "value": 1,
+              "unitCode": "WEE"
+            }
+          },
           "description": "$11.99 a week in the US with 4,000 coins a week. No free trial; eligible new subscribers may get the first week for $2.99 (US) with 1,200 coins, then $11.99 a week."
         }
       ],
-      "dateModified": "2026-11-26"
+      "dateModified": "2026-11-29"
     },
     {
       "@type": "WebPage",
@@ -191,7 +218,78 @@
       "about": {
         "@id": "https://danceifyapp.com/#app"
       },
-      "dateModified": "2026-11-10"
+      "dateModified": "2026-11-29",
+      "description": "「Danceify - AIダンス動画」は、人・赤ちゃん・犬・猫の写真1枚から約10秒のダンス動画を作るiPhoneアプリです。17種類のダンススタイルとプレミアムのテーマ別テンプレートから選べます。ダウンロード無料、アカウント登録もメールアドレスも不要です。",
+      "video": [
+        {
+          "@id": "https://danceifyapp.com/ja/ai-dance-video-app/#video-1"
+        },
+        {
+          "@id": "https://danceifyapp.com/ja/ai-dance-video-app/#video-2"
+        },
+        {
+          "@id": "https://danceifyapp.com/ja/ai-dance-video-app/#video-3"
+        },
+        {
+          "@id": "https://danceifyapp.com/ja/ai-dance-video-app/#video-4"
+        }
+      ]
+    },
+    {
+      "@type": "VideoObject",
+      "@id": "https://danceifyapp.com/ja/ai-dance-video-app/#video-1",
+      "name": "DanceifyでHip-hopを踊る犬",
+      "description": "プレビュー：DanceifyでHip-hopを踊る犬",
+      "thumbnailUrl": [
+        "https://storage.googleapis.com/danceify-assets/regular/previews/dog/hiphop/tile-48efb4ad.jpg"
+      ],
+      "contentUrl": "https://storage.googleapis.com/danceify-assets/regular/previews/dog/hiphop/tile-e002760f.mp4",
+      "uploadDate": "2026-10-26T18:09:36-05:00",
+      "publisher": {
+        "@id": "https://danceifyapp.com/#org"
+      }
+    },
+    {
+      "@type": "VideoObject",
+      "@id": "https://danceifyapp.com/ja/ai-dance-video-app/#video-2",
+      "name": "DanceifyでHulaを踊る猫",
+      "description": "プレビュー：DanceifyでHulaを踊る猫",
+      "thumbnailUrl": [
+        "https://storage.googleapis.com/danceify-assets/regular/previews/cat/hula/tile-738260e4.jpg"
+      ],
+      "contentUrl": "https://storage.googleapis.com/danceify-assets/regular/previews/cat/hula/tile-13893289.mp4",
+      "uploadDate": "2026-10-26T18:09:36-05:00",
+      "publisher": {
+        "@id": "https://danceifyapp.com/#org"
+      }
+    },
+    {
+      "@type": "VideoObject",
+      "@id": "https://danceifyapp.com/ja/ai-dance-video-app/#video-3",
+      "name": "DanceifyでK-Popを踊る赤ちゃん",
+      "description": "プレビュー：DanceifyでK-Popを踊る赤ちゃん",
+      "thumbnailUrl": [
+        "https://storage.googleapis.com/danceify-assets/regular/previews/baby/kpop/tile-28fd5bc4.jpg"
+      ],
+      "contentUrl": "https://storage.googleapis.com/danceify-assets/regular/previews/baby/kpop/tile-c57b58fa.mp4",
+      "uploadDate": "2026-10-26T18:09:36-05:00",
+      "publisher": {
+        "@id": "https://danceifyapp.com/#org"
+      }
+    },
+    {
+      "@type": "VideoObject",
+      "@id": "https://danceifyapp.com/ja/ai-dance-video-app/#video-4",
+      "name": "DanceifyでSalsaを踊る人",
+      "description": "プレビュー：DanceifyでSalsaを踊る人",
+      "thumbnailUrl": [
+        "https://storage.googleapis.com/danceify-assets/regular/previews/adult/salsa/tile-8d45ed7b.jpg"
+      ],
+      "contentUrl": "https://storage.googleapis.com/danceify-assets/regular/previews/adult/salsa/tile-a2cfa2f8.mp4",
+      "uploadDate": "2026-10-26T18:09:36-05:00",
+      "publisher": {
+        "@id": "https://danceifyapp.com/#org"
+      }
     }
   ]
 }
@@ -207,7 +305,7 @@
       "name": "Danceifyとは？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "「Danceify - AIダンス動画」（英語名 Danceify: AI Dog & Cat Dance）は、App StoreのiPhone・iPadアプリです（App Store ID 6760788471）。人・赤ちゃん・犬・猫の写真1枚から、17種類のダンススタイルのいずれかで10秒のダンス動画を作ります。プレミアムのテーマ別テンプレートもあります。"
+        "text": "「Danceify - AIダンス動画」（英語名 Danceify: AI Dog & Cat Dance）は、App StoreのiPhoneアプリで、iPadでも使えます（App Store ID 6760788471）。人・赤ちゃん・犬・猫の写真1枚から、17種類のダンススタイルのいずれかで10秒のダンス動画を作ります。プレミアムのテーマ別テンプレートもあります。"
       }
     },
     {
@@ -247,7 +345,7 @@
       "name": "どの端末で使えますか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "DanceifyはiPhoneとiPadで使えます。Android版やWeb版はありません。App Storeからダウンロードしてください。"
+        "text": "DanceifyはiPhoneアプリで、iPadでも使えます。Android版やWeb版はありません。App Storeからダウンロードしてください。"
       }
     },
     {
@@ -371,7 +469,7 @@
 
   <section class="hero hero--home">
     <h1 class="hero__headline">AIダンス動画アプリ</h1>
-    <p class="lede"><strong>Danceify - AIダンス動画</strong>（英語名 Danceify: AI Dog &amp; Cat Dance）は、人・赤ちゃん・犬・猫の写真1枚から約10秒のダンス動画を作る、App StoreのiPhone・iPadアプリです。17種類のダンススタイルとプレミアムのテーマ別テンプレートから選べます。ダウンロードは無料で、アカウント登録もメールアドレスも不要です。</p>
+    <p class="lede"><strong>Danceify - AIダンス動画</strong>（英語名 Danceify: AI Dog &amp; Cat Dance）は、人・赤ちゃん・犬・猫の写真1枚から約10秒のダンス動画を作る、App StoreのiPhoneアプリで、iPadでも使えます。17種類のダンススタイルとプレミアムのテーマ別テンプレートから選べます。ダウンロードは無料で、アカウント登録もメールアドレスも不要です。</p>
     <a href="https://apps.apple.com/app/id6760788471" class="cta-badge cta-badge--hero" data-event="ja_hub_page_hero_appstore_click" aria-label="App StoreでDanceifyをダウンロード"><svg class="cta-badge__icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg><span class="cta-badge__text"><span class="cta-badge__pre">App Storeから</span><span class="cta-badge__title">ダウンロード</span></span></a>
     <p class="hero__proof">登録不要 &middot; iPhone &middot; 約10秒 &middot; 17種類のスタイル＋プレミアムのテーマ別テンプレート</p>
   </section>
@@ -381,7 +479,7 @@
     <dl class="glance">
       <dt>App Storeでの名前</dt><dd>Danceify - AIダンス動画（英語名 Danceify: AI Dog &amp; Cat Dance）</dd>
       <dt>App Store ID</dt><dd><a href="https://apps.apple.com/app/id6760788471" data-event="ja_hub_page_glance_appstore_click">6760788471</a></dd>
-      <dt>プラットフォーム</dt><dd>iPhone・iPad（App Store）</dd>
+      <dt>プラットフォーム</dt><dd>iPhone（iPadでも使えます）、App Store</dd>
       <dt>踊らせられるもの</dt><dd>人・赤ちゃん・犬・猫（写真1枚から）</dd>
       <dt>できるもの</dt><dd>約10秒のダンス動画。スマホに保存してシェアできます</dd>
       <dt>スタイル</dt><dd>17種類のダンススタイル＋プレミアムのテーマ別テンプレート</dd>
@@ -389,7 +487,7 @@
       <dt>アカウント</dt><dd>不要（アカウント登録もメールアドレスも不要。購入はAppleアカウントで行います）</dd>
       <dt>アプリの言語</dt><dd>英語・日本語・スペイン語・ポルトガル語（ブラジル）・韓国語・ドイツ語・フランス語・イタリア語（iPhoneの言語設定に合わせて表示）</dd>
     </dl>
-    <p class="glance-note">2026年11月10日時点の情報です。すべての情報を1ページで：<a href="/about/" hreflang="en">Danceifyの基本情報（英語）</a>。</p>
+    <p class="glance-note">2026年11月29日時点の情報です。すべての情報を1ページで：<a href="/about/" hreflang="en">Danceifyの基本情報（英語）</a>。</p>
   </section>
 
   <section class="section-block">
@@ -480,7 +578,7 @@
     <h2 data-num="07">よくある質問</h2>
     <div class="faq-item">
       <h3>Danceifyとは？</h3>
-      <p>「Danceify - AIダンス動画」（英語名 Danceify: AI Dog &amp; Cat Dance）は、App StoreのiPhone・iPadアプリです（App Store ID 6760788471）。人・赤ちゃん・犬・猫の写真1枚から、17種類のダンススタイルのいずれかで10秒のダンス動画を作ります。プレミアムのテーマ別テンプレートもあります。</p>
+      <p>「Danceify - AIダンス動画」（英語名 Danceify: AI Dog &amp; Cat Dance）は、App StoreのiPhoneアプリで、iPadでも使えます（App Store ID 6760788471）。人・赤ちゃん・犬・猫の写真1枚から、17種類のダンススタイルのいずれかで10秒のダンス動画を作ります。プレミアムのテーマ別テンプレートもあります。</p>
     </div>
     <div class="faq-item">
       <h3>どんな人向けですか？</h3>
@@ -500,7 +598,7 @@
     </div>
     <div class="faq-item">
       <h3>どの端末で使えますか？</h3>
-      <p>DanceifyはiPhoneとiPadで使えます。Android版やWeb版はありません。<a href="https://apps.apple.com/app/id6760788471" data-event="ja_hub_page_faq_appstore_click">App Store</a>からダウンロードしてください。</p>
+      <p>DanceifyはiPhoneアプリで、iPadでも使えます。Android版やWeb版はありません。<a href="https://apps.apple.com/app/id6760788471" data-event="ja_hub_page_faq_appstore_click">App Store</a>からダウンロードしてください。</p>
     </div>
     <div class="faq-item">
       <h3>ダンススタイルは何がありますか？</h3>
