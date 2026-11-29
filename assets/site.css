@@ -162,10 +162,12 @@ h1 .accent { color: var(--accent); }
 .hero__text > .btn-row { column-gap: var(--s-5); }
 .hero__rating { color: var(--ink); }
 .hero__text > .hero__rating { margin-top: var(--s-7); }
-/* a phone gives the first screen to the pair: the notice line and the rating step aside (Safari's Smart App Banner
-   shows the store's own stars there; the close repeats the rating), so the dog stands large enough to see */
+/* a phone gives the first screen to the pair: the notice line (a label, .hero__kicker.t-label: "New · Jingle Bells")
+   and the rating step aside (Safari's Smart App Banner shows the store's own stars there; the close repeats the
+   rating), so the dog stands large enough to see. A meta line that is read (.hero__kicker without .t-label, section 7:
+   the dates of a facts page, the FAQ, the blog, a guide, a policy) stays on a phone: it says when the page was written */
 @media (max-width: 639px) {
-  .hero__kicker, .hero__rating { display: none; }
+  .hero__kicker.t-label, .hero__rating { display: none; }
 }
 /* the QR code beside the button on a desktop with a mouse: a phone already is the iPhone (refs.md). From 1280: at
    1024 the hero's words column (346px) cannot hold the 128px code and the 45-character h1 on one screen */
@@ -540,6 +542,9 @@ h1 .accent { color: var(--accent); }
 /* a hero's meta line that is read (a guide's dates, a policy's effective date) takes the ink (7:1), not the muted;
    the notice line, a label (.t-label), keeps the label's colour */
 .hero__kicker:not(.t-label) { color: var(--ink); }
+/* on a phone, where it shows over the h1 (section 5), the meta line takes its text's own leading: it holds no link, so
+   it needs none of the notice line's 22px rows (two make a thumb's 44px) */
+@media (max-width: 639px) { .hero__kicker:not(.t-label) { line-height: 18px; } }
 
 main > section.section.doc:not(.hero) { height: auto; min-height: 0; }
 main > section.section.doc:not(.hero) > .wrap { height: auto; }
@@ -1570,13 +1575,15 @@ main > section.section.doc:not(.hero) > .wrap { height: auto; }
   .hero--long .hero__kicker, .hero--long .hero__rating { display: none; }
   .hero--long .hero__lead { font-size: var(--t-body); line-height: 1.5; }
 }
-/* on a phone the same lead runs seven lines: its gaps close a step and its lines to 1.45 (T4a's phone measure), so the
-   honest pair keeps a quarter of the hero, both pictures whole */
+/* on a phone the same lead runs seven lines, under the date line (section 5): its gaps close two steps and its lines to
+   1.45 (T4a's phone measure), so the honest pair keeps two fifths of a 390x844 hero (330px or more), both pictures
+   whole and the photo at least 120px wide */
 @media (max-width: 639px) {
   .hero.hero--long .hero__text > h1 { margin-top: 0; }
-  .hero.hero--long .hero__text > .hero__lead { margin-top: var(--s-4); line-height: 1.45; }
-  .hero.hero--long .hero__text > .btn-row { margin-top: var(--s-5); }
-  .hero.hero--long .hero__grid > .hero__media { margin-top: var(--s-5); }
+  .hero.hero--long .hero__text > .hero__kicker:not(.t-label) + h1 { margin-top: var(--s-2); }
+  .hero.hero--long .hero__text > .hero__lead { margin-top: var(--s-3); line-height: 1.45; }
+  .hero.hero--long .hero__text > .btn-row { margin-top: var(--s-4); }
+  .hero.hero--long .hero__grid > .hero__media { margin-top: var(--s-4); }
 }
 
 /* ---- the quick answer beside a comparison's heading (.facts__quick: three short rows on the split line) and a link that
