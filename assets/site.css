@@ -1935,16 +1935,35 @@ main > section.section.doc:not(.hero) > .wrap { height: auto; }
 
 /* ---- a fact table (the Android guide's App Store names by country; T9c reuses it): the column names in the label face
    over a stronger hairline, each row closed by the hairline, the first column at 500; no fill, no vertical rules, on
-   the column's line (its first cell flush with the text above it). Two or three columns keep their places on a phone */
+   the column's line (its first cell flush with the text above it). The hairlines belong to the body's rows, so each runs
+   the table's width, which is the column's (the container's on a phone, SR-6), and they are one run of rows (the
+   stronger one under the column names is the first row's top), never a lone rule (SR-3); a cell is never a box of its
+   own. Two or three columns keep their places on a phone */
 #guide .doc__body .fact-table { width: 100%; border-collapse: collapse; font-size: var(--t-body); line-height: 1.5; }
+#guide .doc__body .fact-table tbody tr { border-bottom: 1px solid var(--line); }
+#guide .doc__body .fact-table tbody tr:first-child { border-top: 1px solid var(--line-strong); }
 #guide .doc__body .fact-table th {
-  padding: 0 var(--s-4) var(--s-3) 0; border-bottom: 1px solid var(--line-strong); text-align: left; vertical-align: bottom;
+  padding: 0 var(--s-4) var(--s-3) 0; text-align: left; vertical-align: bottom;
   font: 500 var(--t-label)/1.4 var(--font-mono); letter-spacing: var(--label-track); text-transform: uppercase; color: var(--muted);
 }
-#guide .doc__body .fact-table td { padding: var(--s-3) var(--s-4) var(--s-3) 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+#guide .doc__body .fact-table td { padding: var(--s-3) var(--s-4) var(--s-3) 0; text-align: left; vertical-align: top; }
 #guide .doc__body .fact-table td:first-child { font-weight: 500; }
 #guide .doc__body .fact-table :is(th, td):last-child { padding-right: 0; }
 @media (max-width: 639px) { #guide .doc__body .fact-table { font-size: var(--t-small); } }
+
+/* ---- a row's text column runs to the container's right line, as the split it is (SR-8: a split runs edge to edge; a
+   part of two rows, the Android guide's two options, is judged as two splits), its paragraphs keeping the 62-character
+   measure; a list in a row ends on the line (as under 1024, section 7). A web address in the text (the Android guide's
+   App Store address, kept as words) breaks where it must, so a phone's column holds it */
+@media (min-width: 1024px) {
+  #guide .doc__row > .doc__body { max-width: none; }
+  #guide .doc__row > .doc__body > p { max-width: 62ch; }
+}
+/* a part that holds a fact table runs its column to the container's right line the same way (the table, a block across
+   its column, ends on the line: the layout check's edge-right), its paragraphs keeping the measure */
+#guide .doc__body:has(> .fact-table) { max-width: none; }
+#guide .doc__body:has(> .fact-table) > p { max-width: 62ch; }
+:is(#guide, #questions).doc :is(.doc__body, .faq) :is(p, li, td) { overflow-wrap: anywhere; }
 
 /* ---- a related row of several links (the TikTok guide's "K-Pop, Hip-hop, Reggaeton"): the links stay in their line
    with the commas between them, each a 44px row tall, so the row reads as written and every link is a thumb's target */
