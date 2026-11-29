@@ -1705,3 +1705,86 @@ main > section.section.doc:not(.hero) > .wrap { height: auto; }
    header */
 .footer__langs-line { margin-top: var(--s-2); max-width: 72ch; font-size: var(--t-label); color: var(--muted); }
 @media (max-width: 639px) { .footer__langs-line { display: none; } }
+
+/* ================================================================ 16. the blog index (T8: blog/, English only)
+     #guides  the ten guides, newest first: the Dog-page board's #more cards, one per guide (its picture whole at 9:16,
+              the words under it, the whole card one link). The cards are the kit's .card: a linked card lifts 2px and
+              its picture grows 3% inside its box (motion.css). Two screens: the heading over the six newest guides
+              (span-2 each), then the four others (span-3 each), every row line to line. A tablet sets them two across
+              and a phone one a row, the picture at the left of each card, four on the first screen and six on the
+              second
+     #photo   the dealt liquid-type statement (section 8's .statement) */
+#guides .guides__head > h2 { margin: 0; }
+.guides__line { margin-top: var(--s-5); font-size: var(--t-lead); line-height: 1.5; max-width: 40ch; }
+.guides__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); column-gap: var(--gutter); row-gap: var(--card-gap); }
+.guides__list > li { display: flex; min-width: 0; }
+.guide { flex: 1 1 auto; min-width: 0; padding: 0; gap: 0; color: var(--ink); text-decoration: none; }
+.guide__pic { position: relative; order: -1; display: block; flex: none; aspect-ratio: 9 / 16; overflow: clip; background: var(--p-bg); }   /* first on screen, after the words in the link's name */
+.guide__pic > img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+.guide__pic > img.guide__app { object-fit: contain; }   /* the app's own screen, whole (590:1080, a hair narrower than 9:16) */
+.guide__text { display: flex; flex-direction: column; gap: var(--s-2); padding: var(--s-4) var(--s-4) var(--s-5); min-width: 0; }
+.guide__date { color: var(--muted); }
+.guide__title { font: var(--display-weight) 20px/1.05 var(--font-display); font-stretch: var(--display-stretch); letter-spacing: -0.01em; text-transform: uppercase; text-wrap: pretty; overflow-wrap: anywhere; }
+/* a desktop: the eyebrow, then the heading on span-6 beside its line on the split line (the hero's, k = 6), then the six
+   newest guides on span-2 each; the second screen holds the other four on span-3 each. Each screen's row stands at its
+   cards' height (the cards of a row one height), its foot left to the ground */
+@media (min-width: 1024px) {
+  #guides .guides__grid { align-self: start; flex: none; row-gap: var(--head-gap); }
+  #guides .guides__head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
+  #guides .guides__head > .eyebrow { grid-column: 1 / -1; }
+  #guides .guides__head > h2 { grid-column: 1 / span 6; }
+  #guides .guides__head > .guides__line { grid-column: 7 / -1; margin-top: 0; }
+  #guides .guides__head > :is(h2, .guides__line) { text-box: trim-start cap alphabetic; }
+  #guides .guides__list--a { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  #guides .guides__list--b { grid-template-columns: repeat(4, minmax(0, 1fr)); align-self: start; }
+}
+/* a small laptop (1024 to 1279): the first row's cards are 124 to 166px wide, so their words step down a size */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .guides__list--a .guide__text { padding: var(--s-3) var(--s-3) var(--s-4); }
+  .guides__list--a .guide__title { font-size: 16px; }
+  .guides__list--a .guide__date { font-size: 12px; letter-spacing: 0.04em; }
+  .guides__list--a .guide__pic > .chip { display: none; }   /* a style name would wrap over the picture's top; its alt names it */
+  .guides__list--b .guide__title { font-size: 18px; }
+}
+/* under 1024 the lists run as one grid of the section's two screens: the heading and the four newest guides on the
+   first, the other six on the second, each row one card tall (its picture's height). The second screen's first row
+   starts --padt under that screen's top (the row after the last one takes what the second screen leaves) */
+@media (max-width: 1023px) {
+  #guides { --g-row: calc(var(--g-pic) * 16 / 9); }
+  #guides > .wrap { display: grid; grid-template-columns: repeat(var(--g-cols), minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--g-gap);
+    grid-template-rows: auto repeat(var(--g-r1), var(--g-row)) minmax(0, 1fr) repeat(var(--g-r2), var(--g-row)) max(0px, calc(var(--g-screen) - var(--padt) - var(--padb) - var(--bar) - var(--g-r2) * (var(--g-row) + var(--g-gap)))); }
+  #guides > .wrap > .group, #guides .guides__grid, #guides .guides__list { display: contents; }
+  #guides .guides__head { grid-column: 1 / -1; grid-row: 1; margin-bottom: calc(var(--head-gap) - var(--g-gap)); }
+  #guides .guides__list > li { grid-column: auto / span 1; }
+  .guide { flex-direction: row; }
+  .guide__pic { width: var(--g-pic); }
+  .guide__text { flex: 1 1 0; }
+}
+/* a tablet: two across, each picture 140px wide (whole at 9:16) beside its words; the first screen holds two rows */
+@media (min-width: 640px) and (max-width: 1023px) {
+  #guides { --g-screen: 100svh; --g-cols: 2; --g-pic: 140px; --g-gap: 16px; --g-r1: 2; --g-r2: 3; }
+  #guides .guides__list--a > li:nth-child(-n+4) { grid-row: auto; }
+  #guides .guides__list--a > li:nth-child(n+5) { grid-row: 5; }
+  #guides .guides__list--b > li:nth-child(-n+2) { grid-row: 6; }
+  #guides .guides__list--b > li:nth-child(n+3) { grid-row: 7; }
+  .guide__text { padding: var(--s-4); }
+  .guide__date { letter-spacing: 0.04em; }
+  .guide__title { font-size: 18px; }
+}
+/* a phone: one a row, the picture 52px wide (whole at 9:16) at the row's left: four rows on the first screen, six on the
+   second. The eyebrow and the pictures' style chips step aside here (the heading names the list; each picture's alt
+   names its style) */
+@media (max-width: 639px) {
+  #guides { --g-screen: 100lvh; --g-cols: 1; --g-pic: 52px; --g-gap: 12px; --g-r1: 4; --g-r2: 6; }
+  #guides .guides__head > .eyebrow { display: none; }
+  #guides .guides__list--a > li:nth-child(n+5) { grid-row: auto; }
+  #guides .guides__list--a > li:nth-child(5) { grid-row: 7; }
+  #guides .guides__list--a > li:nth-child(6) { grid-row: 8; }
+  #guides .guides__list--b > li:nth-child(1) { grid-row: 9; }
+  #guides .guides__list--b > li:nth-child(2) { grid-row: 10; }
+  #guides .guides__list--b > li:nth-child(3) { grid-row: 11; }
+  #guides .guides__list--b > li:nth-child(4) { grid-row: 12; }
+  .guide__pic > .chip { display: none; }
+  .guide__text { justify-content: center; gap: var(--s-1); padding: var(--s-2) var(--s-4); }
+  .guide__title { font-size: 17px; }
+}
