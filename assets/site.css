@@ -1968,3 +1968,93 @@ main > section.section.doc:not(.hero) > .wrap { height: auto; }
 /* ---- a related row of several links (the TikTok guide's "K-Pop, Hip-hop, Reggaeton"): the links stay in their line
    with the commas between them, each a 44px row tall, so the row reads as written and every link is a thumb's target */
 :is(#guide, #questions).doc .doc__body ul.doc__links > li:has(> a ~ a) > a { display: inline-flex; }
+
+/* ---- T9c: the comparison guide's blocks (best-ai-dance-generators; the pricing and Christmas guides reuse the fact table
+   above). The disclosure: the live page's note under its h1 ("Written by the Danceify team. Danceify is our app, so it
+   is listed first. ..."), word for word, opens the guide's text (#intro, before its own paragraphs), set apart as a
+   note by the small size alone: its words on the split line in the ink (body text keeps 7:1, never the grey; no inset
+   or side rule, which moved it 17px off the line: off-grid, SR-6) */
+#guide #intro .doc__body > p.disclosure { font-size: var(--t-small); line-height: 1.6; }
+
+/* ---- the tool sections (.tool-section, their .tool-num) and the "Our take" verdict: rows of their part
+   (.doc__part--rows, above), as the steps and tips are: each tool's number (the label face, muted) and its name the
+   h3, the verdict's label its row's h3; no box, no accent rule (sections and parts are parted by air, SR-3; pink stays
+   on the main button, the dot, the selection). A tool's review is four to six paragraphs (up to 600px in the
+   62-character column), so beside its h3 the left column stood empty for 576px (the guide hole, addendum phase 4B
+   results: fixed in the template): a tool's row (.doc__row--tool) sets its h3 across the top on the left line and its
+   paragraphs in two text boxes under it (.doc__cols), the first from the left line, the second from the split line to
+   the right line, one height, split where the two hold about as many words (the port script); the words in their
+   order, down the first box, then the second. Stacked (under 1024) the second box follows the first */
+#guide .doc__row--tool > h3 { font-family: var(--font-text); font-size: var(--t-card); font-weight: 500; font-stretch: 100%;
+  line-height: 1.3; letter-spacing: -0.01em; text-transform: none; }
+#guide .doc__row--tool > h3 .t-label { margin-right: var(--s-2); color: var(--muted); }
+#guide .doc__row--tool > .doc__cols { margin-top: var(--s-5); row-gap: var(--s-5); }
+#guide .doc__cols > .doc__body > p { max-width: 62ch; }
+@media (min-width: 1024px) {
+  #guide .doc__row--tool > h3 { text-box: trim-start cap alphabetic; }
+  #guide .doc__cols > .doc__body { max-width: none; }
+}
+@media (max-width: 1023px) {
+  #guide .doc__row--tool > .doc__cols { margin-top: var(--s-3); }
+}
+
+/* ---- a list of lead-ins as rows (ul.doc__pairs: "How to Choose", "Key Trends"; each item a bold lead-in, then its
+   words): the lead-in on the left line beside its words from the split line, each pair closed by the hairline across
+   the container (the FAQ rows' form), so the left column holds a lead-in beside every answer (the guide hole). The
+   words are the live item's, wrapped in a span; stacked under 1024 each lead-in stands over its words */
+#guide .doc__part > ul.doc__pairs, #guide .doc__part > ul.doc__pairs + * { margin-top: var(--s-7); }
+#guide .doc__part > h2 + ul.doc__pairs { margin-top: var(--head-gap); }
+#guide ul.doc__pairs > li { padding-block: var(--s-4); border-bottom: 1px solid var(--line); text-wrap: pretty; }
+#guide ul.doc__pairs > li:first-child { padding-top: 0; }
+#guide ul.doc__pairs > li > strong { font-weight: 500; }
+#guide ul.doc__pairs > li > span { display: block; margin-top: var(--s-2); max-width: 62ch; }
+@media (min-width: 1024px) {
+  #guide ul.doc__pairs > li { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
+  #guide ul.doc__pairs > li > strong { grid-column: 1 / span 5; }
+  #guide ul.doc__pairs > li > span { grid-column: 7 / span 6; margin-top: 0; }
+}
+@media (max-width: 1023px) { #guide .doc__part > h2 + ul.doc__pairs { margin-top: var(--s-5); } }
+
+/* ---- the compare table (.doc__part--table): the part's h2 across the top on the left line, then the table across the
+   part from the left line to the right line (six columns need the container, not the 62-character column): the column
+   names in the label face over the stronger hairline, each tool a row closed by the hairline, the tool's name at 500,
+   no fill, no vertical rules (the fact table's look, above). On a phone each tool is a block of rows (sections-library,
+   comparison-table: "each option as its own block of rows; never sideways scroll"): its name on the stronger hairline,
+   then one row a column, the column's name (its data-label) in the label face beside the cell's words */
+#guide .doc__part--table > h2 + * { margin-top: var(--head-gap); }
+#guide .compare-table { width: 100%; border-collapse: collapse; font-size: var(--t-body); line-height: 1.5; }
+#guide .compare-table tbody tr { border-bottom: 1px solid var(--line); }
+#guide .compare-table tbody tr:first-child { border-top: 1px solid var(--line-strong); }
+#guide .compare-table th {
+  padding: 0 var(--s-5) var(--s-3) 0; text-align: left; vertical-align: bottom;
+  font: 500 var(--t-label)/1.4 var(--font-mono); letter-spacing: var(--label-track); text-transform: uppercase; color: var(--muted);
+}
+#guide .compare-table td { padding: var(--s-4) var(--s-5) var(--s-4) 0; text-align: left; vertical-align: top; text-wrap: pretty; }
+#guide .compare-table td:first-child { font-weight: 500; }
+#guide .compare-table :is(th, td):last-child { padding-right: 0; }
+@media (max-width: 1023px) {
+  #guide .doc__part--table > h2 + * { margin-top: var(--s-5); }
+  #guide .compare-table { font-size: var(--t-small); }
+  #guide .compare-table :is(th, td) { padding-right: var(--s-3); }
+}
+@media (max-width: 639px) {
+  #guide .compare-table, #guide .compare-table :is(tbody, tr, td) { display: block; }
+  #guide .compare-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  #guide .compare-table tbody tr, #guide .compare-table tbody tr:first-child { border: 0; }
+  #guide .compare-table tbody tr + tr { margin-top: var(--s-7); }
+  #guide .compare-table td { display: grid; grid-template-columns: 8.5em minmax(0, 1fr); column-gap: var(--s-3); padding: var(--s-2) 0; border-bottom: 1px solid var(--line); }
+  #guide .compare-table td::before {
+    content: attr(data-label); padding-top: 2px;
+    font: 500 var(--t-label)/1.4 var(--font-mono); letter-spacing: var(--label-track); text-transform: uppercase; color: var(--muted);
+  }
+  #guide .compare-table td:first-child { display: block; padding: 0 0 var(--s-2); border-bottom-color: var(--line-strong); font-size: var(--t-body); }
+  #guide .compare-table td:first-child::before { content: none; }
+}
+
+/* ---- a split part of paragraphs alone (the comparison guide's "Try Danceify", the only part of its kind there, so the
+   checker reads it as a split, SR-8): its text column runs to the container's right line, as the rows' and the fact
+   table's do (above), its paragraphs keeping the 62-character measure, so nothing moves on the page */
+@media (min-width: 1024px) {
+  #guide .doc__part.grid > .doc__body:not(:has(> :not(p))) { max-width: none; }
+  #guide .doc__part.grid > .doc__body:not(:has(> :not(p))) > p { max-width: 62ch; }
+}
