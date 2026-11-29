@@ -12,18 +12,18 @@ motion/motion.css
 motion/motion.js
 moments/moments.js
 moments/lib.js
-# dealt: line-carries-colour (the S1 shell's price band; moments.mjs pick, spike history)
+# dealt: line-carries-colour (the S1 shell's price band, spike history; the T4b Ballet page's #about band, seed
+# 057e92c2; the T1 home's price band, dealt again without iris-opens, seed 2b39599a: moments.mjs pick, history
+# .taste-skill/history.json)
 moments/line-carries-colour/moment.js
 moments/line-carries-colour/moment.css
 moments/line-carries-colour/meta.json
-# dealt: word-highlight and iris-opens (the T1 home: the statement section and the price band; moments.mjs pick,
-# history .taste-skill/history.json, seed cf8ced4f)
+# dealt: word-highlight (the T1 home's statement section; moments.mjs pick, history .taste-skill/history.json, seed
+# cf8ced4f). iris-opens, dealt with it for the price band, left the site on Nov 28: its ring animates width and
+# height (layout shift 0.377 at 1440), so the band was dealt again (line-carries-colour, above)
 moments/word-highlight/moment.js
 moments/word-highlight/moment.css
 moments/word-highlight/meta.json
-moments/iris-opens/moment.js
-moments/iris-opens/moment.css
-moments/iris-opens/meta.json
 # dealt: liquid-type and pinned-chapters (the T2 dog page: the statement section and How it works; moments.mjs pick,
 # history .taste-skill/history.json, seed 3125d737)
 moments/liquid-type/moment.js

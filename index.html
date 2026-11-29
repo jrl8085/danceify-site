@@ -61,7 +61,7 @@
 <link rel="stylesheet" href="/assets/site.css?v=20261128">
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
-<link rel="modulepreload" href="/assets/moments/moments.js"><link rel="modulepreload" href="/assets/moments/lib.js"><link rel="modulepreload" href="/assets/moments/word-highlight/moment.js"><link rel="modulepreload" href="/assets/moments/iris-opens/moment.js">
+<link rel="modulepreload" href="/assets/moments/moments.js"><link rel="modulepreload" href="/assets/moments/lib.js"><link rel="modulepreload" href="/assets/moments/word-highlight/moment.js"><link rel="modulepreload" href="/assets/moments/line-carries-colour/moment.js">
 <!-- Google Analytics 4: only on danceifyapp.com, so previews and checks never reach the live property -->
 <script>
   if (location.hostname === "danceifyapp.com") {
@@ -202,9 +202,13 @@
      deal: the client's board (Main.dc.html), built as drawn, not re-dealt (plan 3.3): hero split, the kit's plain nav bar,
            close close-word, footer footer-columns, rhythm surface-pairs (the price band on #111114), buttons solid,
            mark: the client's wordmark; palette and type: the client's own (start.mjs brand, Mona Sans + JetBrains Mono)
-     moments: word-highlight on #privacy (a statement section of its own) and iris-opens on #price (the band on the
-           surface), dealt by moments.mjs pick --page software --count 2 --fits section,statement, history
-           .taste-skill/history.json, seed cf8ced4f
+     moments: word-highlight on #privacy (a statement section of its own), dealt by moments.mjs pick --page software
+           --count 2 --fits section,statement, history .taste-skill/history.json, seed cf8ced4f; line-carries-colour on
+           #price (the band on the surface), the band's moment dealt again Nov 28 without iris-opens (its ring moved the
+           page: layout shift 0.377): moments.mjs pick --page software --count 1 --fits section --exclude
+           iris-opens,marquee-row,counter-rolls,giant-type-pass dealt pinned-chapters (seed cd751131: nothing to carry
+           on a price list, and a second scroll moment beside word-highlight), so it was dealt again with it excluded:
+           line-carries-colour, seed 2b39599a
      media: honest pairs (the North Pole dog in the hero, the green-top woman in YOU, the living-room dog in How) beside
            their own photos only; catalog posters and tiles as style previews only; every dog whole, from /media (v2) -->
 <header class="nav">
@@ -453,7 +457,7 @@
     </div>
   </section>
 
-  <section class="section ground-surface price" id="price" aria-labelledby="price-h" data-moment="iris-opens" data-moment-opts='{"from": "base"}'>
+  <section class="section ground-surface price" id="price" aria-labelledby="price-h" data-moment="line-carries-colour" data-moment-opts='{"from": "base"}'>
     <div class="wrap">
       <div class="eyebrow" data-llms="skip"><span class="t-label">Price</span><span class="rule-line" aria-hidden="true"></span><span class="t-label">US prices</span></div>
       <div class="section-head">
