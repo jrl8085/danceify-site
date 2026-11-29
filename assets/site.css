@@ -685,11 +685,13 @@ main > section.section.doc:not(.hero) > .wrap { height: auto; }
   #how:not(.is-live) .how__g--2 .mo-pc__step > :not(.mo-pc__visual) { grid-column: 1; margin-top: var(--s-2); }
   #how:not(.is-live) .how__g--2 .mo-pc__step > .mo-pc__visual { grid-column: 2; grid-row: 1 / span 5; height: min(58svh, 640px); }
   #how:not(.is-live) .how__g--2 > .how__act { grid-column: 1; grid-row: 4; margin-top: var(--s-6); align-self: start; }
-  #how:not(.is-live) { min-height: calc(2 * 100svh); }
+  /* the two screens are the pinned How's alone (the moment's rest rule would hold it to one): the How of section 5
+     (#how.how: the home's, the hub's, the holiday page's) keeps its own height */
+  #how[data-moment="pinned-chapters"]:not(.is-live) { min-height: calc(2 * 100svh); }
   #how:not(.is-live) .mo-pc__text { grid-template-rows: repeat(2, calc(100svh - var(--padt) - var(--padb) - var(--bar))); row-gap: calc(var(--padt) + var(--padb) + var(--bar)); }
 }
 @media (max-width: 639px) {
-  #how:not(.is-live) { min-height: calc(2 * 100lvh); }
+  #how[data-moment="pinned-chapters"]:not(.is-live) { min-height: calc(2 * 100lvh); }
   #how:not(.is-live) .mo-pc__text { grid-template-rows: repeat(2, calc(100lvh - var(--padt) - var(--padb) - var(--bar))); row-gap: calc(var(--padt) + var(--padb) + var(--bar)); }
   #how .how__g { gap: var(--s-4); }
 }
@@ -1146,8 +1148,8 @@ main > section.section.doc:not(.hero) > .wrap { height: auto; }
    pictures a sliver: two screens, steps 1 and 2 on the first (their titles kept to two lines' room, so the frames end on
    one line), step 3 on the second as a split, its words on the left half and the film whole in its frame on the right
    half, as tall as the screen (each row one screen's content box, the second --padt under its screen's top, as the
-   kit's g2). Section 8's at-rest rules for the dog page's pinned How (#how:not(.is-live)) give a tablet's #how two
-   screens already; this fills them */
+   kit's g2). Its --h: 2 gives it the two screens (section 8's at-rest height is the dog page's pinned How's alone);
+   the rest fills them */
 @media (min-width: 640px) and (max-width: 1279px) {
   #how.how--long { --h: 2; }
   #how.how--long .how__steps { grid-template-rows: minmax(0, 1fr) calc(100svh - var(--padt) - var(--padb) - var(--bar)); row-gap: calc(var(--padt) + var(--padb) + var(--bar)); }
