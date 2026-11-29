@@ -1326,7 +1326,8 @@ function check(pages, groups, exclude, opts = {}) {
       unmarked = unmarked.replace(r[0], '');
       const got = decodeEntities(r[3].replace(/<[^>]*>/g, '')).replace(/\s+/g, ' ').trim();
       if (!ratingWant) problems.push(`${p.rel}: a data-rating line, but ${ratingData() ? `the tool has no ${p.locale} wording for it yet (RATING_LINES)` : 'tools/rating.json is missing or unreadable'}`);
-      else if (got !== ratingWant || /</.test(r[3])) problems.push(`${p.rel}: the rating line says "${got}" where tools/rating.json says "${ratingWant}"; run the build`);
+      else if (/</.test(r[3])) problems.push(`${p.rel}: the rating line "${got}" holds markup; the build writes it as plain text from tools/rating.json: run the build`);
+      else if (got !== ratingWant) problems.push(`${p.rel}: the rating line says "${got}" where tools/rating.json says "${ratingWant}"; run the build`);
     }
     if (strict) {
       if (/★\s*App Store/i.test(decodeEntities(unmarked))) problems.push(`${p.rel}: a rating line written by hand (★ App Store …): mark its element data-rating, so the build writes it from tools/rating.json with its date`);
