@@ -1534,37 +1534,32 @@ main > section.section.doc:not(.hero) > .wrap { height: auto; }
   .facts .facts__line { font-size: var(--t-body); }
 }
 
-/* ---- the band (.facts--band): the heading over its line on the left half (a section head, as the kit's .section-head),
-   then the price list in two lists: from 1024 the price on the left half beside the free trial and the account on the
-   right half, the support line under them; a tablet and a phone run the three rows in one column, where the rule closing
-   the price moves to the top of the second list (a lone rule across the column reads as a divider, SR-3). The values at
-   the lead size on a 40-character measure, as the board's band sets its prices larger than the page's text */
+/* ---- the band (.facts--band): the price list on #111114. About's (.facts--split) takes the kit's FAQ split
+   (sections-library.md, faq): on the left half the heading and the support line under it (its link the band's way on),
+   on the right half the three rows, one list, their values at the lead size on a 40-character measure; a phone stacks
+   them. The price list (.facts--prices, below) runs its rows across the band */
 @media (min-width: 1024px) { .facts--band .facts__head > .facts__side { grid-column: 1 / span 6; } }
-.facts--band .facts__list > li > p { font-size: var(--t-lead); line-height: 1.5; max-width: 40ch; }
-/* from 640 the support line closes the band at its foot (the rows from its top), so the band fills its screen */
+.facts__head--side { display: grid; gap: var(--s-4); align-content: start; }
+.facts__head--side > h2 { margin: 0; }
+.facts__head--side > .price__support { margin: 0; }
+.facts--split .facts__list > li > p { font-size: var(--t-lead); line-height: 1.5; max-width: 40ch; }
 @media (min-width: 640px) {
-  main > .section.facts--band:not(.facts--prices) > .wrap { grid-template-rows: auto auto minmax(0, 1fr); align-content: stretch; }
-  .facts--band .price__support { grid-column: 2; grid-row: 3; align-self: end; margin-top: var(--s-4); }
-}
-@media (max-width: 1023px) {
-  .facts--band .facts__list--a > li { border-bottom: 0; padding-bottom: var(--s-3); }
-  .facts--band .facts__list--b > li:first-child { border-top: 1px solid var(--line); padding-top: var(--s-3); }
-}
-@media (min-width: 640px) and (max-width: 1023px) {
-  .facts--band .facts__list--a, .facts--band .facts__list--b, .facts--band .price__support { grid-column: 1 / -1; grid-row: auto; }
+  main > .section.facts--split > .wrap { grid-template-rows: auto; }
+  .facts--split .facts__head--side { grid-column: 1; grid-row: 1; margin-bottom: 0; }
+  .facts--split .facts__list--band { grid-column: 2; grid-row: 1; }
+  .facts--split .facts__head--side > h2, .facts--split .facts__list--band > li:first-child > :first-child { text-box: trim-start cap alphabetic; }
 }
 @media (max-width: 639px) {
-  /* one phone screen: the rows 8px apart and their lines at 1.45 (the one place under the system's 1.5, as T4a's phone
-     story), so the live price sentence, word for word, and its two neighbours stand on one screen with the heading */
-  .facts--band .facts__head { margin-bottom: var(--s-5); }
+  .facts--split .facts__head--side { margin-bottom: var(--s-5); gap: var(--s-3); }
   .facts--band .facts__list > li { padding-block: var(--s-2); }
-  .facts--band .facts__list--a > li:first-child, .facts--band .facts__list--prices > li:first-child { padding-top: 0; }
+  .facts--band .facts__list--band > li:first-child, .facts--band .facts__list--prices > li:first-child { padding-top: 0; }
   .facts--band .facts__list > li > p { font-size: var(--t-body); line-height: 1.45; max-width: none; }
 }
 
-/* ---- a hero whose live lead runs long (.hero--long: two sentences, 66 words): on a 1024 laptop (346px of words beside the
+/* ---- a hero whose live lead runs long (.hero--long: the facts pages' leads of 35 to 55 words): on a 1024 laptop (346px of words beside the
    pair) the notice line and the rating step aside, as on a tablet (the close repeats the rating; the date stays in the
    page), and the lead takes the body size, so the hero holds its screen */
+@media (min-width: 640px) and (max-width: 1023px) { .hero--long .hero__kicker, .hero--long .hero__rating { display: none; } }
 @media (min-width: 1024px) and (max-width: 1279px) {
   .hero--long .hero__kicker, .hero--long .hero__rating { display: none; }
   .hero--long .hero__lead { font-size: var(--t-body); line-height: 1.5; }
@@ -1626,17 +1621,20 @@ main > section.section.doc:not(.hero) > .wrap { height: auto; }
 }
 
 /* ---- #styles (.styles--facts): the hub's head and wall (sections 5 and 11), the live list of the 17 styles, each linking
-   its page, beside the heading. The list already links every style, so the wall shows one row from 1280 (nine posters, as
-   on a screen under 880px tall); a phone sets the list at the body size so the heading, the list and two posters stand
+   its page, beside the heading. The list already links every style, so the wall shows one row of six from 1280 (the
+   posters large enough to fill the screen under the list, as at 1024); a phone sets the list at the body size so the heading, the list and two posters stand
    on one screen */
 .styles--facts .styles__line a { white-space: nowrap; color: var(--ink); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 4px; }
 .styles--facts .styles__all { margin-top: var(--s-1); }
-@media (min-width: 1280px) { .styles--facts .wall--home > .wall__tile:nth-child(n + 10) { display: none; } }
+@media (min-width: 1280px) { .styles--facts .wall--home { --wall-cols: 6; } .styles--facts .wall--home > .wall__tile:nth-child(n + 7) { display: none; } }
 @media (max-width: 639px) { .styles--facts .head-split__side > .styles__line { font-size: var(--t-body); line-height: 1.5; } }
 
 /* ---- #dancers on a facts page: the heading's line and a link to every style beside the heading (section 11's head,
    its second column a group) */
 .who4__side > .who4__all { margin-top: var(--s-3); }
+/* a tablet stands the side under the heading across the column: the link runs line to line there (a box over half the
+   column must reach both lines, SR-6), its arrow at the right */
+@media (min-width: 640px) and (max-width: 1023px) { .who4__all > .link { display: flex; width: 100%; justify-content: space-between; } }
 @media (min-width: 1024px) { #dancers .who4__side > .who4__line { margin-top: 0; text-box: trim-start cap alphabetic; } }
 
 /* ---- #steps.steps-app (a facts page's How it works): the words (the h2, the live steps as section 8's numbered rows, one
@@ -1656,12 +1654,20 @@ main > section.section.doc:not(.hero) > .wrap { height: auto; }
   .steps-app .chapter__text { grid-column: 1 / span 6; }
   .steps-app .chapter__media { grid-column: 7 / span 6; }
   .steps-app__shot { height: auto; width: 100%; }
+  /* the words run the screen's height, the steps shared out down to its foot beside the screen (a tall tablet leaves the
+     capture's column a little air under it) */
+  #steps.steps-app > .wrap { grid-template-rows: minmax(0, 1fr); align-content: stretch; }
+  .steps-app .chapter__text > .tips__list { flex: 1 1 auto; align-content: space-between; }
 }
 @media (max-width: 1023px) { .steps-app__media { justify-content: flex-start; } }
 @media (max-width: 639px) {
   #steps.steps-app > .wrap > .chapter__text { align-self: start; }
   .steps-app__shot { height: auto; width: 100%; }
 }
+
+/* ---- #who on a facts page: a link phrase in its line stays on one line (one tap target, never a box across the column;
+   S2's rule for long-form text) */
+#who .more__head > p a { white-space: nowrap; }
 
 /* ---- .faqs--six: six questions in pairs across two columns from 640 (each pair's rules on one line), the heading on
    the left half, the listing over "All questions" on the split line beside it. A phone runs them in one column over two
@@ -1685,8 +1691,8 @@ main > section.section.doc:not(.hero) > .wrap { height: auto; }
   .facts .facts__list > li { padding-block: var(--s-2); }
   .facts .facts__list > li:first-child { padding-top: 0; }
 }
-/* from 1024 the three pairs share out the screen the heading leaves, so the last pair ends at the section's foot */
-@media (min-width: 1024px) { .faq--six { flex: 1 1 auto; align-content: space-between; } }
+/* from 640 the three pairs share out the screen the heading leaves, so the last pair ends at the section's foot */
+@media (min-width: 640px) { .faq--six { flex: 1 1 auto; align-content: space-between; } }
 @media (max-width: 639px) {
   #questions.faqs--six { --hm: 2; }
   #questions.faqs--six > .wrap { justify-content: space-between; }
