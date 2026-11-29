@@ -256,22 +256,30 @@ Free to download. Videos use coins: one-time coin packs from $3.99 (US), or Crea
 
 ---
 
-# Danceify FAQ — Price, Coins, 17 Dance Styles, Dogs, Cats and Babies
+# AI dance app FAQ: price, coins, 17 dance styles | Danceify
 
 URL: https://danceifyapp.com/faq.html
 Updated: 2026-11-10
 
 Answers about Danceify, the iPhone app that makes a person, baby, dog or cat dance from one photo: price, coins, the 17 styles, accounts and more.
 
-## Frequently Asked Questions
-
 Danceify: AI Dog & Cat Dance · iPhone and iPad app · facts current as of November 10, 2026
 
-What is Danceify?
+## AI dance app FAQ
+
+Answers about Danceify, the iPhone app that makes a person, baby, dog or cat dance from one photo: price, coins, the 17 styles, accounts and more.
+
+Download for iPhone
+
+5.0 ★ App Store (US) · 12 ratings · as of Nov 27, 2026
+
+### How it works.
+
+#### What is Danceify?
 
 Danceify: AI Dog & Cat Dance is an iPhone app (it also runs on iPad) on the App Store (App Store ID 6760788471). It turns one photo of a person, a baby, a dog or a cat into a 10-second dance video, in any of 17 dance styles, and there are also Premium themed templates.
 
-How does Danceify work?
+#### How does Danceify work?
 
 Choose one of 17 dance styles or a Premium themed template, pick one photo of a person, a baby, a dog or a cat, and Danceify makes a dance video of about 10 seconds that you can save to your phone and share.
 
@@ -281,15 +289,7 @@ The process takes three steps:
 - Upload a photo from your camera roll — a person, dog, cat, or baby.
 - Get your video: pick a track, tap CREATE and you get a dance video of about 10 seconds you can save to your phone and share.
 
-What subjects can dance?
-
-Danceify supports four subject types: adults (photo to dance video), babies (dancing baby video), dogs (make my dog dance video), and cats (AI cat dance). Each gets specialized AI choreography tuned to their body type and proportions. The AI handles the anatomy differences automatically — you just upload a photo.
-
-How do pets dance?
-
-Dogs and cats are rendered standing upright on their hind legs with species-specific choreography. The AI preserves your pet's breed, fur color, markings, and overall identity while applying natural-looking dance moves that match the selected style. The result looks like your actual pet busting moves — not a generic animal. See make my dog dance video and AI cat dance.
-
-What dance styles are available?
+#### What dance styles are available?
 
 Danceify offers 17 dance styles:
 
@@ -313,27 +313,54 @@ Danceify offers 17 dance styles:
 
 All 17 styles work with every subject type — adults, babies, dogs, and cats. There are also Premium themed templates.
 
-Is Danceify free?
+#### What subjects can dance?
+
+Danceify supports four subject types: adults (photo to dance video), babies (dancing baby video), dogs (make my dog dance video), and cats (AI cat dance). Each gets specialized AI choreography tuned to their body type and proportions. The AI handles the anatomy differences automatically — you just upload a photo.
+
+#### How do pets dance?
+
+Dogs and cats are rendered standing upright on their hind legs with species-specific choreography. The AI preserves your pet's breed, fur color, markings, and overall identity while applying natural-looking dance moves that match the selected style. The result looks like your actual pet busting moves — not a generic animal. See make my dog dance video and AI cat dance.
+
+#### Can I share the videos?
+
+Absolutely. Save your dance video to your camera roll and share it anywhere you want — TikTok, Instagram Reels, Stories, iMessage, WhatsApp, email, or any other platform. Videos are rendered in a social-ready vertical format.
+
+#### What if video generation fails?
+
+If a generation fails, your coins are refunded automatically. If that does not happen, email us at danceify.app@gmail.com. Common reasons for failure include very low-quality photos, multiple subjects in one frame, or unusual poses. Try again with a different photo that has better lighting and a clearer view of the subject.
+
+### Price and coins.
+
+Danceify: AI Dog & Cat Dance
+App Store ID 6760788471 · iPhone and iPad
+
+#### Is Danceify free?
 
 Danceify is free to download, with no account, sign-up or email; purchases go through your Apple Account. Videos use coins (◆): one-time coin packs start at $3.99 (US), and Creation Weekly is $11.99 a week in the US with 4,000 coins a week; eligible new subscribers may get the first week for $2.99 (US) with 1,200 coins. A Regular video uses 250 coins in app version 5.38 and later (150 coins in earlier versions). The App Store shows the price for your country.
 
-How much does Danceify cost?
+#### How much does Danceify cost?
 
 Videos use coins (◆): one-time coin packs start at $3.99 (US), and Creation Weekly is $11.99 a week in the US with 4,000 coins a week; eligible new subscribers may get the first week for $2.99 (US) with 1,200 coins. A Regular video uses 250 coins in app version 5.38 and later (150 coins in earlier versions). The App Store shows the price for your country.
 
-Is there a free trial?
+#### Can I use Danceify without a subscription?
+
+Yes. One-time coin packs start at $3.99 (US); Creation Weekly is optional.
+
+#### Is there a free trial?
 
 No, there is no free trial. From November 10, 2026, eligible new Creation Weekly subscribers get the first week for $2.99 (US) with 1,200 coins, then $11.99 a week in the US, with your balance refilled up to 4,000 coins every week. The introductory offer is once per Apple Account, so if you have already had a free trial or an introductory offer, Creation Weekly starts at $11.99 a week. Cancel anytime in your iPhone's Settings, under Subscriptions. The App Store shows the price for your country before you confirm.
 
-Can I cancel my subscription?
+#### Can I cancel my subscription?
 
-Yes, cancel anytime. On your iPhone, go to Settings → [Your Name] → Subscriptions → Danceify → Cancel Subscription, at least 24 hours before the end of the current period. When a paid plan ends, your coin balance stays and the weekly refills stop. On Creation Monthly and Creation Yearly, weekly refills continue for the rest of the period you paid for. No cancellation fees, no questions asked.
+Yes, cancel anytime. On your iPhone, go to Settings → your name → Subscriptions → Danceify → Cancel Subscription, at least 24 hours before the end of the current period. When a paid plan ends, your coin balance stays and the weekly refills stop. On Creation Monthly and Creation Yearly, weekly refills continue for the rest of the period you paid for. No cancellation fees, no questions asked.
 
-What happens to my photo?
+### Photos and privacy.
+
+#### What happens to my photo?
 
 Your photo is uploaded to our cloud storage and sent to the AI services that generate your video. We use it only for that, and we never sell it or use it for advertising. We delete it from our storage when your video is done, and in any case within hours. Our privacy policy names the services involved and says how long each kind of data is kept.
 
-What kind of photo works best?
+#### What kind of photo works best?
 
 For the best results:
 
@@ -345,47 +372,19 @@ For the best results:
 
 Avoid group photos, extreme angles, very dark images, or photos where the subject is far away in the frame.
 
-Can I share the videos?
+### iPhone, iPad and 8 languages.
 
-Absolutely. Save your dance video to your camera roll and share it anywhere you want — TikTok, Instagram Reels, Stories, iMessage, WhatsApp, email, or any other platform. Videos are rendered in a social-ready vertical format.
-
-What if video generation fails?
-
-If a generation fails, your coins are refunded automatically. If that does not happen, email us at danceify.app@gmail.com. Common reasons for failure include very low-quality photos, multiple subjects in one frame, or unusual poses. Try again with a different photo that has better lighting and a clearer view of the subject.
-
-Is Danceify available on Android?
+#### Is Danceify available on Android?
 
 Danceify is an iPhone app (it also runs on iPad) on the App Store. You can download it from the Apple App Store. An Android version is not available at this time.
 
-How do I find the right app on the App Store?
+#### How do I find the right app on the App Store?
 
 Its App Store name is Danceify: AI Dog & Cat Dance and its App Store ID is 6760788471: https://apps.apple.com/app/id6760788471. If an App Store page shows a different ID, it is a different app.
 
-What language is the app in?
+#### What language is the app in?
 
 English, Japanese, Spanish, Portuguese (Brazil), Korean, German, French and Italian. The app follows your iPhone's language.
-
-Can I use Danceify without a subscription?
-
-Yes. One-time coin packs start at $3.99 (US); Creation Weekly is optional.
-
-### More answers
-
-AI dance video app
-Make my dog dance video
-AI cat dance
-Dancing baby video
-Photo to dance video
-Danceify facts
-AI dance app without a subscription
-Viggle alternative for iPhone
-All dance style pages
-
-Ready to make someone dance?
-
-Free to download on the App Store. No account or sign-up.
-
-Download on theApp Store
 
 ---
 
