@@ -1,5 +1,5 @@
 {
- "note": "Made by tools/media/build.py. Paths are site paths. posterFrame: the frame the poster shows. posterTime: the seconds to seek to before the first play() (site.js data-start) so that frame is the first one on screen: the middle of the frame, (posterFrame + 0.5) / fps, 0 when the poster is frame 0. (frame / fps rounded to 3 decimals lands one frame early in Chrome for frames 92 and 152, and the exact 130/24 lands on 129.) Pair posters are frames of the shipped films: see posterFrom.",
+ "note": "Made by tools/media/build.py. Paths are site paths. posterFrame: the frame the poster shows. posterTime: the seconds to seek to before the first play() (site.js data-start) so that frame is the first one on screen: the middle of the frame, (posterFrame + 0.5) / fps, for every film (frame 0: 0.021; a film whose poster is frame 0 may also start at 0). (frame / fps rounded to 3 decimals lands one frame early in Chrome for frames 92 and 152, and the exact 130/24 lands on 129.) Every film's poster is that shipped film's own frame, cut from the encode it precedes, in Apple's video tone (G3): see posterFrom. Every film is tagged BT.709 without converting its pixels (G4): tools/media/colour-check.py.",
  "stillsNote": "Dog stills (posters.dog, heroPosters): retouched = a blur patch was applied; clean = the close-up check at native resolution found nothing of the sheath, so the still may be shown at any size; wallOnly = not clean: show it only at wall size (300 px tall or less at every width, incl. 6 columns just under 1280 px and 3 just under 640 px). wallSizeOnly lists every such still. Verdicts: phase3/retouch-settings.json 'stills' in the durable media folder.",
  "wallSizeOnly": [],
  "catalogRev": "2026-11-24.1",
@@ -16,8 +16,9 @@
     "frames": 241,
     "duration": 10.042,
     "src": "/videos/bollywood.mp4",
-    "bytes": 937204,
-    "crf": 30
+    "bytes": 944757,
+    "crf": 30,
+    "from": "app/bollywood.mp4"
    },
    "video480": {
     "codec": "h264",
@@ -29,8 +30,10 @@
     "frames": 241,
     "duration": 10.042,
     "src": "/videos/bollywood-480.mp4",
-    "bytes": 666951,
-    "crf": 28
+    "bytes": 708249,
+    "crf": 28,
+    "from": "app/bollywood.mp4",
+    "x264": "chroma-qp-offset=-2"
    },
    "posterFrame": 15,
    "posterTime": 0.646,
@@ -40,9 +43,9 @@
      "w": 720,
      "h": 720,
      "bytes": {
-      "jpg": 85291,
-      "webp": 52574,
-      "avif": 38963
+      "jpg": 80412,
+      "webp": 46984,
+      "avif": 35553
      }
     },
     "480": {
@@ -50,9 +53,9 @@
      "w": 480,
      "h": 480,
      "bytes": {
-      "jpg": 45985,
-      "webp": 32104,
-      "avif": 22042
+      "jpg": 43508,
+      "webp": 28698,
+      "avif": 20032
      }
     },
     "360": {
@@ -60,11 +63,16 @@
      "w": 360,
      "h": 360,
      "bytes": {
-      "jpg": 29276,
-      "webp": 21748,
-      "avif": 14221
+      "jpg": 28508,
+      "webp": 20358,
+      "avif": 13534
      }
     }
+   },
+   "posterFrom": {
+    "720": "frame 15 of the shipped /videos/bollywood.mp4, BT.709 decode, Apple video tone (gamma 1.961 shown as sRGB)",
+    "480": "frame 15 of the shipped /videos/bollywood-480.mp4, BT.709 decode, Apple video tone (gamma 1.961 shown as sRGB)",
+    "360": "frame 15 of the shipped /videos/bollywood-480.mp4, BT.709 decode, Apple video tone (gamma 1.961 shown as sRGB)"
    }
   },
   "edmshuffle": {
@@ -79,8 +87,9 @@
     "frames": 241,
     "duration": 10.042,
     "src": "/videos/edmshuffle.mp4",
-    "bytes": 990327,
-    "crf": 26
+    "bytes": 999851,
+    "crf": 26,
+    "from": "app/edmshuffle.mp4"
    },
    "video480": {
     "codec": "h264",
@@ -92,20 +101,22 @@
     "frames": 241,
     "duration": 10.042,
     "src": "/videos/edmshuffle-480.mp4",
-    "bytes": 457153,
-    "crf": 28
+    "bytes": 473976,
+    "crf": 28,
+    "from": "app/edmshuffle.mp4",
+    "x264": "chroma-qp-offset=-2"
    },
    "posterFrame": 0,
-   "posterTime": 0,
+   "posterTime": 0.021,
    "poster": {
     "720": {
      "src": "/media/dancers/edmshuffle-poster-720.jpg",
      "w": 720,
      "h": 720,
      "bytes": {
-      "jpg": 57509,
-      "webp": 30462,
-      "avif": 24044
+      "jpg": 56312,
+      "webp": 30056,
+      "avif": 24218
      }
     },
     "480": {
@@ -113,9 +124,9 @@
      "w": 480,
      "h": 480,
      "bytes": {
-      "jpg": 33060,
-      "webp": 19408,
-      "avif": 15126
+      "jpg": 31606,
+      "webp": 18868,
+      "avif": 15057
      }
     },
     "360": {
@@ -123,11 +134,16 @@
      "w": 360,
      "h": 360,
      "bytes": {
-      "jpg": 21654,
-      "webp": 13790,
-      "avif": 10596
+      "jpg": 21848,
+      "webp": 13764,
+      "avif": 10443
      }
     }
+   },
+   "posterFrom": {
+    "720": "frame 0 of the shipped /videos/edmshuffle.mp4, BT.709 decode, Apple video tone (gamma 1.961 shown as sRGB)",
+    "480": "frame 0 of the shipped /videos/edmshuffle-480.mp4, BT.709 decode, Apple video tone (gamma 1.961 shown as sRGB)",
+    "360": "frame 0 of the shipped /videos/edmshuffle-480.mp4, BT.709 decode, Apple video tone (gamma 1.961 shown as sRGB)"
    }
   },
   "greek": {
@@ -142,8 +158,9 @@
     "frames": 241,
     "duration": 10.042,
     "src": "/videos/greek.mp4",
-    "bytes": 887286,
-    "crf": 28
+    "bytes": 887925,
+    "crf": 28,
+    "from": "app/greek.mp4"
    },
    "video480": {
     "codec": "h264",
@@ -155,20 +172,22 @@
     "frames": 241,
     "duration": 10.042,
     "src": "/videos/greek-480.mp4",
-    "bytes": 525382,
-    "crf": 28
+    "bytes": 541768,
+    "crf": 28,
+    "from": "app/greek.mp4",
+    "x264": "chroma-qp-offset=-2"
    },
    "posterFrame": 0,
-   "posterTime": 0,
+   "posterTime": 0.021,
    "poster": {
     "720": {
      "src": "/media/dancers/greek-poster-720.jpg",
      "w": 720,
      "h": 720,
      "bytes": {
-      "jpg": 58814,
-      "webp": 29190,
-      "avif": 23345
+      "jpg": 54585,
+      "webp": 26898,
+      "avif": 22688
      }
     },
     "480": {
@@ -176,9 +195,9 @@
      "w": 480,
      "h": 480,
      "bytes": {
-      "jpg": 33490,
-      "webp": 18666,
-      "avif": 14097
+      "jpg": 30848,
+      "webp": 16780,
+      "avif": 13643
      }
     },
     "360": {
@@ -186,11 +205,16 @@
      "w": 360,
      "h": 360,
      "bytes": {
-      "jpg": 21873,
-      "webp": 13500,
-      "avif": 9881
+      "jpg": 21358,
+      "webp": 12698,
+      "avif": 9504
      }
     }
+   },
+   "posterFrom": {
+    "720": "frame 0 of the shipped /videos/greek.mp4, BT.709 decode, Apple video tone (gamma 1.961 shown as sRGB)",
+    "480": "frame 0 of the shipped /videos/greek-480.mp4, BT.709 decode, Apple video tone (gamma 1.961 shown as sRGB)",
+    "360": "frame 0 of the shipped /videos/greek-480.mp4, BT.709 decode, Apple video tone (gamma 1.961 shown as sRGB)"
    }
   },
   "irishdance": {
@@ -205,8 +229,9 @@
     "frames": 241,
     "duration": 10.042,
     "src": "/videos/irishdance.mp4",
-    "bytes": 673514,
-    "crf": 26
+    "bytes": 668824,
+    "crf": 26,
+    "from": "app/irishdance.mp4"
    },
    "video480": {
     "codec": "h264",
@@ -218,20 +243,22 @@
     "frames": 241,
     "duration": 10.042,
     "src": "/videos/irishdance-480.mp4",
-    "bytes": 309191,
-    "crf": 28
+    "bytes": 314984,
+    "crf": 28,
+    "from": "app/irishdance.mp4",
+    "x264": "chroma-qp-offset=-2"
    },
    "posterFrame": 0,
-   "posterTime": 0,
+   "posterTime": 0.021,
    "poster": {
     "720": {
      "src": "/media/dancers/irishdance-poster-720.jpg",
      "w": 720,
      "h": 720,
      "bytes": {
-      "jpg": 40673,
-      "webp": 15914,
-      "avif": 12885
+      "jpg": 37549,
+      "webp": 14946,
+      "avif": 12664
      }
     },
     "480": {
@@ -239,9 +266,9 @@
      "w": 480,
      "h": 480,
      "bytes": {
-      "jpg": 22895,
-      "webp": 9754,
-      "avif": 7800
+      "jpg": 20277,
+      "webp": 8740,
+      "avif": 7237
      }
     },
     "360": {
@@ -249,11 +276,16 @@
      "w": 360,
      "h": 360,
      "bytes": {
-      "jpg": 14390,
-      "webp": 7008,
-      "avif": 5441
+      "jpg": 14098,
+      "webp": 6378,
+      "avif": 5175
      }
     }
+   },
+   "posterFrom": {
+    "720": "frame 0 of the shipped /videos/irishdance.mp4, BT.709 decode, Apple video tone (gamma 1.961 shown as sRGB)",
+    "480": "frame 0 of the shipped /videos/irishdance-480.mp4, BT.709 decode, Apple video tone (gamma 1.961 shown as sRGB)",
+    "360": "frame 0 of the shipped /videos/irishdance-480.mp4, BT.709 decode, Apple video tone (gamma 1.961 shown as sRGB)"
    }
   },
   "kpop": {
@@ -268,8 +300,9 @@
     "frames": 241,
     "duration": 10.042,
     "src": "/videos/kpop.mp4",
-    "bytes": 1009705,
-    "crf": 26
+    "bytes": 1008716,
+    "crf": 26,
+    "from": "app/kpop.mp4"
    },
    "video480": {
     "codec": "h264",
@@ -281,8 +314,10 @@
     "frames": 241,
     "duration": 10.042,
     "src": "/videos/kpop-480.mp4",
-    "bytes": 455377,
-    "crf": 28
+    "bytes": 468179,
+    "crf": 28,
+    "from": "app/kpop.mp4",
+    "x264": "chroma-qp-offset=-2"
    },
    "posterFrame": 70,
    "posterTime": 2.938,
@@ -292,9 +327,9 @@
      "w": 720,
      "h": 720,
      "bytes": {
-      "jpg": 52198,
-      "webp": 25150,
-      "avif": 20745
+      "jpg": 50586,
+      "webp": 23724,
+      "avif": 19961
      }
     },
     "480": {
@@ -302,9 +337,9 @@
      "w": 480,
      "h": 480,
      "bytes": {
-      "jpg": 29500,
-      "webp": 15700,
-      "avif": 12317
+      "jpg": 27812,
+      "webp": 14154,
+      "avif": 11444
      }
     },
     "360": {
@@ -312,11 +347,16 @@
      "w": 360,
      "h": 360,
      "bytes": {
-      "jpg": 19099,
-      "webp": 10922,
-      "avif": 8783
+      "jpg": 18700,
+      "webp": 10566,
+      "avif": 8316
      }
     }
+   },
+   "posterFrom": {
+    "720": "frame 70 of the shipped /videos/kpop.mp4, BT.709 decode, Apple video tone (gamma 1.961 shown as sRGB)",
+    "480": "frame 70 of the shipped /videos/kpop-480.mp4, BT.709 decode, Apple video tone (gamma 1.961 shown as sRGB)",
+    "360": "frame 70 of the shipped /videos/kpop-480.mp4, BT.709 decode, Apple video tone (gamma 1.961 shown as sRGB)"
    }
   },
   "salsa": {
@@ -331,8 +371,9 @@
     "frames": 241,
     "duration": 10.042,
     "src": "/videos/salsa.mp4",
-    "bytes": 1011171,
-    "crf": 26
+    "bytes": 1008803,
+    "crf": 26,
+    "from": "app/salsa.mp4"
    },
    "video480": {
     "codec": "h264",
@@ -344,20 +385,22 @@
     "frames": 241,
     "duration": 10.042,
     "src": "/videos/salsa-480.mp4",
-    "bytes": 479710,
-    "crf": 28
+    "bytes": 494504,
+    "crf": 28,
+    "from": "app/salsa.mp4",
+    "x264": "chroma-qp-offset=-2"
    },
    "posterFrame": 0,
-   "posterTime": 0,
+   "posterTime": 0.021,
    "poster": {
     "720": {
      "src": "/media/dancers/salsa-poster-720.jpg",
      "w": 720,
      "h": 720,
      "bytes": {
-      "jpg": 64648,
-      "webp": 33462,
-      "avif": 26843
+      "jpg": 62099,
+      "webp": 32468,
+      "avif": 26465
      }
     },
     "480": {
@@ -365,9 +408,9 @@
      "w": 480,
      "h": 480,
      "bytes": {
-      "jpg": 36526,
-      "webp": 20478,
-      "avif": 16055
+      "jpg": 34048,
+      "webp": 19058,
+      "avif": 15598
      }
     },
     "360": {
@@ -375,11 +418,16 @@
      "w": 360,
      "h": 360,
      "bytes": {
-      "jpg": 23397,
-      "webp": 14394,
-      "avif": 10777
+      "jpg": 22973,
+      "webp": 13912,
+      "avif": 10294
      }
     }
+   },
+   "posterFrom": {
+    "720": "frame 0 of the shipped /videos/salsa.mp4, BT.709 decode, Apple video tone (gamma 1.961 shown as sRGB)",
+    "480": "frame 0 of the shipped /videos/salsa-480.mp4, BT.709 decode, Apple video tone (gamma 1.961 shown as sRGB)",
+    "360": "frame 0 of the shipped /videos/salsa-480.mp4, BT.709 decode, Apple video tone (gamma 1.961 shown as sRGB)"
    }
   },
   "samba": {
@@ -394,8 +442,9 @@
     "frames": 241,
     "duration": 10.042,
     "src": "/videos/samba.mp4",
-    "bytes": 1034824,
-    "crf": 30
+    "bytes": 1036705,
+    "crf": 30,
+    "from": "app/samba.mp4"
    },
    "video480": {
     "codec": "h264",
@@ -407,20 +456,22 @@
     "frames": 241,
     "duration": 10.042,
     "src": "/videos/samba-480.mp4",
-    "bytes": 723634,
-    "crf": 28
+    "bytes": 746424,
+    "crf": 28,
+    "from": "app/samba.mp4",
+    "x264": "chroma-qp-offset=-2"
    },
    "posterFrame": 0,
-   "posterTime": 0,
+   "posterTime": 0.021,
    "poster": {
     "720": {
      "src": "/media/dancers/samba-poster-720.jpg",
      "w": 720,
      "h": 720,
      "bytes": {
-      "jpg": 57438,
-      "webp": 29330,
-      "avif": 23716
+      "jpg": 53835,
+      "webp": 26934,
+      "avif": 23128
      }
     },
     "480": {
@@ -428,9 +479,9 @@
      "w": 480,
      "h": 480,
      "bytes": {
-      "jpg": 32834,
-      "webp": 18572,
-      "avif": 14432
+      "jpg": 30483,
+      "webp": 16864,
+      "avif": 13791
      }
     },
     "360": {
@@ -438,11 +489,16 @@
      "w": 360,
      "h": 360,
      "bytes": {
-      "jpg": 21658,
-      "webp": 13576,
-      "avif": 10261
+      "jpg": 21575,
+      "webp": 13152,
+      "avif": 9800
      }
     }
+   },
+   "posterFrom": {
+    "720": "frame 0 of the shipped /videos/samba.mp4, BT.709 decode, Apple video tone (gamma 1.961 shown as sRGB)",
+    "480": "frame 0 of the shipped /videos/samba-480.mp4, BT.709 decode, Apple video tone (gamma 1.961 shown as sRGB)",
+    "360": "frame 0 of the shipped /videos/samba-480.mp4, BT.709 decode, Apple video tone (gamma 1.961 shown as sRGB)"
    }
   },
   "tiktok": {
@@ -457,8 +513,9 @@
     "frames": 241,
     "duration": 10.042,
     "src": "/videos/tiktok.mp4",
-    "bytes": 799179,
-    "crf": 26
+    "bytes": 790087,
+    "crf": 26,
+    "from": "app/tiktok.mp4"
    },
    "video480": {
     "codec": "h264",
@@ -470,20 +527,22 @@
     "frames": 241,
     "duration": 10.042,
     "src": "/videos/tiktok-480.mp4",
-    "bytes": 371236,
-    "crf": 28
+    "bytes": 380924,
+    "crf": 28,
+    "from": "app/tiktok.mp4",
+    "x264": "chroma-qp-offset=-2"
    },
    "posterFrame": 0,
-   "posterTime": 0,
+   "posterTime": 0.021,
    "poster": {
     "720": {
      "src": "/media/dancers/tiktok-poster-720.jpg",
      "w": 720,
      "h": 720,
      "bytes": {
-      "jpg": 44837,
-      "webp": 18882,
-      "avif": 17147
+      "jpg": 43083,
+      "webp": 18232,
+      "avif": 17469
      }
     },
     "480": {
@@ -491,9 +550,9 @@
      "w": 480,
      "h": 480,
      "bytes": {
-      "jpg": 25941,
-      "webp": 12044,
-      "avif": 10584
+      "jpg": 23935,
+      "webp": 10988,
+      "avif": 10276
      }
     },
     "360": {
@@ -501,11 +560,16 @@
      "w": 360,
      "h": 360,
      "bytes": {
-      "jpg": 17172,
-      "webp": 8756,
-      "avif": 7404
+      "jpg": 16962,
+      "webp": 8228,
+      "avif": 7150
      }
     }
+   },
+   "posterFrom": {
+    "720": "frame 0 of the shipped /videos/tiktok.mp4, BT.709 decode, Apple video tone (gamma 1.961 shown as sRGB)",
+    "480": "frame 0 of the shipped /videos/tiktok-480.mp4, BT.709 decode, Apple video tone (gamma 1.961 shown as sRGB)",
+    "360": "frame 0 of the shipped /videos/tiktok-480.mp4, BT.709 decode, Apple video tone (gamma 1.961 shown as sRGB)"
    }
   }
  },
@@ -526,8 +590,9 @@
     "frames": 111,
     "duration": 4.625,
     "src": "/media/pairs/dog-northpole/dance-540.mp4",
-    "bytes": 444703,
-    "crf": 27
+    "bytes": 445083,
+    "crf": 27,
+    "from": "media-src/phase3/retouched/pairs/np_dog_after.mp4"
    },
    "dance360": {
     "codec": "h264",
@@ -539,17 +604,19 @@
     "frames": 111,
     "duration": 4.625,
     "src": "/media/pairs/dog-northpole/dance-360.mp4",
-    "bytes": 233457,
-    "crf": 28
+    "bytes": 234377,
+    "crf": 28,
+    "from": "media-src/phase3/retouched/pairs/np_dog_after.mp4"
    },
+   "photoFrom": "the app's input photo (dogfix/np_dog_before.jpg) with the sheath's tip blurred: phase4/tips/np_dog_before_clean.jpg (G1)",
    "photo540": {
     "src": "/media/pairs/dog-northpole/photo-540.jpg",
     "w": 540,
     "h": 946,
     "bytes": {
-     "jpg": 63620,
-     "webp": 35554,
-     "avif": 30775
+     "jpg": 61130,
+     "webp": 33446,
+     "avif": 29135
     }
    },
    "poster540": {
@@ -557,9 +624,9 @@
     "w": 540,
     "h": 946,
     "bytes": {
-     "jpg": 54402,
-     "webp": 28608,
-     "avif": 22040
+     "jpg": 54297,
+     "webp": 28582,
+     "avif": 22116
     }
    },
    "photo360": {
@@ -567,9 +634,9 @@
     "w": 360,
     "h": 630,
     "bytes": {
-     "jpg": 34809,
-     "webp": 20836,
-     "avif": 16341
+     "jpg": 33924,
+     "webp": 19868,
+     "avif": 15660
     }
    },
    "poster360": {
@@ -577,9 +644,9 @@
     "w": 360,
     "h": 630,
     "bytes": {
-     "jpg": 30537,
-     "webp": 17884,
-     "avif": 13328
+     "jpg": 30528,
+     "webp": 17958,
+     "avif": 13382
     }
    }
   },
@@ -599,8 +666,9 @@
     "frames": 180,
     "duration": 7.5,
     "src": "/media/pairs/dog-livingroom/dance-540.mp4",
-    "bytes": 511647,
-    "crf": 29
+    "bytes": 507045,
+    "crf": 29,
+    "from": "media-src/phase3/retouched/pairs/lr_dog_after.mp4"
    },
    "dance360": {
     "codec": "h264",
@@ -612,8 +680,9 @@
     "frames": 180,
     "duration": 7.5,
     "src": "/media/pairs/dog-livingroom/dance-360.mp4",
-    "bytes": 253700,
-    "crf": 30
+    "bytes": 251976,
+    "crf": 30,
+    "from": "media-src/phase3/retouched/pairs/lr_dog_after.mp4"
    },
    "photo540": {
     "src": "/media/pairs/dog-livingroom/photo-540.jpg",
@@ -630,9 +699,9 @@
     "w": 540,
     "h": 946,
     "bytes": {
-     "jpg": 41209,
-     "webp": 18798,
-     "avif": 16444
+     "jpg": 40486,
+     "webp": 18612,
+     "avif": 16147
     }
    },
    "photo360": {
@@ -650,9 +719,9 @@
     "w": 360,
     "h": 630,
     "bytes": {
-     "jpg": 22554,
-     "webp": 11006,
-     "avif": 9495
+     "jpg": 22482,
+     "webp": 11022,
+     "avif": 9627
     }
    }
   },
@@ -672,8 +741,9 @@
     "frames": 168,
     "duration": 7.0,
     "src": "/media/pairs/cat-northpole/dance-540.mp4",
-    "bytes": 505473,
-    "crf": 29
+    "bytes": 509794,
+    "crf": 29,
+    "from": "media-src/pairs/np-g2/cat_after.mp4"
    },
    "dance360": {
     "codec": "h264",
@@ -685,8 +755,9 @@
     "frames": 168,
     "duration": 7.0,
     "src": "/media/pairs/cat-northpole/dance-360.mp4",
-    "bytes": 260989,
-    "crf": 30
+    "bytes": 264052,
+    "crf": 30,
+    "from": "media-src/pairs/np-g2/cat_after.mp4"
    },
    "photo540": {
     "src": "/media/pairs/cat-northpole/photo-540.jpg",
@@ -703,9 +774,9 @@
     "w": 540,
     "h": 946,
     "bytes": {
-     "jpg": 49012,
-     "webp": 24572,
-     "avif": 19020
+     "jpg": 49002,
+     "webp": 24776,
+     "avif": 19133
     }
    },
    "photo360": {
@@ -723,9 +794,9 @@
     "w": 360,
     "h": 630,
     "bytes": {
-     "jpg": 27018,
-     "webp": 15040,
-     "avif": 11437
+     "jpg": 27142,
+     "webp": 15166,
+     "avif": 11538
     }
    }
   },
@@ -745,8 +816,9 @@
     "frames": 168,
     "duration": 7.0,
     "src": "/media/pairs/cat-livingroom/dance-540.mp4",
-    "bytes": 568453,
-    "crf": 29
+    "bytes": 570504,
+    "crf": 29,
+    "from": "media-src/pairs/g2/cat_after.mp4"
    },
    "dance360": {
     "codec": "h264",
@@ -758,8 +830,9 @@
     "frames": 168,
     "duration": 7.0,
     "src": "/media/pairs/cat-livingroom/dance-360.mp4",
-    "bytes": 280519,
-    "crf": 30
+    "bytes": 281329,
+    "crf": 30,
+    "from": "media-src/pairs/g2/cat_after.mp4"
    },
    "photo540": {
     "src": "/media/pairs/cat-livingroom/photo-540.jpg",
@@ -776,9 +849,9 @@
     "w": 540,
     "h": 946,
     "bytes": {
-     "jpg": 56941,
-     "webp": 28620,
-     "avif": 23915
+     "jpg": 56700,
+     "webp": 28432,
+     "avif": 23710
     }
    },
    "photo360": {
@@ -796,9 +869,9 @@
     "w": 360,
     "h": 630,
     "bytes": {
-     "jpg": 30335,
-     "webp": 17142,
-     "avif": 13557
+     "jpg": 30323,
+     "webp": 16954,
+     "avif": 13521
     }
    }
   },
@@ -818,8 +891,9 @@
     "frames": 106,
     "duration": 4.417,
     "src": "/media/pairs/baby/dance-540.mp4",
-    "bytes": 210985,
-    "crf": 27
+    "bytes": 206428,
+    "crf": 27,
+    "from": "media-src/pairs/g2/baby_after.mp4"
    },
    "dance360": {
     "codec": "h264",
@@ -831,8 +905,9 @@
     "frames": 106,
     "duration": 4.417,
     "src": "/media/pairs/baby/dance-360.mp4",
-    "bytes": 103510,
-    "crf": 28
+    "bytes": 101981,
+    "crf": 28,
+    "from": "media-src/pairs/g2/baby_after.mp4"
    },
    "photo540": {
     "src": "/media/pairs/baby/photo-540.jpg",
@@ -849,9 +924,9 @@
     "w": 540,
     "h": 946,
     "bytes": {
-     "jpg": 23732,
-     "webp": 8958,
-     "avif": 8365
+     "jpg": 23644,
+     "webp": 8760,
+     "avif": 8415
     }
    },
    "photo360": {
@@ -869,9 +944,9 @@
     "w": 360,
     "h": 630,
     "bytes": {
-     "jpg": 13392,
-     "webp": 5282,
-     "avif": 5149
+     "jpg": 13409,
+     "webp": 5170,
+     "avif": 5165
     }
    }
   },
@@ -891,8 +966,9 @@
     "frames": 149,
     "duration": 6.208,
     "src": "/media/pairs/you/dance-540.mp4",
-    "bytes": 422232,
-    "crf": 29
+    "bytes": 421017,
+    "crf": 29,
+    "from": "media-src/pairs/g2/adult_after.mp4"
    },
    "dance360": {
     "codec": "h264",
@@ -904,8 +980,9 @@
     "frames": 149,
     "duration": 6.208,
     "src": "/media/pairs/you/dance-360.mp4",
-    "bytes": 276418,
-    "crf": 28
+    "bytes": 275289,
+    "crf": 28,
+    "from": "media-src/pairs/g2/adult_after.mp4"
    },
    "photo540": {
     "src": "/media/pairs/you/photo-540.jpg",
@@ -922,9 +999,9 @@
     "w": 540,
     "h": 946,
     "bytes": {
-     "jpg": 48904,
-     "webp": 21524,
-     "avif": 18877
+     "jpg": 48744,
+     "webp": 21212,
+     "avif": 18732
     }
    },
    "photo360": {
@@ -942,9 +1019,9 @@
     "w": 360,
     "h": 630,
     "bytes": {
-     "jpg": 28129,
-     "webp": 13962,
-     "avif": 11287
+     "jpg": 28151,
+     "webp": 13860,
+     "avif": 11185
     }
    },
    "frames": {
@@ -1031,8 +1108,9 @@
     "frames": 96,
     "duration": 4.0,
     "src": "/media/styles/ballet/dog-dance-540.mp4",
-    "bytes": 261848,
-    "crf": 27
+    "bytes": 265245,
+    "crf": 27,
+    "from": "media-src/phase3/retouched/styles/dog_ballet_hero.mp4"
    },
    "dog360": {
     "codec": "h264",
@@ -1044,8 +1122,9 @@
     "frames": 96,
     "duration": 4.0,
     "src": "/media/styles/ballet/dog-dance-360.mp4",
-    "bytes": 138142,
-    "crf": 28
+    "bytes": 139585,
+    "crf": 28,
+    "from": "media-src/phase3/retouched/styles/dog_ballet_hero.mp4"
    },
    "cat540": {
     "codec": "h264",
@@ -1057,8 +1136,9 @@
     "frames": 96,
     "duration": 4.0,
     "src": "/media/styles/ballet/cat-dance-540.mp4",
-    "bytes": 347642,
-    "crf": 27
+    "bytes": 348370,
+    "crf": 27,
+    "from": "media-src/phase3/catalog-2026-11-24.1/cat_ballet_hero.mp4"
    },
    "cat360": {
     "codec": "h264",
@@ -1070,19 +1150,21 @@
     "frames": 96,
     "duration": 4.0,
     "src": "/media/styles/ballet/cat-dance-360.mp4",
-    "bytes": 178522,
-    "crf": 28
+    "bytes": 181837,
+    "crf": 28,
+    "from": "media-src/phase3/catalog-2026-11-24.1/cat_ballet_hero.mp4"
    },
    "dogPosterFrame": 0,
+   "dogPosterTime": 0.021,
    "dogPoster": {
     "720": {
      "src": "/media/styles/ballet/dog-dance-poster-720.jpg",
      "w": 720,
      "h": 1280,
      "bytes": {
-      "jpg": 67921,
-      "webp": 29876,
-      "avif": 25548
+      "jpg": 68792,
+      "webp": 29598,
+      "avif": 25290
      }
     },
     "540": {
@@ -1090,9 +1172,9 @@
      "w": 540,
      "h": 960,
      "bytes": {
-      "jpg": 46888,
-      "webp": 20612,
-      "avif": 17600
+      "jpg": 45444,
+      "webp": 21146,
+      "avif": 17693
      }
     },
     "360": {
@@ -1100,22 +1182,28 @@
      "w": 360,
      "h": 640,
      "bytes": {
-      "jpg": 26301,
-      "webp": 12876,
-      "avif": 10707
+      "jpg": 24850,
+      "webp": 12548,
+      "avif": 10477
      }
     }
    },
+   "dogPosterFrom": {
+    "720": "frame 0 of the shipped /media/styles/ballet/dog-dance-540.mp4, BT.709 decode, Apple video tone (gamma 1.961 shown as sRGB), enlarged to 720x1280",
+    "540": "frame 0 of the shipped /media/styles/ballet/dog-dance-540.mp4, BT.709 decode, Apple video tone (gamma 1.961 shown as sRGB)",
+    "360": "frame 0 of the shipped /media/styles/ballet/dog-dance-360.mp4, BT.709 decode, Apple video tone (gamma 1.961 shown as sRGB)"
+   },
    "catPosterFrame": 0,
+   "catPosterTime": 0.021,
    "catPoster": {
     "720": {
      "src": "/media/styles/ballet/cat-dance-poster-720.jpg",
      "w": 720,
      "h": 1280,
      "bytes": {
-      "jpg": 63945,
-      "webp": 45206,
-      "avif": 39556
+      "jpg": 94353,
+      "webp": 47312,
+      "avif": 39514
      }
     },
     "540": {
@@ -1123,9 +1211,9 @@
      "w": 540,
      "h": 960,
      "bytes": {
-      "jpg": 60760,
-      "webp": 31892,
-      "avif": 26626
+      "jpg": 62160,
+      "webp": 33314,
+      "avif": 28098
      }
     },
     "360": {
@@ -1133,11 +1221,16 @@
      "w": 360,
      "h": 640,
      "bytes": {
-      "jpg": 32689,
-      "webp": 18670,
-      "avif": 14897
+      "jpg": 32599,
+      "webp": 19140,
+      "avif": 15541
      }
     }
+   },
+   "catPosterFrom": {
+    "720": "frame 0 of the shipped /media/styles/ballet/cat-dance-540.mp4, BT.709 decode, Apple video tone (gamma 1.961 shown as sRGB), enlarged to 720x1280",
+    "540": "frame 0 of the shipped /media/styles/ballet/cat-dance-540.mp4, BT.709 decode, Apple video tone (gamma 1.961 shown as sRGB)",
+    "360": "frame 0 of the shipped /media/styles/ballet/cat-dance-360.mp4, BT.709 decode, Apple video tone (gamma 1.961 shown as sRGB)"
    }
   },
   "bellydance": {
@@ -1153,8 +1246,9 @@
     "frames": 96,
     "duration": 4.0,
     "src": "/media/styles/bellydance/dog-dance-540.mp4",
-    "bytes": 381209,
-    "crf": 27
+    "bytes": 379632,
+    "crf": 27,
+    "from": "media-src/phase3/retouched/styles/dog_bellydance_hero.mp4"
    },
    "dog360": {
     "codec": "h264",
@@ -1166,8 +1260,9 @@
     "frames": 96,
     "duration": 4.0,
     "src": "/media/styles/bellydance/dog-dance-360.mp4",
-    "bytes": 197336,
-    "crf": 28
+    "bytes": 198695,
+    "crf": 28,
+    "from": "media-src/phase3/retouched/styles/dog_bellydance_hero.mp4"
    },
    "cat540": {
     "codec": "h264",
@@ -1179,8 +1274,9 @@
     "frames": 96,
     "duration": 4.0,
     "src": "/media/styles/bellydance/cat-dance-540.mp4",
-    "bytes": 441082,
-    "crf": 27
+    "bytes": 439220,
+    "crf": 27,
+    "from": "media-src/phase3/catalog-2026-11-24.1/cat_bellydance_hero.mp4"
    },
    "cat360": {
     "codec": "h264",
@@ -1192,19 +1288,21 @@
     "frames": 96,
     "duration": 4.0,
     "src": "/media/styles/bellydance/cat-dance-360.mp4",
-    "bytes": 225223,
-    "crf": 28
+    "bytes": 224828,
+    "crf": 28,
+    "from": "media-src/phase3/catalog-2026-11-24.1/cat_bellydance_hero.mp4"
    },
    "dogPosterFrame": 0,
+   "dogPosterTime": 0.021,
    "dogPoster": {
     "720": {
      "src": "/media/styles/bellydance/dog-dance-poster-720.jpg",
      "w": 720,
      "h": 1280,
      "bytes": {
-      "jpg": 59124,
-      "webp": 25776,
-      "avif": 22065
+      "jpg": 56842,
+      "webp": 23848,
+      "avif": 20929
      }
     },
     "540": {
@@ -1212,9 +1310,9 @@
      "w": 540,
      "h": 960,
      "bytes": {
-      "jpg": 41176,
-      "webp": 17832,
-      "avif": 15783
+      "jpg": 37348,
+      "webp": 16498,
+      "avif": 14678
      }
     },
     "360": {
@@ -1222,22 +1320,28 @@
      "w": 360,
      "h": 640,
      "bytes": {
-      "jpg": 23049,
-      "webp": 11070,
-      "avif": 9573
+      "jpg": 20420,
+      "webp": 9874,
+      "avif": 8853
      }
     }
    },
+   "dogPosterFrom": {
+    "720": "frame 0 of the shipped /media/styles/bellydance/dog-dance-540.mp4, BT.709 decode, Apple video tone (gamma 1.961 shown as sRGB), enlarged to 720x1280",
+    "540": "frame 0 of the shipped /media/styles/bellydance/dog-dance-540.mp4, BT.709 decode, Apple video tone (gamma 1.961 shown as sRGB)",
+    "360": "frame 0 of the shipped /media/styles/bellydance/dog-dance-360.mp4, BT.709 decode, Apple video tone (gamma 1.961 shown as sRGB)"
+   },
    "catPosterFrame": 0,
+   "catPosterTime": 0.021,
    "catPoster": {
     "720": {
      "src": "/media/styles/bellydance/cat-dance-poster-720.jpg",
      "w": 720,
      "h": 1280,
      "bytes": {
-      "jpg": 58211,
-      "webp": 30950,
-      "avif": 28445
+      "jpg": 69339,
+      "webp": 29244,
+      "avif": 26606
      }
     },
     "540": {
@@ -1245,9 +1349,9 @@
      "w": 540,
      "h": 960,
      "bytes": {
-      "jpg": 47571,
-      "webp": 21830,
-      "avif": 19594
+      "jpg": 44492,
+      "webp": 20704,
+      "avif": 18848
      }
     },
     "360": {
@@ -1255,11 +1359,16 @@
      "w": 360,
      "h": 640,
      "bytes": {
-      "jpg": 25385,
-      "webp": 12774,
-      "avif": 11370
+      "jpg": 23517,
+      "webp": 11960,
+      "avif": 10971
      }
     }
+   },
+   "catPosterFrom": {
+    "720": "frame 0 of the shipped /media/styles/bellydance/cat-dance-540.mp4, BT.709 decode, Apple video tone (gamma 1.961 shown as sRGB), enlarged to 720x1280",
+    "540": "frame 0 of the shipped /media/styles/bellydance/cat-dance-540.mp4, BT.709 decode, Apple video tone (gamma 1.961 shown as sRGB)",
+    "360": "frame 0 of the shipped /media/styles/bellydance/cat-dance-360.mp4, BT.709 decode, Apple video tone (gamma 1.961 shown as sRGB)"
    }
   },
   "countryline": {
@@ -1275,8 +1384,9 @@
     "frames": 96,
     "duration": 4.0,
     "src": "/media/styles/countryline/dog-dance-540.mp4",
-    "bytes": 408765,
-    "crf": 27
+    "bytes": 410874,
+    "crf": 27,
+    "from": "media-src/phase3/retouched/styles/dog_countryline_hero.mp4"
    },
    "dog360": {
     "codec": "h264",
@@ -1288,8 +1398,9 @@
     "frames": 96,
     "duration": 4.0,
     "src": "/media/styles/countryline/dog-dance-360.mp4",
-    "bytes": 215138,
-    "crf": 28
+    "bytes": 216679,
+    "crf": 28,
+    "from": "media-src/phase3/retouched/styles/dog_countryline_hero.mp4"
    },
    "cat540": {
     "codec": "h264",
@@ -1301,8 +1412,9 @@
     "frames": 96,
     "duration": 4.0,
     "src": "/media/styles/countryline/cat-dance-540.mp4",
-    "bytes": 411856,
-    "crf": 27
+    "bytes": 416947,
+    "crf": 27,
+    "from": "media-src/phase3/catalog-2026-11-24.1/cat_countryline_hero.mp4"
    },
    "cat360": {
     "codec": "h264",
@@ -1314,19 +1426,21 @@
     "frames": 96,
     "duration": 4.0,
     "src": "/media/styles/countryline/cat-dance-360.mp4",
-    "bytes": 214495,
-    "crf": 28
+    "bytes": 214929,
+    "crf": 28,
+    "from": "media-src/phase3/catalog-2026-11-24.1/cat_countryline_hero.mp4"
    },
    "dogPosterFrame": 0,
+   "dogPosterTime": 0.021,
    "dogPoster": {
     "720": {
      "src": "/media/styles/countryline/dog-dance-poster-720.jpg",
      "w": 720,
      "h": 1280,
      "bytes": {
-      "jpg": 118615,
-      "webp": 61096,
-      "avif": 51316
+      "jpg": 113454,
+      "webp": 57454,
+      "avif": 48359
      }
     },
     "540": {
@@ -1334,9 +1448,9 @@
      "w": 540,
      "h": 960,
      "bytes": {
-      "jpg": 78040,
-      "webp": 41602,
-      "avif": 34704
+      "jpg": 74377,
+      "webp": 41770,
+      "avif": 34516
      }
     },
     "360": {
@@ -1344,22 +1458,28 @@
      "w": 360,
      "h": 640,
      "bytes": {
-      "jpg": 40652,
-      "webp": 24036,
-      "avif": 18610
+      "jpg": 38389,
+      "webp": 23486,
+      "avif": 18788
      }
     }
    },
+   "dogPosterFrom": {
+    "720": "frame 0 of the shipped /media/styles/countryline/dog-dance-540.mp4, BT.709 decode, Apple video tone (gamma 1.961 shown as sRGB), enlarged to 720x1280",
+    "540": "frame 0 of the shipped /media/styles/countryline/dog-dance-540.mp4, BT.709 decode, Apple video tone (gamma 1.961 shown as sRGB)",
+    "360": "frame 0 of the shipped /media/styles/countryline/dog-dance-360.mp4, BT.709 decode, Apple video tone (gamma 1.961 shown as sRGB)"
+   },
    "catPosterFrame": 0,
+   "catPosterTime": 0.021,
    "catPoster": {
     "720": {
      "src": "/media/styles/countryline/cat-dance-poster-720.jpg",
      "w": 720,
      "h": 1280,
      "bytes": {
-      "jpg": 70314,
-      "webp": 55434,
-      "avif": 47550
+      "jpg": 112769,
+      "webp": 55556,
+      "avif": 47983
      }
     },
     "540": {
@@ -1367,9 +1487,9 @@
      "w": 540,
      "h": 960,
      "bytes": {
-      "jpg": 71122,
-      "webp": 36698,
-      "avif": 32642
+      "jpg": 73436,
+      "webp": 39934,
+      "avif": 34391
      }
     },
     "360": {
@@ -1377,11 +1497,16 @@
      "w": 360,
      "h": 640,
      "bytes": {
-      "jpg": 37444,
-      "webp": 22694,
-      "avif": 17649
+      "jpg": 37607,
+      "webp": 22176,
+      "avif": 18596
      }
     }
+   },
+   "catPosterFrom": {
+    "720": "frame 0 of the shipped /media/styles/countryline/cat-dance-540.mp4, BT.709 decode, Apple video tone (gamma 1.961 shown as sRGB), enlarged to 720x1280",
+    "540": "frame 0 of the shipped /media/styles/countryline/cat-dance-540.mp4, BT.709 decode, Apple video tone (gamma 1.961 shown as sRGB)",
+    "360": "frame 0 of the shipped /media/styles/countryline/cat-dance-360.mp4, BT.709 decode, Apple video tone (gamma 1.961 shown as sRGB)"
    }
   },
   "flamenco": {
@@ -1397,8 +1522,9 @@
     "frames": 96,
     "duration": 4.0,
     "src": "/media/styles/flamenco/cat-dance-540.mp4",
-    "bytes": 422274,
-    "crf": 27
+    "bytes": 422478,
+    "crf": 27,
+    "from": "media-src/phase3/catalog-2026-11-24.1/cat_flamenco_hero.mp4"
    },
    "cat360": {
     "codec": "h264",
@@ -1410,19 +1536,21 @@
     "frames": 96,
     "duration": 4.0,
     "src": "/media/styles/flamenco/cat-dance-360.mp4",
-    "bytes": 221889,
-    "crf": 28
+    "bytes": 223598,
+    "crf": 28,
+    "from": "media-src/phase3/catalog-2026-11-24.1/cat_flamenco_hero.mp4"
    },
    "catPosterFrame": 0,
+   "catPosterTime": 0.021,
    "catPoster": {
     "720": {
      "src": "/media/styles/flamenco/cat-dance-poster-720.jpg",
      "w": 720,
      "h": 1280,
      "bytes": {
-      "jpg": 63135,
-      "webp": 33828,
-      "avif": 31299
+      "jpg": 77146,
+      "webp": 33076,
+      "avif": 30093
      }
     },
     "540": {
@@ -1430,9 +1558,9 @@
      "w": 540,
      "h": 960,
      "bytes": {
-      "jpg": 52835,
-      "webp": 24202,
-      "avif": 21206
+      "jpg": 50870,
+      "webp": 23560,
+      "avif": 21111
      }
     },
     "360": {
@@ -1440,11 +1568,16 @@
      "w": 360,
      "h": 640,
      "bytes": {
-      "jpg": 29677,
-      "webp": 15054,
-      "avif": 12724
+      "jpg": 27930,
+      "webp": 14240,
+      "avif": 12457
      }
     }
+   },
+   "catPosterFrom": {
+    "720": "frame 0 of the shipped /media/styles/flamenco/cat-dance-540.mp4, BT.709 decode, Apple video tone (gamma 1.961 shown as sRGB), enlarged to 720x1280",
+    "540": "frame 0 of the shipped /media/styles/flamenco/cat-dance-540.mp4, BT.709 decode, Apple video tone (gamma 1.961 shown as sRGB)",
+    "360": "frame 0 of the shipped /media/styles/flamenco/cat-dance-360.mp4, BT.709 decode, Apple video tone (gamma 1.961 shown as sRGB)"
    }
   },
   "hiphop": {
@@ -1460,8 +1593,9 @@
     "frames": 96,
     "duration": 4.0,
     "src": "/media/styles/hiphop/cat-dance-540.mp4",
-    "bytes": 421898,
-    "crf": 27
+    "bytes": 424647,
+    "crf": 27,
+    "from": "media-src/phase3/catalog-2026-11-24.1/cat_hiphop_hero.mp4"
    },
    "cat360": {
     "codec": "h264",
@@ -1473,19 +1607,21 @@
     "frames": 96,
     "duration": 4.0,
     "src": "/media/styles/hiphop/cat-dance-360.mp4",
-    "bytes": 222332,
-    "crf": 28
+    "bytes": 223848,
+    "crf": 28,
+    "from": "media-src/phase3/catalog-2026-11-24.1/cat_hiphop_hero.mp4"
    },
    "catPosterFrame": 0,
+   "catPosterTime": 0.021,
    "catPoster": {
     "720": {
      "src": "/media/styles/hiphop/cat-dance-poster-720.jpg",
      "w": 720,
      "h": 1280,
      "bytes": {
-      "jpg": 63870,
-      "webp": 42556,
-      "avif": 38486
+      "jpg": 86333,
+      "webp": 42222,
+      "avif": 36432
      }
     },
     "540": {
@@ -1493,9 +1629,9 @@
      "w": 540,
      "h": 960,
      "bytes": {
-      "jpg": 58050,
-      "webp": 29666,
-      "avif": 26150
+      "jpg": 56663,
+      "webp": 30562,
+      "avif": 25861
      }
     },
     "360": {
@@ -1503,11 +1639,16 @@
      "w": 360,
      "h": 640,
      "bytes": {
-      "jpg": 31754,
-      "webp": 17908,
-      "avif": 15325
+      "jpg": 30323,
+      "webp": 17782,
+      "avif": 14840
      }
     }
+   },
+   "catPosterFrom": {
+    "720": "frame 0 of the shipped /media/styles/hiphop/cat-dance-540.mp4, BT.709 decode, Apple video tone (gamma 1.961 shown as sRGB), enlarged to 720x1280",
+    "540": "frame 0 of the shipped /media/styles/hiphop/cat-dance-540.mp4, BT.709 decode, Apple video tone (gamma 1.961 shown as sRGB)",
+    "360": "frame 0 of the shipped /media/styles/hiphop/cat-dance-360.mp4, BT.709 decode, Apple video tone (gamma 1.961 shown as sRGB)"
    }
   },
   "hula": {
@@ -1523,8 +1664,9 @@
     "frames": 96,
     "duration": 4.0,
     "src": "/media/styles/hula/cat-dance-540.mp4",
-    "bytes": 376190,
-    "crf": 29
+    "bytes": 378483,
+    "crf": 29,
+    "from": "media-src/phase3/catalog-2026-11-24.1/cat_hula_hero.mp4"
    },
    "cat360": {
     "codec": "h264",
@@ -1536,19 +1678,21 @@
     "frames": 96,
     "duration": 4.0,
     "src": "/media/styles/hula/cat-dance-360.mp4",
-    "bytes": 239800,
-    "crf": 28
+    "bytes": 239490,
+    "crf": 28,
+    "from": "media-src/phase3/catalog-2026-11-24.1/cat_hula_hero.mp4"
    },
    "catPosterFrame": 0,
+   "catPosterTime": 0.021,
    "catPoster": {
     "720": {
      "src": "/media/styles/hula/cat-dance-poster-720.jpg",
      "w": 720,
      "h": 1280,
      "bytes": {
-      "jpg": 68497,
-      "webp": 50810,
-      "avif": 43100
+      "jpg": 92571,
+      "webp": 46782,
+      "avif": 38838
      }
     },
     "540": {
@@ -1556,9 +1700,9 @@
      "w": 540,
      "h": 960,
      "bytes": {
-      "jpg": 65182,
-      "webp": 35684,
-      "avif": 29090
+      "jpg": 59856,
+      "webp": 33016,
+      "avif": 27521
      }
     },
     "360": {
@@ -1566,11 +1710,16 @@
      "w": 360,
      "h": 640,
      "bytes": {
-      "jpg": 35012,
-      "webp": 22420,
-      "avif": 16228
+      "jpg": 32260,
+      "webp": 19236,
+      "avif": 15734
      }
     }
+   },
+   "catPosterFrom": {
+    "720": "frame 0 of the shipped /media/styles/hula/cat-dance-540.mp4, BT.709 decode, Apple video tone (gamma 1.961 shown as sRGB), enlarged to 720x1280",
+    "540": "frame 0 of the shipped /media/styles/hula/cat-dance-540.mp4, BT.709 decode, Apple video tone (gamma 1.961 shown as sRGB)",
+    "360": "frame 0 of the shipped /media/styles/hula/cat-dance-360.mp4, BT.709 decode, Apple video tone (gamma 1.961 shown as sRGB)"
    }
   },
   "reggaeton": {
@@ -1586,8 +1735,9 @@
     "frames": 96,
     "duration": 4.0,
     "src": "/media/styles/reggaeton/dog-dance-540.mp4",
-    "bytes": 398535,
-    "crf": 27
+    "bytes": 397423,
+    "crf": 27,
+    "from": "media-src/phase3/retouched/styles/dog_reggaeton_hero.mp4"
    },
    "dog360": {
     "codec": "h264",
@@ -1599,8 +1749,9 @@
     "frames": 96,
     "duration": 4.0,
     "src": "/media/styles/reggaeton/dog-dance-360.mp4",
-    "bytes": 212710,
-    "crf": 28
+    "bytes": 212327,
+    "crf": 28,
+    "from": "media-src/phase3/retouched/styles/dog_reggaeton_hero.mp4"
    },
    "cat540": {
     "codec": "h264",
@@ -1612,8 +1763,9 @@
     "frames": 96,
     "duration": 4.0,
     "src": "/media/styles/reggaeton/cat-dance-540.mp4",
-    "bytes": 404995,
-    "crf": 27
+    "bytes": 404810,
+    "crf": 27,
+    "from": "media-src/phase3/catalog-2026-11-24.1/cat_reggaeton_hero.mp4"
    },
    "cat360": {
     "codec": "h264",
@@ -1625,19 +1777,21 @@
     "frames": 96,
     "duration": 4.0,
     "src": "/media/styles/reggaeton/cat-dance-360.mp4",
-    "bytes": 219317,
-    "crf": 28
+    "bytes": 219756,
+    "crf": 28,
+    "from": "media-src/phase3/catalog-2026-11-24.1/cat_reggaeton_hero.mp4"
    },
    "dogPosterFrame": 0,
+   "dogPosterTime": 0.021,
    "dogPoster": {
     "720": {
      "src": "/media/styles/reggaeton/dog-dance-poster-720.jpg",
      "w": 720,
      "h": 1280,
      "bytes": {
-      "jpg": 91113,
-      "webp": 42604,
-      "avif": 36275
+      "jpg": 89886,
+      "webp": 40374,
+      "avif": 34510
      }
     },
     "540": {
@@ -1645,9 +1799,9 @@
      "w": 540,
      "h": 960,
      "bytes": {
-      "jpg": 63004,
-      "webp": 30608,
-      "avif": 25027
+      "jpg": 58958,
+      "webp": 28902,
+      "avif": 24520
      }
     },
     "360": {
@@ -1655,22 +1809,28 @@
      "w": 360,
      "h": 640,
      "bytes": {
-      "jpg": 34627,
-      "webp": 19200,
-      "avif": 14579
+      "jpg": 32486,
+      "webp": 17506,
+      "avif": 14119
      }
     }
    },
+   "dogPosterFrom": {
+    "720": "frame 0 of the shipped /media/styles/reggaeton/dog-dance-540.mp4, BT.709 decode, Apple video tone (gamma 1.961 shown as sRGB), enlarged to 720x1280",
+    "540": "frame 0 of the shipped /media/styles/reggaeton/dog-dance-540.mp4, BT.709 decode, Apple video tone (gamma 1.961 shown as sRGB)",
+    "360": "frame 0 of the shipped /media/styles/reggaeton/dog-dance-360.mp4, BT.709 decode, Apple video tone (gamma 1.961 shown as sRGB)"
+   },
    "catPosterFrame": 0,
+   "catPosterTime": 0.021,
    "catPoster": {
     "720": {
      "src": "/media/styles/reggaeton/cat-dance-poster-720.jpg",
      "w": 720,
      "h": 1280,
      "bytes": {
-      "jpg": 64129,
-      "webp": 37466,
-      "avif": 33083
+      "jpg": 83403,
+      "webp": 36656,
+      "avif": 31301
      }
     },
     "540": {
@@ -1678,9 +1838,9 @@
      "w": 540,
      "h": 960,
      "bytes": {
-      "jpg": 57661,
-      "webp": 27208,
-      "avif": 22715
+      "jpg": 55129,
+      "webp": 26496,
+      "avif": 22340
      }
     },
     "360": {
@@ -1688,11 +1848,16 @@
      "w": 360,
      "h": 640,
      "bytes": {
-      "jpg": 32650,
-      "webp": 17650,
-      "avif": 13951
+      "jpg": 30967,
+      "webp": 16736,
+      "avif": 13709
      }
     }
+   },
+   "catPosterFrom": {
+    "720": "frame 0 of the shipped /media/styles/reggaeton/cat-dance-540.mp4, BT.709 decode, Apple video tone (gamma 1.961 shown as sRGB), enlarged to 720x1280",
+    "540": "frame 0 of the shipped /media/styles/reggaeton/cat-dance-540.mp4, BT.709 decode, Apple video tone (gamma 1.961 shown as sRGB)",
+    "360": "frame 0 of the shipped /media/styles/reggaeton/cat-dance-360.mp4, BT.709 decode, Apple video tone (gamma 1.961 shown as sRGB)"
    }
   },
   "swing": {
@@ -1708,8 +1873,9 @@
     "frames": 96,
     "duration": 4.0,
     "src": "/media/styles/swing/dog-dance-540.mp4",
-    "bytes": 301158,
-    "crf": 27
+    "bytes": 298609,
+    "crf": 27,
+    "from": "media-src/phase3/retouched/styles/dog_swing_hero.mp4"
    },
    "dog360": {
     "codec": "h264",
@@ -1721,8 +1887,9 @@
     "frames": 96,
     "duration": 4.0,
     "src": "/media/styles/swing/dog-dance-360.mp4",
-    "bytes": 160853,
-    "crf": 28
+    "bytes": 160616,
+    "crf": 28,
+    "from": "media-src/phase3/retouched/styles/dog_swing_hero.mp4"
    },
    "cat540": {
     "codec": "h264",
@@ -1734,8 +1901,9 @@
     "frames": 96,
     "duration": 4.0,
     "src": "/media/styles/swing/cat-dance-540.mp4",
-    "bytes": 365205,
-    "crf": 27
+    "bytes": 364779,
+    "crf": 27,
+    "from": "media-src/phase3/catalog-2026-11-24.1/cat_swing_hero.mp4"
    },
    "cat360": {
     "codec": "h264",
@@ -1747,19 +1915,21 @@
     "frames": 96,
     "duration": 4.0,
     "src": "/media/styles/swing/cat-dance-360.mp4",
-    "bytes": 192172,
-    "crf": 28
+    "bytes": 192960,
+    "crf": 28,
+    "from": "media-src/phase3/catalog-2026-11-24.1/cat_swing_hero.mp4"
    },
    "dogPosterFrame": 0,
+   "dogPosterTime": 0.021,
    "dogPoster": {
     "720": {
      "src": "/media/styles/swing/dog-dance-poster-720.jpg",
      "w": 720,
      "h": 1280,
      "bytes": {
-      "jpg": 80454,
-      "webp": 35724,
-      "avif": 31156
+      "jpg": 79077,
+      "webp": 35396,
+      "avif": 30439
      }
     },
     "540": {
@@ -1767,9 +1937,9 @@
      "w": 540,
      "h": 960,
      "bytes": {
-      "jpg": 54802,
-      "webp": 24858,
-      "avif": 22031
+      "jpg": 52533,
+      "webp": 24926,
+      "avif": 21919
      }
     },
     "360": {
@@ -1777,22 +1947,28 @@
      "w": 360,
      "h": 640,
      "bytes": {
-      "jpg": 30048,
-      "webp": 15740,
-      "avif": 13033
+      "jpg": 28323,
+      "webp": 15186,
+      "avif": 12793
      }
     }
    },
+   "dogPosterFrom": {
+    "720": "frame 0 of the shipped /media/styles/swing/dog-dance-540.mp4, BT.709 decode, Apple video tone (gamma 1.961 shown as sRGB), enlarged to 720x1280",
+    "540": "frame 0 of the shipped /media/styles/swing/dog-dance-540.mp4, BT.709 decode, Apple video tone (gamma 1.961 shown as sRGB)",
+    "360": "frame 0 of the shipped /media/styles/swing/dog-dance-360.mp4, BT.709 decode, Apple video tone (gamma 1.961 shown as sRGB)"
+   },
    "catPosterFrame": 0,
+   "catPosterTime": 0.021,
    "catPoster": {
     "720": {
      "src": "/media/styles/swing/cat-dance-poster-720.jpg",
      "w": 720,
      "h": 1280,
      "bytes": {
-      "jpg": 68641,
-      "webp": 41714,
-      "avif": 36071
+      "jpg": 90141,
+      "webp": 41576,
+      "avif": 34546
      }
     },
     "540": {
@@ -1800,9 +1976,9 @@
      "w": 540,
      "h": 960,
      "bytes": {
-      "jpg": 60320,
-      "webp": 29322,
-      "avif": 24529
+      "jpg": 59312,
+      "webp": 29446,
+      "avif": 24486
      }
     },
     "360": {
@@ -1810,11 +1986,16 @@
      "w": 360,
      "h": 640,
      "bytes": {
-      "jpg": 32727,
-      "webp": 18270,
-      "avif": 14343
+      "jpg": 31793,
+      "webp": 17440,
+      "avif": 14195
      }
     }
+   },
+   "catPosterFrom": {
+    "720": "frame 0 of the shipped /media/styles/swing/cat-dance-540.mp4, BT.709 decode, Apple video tone (gamma 1.961 shown as sRGB), enlarged to 720x1280",
+    "540": "frame 0 of the shipped /media/styles/swing/cat-dance-540.mp4, BT.709 decode, Apple video tone (gamma 1.961 shown as sRGB)",
+    "360": "frame 0 of the shipped /media/styles/swing/cat-dance-360.mp4, BT.709 decode, Apple video tone (gamma 1.961 shown as sRGB)"
    }
   },
   "tango": {
@@ -1830,8 +2011,9 @@
     "frames": 96,
     "duration": 4.0,
     "src": "/media/styles/tango/dog-dance-540.mp4",
-    "bytes": 318673,
-    "crf": 27
+    "bytes": 323074,
+    "crf": 27,
+    "from": "media-src/phase3/retouched/styles/dog_tango_hero.mp4"
    },
    "dog360": {
     "codec": "h264",
@@ -1843,8 +2025,9 @@
     "frames": 96,
     "duration": 4.0,
     "src": "/media/styles/tango/dog-dance-360.mp4",
-    "bytes": 169078,
-    "crf": 28
+    "bytes": 171207,
+    "crf": 28,
+    "from": "media-src/phase3/retouched/styles/dog_tango_hero.mp4"
    },
    "cat540": {
     "codec": "h264",
@@ -1856,8 +2039,9 @@
     "frames": 96,
     "duration": 4.0,
     "src": "/media/styles/tango/cat-dance-540.mp4",
-    "bytes": 317699,
-    "crf": 27
+    "bytes": 316055,
+    "crf": 27,
+    "from": "media-src/phase3/catalog-2026-11-24.1/cat_tango_hero.mp4"
    },
    "cat360": {
     "codec": "h264",
@@ -1869,19 +2053,21 @@
     "frames": 96,
     "duration": 4.0,
     "src": "/media/styles/tango/cat-dance-360.mp4",
-    "bytes": 168566,
-    "crf": 28
+    "bytes": 169648,
+    "crf": 28,
+    "from": "media-src/phase3/catalog-2026-11-24.1/cat_tango_hero.mp4"
    },
    "dogPosterFrame": 0,
+   "dogPosterTime": 0.021,
    "dogPoster": {
     "720": {
      "src": "/media/styles/tango/dog-dance-poster-720.jpg",
      "w": 720,
      "h": 1280,
      "bytes": {
-      "jpg": 79886,
-      "webp": 35354,
-      "avif": 29625
+      "jpg": 80375,
+      "webp": 34836,
+      "avif": 29271
      }
     },
     "540": {
@@ -1889,9 +2075,9 @@
      "w": 540,
      "h": 960,
      "bytes": {
-      "jpg": 54541,
-      "webp": 24966,
-      "avif": 20463
+      "jpg": 52365,
+      "webp": 24712,
+      "avif": 20632
      }
     },
     "360": {
@@ -1899,22 +2085,28 @@
      "w": 360,
      "h": 640,
      "bytes": {
-      "jpg": 30356,
-      "webp": 15146,
-      "avif": 12099
+      "jpg": 28640,
+      "webp": 15046,
+      "avif": 12021
      }
     }
    },
+   "dogPosterFrom": {
+    "720": "frame 0 of the shipped /media/styles/tango/dog-dance-540.mp4, BT.709 decode, Apple video tone (gamma 1.961 shown as sRGB), enlarged to 720x1280",
+    "540": "frame 0 of the shipped /media/styles/tango/dog-dance-540.mp4, BT.709 decode, Apple video tone (gamma 1.961 shown as sRGB)",
+    "360": "frame 0 of the shipped /media/styles/tango/dog-dance-360.mp4, BT.709 decode, Apple video tone (gamma 1.961 shown as sRGB)"
+   },
    "catPosterFrame": 0,
+   "catPosterTime": 0.021,
    "catPoster": {
     "720": {
      "src": "/media/styles/tango/cat-dance-poster-720.jpg",
      "w": 720,
      "h": 1280,
      "bytes": {
-      "jpg": 57763,
-      "webp": 30462,
-      "avif": 26559
+      "jpg": 73824,
+      "webp": 30512,
+      "avif": 26612
      }
     },
     "540": {
@@ -1922,9 +2114,9 @@
      "w": 540,
      "h": 960,
      "bytes": {
-      "jpg": 48352,
-      "webp": 21266,
-      "avif": 18281
+      "jpg": 47862,
+      "webp": 21602,
+      "avif": 18796
      }
     },
     "360": {
@@ -1932,11 +2124,16 @@
      "w": 360,
      "h": 640,
      "bytes": {
-      "jpg": 27319,
-      "webp": 13366,
-      "avif": 10916
+      "jpg": 26328,
+      "webp": 13016,
+      "avif": 10910
      }
     }
+   },
+   "catPosterFrom": {
+    "720": "frame 0 of the shipped /media/styles/tango/cat-dance-540.mp4, BT.709 decode, Apple video tone (gamma 1.961 shown as sRGB), enlarged to 720x1280",
+    "540": "frame 0 of the shipped /media/styles/tango/cat-dance-540.mp4, BT.709 decode, Apple video tone (gamma 1.961 shown as sRGB)",
+    "360": "frame 0 of the shipped /media/styles/tango/cat-dance-360.mp4, BT.709 decode, Apple video tone (gamma 1.961 shown as sRGB)"
    }
   },
   "bollywood": {
@@ -1952,8 +2149,9 @@
     "frames": 96,
     "duration": 4.0,
     "src": "/media/styles/bollywood/cat-dance-540.mp4",
-    "bytes": 454410,
-    "crf": 27
+    "bytes": 456596,
+    "crf": 27,
+    "from": "media-src/phase3/catalog-2026-11-24.1/cat_bollywood_hero.mp4"
    },
    "cat360": {
     "codec": "h264",
@@ -1965,19 +2163,21 @@
     "frames": 96,
     "duration": 4.0,
     "src": "/media/styles/bollywood/cat-dance-360.mp4",
-    "bytes": 245389,
-    "crf": 28
+    "bytes": 245236,
+    "crf": 28,
+    "from": "media-src/phase3/catalog-2026-11-24.1/cat_bollywood_hero.mp4"
    },
    "catPosterFrame": 0,
+   "catPosterTime": 0.021,
    "catPoster": {
     "720": {
      "src": "/media/styles/bollywood/cat-dance-poster-720.jpg",
      "w": 720,
      "h": 1280,
      "bytes": {
-      "jpg": 66352,
-      "webp": 37310,
-      "avif": 30147
+      "jpg": 79472,
+      "webp": 36104,
+      "avif": 29151
      }
     },
     "540": {
@@ -1985,9 +2185,9 @@
      "w": 540,
      "h": 960,
      "bytes": {
-      "jpg": 55182,
-      "webp": 26692,
-      "avif": 20836
+      "jpg": 52194,
+      "webp": 25240,
+      "avif": 20101
      }
     },
     "360": {
@@ -1995,11 +2195,16 @@
      "w": 360,
      "h": 640,
      "bytes": {
-      "jpg": 31134,
-      "webp": 16824,
-      "avif": 12500
+      "jpg": 28978,
+      "webp": 15534,
+      "avif": 12051
      }
     }
+   },
+   "catPosterFrom": {
+    "720": "frame 0 of the shipped /media/styles/bollywood/cat-dance-540.mp4, BT.709 decode, Apple video tone (gamma 1.961 shown as sRGB), enlarged to 720x1280",
+    "540": "frame 0 of the shipped /media/styles/bollywood/cat-dance-540.mp4, BT.709 decode, Apple video tone (gamma 1.961 shown as sRGB)",
+    "360": "frame 0 of the shipped /media/styles/bollywood/cat-dance-360.mp4, BT.709 decode, Apple video tone (gamma 1.961 shown as sRGB)"
    }
   },
   "edmshuffle": {
@@ -2015,8 +2220,9 @@
     "frames": 96,
     "duration": 4.0,
     "src": "/media/styles/edmshuffle/cat-dance-540.mp4",
-    "bytes": 384268,
-    "crf": 29
+    "bytes": 389103,
+    "crf": 29,
+    "from": "media-src/phase3/catalog-2026-11-24.1/cat_edmshuffle_hero.mp4"
    },
    "cat360": {
     "codec": "h264",
@@ -2028,19 +2234,21 @@
     "frames": 96,
     "duration": 4.0,
     "src": "/media/styles/edmshuffle/cat-dance-360.mp4",
-    "bytes": 247904,
-    "crf": 28
+    "bytes": 249214,
+    "crf": 28,
+    "from": "media-src/phase3/catalog-2026-11-24.1/cat_edmshuffle_hero.mp4"
    },
    "catPosterFrame": 0,
+   "catPosterTime": 0.021,
    "catPoster": {
     "720": {
      "src": "/media/styles/edmshuffle/cat-dance-poster-720.jpg",
      "w": 720,
      "h": 1280,
      "bytes": {
-      "jpg": 73508,
-      "webp": 58266,
-      "avif": 44303
+      "jpg": 108929,
+      "webp": 55214,
+      "avif": 42241
      }
     },
     "540": {
@@ -2048,9 +2256,9 @@
      "w": 540,
      "h": 960,
      "bytes": {
-      "jpg": 76085,
-      "webp": 43192,
-      "avif": 30694
+      "jpg": 71634,
+      "webp": 40038,
+      "avif": 29644
      }
     },
     "360": {
@@ -2058,11 +2266,16 @@
      "w": 360,
      "h": 640,
      "bytes": {
-      "jpg": 40885,
-      "webp": 27266,
-      "avif": 18020
+      "jpg": 39576,
+      "webp": 24736,
+      "avif": 17572
      }
     }
+   },
+   "catPosterFrom": {
+    "720": "frame 0 of the shipped /media/styles/edmshuffle/cat-dance-540.mp4, BT.709 decode, Apple video tone (gamma 1.961 shown as sRGB), enlarged to 720x1280",
+    "540": "frame 0 of the shipped /media/styles/edmshuffle/cat-dance-540.mp4, BT.709 decode, Apple video tone (gamma 1.961 shown as sRGB)",
+    "360": "frame 0 of the shipped /media/styles/edmshuffle/cat-dance-360.mp4, BT.709 decode, Apple video tone (gamma 1.961 shown as sRGB)"
    }
   },
   "greek": {
@@ -2078,8 +2291,9 @@
     "frames": 96,
     "duration": 4.0,
     "src": "/media/styles/greek/cat-dance-540.mp4",
-    "bytes": 386049,
-    "crf": 27
+    "bytes": 387692,
+    "crf": 27,
+    "from": "media-src/phase3/catalog-2026-11-24.1/cat_greek_hero.mp4"
    },
    "cat360": {
     "codec": "h264",
@@ -2091,19 +2305,21 @@
     "frames": 96,
     "duration": 4.0,
     "src": "/media/styles/greek/cat-dance-360.mp4",
-    "bytes": 209007,
-    "crf": 28
+    "bytes": 208464,
+    "crf": 28,
+    "from": "media-src/phase3/catalog-2026-11-24.1/cat_greek_hero.mp4"
    },
    "catPosterFrame": 0,
+   "catPosterTime": 0.021,
    "catPoster": {
     "720": {
      "src": "/media/styles/greek/cat-dance-poster-720.jpg",
      "w": 720,
      "h": 1280,
      "bytes": {
-      "jpg": 69351,
-      "webp": 50354,
-      "avif": 43443
+      "jpg": 98750,
+      "webp": 51370,
+      "avif": 41724
      }
     },
     "540": {
@@ -2111,9 +2327,9 @@
      "w": 540,
      "h": 960,
      "bytes": {
-      "jpg": 65297,
-      "webp": 35452,
-      "avif": 29228
+      "jpg": 65341,
+      "webp": 37094,
+      "avif": 29632
      }
     },
     "360": {
@@ -2121,11 +2337,16 @@
      "w": 360,
      "h": 640,
      "bytes": {
-      "jpg": 36079,
-      "webp": 21854,
-      "avif": 16955
+      "jpg": 35282,
+      "webp": 22234,
+      "avif": 17163
      }
     }
+   },
+   "catPosterFrom": {
+    "720": "frame 0 of the shipped /media/styles/greek/cat-dance-540.mp4, BT.709 decode, Apple video tone (gamma 1.961 shown as sRGB), enlarged to 720x1280",
+    "540": "frame 0 of the shipped /media/styles/greek/cat-dance-540.mp4, BT.709 decode, Apple video tone (gamma 1.961 shown as sRGB)",
+    "360": "frame 0 of the shipped /media/styles/greek/cat-dance-360.mp4, BT.709 decode, Apple video tone (gamma 1.961 shown as sRGB)"
    }
   },
   "irishdance": {
@@ -2141,8 +2362,9 @@
     "frames": 96,
     "duration": 4.0,
     "src": "/media/styles/irishdance/cat-dance-540.mp4",
-    "bytes": 395735,
-    "crf": 27
+    "bytes": 395538,
+    "crf": 27,
+    "from": "media-src/phase3/catalog-2026-11-24.1/cat_irishdance_hero.mp4"
    },
    "cat360": {
     "codec": "h264",
@@ -2154,19 +2376,21 @@
     "frames": 96,
     "duration": 4.0,
     "src": "/media/styles/irishdance/cat-dance-360.mp4",
-    "bytes": 194228,
-    "crf": 28
+    "bytes": 195944,
+    "crf": 28,
+    "from": "media-src/phase3/catalog-2026-11-24.1/cat_irishdance_hero.mp4"
    },
    "catPosterFrame": 0,
+   "catPosterTime": 0.021,
    "catPoster": {
     "720": {
      "src": "/media/styles/irishdance/cat-dance-poster-720.jpg",
      "w": 720,
      "h": 1280,
      "bytes": {
-      "jpg": 66351,
-      "webp": 42324,
-      "avif": 39457
+      "jpg": 90221,
+      "webp": 42148,
+      "avif": 37572
      }
     },
     "540": {
@@ -2174,9 +2398,9 @@
      "w": 540,
      "h": 960,
      "bytes": {
-      "jpg": 58984,
-      "webp": 28866,
-      "avif": 25753
+      "jpg": 58519,
+      "webp": 29254,
+      "avif": 26414
      }
     },
     "360": {
@@ -2184,11 +2408,16 @@
      "w": 360,
      "h": 640,
      "bytes": {
-      "jpg": 30984,
-      "webp": 15952,
-      "avif": 13933
+      "jpg": 29619,
+      "webp": 15814,
+      "avif": 13931
      }
     }
+   },
+   "catPosterFrom": {
+    "720": "frame 0 of the shipped /media/styles/irishdance/cat-dance-540.mp4, BT.709 decode, Apple video tone (gamma 1.961 shown as sRGB), enlarged to 720x1280",
+    "540": "frame 0 of the shipped /media/styles/irishdance/cat-dance-540.mp4, BT.709 decode, Apple video tone (gamma 1.961 shown as sRGB)",
+    "360": "frame 0 of the shipped /media/styles/irishdance/cat-dance-360.mp4, BT.709 decode, Apple video tone (gamma 1.961 shown as sRGB)"
    }
   },
   "kpop": {
@@ -2204,8 +2433,9 @@
     "frames": 96,
     "duration": 4.0,
     "src": "/media/styles/kpop/cat-dance-540.mp4",
-    "bytes": 379872,
-    "crf": 29
+    "bytes": 382031,
+    "crf": 29,
+    "from": "media-src/phase3/catalog-2026-11-24.1/cat_kpop_hero.mp4"
    },
    "cat360": {
     "codec": "h264",
@@ -2217,19 +2447,21 @@
     "frames": 96,
     "duration": 4.0,
     "src": "/media/styles/kpop/cat-dance-360.mp4",
-    "bytes": 239346,
-    "crf": 28
+    "bytes": 238966,
+    "crf": 28,
+    "from": "media-src/phase3/catalog-2026-11-24.1/cat_kpop_hero.mp4"
    },
    "catPosterFrame": 0,
+   "catPosterTime": 0.021,
    "catPoster": {
     "720": {
      "src": "/media/styles/kpop/cat-dance-poster-720.jpg",
      "w": 720,
      "h": 1280,
      "bytes": {
-      "jpg": 53975,
-      "webp": 29222,
-      "avif": 26585
+      "jpg": 65130,
+      "webp": 28362,
+      "avif": 25095
      }
     },
     "540": {
@@ -2237,9 +2469,9 @@
      "w": 540,
      "h": 960,
      "bytes": {
-      "jpg": 44904,
-      "webp": 20328,
-      "avif": 18172
+      "jpg": 42007,
+      "webp": 19652,
+      "avif": 17363
      }
     },
     "360": {
@@ -2247,11 +2479,16 @@
      "w": 360,
      "h": 640,
      "bytes": {
-      "jpg": 25035,
-      "webp": 12738,
-      "avif": 11236
+      "jpg": 23646,
+      "webp": 12070,
+      "avif": 10911
      }
     }
+   },
+   "catPosterFrom": {
+    "720": "frame 0 of the shipped /media/styles/kpop/cat-dance-540.mp4, BT.709 decode, Apple video tone (gamma 1.961 shown as sRGB), enlarged to 720x1280",
+    "540": "frame 0 of the shipped /media/styles/kpop/cat-dance-540.mp4, BT.709 decode, Apple video tone (gamma 1.961 shown as sRGB)",
+    "360": "frame 0 of the shipped /media/styles/kpop/cat-dance-360.mp4, BT.709 decode, Apple video tone (gamma 1.961 shown as sRGB)"
    }
   },
   "salsa": {
@@ -2267,8 +2504,9 @@
     "frames": 96,
     "duration": 4.0,
     "src": "/media/styles/salsa/cat-dance-540.mp4",
-    "bytes": 418553,
-    "crf": 29
+    "bytes": 419884,
+    "crf": 29,
+    "from": "media-src/phase3/catalog-2026-11-24.1/cat_salsa_hero.mp4"
    },
    "cat360": {
     "codec": "h264",
@@ -2280,19 +2518,21 @@
     "frames": 96,
     "duration": 4.0,
     "src": "/media/styles/salsa/cat-dance-360.mp4",
-    "bytes": 270475,
-    "crf": 28
+    "bytes": 271312,
+    "crf": 28,
+    "from": "media-src/phase3/catalog-2026-11-24.1/cat_salsa_hero.mp4"
    },
    "catPosterFrame": 0,
+   "catPosterTime": 0.021,
    "catPoster": {
     "720": {
      "src": "/media/styles/salsa/cat-dance-poster-720.jpg",
      "w": 720,
      "h": 1280,
      "bytes": {
-      "jpg": 73231,
-      "webp": 71660,
-      "avif": 50101
+      "jpg": 131008,
+      "webp": 72230,
+      "avif": 53592
      }
     },
     "540": {
@@ -2300,9 +2540,9 @@
      "w": 540,
      "h": 960,
      "bytes": {
-      "jpg": 87314,
-      "webp": 52682,
-      "avif": 38426
+      "jpg": 84837,
+      "webp": 52110,
+      "avif": 38772
      }
     },
     "360": {
@@ -2310,11 +2550,16 @@
      "w": 360,
      "h": 640,
      "bytes": {
-      "jpg": 46357,
-      "webp": 33240,
-      "avif": 21081
+      "jpg": 45469,
+      "webp": 30354,
+      "avif": 21485
      }
     }
+   },
+   "catPosterFrom": {
+    "720": "frame 0 of the shipped /media/styles/salsa/cat-dance-540.mp4, BT.709 decode, Apple video tone (gamma 1.961 shown as sRGB), enlarged to 720x1280",
+    "540": "frame 0 of the shipped /media/styles/salsa/cat-dance-540.mp4, BT.709 decode, Apple video tone (gamma 1.961 shown as sRGB)",
+    "360": "frame 0 of the shipped /media/styles/salsa/cat-dance-360.mp4, BT.709 decode, Apple video tone (gamma 1.961 shown as sRGB)"
    }
   },
   "samba": {
@@ -2330,8 +2575,9 @@
     "frames": 96,
     "duration": 4.0,
     "src": "/media/styles/samba/cat-dance-540.mp4",
-    "bytes": 402110,
-    "crf": 29
+    "bytes": 404675,
+    "crf": 29,
+    "from": "media-src/phase3/catalog-2026-11-24.1/cat_samba_hero.mp4"
    },
    "cat360": {
     "codec": "h264",
@@ -2343,19 +2589,21 @@
     "frames": 96,
     "duration": 4.0,
     "src": "/media/styles/samba/cat-dance-360.mp4",
-    "bytes": 263699,
-    "crf": 28
+    "bytes": 265340,
+    "crf": 28,
+    "from": "media-src/phase3/catalog-2026-11-24.1/cat_samba_hero.mp4"
    },
    "catPosterFrame": 0,
+   "catPosterTime": 0.021,
    "catPoster": {
     "720": {
      "src": "/media/styles/samba/cat-dance-poster-720.jpg",
      "w": 720,
      "h": 1280,
      "bytes": {
-      "jpg": 71874,
-      "webp": 58724,
-      "avif": 48451
+      "jpg": 107070,
+      "webp": 56992,
+      "avif": 46657
      }
     },
     "540": {
@@ -2363,9 +2611,9 @@
      "w": 540,
      "h": 960,
      "bytes": {
-      "jpg": 74252,
-      "webp": 42520,
-      "avif": 34590
+      "jpg": 70379,
+      "webp": 40368,
+      "avif": 33458
      }
     },
     "360": {
@@ -2373,11 +2621,16 @@
      "w": 360,
      "h": 640,
      "bytes": {
-      "jpg": 40330,
-      "webp": 27408,
-      "avif": 19706
+      "jpg": 38981,
+      "webp": 25024,
+      "avif": 19379
      }
     }
+   },
+   "catPosterFrom": {
+    "720": "frame 0 of the shipped /media/styles/samba/cat-dance-540.mp4, BT.709 decode, Apple video tone (gamma 1.961 shown as sRGB), enlarged to 720x1280",
+    "540": "frame 0 of the shipped /media/styles/samba/cat-dance-540.mp4, BT.709 decode, Apple video tone (gamma 1.961 shown as sRGB)",
+    "360": "frame 0 of the shipped /media/styles/samba/cat-dance-360.mp4, BT.709 decode, Apple video tone (gamma 1.961 shown as sRGB)"
    }
   },
   "tiktok": {
@@ -2393,8 +2646,9 @@
     "frames": 96,
     "duration": 4.0,
     "src": "/media/styles/tiktok/cat-dance-540.mp4",
-    "bytes": 354115,
-    "crf": 27
+    "bytes": 354198,
+    "crf": 27,
+    "from": "media-src/phase3/catalog-2026-11-24.1/cat_tiktok_hero.mp4"
    },
    "cat360": {
     "codec": "h264",
@@ -2406,19 +2660,21 @@
     "frames": 96,
     "duration": 4.0,
     "src": "/media/styles/tiktok/cat-dance-360.mp4",
-    "bytes": 178952,
-    "crf": 28
+    "bytes": 178871,
+    "crf": 28,
+    "from": "media-src/phase3/catalog-2026-11-24.1/cat_tiktok_hero.mp4"
    },
    "catPosterFrame": 0,
+   "catPosterTime": 0.021,
    "catPoster": {
     "720": {
      "src": "/media/styles/tiktok/cat-dance-poster-720.jpg",
      "w": 720,
      "h": 1280,
      "bytes": {
-      "jpg": 57704,
-      "webp": 30888,
-      "avif": 28210
+      "jpg": 68481,
+      "webp": 29446,
+      "avif": 26182
      }
     },
     "540": {
@@ -2426,9 +2682,9 @@
      "w": 540,
      "h": 960,
      "bytes": {
-      "jpg": 47007,
-      "webp": 21304,
-      "avif": 19393
+      "jpg": 44157,
+      "webp": 20628,
+      "avif": 18585
      }
     },
     "360": {
@@ -2436,11 +2692,16 @@
      "w": 360,
      "h": 640,
      "bytes": {
-      "jpg": 25092,
-      "webp": 12672,
-      "avif": 11146
+      "jpg": 23488,
+      "webp": 12052,
+      "avif": 10890
      }
     }
+   },
+   "catPosterFrom": {
+    "720": "frame 0 of the shipped /media/styles/tiktok/cat-dance-540.mp4, BT.709 decode, Apple video tone (gamma 1.961 shown as sRGB), enlarged to 720x1280",
+    "540": "frame 0 of the shipped /media/styles/tiktok/cat-dance-540.mp4, BT.709 decode, Apple video tone (gamma 1.961 shown as sRGB)",
+    "360": "frame 0 of the shipped /media/styles/tiktok/cat-dance-360.mp4, BT.709 decode, Apple video tone (gamma 1.961 shown as sRGB)"
    }
   }
  },
@@ -2893,7 +3154,7 @@
    "swing": {
     "page": "/dance-styles/swing.html",
     "retouched": true,
-    "retouch": "detector",
+    "retouch": "detector + hand-placed pass 2 (G1)",
     "clean": true,
     "wallOnly": false,
     "480": {
@@ -2901,9 +3162,9 @@
      "w": 480,
      "h": 854,
      "bytes": {
-      "jpg": 32206,
-      "webp": 20938,
-      "avif": 18355
+      "jpg": 32259,
+      "webp": 20916,
+      "avif": 18334
      }
     },
     "360": {
@@ -2911,9 +3172,9 @@
      "w": 360,
      "h": 640,
      "bytes": {
-      "jpg": 28505,
-      "webp": 14704,
-      "avif": 12336
+      "jpg": 28561,
+      "webp": 14934,
+      "avif": 12358
      }
     },
     "240": {
@@ -2921,16 +3182,16 @@
      "w": 240,
      "h": 427,
      "bytes": {
-      "jpg": 15704,
-      "webp": 8694,
-      "avif": 7209
+      "jpg": 15707,
+      "webp": 8746,
+      "avif": 7236
      }
     }
    },
    "bellydance": {
     "page": "/dance-styles/belly-dance.html",
     "retouched": true,
-    "retouch": "detector",
+    "retouch": "detector + hand-placed pass 2 (G1)",
     "clean": true,
     "wallOnly": false,
     "480": {
@@ -2938,9 +3199,9 @@
      "w": 480,
      "h": 854,
      "bytes": {
-      "jpg": 28441,
-      "webp": 15812,
-      "avif": 14359
+      "jpg": 28450,
+      "webp": 15716,
+      "avif": 14269
      }
     },
     "360": {
@@ -2948,9 +3209,9 @@
      "w": 360,
      "h": 640,
      "bytes": {
-      "jpg": 23483,
-      "webp": 11228,
-      "avif": 9973
+      "jpg": 23478,
+      "webp": 11244,
+      "avif": 9938
      }
     },
     "240": {
@@ -2958,9 +3219,9 @@
      "w": 240,
      "h": 427,
      "bytes": {
-      "jpg": 13114,
-      "webp": 7044,
-      "avif": 5925
+      "jpg": 13123,
+      "webp": 6980,
+      "avif": 5865
      }
     }
    },
@@ -3041,7 +3302,7 @@
    "kpop": {
     "page": "/dance-styles/kpop.html",
     "retouched": true,
-    "retouch": "hand-placed (phase 3)",
+    "retouch": "hand-placed (G1)",
     "clean": true,
     "wallOnly": false,
     "480": {
@@ -3049,9 +3310,9 @@
      "w": 480,
      "h": 854,
      "bytes": {
-      "jpg": 37462,
-      "webp": 29168,
-      "avif": 23372
+      "jpg": 37427,
+      "webp": 29174,
+      "avif": 23375
      }
     },
     "360": {
@@ -3059,9 +3320,9 @@
      "w": 360,
      "h": 640,
      "bytes": {
-      "jpg": 36017,
-      "webp": 21684,
-      "avif": 15612
+      "jpg": 36002,
+      "webp": 21678,
+      "avif": 15570
      }
     },
     "240": {
@@ -3069,9 +3330,9 @@
      "w": 240,
      "h": 427,
      "bytes": {
-      "jpg": 19947,
-      "webp": 13218,
-      "avif": 9289
+      "jpg": 19943,
+      "webp": 13222,
+      "avif": 9298
      }
     }
    },
@@ -3389,14 +3650,15 @@
    "ballet": {
     "page": "/dance-styles/ballet.html",
     "retouched": false,
+    "posterFrom": "the tile film's frame 0: tiles.cat.ballet.posterFrom",
     "480": {
      "src": "/media/posters/cat/ballet-480.jpg",
      "w": 480,
      "h": 854,
      "bytes": {
-      "jpg": 35035,
-      "webp": 25854,
-      "avif": 22158
+      "jpg": 50858,
+      "webp": 28144,
+      "avif": 23432
      }
     },
     "360": {
@@ -3404,9 +3666,9 @@
      "w": 360,
      "h": 640,
      "bytes": {
-      "jpg": 31578,
-      "webp": 17724,
-      "avif": 14456
+      "jpg": 31799,
+      "webp": 18306,
+      "avif": 15037
      }
     },
     "240": {
@@ -3414,9 +3676,9 @@
      "w": 240,
      "h": 427,
      "bytes": {
-      "jpg": 16799,
-      "webp": 10022,
-      "avif": 7968
+      "jpg": 17564,
+      "webp": 10614,
+      "avif": 8294
      }
     }
    },
@@ -3731,14 +3993,15 @@
    "jinglebells": {
     "page": "/jingle-bells-dog-cat-dance/",
     "retouched": false,
+    "posterFrom": "the tile film's frame 0: tiles.baby.jinglebells.posterFrom",
     "480": {
      "src": "/media/posters/baby/jinglebells-480.jpg",
      "w": 480,
      "h": 854,
      "bytes": {
-      "jpg": 30192,
-      "webp": 16296,
-      "avif": 14629
+      "jpg": 34269,
+      "webp": 15664,
+      "avif": 14145
      }
     },
     "360": {
@@ -3746,9 +4009,9 @@
      "w": 360,
      "h": 640,
      "bytes": {
-      "jpg": 24887,
-      "webp": 12070,
-      "avif": 10490
+      "jpg": 23097,
+      "webp": 11208,
+      "avif": 9903
      }
     },
     "240": {
@@ -3756,9 +4019,9 @@
      "w": 240,
      "h": 427,
      "bytes": {
-      "jpg": 14179,
-      "webp": 7804,
-      "avif": 6399
+      "jpg": 13776,
+      "webp": 7408,
+      "avif": 6136
      }
     }
    },
@@ -4383,7 +4646,7 @@
   "kpop": {
    "subject": "dog",
    "retouched": true,
-   "retouch": "hand-placed (phase 3)",
+   "retouch": "hand-placed (G1)",
    "clean": true,
    "wallOnly": false,
    "720": {
@@ -4391,9 +4654,9 @@
     "w": 720,
     "h": 1280,
     "bytes": {
-     "jpg": 69211,
-     "webp": 49438,
-     "avif": 39158
+     "jpg": 69167,
+     "webp": 49342,
+     "avif": 39138
     }
    },
    "540": {
@@ -4401,9 +4664,9 @@
     "w": 540,
     "h": 960,
     "bytes": {
-     "jpg": 65782,
-     "webp": 35674,
-     "avif": 26809
+     "jpg": 65761,
+     "webp": 35666,
+     "avif": 26810
     }
    },
    "360": {
@@ -4411,9 +4674,9 @@
     "w": 360,
     "h": 640,
     "bytes": {
-     "jpg": 36783,
-     "webp": 22424,
-     "avif": 16198
+     "jpg": 36760,
+     "webp": 22376,
+     "avif": 16113
     }
    }
   }
@@ -4431,8 +4694,9 @@
      "frames": 72,
      "duration": 3.0,
      "src": "/media/tiles/cat/ballet-480.mp4",
-     "bytes": 208932,
-     "crf": 27
+     "bytes": 207994,
+     "crf": 27,
+     "from": "media-src/phase3/catalog-2026-11-24.1/cat_ballet_tile.mp4"
     },
     "video360": {
      "codec": "h264",
@@ -4444,10 +4708,18 @@
      "frames": 72,
      "duration": 3.0,
      "src": "/media/tiles/cat/ballet-360.mp4",
-     "bytes": 130901,
-     "crf": 28
+     "bytes": 130670,
+     "crf": 28,
+     "from": "media-src/phase3/catalog-2026-11-24.1/cat_ballet_tile.mp4"
     },
-    "poster": "/media/posters/cat/ballet-480.jpg"
+    "poster": "/media/posters/cat/ballet-480.jpg",
+    "posterFrame": 0,
+    "posterTime": 0.021,
+    "posterFrom": {
+     "480": "frame 0 of the shipped /media/tiles/cat/ballet-480.mp4, BT.709 decode, Apple video tone (gamma 1.961 shown as sRGB)",
+     "360": "frame 0 of the shipped /media/tiles/cat/ballet-360.mp4, BT.709 decode, Apple video tone (gamma 1.961 shown as sRGB)",
+     "240": "frame 0 of the shipped /media/tiles/cat/ballet-360.mp4, BT.709 decode, Apple video tone (gamma 1.961 shown as sRGB), reduced to 240"
+    }
    }
   },
   "baby": {
@@ -4462,8 +4734,9 @@
      "frames": 72,
      "duration": 3.0,
      "src": "/media/tiles/baby/jinglebells-480.mp4",
-     "bytes": 172174,
-     "crf": 27
+     "bytes": 171619,
+     "crf": 27,
+     "from": "media-src/phase3/catalog-2026-11-24.1/baby_jinglebells_tile.mp4"
     },
     "video360": {
      "codec": "h264",
@@ -4475,10 +4748,18 @@
      "frames": 72,
      "duration": 3.0,
      "src": "/media/tiles/baby/jinglebells-360.mp4",
-     "bytes": 109779,
-     "crf": 28
+     "bytes": 110428,
+     "crf": 28,
+     "from": "media-src/phase3/catalog-2026-11-24.1/baby_jinglebells_tile.mp4"
     },
-    "poster": "/media/posters/baby/jinglebells-480.jpg"
+    "poster": "/media/posters/baby/jinglebells-480.jpg",
+    "posterFrame": 0,
+    "posterTime": 0.021,
+    "posterFrom": {
+     "480": "frame 0 of the shipped /media/tiles/baby/jinglebells-480.mp4, BT.709 decode, Apple video tone (gamma 1.961 shown as sRGB)",
+     "360": "frame 0 of the shipped /media/tiles/baby/jinglebells-360.mp4, BT.709 decode, Apple video tone (gamma 1.961 shown as sRGB)",
+     "240": "frame 0 of the shipped /media/tiles/baby/jinglebells-360.mp4, BT.709 decode, Apple video tone (gamma 1.961 shown as sRGB), reduced to 240"
+    }
    }
   }
  },
@@ -4499,9 +4780,9 @@
     "w": 590,
     "h": 894,
     "bytes": {
-     "jpg": 62211,
-     "webp": 30668,
-     "avif": 25414
+     "jpg": 62210,
+     "webp": 30584,
+     "avif": 25393
     }
    }
   },
@@ -4580,99 +4861,99 @@
  "og": {
   "baby": {
    "src": "/media/og/baby.jpg",
-   "bytes": 35436
+   "bytes": 35378
   },
   "cat": {
    "src": "/media/og/cat.jpg",
-   "bytes": 52298
+   "bytes": 52367
   },
   "default": {
    "src": "/media/og/default.jpg",
-   "bytes": 97937
+   "bytes": 97682
   },
   "dog": {
    "src": "/media/og/dog.jpg",
-   "bytes": 46765
+   "bytes": 46689
   },
   "home": {
    "src": "/media/og/home.jpg",
-   "bytes": 56096
+   "bytes": 55989
   },
   "hub": {
    "src": "/media/og/hub.jpg",
-   "bytes": 55969
+   "bytes": 55795
   },
   "jingle-bells": {
    "src": "/media/og/jingle-bells.jpg",
-   "bytes": 88487
+   "bytes": 88240
   },
   "style-ballet": {
    "src": "/media/og/style-ballet.jpg",
-   "bytes": 49251
+   "bytes": 49852
   },
   "style-bellydance": {
    "src": "/media/og/style-bellydance.jpg",
-   "bytes": 45337
+   "bytes": 44271
   },
   "style-bollywood": {
    "src": "/media/og/style-bollywood.jpg",
-   "bytes": 94982
+   "bytes": 91365
   },
   "style-countryline": {
    "src": "/media/og/style-countryline.jpg",
-   "bytes": 63679
+   "bytes": 63748
   },
   "style-edmshuffle": {
    "src": "/media/og/style-edmshuffle.jpg",
-   "bytes": 71826
+   "bytes": 72543
   },
   "style-flamenco": {
    "src": "/media/og/style-flamenco.jpg",
-   "bytes": 53094
+   "bytes": 53425
   },
   "style-greek": {
    "src": "/media/og/style-greek.jpg",
-   "bytes": 72855
+   "bytes": 71104
   },
   "style-hiphop": {
    "src": "/media/og/style-hiphop.jpg",
-   "bytes": 55168
+   "bytes": 56183
   },
   "style-hula": {
    "src": "/media/og/style-hula.jpg",
-   "bytes": 58024
+   "bytes": 57297
   },
   "style-irishdance": {
    "src": "/media/og/style-irishdance.jpg",
-   "bytes": 55176
+   "bytes": 54387
   },
   "style-kpop": {
    "src": "/media/og/style-kpop.jpg",
-   "bytes": 66878
+   "bytes": 65534
   },
   "style-reggaeton": {
    "src": "/media/og/style-reggaeton.jpg",
-   "bytes": 57597
+   "bytes": 57143
   },
   "style-salsa": {
    "src": "/media/og/style-salsa.jpg",
-   "bytes": 78054
+   "bytes": 77308
   },
   "style-samba": {
    "src": "/media/og/style-samba.jpg",
-   "bytes": 71963
+   "bytes": 71116
   },
   "style-swing": {
    "src": "/media/og/style-swing.jpg",
-   "bytes": 52804
+   "bytes": 53015
   },
   "style-tango": {
    "src": "/media/og/style-tango.jpg",
-   "bytes": 53256
+   "bytes": 53785
   },
   "style-tiktok": {
    "src": "/media/og/style-tiktok.jpg",
-   "bytes": 60004
+   "bytes": 59407
   },
   "styles": {
    "src": "/media/og/styles.jpg",
@@ -4680,7 +4961,7 @@
   },
   "you": {
    "src": "/media/og/you.jpg",
-   "bytes": 52705
+   "bytes": 52699
   }
  },
  "qr": {
