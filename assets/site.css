@@ -1823,9 +1823,12 @@ main > section.section.doc:not(.hero) > .wrap { height: auto; }
 .guide-statement .mo-lt__type { max-width: 12ch; }
 
 /* ---- #questions: the FAQ's and the related guides' ruled rows run the split's right column to the container's line
-   (SR-8: a split runs edge to edge); the answers keep the 62-character measure */
+   (SR-8: a split runs edge to edge); the answers keep the 62-character measure. A part there of a paragraph alone (the
+   how-to guide's styles to try) runs its column to the line the same way, its paragraph keeping the measure */
 .doc__body:has(> :is(.faq, ul.doc__links)) { max-width: none; }
 .doc__body > .faq p { max-width: 62ch; }
+#questions.doc .doc__body { max-width: none; }
+#questions.doc .doc__body > p { max-width: 62ch; }
 
 /* ---- #intro: a short answer's own link line (one link alone) is a 44px link row on the column's line, with no rule under
    it: a lone hairline at the top of the text would part it like a divider (sections and parts are parted by air, SR-3) */
