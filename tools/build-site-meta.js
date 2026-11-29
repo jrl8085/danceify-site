@@ -46,7 +46,8 @@
  *   rating    The App Store rating line in every element marked data-rating (the hero's and the
  *             shared close's <p class="t-label" data-rating>), written from tools/rating.json
  *             (tools/rating.mjs) in the page's language: "5.0 ★ App Store (US) · 12 ratings · as of
- *             Nov 27, 2026". Text only, never AggregateRating.
+ *             Nov 27, 2026", with &nbsp; inside each phrase and before each '·', so it breaks only
+ *             after a '·'. Text only, never AggregateRating.
  *   schema    Rewrites the Organization (#org) and MobileApplication (#app) nodes of each
  *             page's JSON-LD @graph from the single definition below (marked with
  *             <!-- schema:org --> above the script), sets inLanguage/dateModified and, from the
@@ -640,12 +641,16 @@ function applyIcons(html) {
 // prints, "5.0 ★ App Store (US) · 12 ratings · as of Nov 27, 2026". A language without its own wording here keeps
 // what it says and --check names it (the seven languages come with the string table, plan 6). Text only: never an
 // AggregateRating.
+// A language's wording is the line's phrases (the rating and its store, the count, the day it was read), joined here by
+// ' · '. The step writes a no-break space (&nbsp;) inside each phrase and before each '·', so a narrow column breaks
+// the line only after a '·' (a phone had broken it as "… 12 RATINGS · AS / OF NOV 27, 2026"). A phrase never wraps,
+// so each stays short enough for a 320px phone's column: 30 characters at most in the label face.
 const MON_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const RATING_LINES = {
   en: (r) => {
     const [y, mo, d] = r.asOf.split('-').map(Number);
     const n = r.userRatingCount;
-    return `${r.rating} ★ App Store (${r.country.toUpperCase()}) · ${n} rating${n === 1 ? '' : 's'} · as of ${MON_SHORT[mo - 1]} ${d}, ${y}`;
+    return [`${r.rating} ★ App Store (${r.country.toUpperCase()})`, `${n} rating${n === 1 ? '' : 's'}`, `as of ${MON_SHORT[mo - 1]} ${d}, ${y}`];
   },
 };
 let ratingMemo;
@@ -661,17 +666,28 @@ function ratingData() {
   }
   return ratingMemo;
 }
-// The line for a page's language, or null (no rating.json, or no wording for that language yet).
-function ratingLine(locale) {
+// The line's phrases for a page's language, or null (no rating.json, or no wording for that language yet).
+function ratingPhrases(locale) {
   const r = ratingData();
   return r && RATING_LINES[locale] ? RATING_LINES[locale](r) : null;
+}
+// The line as it reads, with plain spaces (what --check compares the words with), or null.
+function ratingLine(locale) {
+  const phrases = ratingPhrases(locale);
+  return phrases ? phrases.join(' · ') : null;
+}
+// The line as the step writes it into a page, or null: &nbsp; inside each phrase and before each '·', a plain space
+// after each '·' (the only places the line can break).
+function ratingHtml(locale) {
+  const phrases = ratingPhrases(locale);
+  return phrases ? phrases.map((s) => escapeXml(s).replace(/ /g, '&nbsp;')).join('&nbsp;· ') : null;
 }
 // A marked element: its opening tag, its name and its content (written by the step; text only).
 const RATING_EL = /(<(p|span|div|dd|li)\b[^>]*\sdata-rating(?=[\s=>/])[^>]*>)([\s\S]*?)(<\/\2>)/g;
 function applyRating(html, locale) {
-  const line = ratingLine(locale);
+  const line = ratingHtml(locale);
   if (!line) return html;
-  return html.replace(RATING_EL, (m, open, tag, inner, close) => open + escapeXml(line) + close);
+  return html.replace(RATING_EL, (m, open, tag, inner, close) => open + line + close);
 }
 
 // ---------------------------------------------------------------------------
@@ -1321,6 +1337,7 @@ function check(pages, groups, exclude, opts = {}) {
     // the rating line: every element marked data-rating says what tools/rating.json says, in the page's language (the
     // build writes it); on a page on the new system no rating line is written by hand, and the shared close carries one
     const ratingWant = ratingLine(p.locale);
+    const ratingWantHtml = ratingHtml(p.locale);
     let unmarked = p.html.replace(/<!--[\s\S]*?-->/g, '');
     for (const r of p.html.matchAll(RATING_EL)) {
       unmarked = unmarked.replace(r[0], '');
@@ -1328,6 +1345,7 @@ function check(pages, groups, exclude, opts = {}) {
       if (!ratingWant) problems.push(`${p.rel}: a data-rating line, but ${ratingData() ? `the tool has no ${p.locale} wording for it yet (RATING_LINES)` : 'tools/rating.json is missing or unreadable'}`);
       else if (/</.test(r[3])) problems.push(`${p.rel}: the rating line "${got}" holds markup; the build writes it as plain text from tools/rating.json: run the build`);
       else if (got !== ratingWant) problems.push(`${p.rel}: the rating line says "${got}" where tools/rating.json says "${ratingWant}"; run the build`);
+      else if (r[3] !== ratingWantHtml) problems.push(`${p.rel}: the rating line "${got}" is not spaced as the build writes it (&nbsp; inside each phrase and before each '·', so it breaks only after a '·'); run the build`);
     }
     if (strict) {
       if (/★\s*App Store/i.test(decodeEntities(unmarked))) problems.push(`${p.rel}: a rating line written by hand (★ App Store …): mark its element data-rating, so the build writes it from tools/rating.json with its date`);
