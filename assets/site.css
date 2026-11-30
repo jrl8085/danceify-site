@@ -2128,3 +2128,70 @@ main > section.section.doc:not(.hero) > .wrap { height: auto; }
 @media (max-width: 639px) {
   #guide .doc__body :is(p, li) > a[data-wrap] { display: inline-block; max-width: 100%; white-space: normal; }
 }
+
+/* ================================================================ 18. the legal pages (T10: privacy.html, terms.html and
+   support.html, English only; plan 2.1 T10 and 7.4, addendum default 7 and the phase 4B results). The hero is the kit's
+   statement hero (layout.css section 8; .hero--legal): the page's date line as its kicker (a read line, so it shows on a
+   phone: section 5), main's h1, main's first paragraph as the lead, and a facts row docked at its foot, every fact one
+   already on the live page. The text is section 7's document (.doc--legal), word for word, its legal numbers (01-11) the
+   small grey labels over the h2s; never a picture in it */
+
+/* ---- the h1 at the system's h1 size (the split heroes' --ly-h1, as on every other page), never the statement's quiet
+   size, which stood level with the section h2s (the h2 is the h1 / 1.3: 58px beside a 59px h1 at 1440). It holds the
+   stress test's 54 characters (heroes.json, statement) on its two lines at 1440, so it takes the container's width */
+.hero--legal h1 { font-size: var(--ly-h1); max-width: none; }
+.hero--legal .hero__kicker + h1 { margin-top: var(--s-3); }
+/* on a phone the statement's own size (36px, still over the h2s' 32px): at the split heroes' 42px the stress test's 54
+   characters took a fourth line at 390 on the terms (its lead's long words), and the hero ran 20px past its screen */
+@media (max-width: 639px) { .hero--legal h1 { font-size: var(--ly-h1-quiet); } }
+/* ---- the facts row on a phone: the kit leaves a statement hero's facts off under 640 (a desktop line the next section
+   carries); here no section carries them, and the hero holds them on its one screen, two by two (heroes.json), where
+   the screen is tall enough (the kit's short-phone rule, under 700px tall, still takes them off) */
+@media (max-width: 639px) and (min-height: 701px) { .hero--legal .hero__facts { display: grid; } }
+/* the address in a fact is a link as in the text (section 7's look), and a thumb's 44px target on a phone (tap-size) */
+.hero--legal .hero__facts dd a { text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 4px; }
+@media (max-width: 639px) { .hero--legal .hero__facts dd a { display: inline-flex; align-items: center; min-height: 44px; } }
+/* the four facts stand on one top line, each label over its value (the kit's grid stretched a one-line value's box to
+   the tallest fact's height, which left the values at two heights) */
+.hero--legal .hero__facts > div { align-content: start; }
+.hero--legal .hero__facts dd { text-wrap: pretty; }
+
+/* ---- the text's rows: the guides' forms (section 17), here for the legal parts (.doc--legal). A part that holds a list
+   of lead-ins (privacy's "Identifiers.", "Photos you upload.", ...; the terms' plans and packs) sets its h2 across the
+   top on the left line, its own paragraphs from the split line (.doc__lead), and each item of the list as a row
+   (ul.doc__pairs): its bold lead-in on the left line beside its words from the split line, the hairline closing the row
+   across the container, so the left column holds a lead-in beside every block of words. The words are the live
+   item's, wrapped in a span; stacked (under 1024) each lead-in stands over its words. A part of paragraphs alone keeps
+   section 7's split */
+.doc--legal .doc__part--rows > h2 + * { margin-top: var(--head-gap); }
+.doc--legal .doc__part--rows > * + :is(.doc__lead, ul.doc__pairs) { margin-top: var(--s-7); }
+.doc--legal ul.doc__pairs > li { padding-block: var(--s-4); border-bottom: 1px solid var(--line); text-wrap: pretty; }
+.doc--legal ul.doc__pairs > li:first-child { padding-top: 0; }
+.doc--legal ul.doc__pairs > li > strong { font-weight: 500; }
+.doc--legal ul.doc__pairs > li > span { display: block; margin-top: var(--s-2); max-width: 62ch; }
+@media (min-width: 1024px) {
+  .doc--legal ul.doc__pairs > li { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
+  .doc--legal ul.doc__pairs > li > strong { grid-column: 1 / span 5; }
+  /* the words run their column to the container's right line, as a split does (SR-8: the 62-character box ended 19px
+     short at 1440): 628px there, the kit's own 64-character FAQ measure */
+  .doc--legal ul.doc__pairs > li > span { grid-column: 7 / span 6; margin-top: 0; max-width: none; }
+}
+@media (max-width: 1023px) { .doc--legal .doc__part--rows > h2 + * { margin-top: var(--s-5); } }
+/* a link in a row's words looks and answers as a link in the text does (section 7), its phrase on one line; a phrase
+   over 28 characters (data-wrap) may wrap inside its own box on a phone, so a 320 screen's column holds it */
+.doc--legal ul.doc__pairs > li > span a { text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 4px;
+  white-space: nowrap; transition: text-decoration-color var(--m-out) var(--m-ease); }
+.doc--legal ul.doc__pairs > li > span a:is(:hover, :focus-visible) { text-decoration-color: currentColor; transition-duration: var(--m-in); }
+@media (max-width: 639px) {
+  .doc--legal :is(ul.doc__pairs > li > span, .doc__body :is(p, li), .faq p) > a[data-wrap] { display: inline-block; max-width: 100%; white-space: normal; }
+}
+/* ---- the support page's six questions as the guides' FAQ rows (section 17's .faq--rows): each question (the kit's .faq
+   > details > summary, every answer open) on the left line beside its answer from the split line, the kit's hairline
+   closing each row across the container; the answer takes its column's width. Stacked, the kit's FAQ */
+@media (min-width: 1024px) {
+  .doc--legal .faq--rows > details { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
+  .doc--legal .faq--rows > details > summary { grid-column: 1 / span 5; }
+  .doc--legal .faq--rows > details::details-content { grid-column: 7 / span 6; grid-row: 1; }
+  .doc--legal .faq--rows > details p { max-width: none; }
+}
+.doc--legal .faq p a { text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 4px; }
