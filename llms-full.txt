@@ -440,7 +440,7 @@ Make your cat dance from one photo: Danceify, an iPhone app, turns it into a 10-
 
 ## AI Cat Dance
 
-Danceify: AI Dog & Cat Dance, an iPhone app, makes an AI cat dance video from one photo: your cat stands up on its hind legs and dances a 10-second routine in the style you choose, with music. It takes a few minutes, with no sign-up. Dogs, babies and people dance too.
+Danceify: AI Dog & Cat Dance, an iPhone app, makes an AI cat dance video from one photo: your cat stands up on its hind legs and dances a 10-second routine in the style you choose, with music. It takes a few minutes, with no sign-up. Dogs, babies and people dance too. It is free to download; videos use coins: one-time coin packs from $3.99 (US), or Creation Weekly at $11.99 a week (US). There is no free trial, and there is no Android version.
 
 Download on theApp Store
 No sign-up · iPhone · 10-second video with music · usually ready in a few minutes
@@ -502,7 +502,7 @@ All style pages
 
 ### What it costs
 
-Danceify is free to download, with no account, sign-up or email; purchases go through your Apple Account. Videos use coins (◆): one-time coin packs start at $3.99 (US), and Creation Weekly is $11.99 a week in the US with 4,000 coins a week; eligible new subscribers may get the first week for $2.99 (US) with 1,200 coins. A Regular video uses 250 coins in app version 5.38 and later (150 coins in earlier versions). The App Store shows the price for your country.
+Danceify is free to download, but making a video is not: every video uses coins (◆), and there is no free trial and no free video. There is no account, sign-up or email; purchases go through your Apple Account. One-time coin packs start at $3.99 (US), and Creation Weekly is $11.99 a week in the US with 4,000 coins a week; eligible new subscribers may get the first week for $2.99 (US) with 1,200 coins. A Regular video uses 250 coins in app version 5.38 and later (150 coins in earlier versions). The App Store shows the price for your country.
 
 To cancel a subscription or restore purchases, see Support.
 
@@ -534,7 +534,7 @@ Yes. TikTok is one of the 17 dance styles: choose TikTok, pick a photo of your c
 
 #### Is it free, and do I need an account?
 
-Danceify is free to download, with no account, sign-up or email; purchases go through your Apple Account. Videos use coins (◆): one-time coin packs start at $3.99 (US), and Creation Weekly is $11.99 a week in the US with 4,000 coins a week; eligible new subscribers may get the first week for $2.99 (US) with 1,200 coins. A Regular video uses 250 coins in app version 5.38 and later (150 coins in earlier versions). The App Store shows the price for your country.
+Danceify is free to download, but making a video is not: every video uses coins (◆), and there is no free trial and no free video. There is no account, sign-up or email; purchases go through your Apple Account. One-time coin packs start at $3.99 (US), and Creation Weekly is $11.99 a week in the US with 4,000 coins a week; eligible new subscribers may get the first week for $2.99 (US) with 1,200 coins. A Regular video uses 250 coins in app version 5.38 and later (150 coins in earlier versions). The App Store shows the price for your country.
 
 #### Can I share the cat video on TikTok or Instagram?
 
@@ -805,7 +805,7 @@ Make a dancing baby video from one photo: Danceify, an iPhone app, turns it into
 
 ## Dancing Baby Video
 
-Danceify turns one photo of your baby or toddler into a 10-second dancing baby video: the same face, hair and outfit, dancing a real routine with music in any of 17 styles. It takes a few minutes on iPhone, with no sign-up. The app also animates people, dogs and cats.
+Danceify turns one photo of your baby or toddler into a 10-second dancing baby video: the same face, hair and outfit, dancing a real routine with music in any of 17 styles. It takes a few minutes on iPhone, with no sign-up. The app also animates people, dogs and cats. It is free to download; videos use coins: one-time coin packs from $3.99 (US), or Creation Weekly at $11.99 a week (US). There is no free trial, and there is no Android version.
 
 Download on theApp Store
 No sign-up · iPhone · 10-second video with music · usually ready in a few minutes
@@ -867,7 +867,7 @@ All style pages
 
 ### What it costs
 
-Danceify is free to download, with no account, sign-up or email; purchases go through your Apple Account. Videos use coins (◆): one-time coin packs start at $3.99 (US), and Creation Weekly is $11.99 a week in the US with 4,000 coins a week; eligible new subscribers may get the first week for $2.99 (US) with 1,200 coins. A Regular video uses 250 coins in app version 5.38 and later (150 coins in earlier versions). The App Store shows the price for your country.
+Danceify is free to download, but making a video is not: every video uses coins (◆), and there is no free trial and no free video. There is no account, sign-up or email; purchases go through your Apple Account. One-time coin packs start at $3.99 (US), and Creation Weekly is $11.99 a week in the US with 4,000 coins a week; eligible new subscribers may get the first week for $2.99 (US) with 1,200 coins. A Regular video uses 250 coins in app version 5.38 and later (150 coins in earlier versions). The App Store shows the price for your country.
 
 To cancel a subscription or restore purchases, see Support.
 
@@ -895,7 +895,7 @@ The photo is uploaded only to make the video and is deleted from Danceify's stor
 
 #### Is it free, and do I need an account?
 
-Danceify is free to download, with no account, sign-up or email; purchases go through your Apple Account. Videos use coins (◆): one-time coin packs start at $3.99 (US), and Creation Weekly is $11.99 a week in the US with 4,000 coins a week; eligible new subscribers may get the first week for $2.99 (US) with 1,200 coins. A Regular video uses 250 coins in app version 5.38 and later (150 coins in earlier versions). The App Store shows the price for your country.
+Danceify is free to download, but making a video is not: every video uses coins (◆), and there is no free trial and no free video. There is no account, sign-up or email; purchases go through your Apple Account. One-time coin packs start at $3.99 (US), and Creation Weekly is $11.99 a week in the US with 4,000 coins a week; eligible new subscribers may get the first week for $2.99 (US) with 1,200 coins. A Regular video uses 250 coins in app version 5.38 and later (150 coins in earlier versions). The App Store shows the price for your country.
 
 #### Can I share the video with family?
 
@@ -1174,7 +1174,7 @@ Turn a photo into a dance video: Danceify, an iPhone app, makes a 10-second danc
 
 ## Photo to Dance Video
 
-Danceify turns one photo into a 10-second AI dance video: the person in the photo, with the same face, clothes and body, dancing a real routine with music in any of 17 styles. It takes a few minutes in the iPhone app and needs no sign-up; it works for babies, dogs and cats too.
+Danceify turns one photo into a 10-second AI dance video: the person in the photo, with the same face, clothes and body, dancing a real routine with music in any of 17 styles. It takes a few minutes in the iPhone app and needs no sign-up; it works for babies, dogs and cats too. It is free to download; videos use coins: one-time coin packs from $3.99 (US), or Creation Weekly at $11.99 a week (US). There is no free trial, and there is no Android version.
 
 Download on theApp Store
 No sign-up · iPhone · 10-second video with music · usually ready in a few minutes
@@ -1234,7 +1234,7 @@ All style pages
 
 ### What it costs
 
-Danceify is free to download, with no account, sign-up or email; purchases go through your Apple Account. Videos use coins (◆): one-time coin packs start at $3.99 (US), and Creation Weekly is $11.99 a week in the US with 4,000 coins a week; eligible new subscribers may get the first week for $2.99 (US) with 1,200 coins. A Regular video uses 250 coins in app version 5.38 and later (150 coins in earlier versions). The App Store shows the price for your country.
+Danceify is free to download, but making a video is not: every video uses coins (◆), and there is no free trial and no free video. There is no account, sign-up or email; purchases go through your Apple Account. One-time coin packs start at $3.99 (US), and Creation Weekly is $11.99 a week in the US with 4,000 coins a week; eligible new subscribers may get the first week for $2.99 (US) with 1,200 coins. A Regular video uses 250 coins in app version 5.38 and later (150 coins in earlier versions). The App Store shows the price for your country.
 
 To cancel a subscription or restore purchases, see Support.
 
@@ -1262,7 +1262,7 @@ A few minutes. The video is made on Danceify's servers; the app shows an estimat
 
 #### Is it free, and do I need an account?
 
-Danceify is free to download, with no account, sign-up or email; purchases go through your Apple Account. Videos use coins (◆): one-time coin packs start at $3.99 (US), and Creation Weekly is $11.99 a week in the US with 4,000 coins a week; eligible new subscribers may get the first week for $2.99 (US) with 1,200 coins. A Regular video uses 250 coins in app version 5.38 and later (150 coins in earlier versions). The App Store shows the price for your country.
+Danceify is free to download, but making a video is not: every video uses coins (◆), and there is no free trial and no free video. There is no account, sign-up or email; purchases go through your Apple Account. One-time coin packs start at $3.99 (US), and Creation Weekly is $11.99 a week in the US with 4,000 coins a week; eligible new subscribers may get the first week for $2.99 (US) with 1,200 coins. A Regular video uses 250 coins in app version 5.38 and later (150 coins in earlier versions). The App Store shows the price for your country.
 
 #### Is there an Android or web version?
 
@@ -3100,6 +3100,8 @@ Create AI belly dance videos from any photo. Mesmerizing isolations, shimmies, a
 
 Mesmerizing isolations and fluid hip movement — AI-generated belly dance
 
+Danceify: AI Dog & Cat Dance, an iPhone app (no Android version), turns one photo of a person, a baby, a dog or a cat into a 10-second Belly Dance video. It is free to download; videos use coins: one-time coin packs from $3.99 (US), or Creation Weekly at $11.99 a week (US).
+
 Try Belly Dance →
 
 ### About Belly Dance
@@ -3201,6 +3203,8 @@ Create AI Bollywood dance videos from any photo. Expressive theatrical Indian da
 ## Bollywood AI Dance Video
 
 Expressive theatrical energy — AI-generated Bollywood choreography
+
+Danceify: AI Dog & Cat Dance, an iPhone app (no Android version), turns one photo of a person, a baby, a dog or a cat into a 10-second Bollywood dance video. It is free to download; videos use coins: one-time coin packs from $3.99 (US), or Creation Weekly at $11.99 a week (US).
 
 Try Bollywood →
 
@@ -3304,6 +3308,8 @@ Create AI country line dance videos from any photo. Honky-tonk swagger and class
 
 Honky-tonk swagger — AI-generated country line dance moves
 
+Danceify: AI Dog & Cat Dance, an iPhone app (no Android version), turns one photo of a person, a baby, a dog or a cat into a 10-second Country Line dance video. It is free to download; videos use coins: one-time coin packs from $3.99 (US), or Creation Weekly at $11.99 a week (US).
+
 Try Country →
 
 ### About Country Line Dance
@@ -3404,7 +3410,9 @@ Make an EDM Shuffle dance video from one photo of a person, baby, dog or cat wit
 
 ## EDM Shuffle AI Dance Video
 
-Danceify, an iPhone app, turns one photo of a person, a baby, a dog or a cat into a 10-second EDM Shuffle dance video.
+Fast heel-and-toe footwork to electronic dance music — AI-generated EDM Shuffle
+
+Danceify: AI Dog & Cat Dance, an iPhone app (no Android version), turns one photo of a person, a baby, a dog or a cat into a 10-second EDM Shuffle dance video. It is free to download; videos use coins: one-time coin packs from $3.99 (US), or Creation Weekly at $11.99 a week (US).
 
 Make an EDM Shuffle video →
 
@@ -3499,7 +3507,7 @@ Yes. EDM Shuffle is one of the 17 styles for people, babies, dogs and cats.
 
 #### Is Danceify free?
 
-It is free to download, with no account, sign-up or email. Videos use coins (◆): one-time coin packs start at $3.99 (US), and Creation Weekly is $11.99 a week in the US with 4,000 coins a week; eligible new subscribers may get the first week for $2.99 (US) with 1,200 coins. A Regular video uses 250 coins in app version 5.38 and later (150 coins in earlier versions). The App Store shows the price for your country.
+Danceify is free to download, but making a video is not: every video uses coins (◆), and there is no free trial and no free video. There is no account, sign-up or email. One-time coin packs start at $3.99 (US), and Creation Weekly is $11.99 a week in the US with 4,000 coins a week; eligible new subscribers may get the first week for $2.99 (US) with 1,200 coins. A Regular video uses 250 coins in app version 5.38 and later (150 coins in earlier versions). The App Store shows the price for your country.
 
 ### Ready to Try EDM Shuffle?
 
@@ -3519,6 +3527,8 @@ Create AI flamenco dance videos from any photo. Fierce Spanish footwork and dram
 ## Flamenco AI Dance Video
 
 Fierce Spanish footwork and drama — AI-generated flamenco
+
+Danceify: AI Dog & Cat Dance, an iPhone app (no Android version), turns one photo of a person, a baby, a dog or a cat into a 10-second Flamenco dance video. It is free to download; videos use coins: one-time coin packs from $3.99 (US), or Creation Weekly at $11.99 a week (US).
 
 Try Flamenco →
 
@@ -3621,6 +3631,8 @@ Create AI Greek dance videos from any photo. Traditional folk dance and syrtaki-
 ## Greek Dance AI Video
 
 Traditional folk movement and syrtaki spirit — AI-generated Greek dance
+
+Danceify: AI Dog & Cat Dance, an iPhone app (no Android version), turns one photo of a person, a baby, a dog or a cat into a 10-second Greek dance video. It is free to download; videos use coins: one-time coin packs from $3.99 (US), or Creation Weekly at $11.99 a week (US).
 
 Try Greek Dance →
 
@@ -3730,6 +3742,8 @@ Turn any photo into a hip-hop dance video with AI. Sharp street choreography, br
 
 Sharp street choreography powered by AI — breaking, popping, locking
 
+Danceify: AI Dog & Cat Dance, an iPhone app (no Android version), turns one photo of a person, a baby, a dog or a cat into a 10-second Hip-Hop dance video. It is free to download; videos use coins: one-time coin packs from $3.99 (US), or Creation Weekly at $11.99 a week (US).
+
 Try Hip-Hop →
 
 ### About Hip-Hop Dance
@@ -3831,6 +3845,8 @@ Create AI hula dance videos from any photo. Hawaiian storytelling through gracef
 ## Hula AI Dance Video
 
 Hawaiian storytelling through movement — AI-generated hula dance
+
+Danceify: AI Dog & Cat Dance, an iPhone app (no Android version), turns one photo of a person, a baby, a dog or a cat into a 10-second Hula dance video. It is free to download; videos use coins: one-time coin packs from $3.99 (US), or Creation Weekly at $11.99 a week (US).
 
 Try Hula →
 
@@ -3998,6 +4014,8 @@ Generate K-Pop dance videos from any photo with AI. Polished idol choreography a
 
 Polished idol choreography — AI-generated K-Pop dance moves
 
+Danceify: AI Dog & Cat Dance, an iPhone app (no Android version), turns one photo of a person, a baby, a dog or a cat into a 10-second K-Pop dance video. It is free to download; videos use coins: one-time coin packs from $3.99 (US), or Creation Weekly at $11.99 a week (US).
+
 Try K-Pop →
 
 ### About K-Pop Dance
@@ -4110,6 +4128,8 @@ Create AI reggaeton dance videos from any photo. Latin urban heat, perreo, and d
 
 Latin urban heat and dembow rhythm — AI-generated reggaeton moves
 
+Danceify: AI Dog & Cat Dance, an iPhone app (no Android version), turns one photo of a person, a baby, a dog or a cat into a 10-second Reggaeton dance video. It is free to download; videos use coins: one-time coin packs from $3.99 (US), or Creation Weekly at $11.99 a week (US).
+
 Try Reggaeton →
 
 ### About Reggaeton Dance
@@ -4211,6 +4231,8 @@ Create AI salsa dance videos from any photo. Latin fire, Cuban motion, and partn
 ## Salsa AI Dance Video
 
 Latin fire and Cuban motion — AI-generated salsa choreography
+
+Danceify: AI Dog & Cat Dance, an iPhone app (no Android version), turns one photo of a person, a baby, a dog or a cat into a 10-second Salsa dance video. It is free to download; videos use coins: one-time coin packs from $3.99 (US), or Creation Weekly at $11.99 a week (US).
 
 Try Salsa →
 
@@ -4322,6 +4344,8 @@ Create AI samba dance videos from any photo. Brazilian carnival energy and quick
 
 Brazilian carnival energy — AI-generated samba with quick footwork
 
+Danceify: AI Dog & Cat Dance, an iPhone app (no Android version), turns one photo of a person, a baby, a dog or a cat into a 10-second Samba dance video. It is free to download; videos use coins: one-time coin packs from $3.99 (US), or Creation Weekly at $11.99 a week (US).
+
 Try Samba →
 
 ### About Samba Dance
@@ -4432,6 +4456,8 @@ Create AI swing dance videos from any photo. Vintage Lindy Hop energy and joyful
 
 Vintage Lindy Hop joy — AI-generated swing dance moves
 
+Danceify: AI Dog & Cat Dance, an iPhone app (no Android version), turns one photo of a person, a baby, a dog or a cat into a 10-second Swing dance video. It is free to download; videos use coins: one-time coin packs from $3.99 (US), or Creation Weekly at $11.99 a week (US).
+
 Try Swing →
 
 ### About Swing Dance
@@ -4533,6 +4559,8 @@ Create AI tango dance videos from any photo. Dramatic Argentine tango with inten
 ## Tango AI Dance Video
 
 Dramatic intensity and passion — AI-generated Argentine tango
+
+Danceify: AI Dog & Cat Dance, an iPhone app (no Android version), turns one photo of a person, a baby, a dog or a cat into a 10-second Tango dance video. It is free to download; videos use coins: one-time coin packs from $3.99 (US), or Creation Weekly at $11.99 a week (US).
 
 Try Tango →
 
@@ -4640,7 +4668,9 @@ Make your dog, cat, baby or a photo of a person do a TikTok dance: Danceify, an 
 
 ## TikTok AI Dance Video
 
-Danceify, an iPhone app, turns one photo of a person, a baby, a dog or a cat into a 10-second TikTok dance video.
+Trending viral moves — AI-generated TikTok dance content
+
+Danceify: AI Dog & Cat Dance, an iPhone app (no Android version), turns one photo of a person, a baby, a dog or a cat into a 10-second TikTok dance video. It is free to download; videos use coins: one-time coin packs from $3.99 (US), or Creation Weekly at $11.99 a week (US).
 
 Try TikTok Viral →
 
@@ -4720,6 +4750,7 @@ All 17 styles
 
 Guides:
 
+TikTok dance video from a photo
 Make your dog dance
 Make your baby dance
 AI pet dance videos
