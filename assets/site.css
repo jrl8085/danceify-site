@@ -1069,6 +1069,41 @@ main > section.section.doc:not(.hero) > .wrap { height: auto; }
    nav marks the page you are on) */
 .wall__tile--here { outline: 2px solid var(--accent); outline-offset: -2px; }
 
+/* ---- phase 5: the other eight dog-led pages (Belly Dance, Country Line, Flamenco, Hip-hop, Hula, Reggaeton, Swing,
+   Tango) port onto these sections by swapping media and copy. What their own words and media need is a class on the
+   part it changes, so the gated Ballet page is untouched:
+     .hero--name-long  a style name too long for the band's one row (Belly Dance, Country Line, Flamenco, Reggaeton):
+                       on a phone, and from 1024 to 1279 where the frame is the page's half, "Now playing" and the name
+                       wrapped to a second line, off every left line (container-edges, SR-6). The band keeps one row:
+                       the live dot alone says whether the film plays (the film's own button names it); the words stay
+                       in the markup for site.js and step aside there, as on the dancer-led pages (section 10)
+     .who--small       the cat-led pages (Flamenco, Hip-hop, Hula: their dog loops could not be cleaned, so the cat leads
+                       and the dog shows only at wall size, 300px tall or less; plan 4.4, the addendum's "The newest
+                       media"): #who's two tiles, the dog's and the baby's stills, each whole on the surface in a box at
+                       most 300px tall at every width
+     .about--dense     a story whose heading and first two paragraphs run past the first phone screen's foot (Flamenco:
+                       691px of the 636 a 390x844 screen holds, under the action bar): its paragraphs take a line of
+                       1.45 on a phone, as section 10's long stories do, so the first group ends above the bar as
+                       Ballet's does
+     .about--run       a story whose first group stays too long for one phone screen even so (Hula: its second
+                       paragraph runs 105 words, 739px): a phone runs the four paragraphs on through the band's two
+                       screens, the air the words leave shared out between them, as a smaller phone reads every story */
+@media (max-width: 639px) { .hero--name-long .band__now { margin-left: 0; } }
+@media (max-width: 639px), (min-width: 1024px) and (max-width: 1279px) {
+  .hero--name-long .band__status { font-size: 0; gap: 0; }
+  .hero--name-long .band__status > .live-dot { margin-right: var(--s-2); }
+}
+#who.who--small .more__card > .tile__media { max-height: 300px; }
+#who.who--small .more__card > .tile__media > img { object-fit: contain; }
+@media (min-width: 640px) { #who.who--small .more__card > .tile__media { aspect-ratio: auto; height: 300px; } }
+@media (max-width: 639px) and (min-width: 380px) and (min-height: 800px) {
+  #about.about--dense .about__col > p { line-height: 1.45; }
+  #about.about--run > .wrap > .about__grid { display: flex; row-gap: var(--card-gap); }
+  #about.about--run .about__col { display: contents; }
+  #about.about--run .about__col > h2 { margin-bottom: 0; }
+  #about.about--run .about__col > p + p { margin-top: 0; }
+}
+
 /* ================================================================ 10. the dancer-led style pages (T4a: Irish Dance; the other
    seven dancer-led pages, Bollywood, EDM Shuffle, Greek, K-Pop, Salsa, Samba and TikTok, port onto the same sections by
    swapping media and copy, so nothing here names a style or a subject). Section 9 carries the rest (#steps, #questions,
