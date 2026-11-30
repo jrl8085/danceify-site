@@ -1568,11 +1568,13 @@ main > section.section.doc:not(.hero) > .wrap { height: auto; }
 }
 
 /* ---- a hero whose live lead runs long (.hero--long: the facts pages' leads of 35 to 55 words): on a 1024 laptop (346px of words beside the
-   pair) the notice line and the rating step aside, as on a tablet (the close repeats the rating; the date stays in the
-   page), and the lead takes the body size, so the hero holds its screen */
-@media (min-width: 640px) and (max-width: 1023px) { .hero--long .hero__kicker, .hero--long .hero__rating { display: none; } }
+   pair) the notice line (.hero__kicker.t-label) and the rating step aside, as on a tablet (the close repeats the
+   rating), and the lead takes the body size, so the hero holds its screen. A meta line that is read (.hero__kicker
+   without .t-label: a guide's "Updated" date, a facts page's date) stays at every width, as on a phone (section 5):
+   it says when the page was written, and a guide's date is nowhere else on the page (addendum, phase 4D) */
+@media (min-width: 640px) and (max-width: 1023px) { .hero--long .hero__kicker.t-label, .hero--long .hero__rating { display: none; } }
 @media (min-width: 1024px) and (max-width: 1279px) {
-  .hero--long .hero__kicker, .hero--long .hero__rating { display: none; }
+  .hero--long .hero__kicker.t-label, .hero--long .hero__rating { display: none; }
   .hero--long .hero__lead { font-size: var(--t-body); line-height: 1.5; }
 }
 /* on a phone the same lead runs seven lines, under the date line (section 5): its gaps close two steps and its lines to
@@ -2351,3 +2353,15 @@ main > section.section.doc:not(.hero) > .wrap { height: auto; }
   #guide #intro.doc__part.grid:has(> .doc__body > p:only-of-type) > .doc__body { grid-column: 1 / -1; max-width: 62ch; columns: auto; }
   #guide #intro.doc__part.grid:has(> .doc__body > p:only-of-type) > .doc__body > :first-child { text-box: trim-start cap alphabetic; }
 }
+
+/* ---- a guide's hero on a small laptop (1024-1279): the words take six columns, the frame keeps its six from the split
+   line (one gutter between them), so the guide's own h1 holds four lines at most (the pricing guide's "Danceify pricing
+   explained (November 2026)" took five at 1024x768 in the five columns: its two-word lines are 376 and 382px, the five
+   columns 346px) and the date line that now shows there keeps the hero on its screen. From 1280 the five columns hold
+   them, as on every split hero */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .hero--guide .hero__grid > .hero__text { grid-column: 1 / span 6; }
+}
+/* a meta line that is read (the dates) runs the words' column on a tablet; the half-width measure is the notice line's
+   (section 5), whose words wrap round its one link */
+@media (min-width: 640px) and (max-width: 1023px) { .hero__kicker:not(.t-label) { max-width: none; } }
