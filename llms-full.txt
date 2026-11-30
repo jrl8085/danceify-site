@@ -2851,11 +2851,11 @@ You pick one of 17 dance styles and one photo; there is nothing to describe.
 # Danceify Privacy Policy: Photos, Videos and Your Data
 
 URL: https://danceifyapp.com/privacy.html
-Updated: 2026-10-31
+Updated: 2026-11-30
 
 Danceify's privacy policy: what the iPhone app and danceifyapp.com collect, why, who gets it, how long photos and videos are kept, and how to delete your data.
 
-Effective · October 7, 2026 · Updated October 31, 2026
+Effective · October 7, 2026 · Updated November 30, 2026
 
 ## Privacy Policy
 
@@ -2874,7 +2874,7 @@ Download for iPhone
 - Notification token. If you allow notifications, we store a device token so that we can tell you when a video is ready or has failed and when a payment doesn't go through, and, if you opted in to offers and reminders, when a plan is set to end.
 - Ad attribution. When the app is first opened it asks Apple whether the install came from an App Store search ad. Apple's answer is kept on your device and, from app version 5.32, sent to PostHog with your purchases, so that we can see which ads bring customers. If an ad brought the install, the answer can include our ad account, the campaign, ad group, ad and keyword identifiers, whether it was a download or a re-download, the country or region, and the date of the click. From app version 5.36, the answer, without our ad account, the country or region and the date of the click, also goes with your other analytics events and, if an ad brought the install, on your analytics profile. The app also reports to Apple, through Apple's SKAdNetwork, whether an install led to a trial or a subscription; that report does not identify you.
 - Email you send us. If you write to us, we receive your email address and your message. The feedback link in Settings adds your user ID and app version.
-- This website. danceifyapp.com uses Google Analytics, which sets cookies and records the pages you view, your approximate location, your browser and device, and taps on App Store links. The site is hosted on GitHub Pages and loads fonts and preview videos from Google; each of these receives your IP address.
+- This website. danceifyapp.com uses Google Analytics, which sets cookies and records the pages you view, your approximate location, your browser and device, and taps on App Store links. The site is hosted on GitHub Pages, which receives your IP address; Google Analytics (above) receives it too.
 
 The app does not use Apple's advertising identifier, does not ask for your precise location or your contacts, and does not track you across other companies' apps or websites.
 
