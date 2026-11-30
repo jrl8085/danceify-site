@@ -859,6 +859,19 @@ main > section.section.doc:not(.hero) > .wrap { height: auto; }
 .faqs__head > h2 { margin: 0; }
 @media (min-width: 1024px) { .faqs__all { text-align: right; } }
 
+/* ---- the photo page's styles (.styles--people): the app's eight clean dancers and the green-top example (addendum
+   default 8: never the woman in blue). Nine posters and the All dance styles cell (a tile on the surface, its link at
+   its foot) in two rows of five, line to line under the head (the subject wall's head), each tile its 9:16 (a square
+   dancer still whole in its centred window): two screens from 1024, one on a tablet; a phone shows the first two
+   posters under the head, as every subject wall does (the footer lists every style) */
+.wall--people { --wall-cols: 5; }
+.wall--people > .wall__foot { grid-column: auto; display: flex; align-items: flex-end; padding: var(--s-5); background: var(--p-surface); }
+@media (min-width: 1024px) { .styles--people { --h: 2; } }
+@media (max-width: 639px) {
+  .wall--people { --wall-cols: 2; }
+  .wall--people > :nth-child(n + 3) { display: none; }
+}
+
 /* ---- the other subjects: the heading on span-3, then each subject the kit's open tile (.tile: the picture on top, its
    words on the page ground under it, no box) on span-3: the picture whole at 9:16 with its style's chip at the top
    left, its name and its page under it, the whole tile one link (the link's own words, not a caption). A tablet sets
