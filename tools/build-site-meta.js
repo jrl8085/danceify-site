@@ -16,7 +16,15 @@
  *   --schema | --hreflang | --icons | --rating | --sitemap | --llms | --feed
  *                          run only the named step(s) instead of all of them.
  *   --check --strict       hold every page to the new templates' rules (below), not only the
- *                          pages already built on them: the run before launch.
+ *                          pages already built on them: the run before launch (it also fails a
+ *                          VideoObject with no uploadDate, so LAUNCH_DATE must be set).
+ *
+ * Launch day (plan 9.4, before the final build): set LAUNCH_DATE (the launch day, or the push
+ * time with its UTC offset) and LAUNCH_BASE (git rev-parse origin/main: the main the launch
+ * replaces) below, then node tools/build-site-meta.js, --check --strict, and commit them with
+ * the build. Every clip the launch brings (a file or clip URL origin/main never had) then
+ * carries LAUNCH_DATE as its VideoObject uploadDate, before and after the push; leave both
+ * set for good.
  *   --check --base=<ref>   also compare each page's JSON-LD @types with the same file at a git
  *                          ref (origin/main): a type the ref has and the page lacks is a
  *                          problem (HowTo aside); added types and every difference in the
@@ -57,12 +65,15 @@
  *             meta description), inLanguage, dateModified and, from the picture marked
  *             <img data-primary>, primaryImageOfPage on the page's WebPage node, and on
  *             dance-style pages adds the @graph, BreadcrumbList, og:image and a VideoObject
- *             "#video" for the hero clip: the film marked <video data-vo data-vo-duration
- *             data-vo-upload> (its last <source> and its poster), else the first <video> after
+ *             "#video" for the hero clip: the film marked <video data-vo data-vo-duration>
+ *             (its last <source> and its poster), else the first <video> after
  *             <div class="style-hero-video"> (a page not yet on the new system). Its duration is
- *             read from the MP4 (REMOTE_CLIP_SECONDS for clips on other hosts), its uploadDate
- *             is when the clip was first published here (data-vo-upload, else the commit that
- *             added the file or first showed the URL). A hero clip under 9.5 s is a preview:
+ *             read from the MP4 (REMOTE_CLIP_SECONDS for clips on other hosts). Every
+ *             VideoObject's uploadDate is when its clip was first published here: on the site
+ *             before the launch, the commit that added the file or first showed the URL (or
+ *             data-vo-upload, a hero clip published before under another file name); a clip the
+ *             launch brings, LAUNCH_DATE, and none at all while that is unset (never the page's
+ *             date; a hand-written VideoObject of such a clip is held to it too). A hero clip under 9.5 s is a preview:
  *             "<Style> dance preview made with Danceify" with its own description, which gives
  *             its length; a 10-second clip is "<Style> AI dance video made with Danceify" with
  *             the page's meta description. Every other clip a page shows gets "#video-1",
@@ -129,6 +140,19 @@ const { spawnSync } = require('child_process');
 const ROOT = path.resolve(__dirname, '..');
 const SITE = 'https://danceifyapp.com';
 const APP_STORE_URL = 'https://apps.apple.com/app/id6760788471';
+// The launch (plan 5.2 #4 and 9.4). Both stay null until launch day. The launch step sets both, builds, runs
+// --check --strict and commits them with the launch build; they never change after that.
+//   LAUNCH_DATE  the day the rebuild goes live: "2026-12-08", or the push time with its UTC offset,
+//                "2026-12-08T10:30:00-06:00". It is the first publication (VideoObject uploadDate) of every clip the
+//                launch brings: a file of this site, or a clip URL on another host, that the main it replaces never had.
+//   LAUNCH_BASE  that main: the commit origin/main points at before the launch push (git rev-parse origin/main), so
+//                the tool still tells the launch's clips from older ones once they are on main.
+// While they are null, a clip not yet on origin/main gets no uploadDate (none is guessed from a page's date);
+// --check counts those clips, and --check --strict (the run before launch) fails on them.
+const LAUNCH_DATE = null;
+const LAUNCH_BASE = null;
+// A date, or a time with its UTC offset, as Google asks for VideoObject.uploadDate.
+const ISO_WHEN = /^\d{4}-\d{2}-\d{2}(?:T\d{2}:\d{2}(?::\d{2})?(?:Z|[+-]\d{2}:\d{2}))?$/;
 // The default share card (og:image of a page that names none, and the app node's image): the 1200x630 JPEG that
 // tools/media renders (plan 4.5), else the older og-image.png. OG_CARD_ALT says what the card shows (the wordmark,
 // "iPhone app" and the four subjects, each dancing whole); og-image.png stays in the repo in case anything links to it.
@@ -997,26 +1021,26 @@ function secondsOfIso(v) {
   return m ? Number(m[1]) : null;
 }
 
-// A clip's first publication here: the commit time (ISO 8601 with its UTC offset) of the commit that added the file, in
-// the history that dates the pages (dateBase(): on a branch, origin/main's, so a file only the branch has is not
-// published yet: null); null without history.
+// A file's first commit on a history (ref): the commit time (ISO 8601 with its UTC offset) of the commit that added it;
+// null when that history never had it (on the branch, a file only the branch has is not published yet).
 const addedTimeCache = new Map();
-function gitAddedTime(rel) {
-  if (!addedTimeCache.has(rel)) {
-    const r = gitRun(['log', '--diff-filter=A', '--format=%cI', dateBase() || 'HEAD', '--', rel]);
+function gitAddedTime(rel, ref) {
+  const key = `${ref}\0${rel}`;
+  if (!addedTimeCache.has(key)) {
+    const r = gitRun(['log', '--diff-filter=A', '--format=%cI', ref, '--', rel]);
     const lines = (r.stdout || '').trim().split('\n').filter(Boolean);
-    addedTimeCache.set(rel, lines.length ? lines[lines.length - 1] : null);
+    addedTimeCache.set(key, lines.length ? lines[lines.length - 1] : null);
   }
-  return addedTimeCache.get(rel);
+  return addedTimeCache.get(key);
 }
 
-// A clip on another host: the commit time when a page of this site first showed it (one pass over the history of the
-// HTML files, cached; on a branch, origin/main's history); null when no commit has it yet.
-let firstShownCache = null;
-function firstShownTime(url) {
-  if (!firstShownCache) {
-    firstShownCache = new Map();
-    const r = spawnSync('git', ['log', '--reverse', '--format=%x00%cI', '-p', '--unified=0', '--no-color', dateBase() || 'HEAD', '--', '*.html'], { cwd: ROOT, encoding: 'utf8', maxBuffer: 1 << 28 });
+// A clip on another host: the commit time when a page of this site first showed it on a history (ref; one pass over
+// that history's HTML files, cached); null when no commit there has it.
+const firstShownCache = new Map();
+function firstShownTime(url, ref) {
+  if (!firstShownCache.has(ref)) {
+    const shown = new Map();
+    const r = spawnSync('git', ['log', '--reverse', '--format=%x00%cI', '-p', '--unified=0', '--no-color', ref, '--', '*.html'], { cwd: ROOT, encoding: 'utf8', maxBuffer: 1 << 28 });
     let when = null;
     for (const line of (r.stdout || '').split('\n')) {
       if (line.startsWith('\0')) {
@@ -1025,17 +1049,65 @@ function firstShownTime(url) {
       }
       if (!when || !line.startsWith('+') || line.startsWith('+++')) continue;
       for (const m of line.matchAll(/https:\/\/storage\.googleapis\.com\/[^"'\s<>)]+\.mp4/g)) {
-        if (!firstShownCache.has(m[0])) firstShownCache.set(m[0], when);
+        if (!shown.has(m[0])) shown.set(m[0], when);
       }
     }
+    firstShownCache.set(ref, shown);
   }
-  return firstShownCache.get(url) || null;
+  return firstShownCache.get(ref).get(url) || null;
 }
 
-// When a clip (refOf's { url, rel }) was first published here: a file in the repo by the commit that added it, a clip on
-// another host by the commit that first showed its URL; null when neither is known.
-function clipPublished(ref) {
-  return ref.rel ? gitAddedTime(ref.rel) : firstShownTime(ref.url);
+// A clip's first publication on a history: a file in the repo by the commit that added it, a clip on another host by
+// the commit that first showed its URL; null when that history never had it.
+function publishedOn(clip, ref) {
+  return clip.rel ? gitAddedTime(clip.rel, ref) : firstShownTime(clip.url, ref);
+}
+
+// The site's history before the launch: LAUNCH_BASE once the launch step sets it; until then, on the branch,
+// origin/main (dateBase()); on main with no launch set, HEAD.
+function preLaunchRef() {
+  return LAUNCH_BASE || dateBase() || 'HEAD';
+}
+
+// A clip the launch brings: a file of this site, or a clip URL on another host, that the site before the launch never
+// had.
+function launchBrings(clip) {
+  return !publishedOn(clip, preLaunchRef());
+}
+
+// When a clip (refOf's { url, rel }) was first published here, its VideoObject uploadDate: a clip the site had before
+// the launch, its first commit there; a clip the launch brings, LAUNCH_DATE (null while that is unset: no date is
+// guessed from a page's date, plan 5.2 #4); after the launch, a clip added later, its own first commit (null until it
+// is committed: the build after the commit dates it).
+function clipPublished(clip) {
+  const before = publishedOn(clip, preLaunchRef());
+  if (before) return before;
+  if (!LAUNCH_DATE) return null;
+  if (dateBase()) return LAUNCH_DATE; // the branch, before its push: all it brings goes live on the launch day
+  const own = publishedOn(clip, 'HEAD'); // main, after the launch
+  if (!own) return null;
+  return own.slice(0, 10) > LAUNCH_DATE.slice(0, 10) ? own : LAUNCH_DATE;
+}
+
+// A VideoObject node with its uploadDate set to `when` (its place kept, else right after contentUrl), or without one
+// when `when` is null.
+function withUploadDate(node, when) {
+  const out = {};
+  let placed = false;
+  for (const [k, v] of Object.entries(node)) {
+    if (k === 'uploadDate') {
+      if (when) out.uploadDate = when;
+      placed = true;
+      continue;
+    }
+    out[k] = v;
+    if (k === 'contentUrl' && when && !placed && !('uploadDate' in node)) {
+      out.uploadDate = when;
+      placed = true;
+    }
+  }
+  if (when && !('uploadDate' in out)) out.uploadDate = when;
+  return out;
 }
 
 // A clip's length in seconds: a file in the repo read from the file, a clip on another host from REMOTE_CLIP_SECONDS.
@@ -1044,13 +1116,14 @@ function clipSeconds(ref) {
 }
 
 // The hero clip a style page's VideoObject describes.
-// New templates mark the hero film: <video data-vo data-vo-duration="PT4S" data-vo-upload="2026-12-01" poster="...">
-// with its <source> files, the last one the largest (desktop): contentUrl is that file, thumbnailUrl the poster. Its
-// length is read from the file (data-vo-duration when the file is on another host, and --check holds the attribute to
-// the file), its first publication is data-vo-upload (a date, or a time with its UTC offset), else the commit that added
-// the file. A page not yet on the new system: the first <video> after <div class="style-hero-video">, its first
-// <source> and its poster (the site's card when it has none). A local file must exist; an outside URL (the catalog) is
-// taken as it is.
+// New templates mark the hero film: <video data-vo data-vo-duration="PT4S" poster="..."> with its <source> files, the
+// last one the largest (desktop): contentUrl is that file, thumbnailUrl the poster. Its length is read from the file
+// (data-vo-duration when the file is on another host, and --check holds the attribute to the file); its first
+// publication is clipPublished()'s (the commit that added the file on the site before the launch, else LAUNCH_DATE),
+// or data-vo-upload="<date, or a time with its UTC offset>" for a clip the site published before under another file
+// name (never on a clip the launch brings: --check). A page not yet on the new system: the first <video> after
+// <div class="style-hero-video">, its first <source> and its poster (the site's card when it has none). A local file
+// must exist; an outside URL (the catalog) is taken as it is.
 function videoFor(page) {
   let tag;
   let src;
@@ -1080,6 +1153,7 @@ function videoFor(page) {
     duration: seconds ? isoDuration(seconds) : null,
     uploadDate: (vo && attrOf(tag, 'data-vo-upload')) || clipPublished(content) || null,
     marked: !!vo,
+    content,
   };
 }
 
@@ -1187,6 +1261,19 @@ function applySchema(page, ctx) {
   const styleName = ctx.styleNames.get(page.url);
   const stylePage = isStylePage(page.rel);
 
+  // 0. A hand-written VideoObject (a JSON-LD block of its own) of a clip the launch brings: its uploadDate is
+  // clipPublished()'s (LAUNCH_DATE; none while that is unset), never a date written before the clip was published.
+  // Every other hand-written VideoObject keeps its own.
+  for (const b of ldBlocks(html).reverse()) {
+    const n = b.json;
+    if (!n || Array.isArray(n['@graph']) || n['@type'] !== 'VideoObject' || typeof n.contentUrl !== 'string') continue;
+    const clip = refOf(page, n.contentUrl);
+    if (!clip || !launchBrings(clip)) continue;
+    const when = clipPublished(clip);
+    if ((n.uploadDate || null) === when) continue;
+    html = html.slice(0, b.start) + serializeLd(withUploadDate(n, when)) + html.slice(b.end);
+  }
+
   // 1. Rewrite the @graph that carries #org / #app.
   const blocks = ldBlocks(html);
   let graphBlock = blocks.find((b) => b.json && Array.isArray(b.json['@graph']) && b.json['@graph'].some((n) => n['@id'] === `${SITE}/#org`));
@@ -1213,7 +1300,7 @@ function applySchema(page, ctx) {
           : page.description,
         thumbnailUrl: [hero.thumbnailUrl],
         contentUrl: hero.contentUrl,
-        uploadDate: hero.uploadDate || page.date,
+        ...(hero.uploadDate ? { uploadDate: hero.uploadDate } : {}),
         ...(hero.duration ? { duration: hero.duration } : {}),
         inLanguage: lang,
         ...(hero.marked ? { creator: { '@id': `${SITE}/#org` } } : {}),
@@ -1238,6 +1325,7 @@ function applySchema(page, ctx) {
       }
       // a film of the new system plays a file of this site: its length is the file's
       const seconds = clip.labelled ? null : clipSeconds(clip.content);
+      const when = clipPublished(clip.content);
       const node = {
         '@type': 'VideoObject',
         '@id': clipId(i + 1),
@@ -1245,7 +1333,7 @@ function applySchema(page, ctx) {
         description: clip.description,
         thumbnailUrl: [clip.thumbnailUrl],
         contentUrl: clip.contentUrl,
-        uploadDate: clipPublished(clip.content) || page.date,
+        ...(when ? { uploadDate: when } : {}),
         ...(seconds ? { duration: isoDuration(seconds) } : {}),
         publisher: { '@id': `${SITE}/#org` },
       };
@@ -1694,6 +1782,7 @@ function check(pages, groups, exclude, opts = {}) {
   const problems = [];
   const drift = [];
   const staleDates = [];
+  const undatedClips = []; // VideoObjects with no uploadDate: clips the launch brings, while LAUNCH_DATE is unset
   // a file exists only as written, letter case included (GitHub Pages is case-sensitive, this disk is not)
   const exists = (p) => existsExact(p);
   // a file the site names is served only when it is there letter for letter, git tracks it and no segment of its path
@@ -1768,7 +1857,9 @@ function check(pages, groups, exclude, opts = {}) {
       }
     }
     // a VideoObject names its file's own URL: no #fragment (a film starts on its poster's frame by data-start, never
-    // by a media fragment)
+    // by a media fragment). Its uploadDate is the clip's first publication (plan 5.2 #4): a clip the launch brings
+    // carries LAUNCH_DATE, or none while that is unset (counted below; --strict fails it), never a page's date or a
+    // date written by hand before the clip went live.
     for (const b of blocks) {
       if (!b.json) continue;
       for (const n of Array.isArray(b.json['@graph']) ? b.json['@graph'] : [b.json]) {
@@ -1776,6 +1867,13 @@ function check(pages, groups, exclude, opts = {}) {
         for (const k of ['contentUrl', 'thumbnailUrl', 'embedUrl']) {
           if (typeof n[k] === 'string' && n[k].includes('#')) problems.push(`${p.rel}: VideoObject ${k} ${n[k]} carries a #fragment`);
         }
+        const clip = typeof n.contentUrl === 'string' ? refOf(p, n.contentUrl) : null;
+        const id = n['@id'] || n.contentUrl;
+        if (clip && launchBrings(clip)) {
+          const want = clipPublished(clip);
+          if ((n.uploadDate || null) !== want) problems.push(`${p.rel}: VideoObject ${id} is a clip the launch brings (not on ${preLaunchRef()}); its uploadDate is ${want ? `LAUNCH_DATE, ${want}` : 'left out until LAUNCH_DATE is set'}, not "${n.uploadDate}": run the build`);
+        }
+        if (!n.uploadDate) undatedClips.push(`${p.rel} ${id}`);
       }
     }
     // App Store links: a page group's ppid on every one, first in the query (/check-app reads [?&]ppid=), and no ppid
@@ -1813,10 +1911,13 @@ function check(pages, groups, exclude, opts = {}) {
       const dur = attrOf(v[0], 'data-vo-duration');
       const up = attrOf(v[0], 'data-vo-upload');
       if (!/^PT\d+(\.\d+)?S$/.test(dur)) problems.push(`${p.rel}: <video data-vo> needs data-vo-duration as PT<seconds>S, not "${dur}"`);
-      // the clip's first publication: a date, or a time with its UTC offset (as Google asks for VideoObject.uploadDate)
-      if (!/^\d{4}-\d{2}-\d{2}(?:T\d{2}:\d{2}(?::\d{2})?(?:Z|[+-]\d{2}:\d{2}))?$/.test(up)) problems.push(`${p.rel}: <video data-vo> needs data-vo-upload as YYYY-MM-DD or YYYY-MM-DDThh:mm:ss±hh:mm, not "${up}"`);
+      // data-vo-upload (optional): the clip's first publication under another file name, a date or a time with its UTC
+      // offset (as Google asks for VideoObject.uploadDate)
+      if (/\sdata-vo-upload=/.test(v[0]) && !ISO_WHEN.test(up)) problems.push(`${p.rel}: <video data-vo> needs data-vo-upload as YYYY-MM-DD or YYYY-MM-DDThh:mm:ss±hh:mm, not "${up}"`);
       const hero = isStylePage(p.rel) ? videoFor(p) : null;
       if (isStylePage(p.rel) && !hero) problems.push(`${p.rel}: the data-vo film's last <source> is not a file in the repo or a full URL`);
+      // a clip the launch brings is first published on the launch day: no date by hand (LAUNCH_DATE dates it)
+      if (up && hero && launchBrings(hero.content)) problems.push(`${p.rel}: <video data-vo-upload="${up}"> on a clip the launch brings (not on ${preLaunchRef()}): remove it; the build dates the clip from LAUNCH_DATE`);
       // the VideoObject's duration is the file's own; the attribute must say the same (rounded to the second)
       const fileSeconds = hero && hero.contentUrl.startsWith(SITE + '/') ? hero.seconds : null;
       if (fileSeconds && secondsOfIso(dur) !== null && Math.round(secondsOfIso(dur)) !== Math.round(fileSeconds)) problems.push(`${p.rel}: <video data-vo> says data-vo-duration="${dur}" but its file is ${fileSeconds.toFixed(3)} s long (${isoDuration(fileSeconds)})`);
@@ -1959,6 +2060,12 @@ function check(pages, groups, exclude, opts = {}) {
     const no = served('/' + f);
     if (no) problems.push(`${f} ${no} (${what})`);
   }
+  // The launch setting: both or neither; a date or a time with its offset; the base a commit HEAD descends from.
+  if (!!LAUNCH_DATE !== !!LAUNCH_BASE) problems.push(`LAUNCH_DATE and LAUNCH_BASE (tools/build-site-meta.js) are set together on launch day, or neither (LAUNCH_DATE ${LAUNCH_DATE}, LAUNCH_BASE ${LAUNCH_BASE})`);
+  if (LAUNCH_DATE && !ISO_WHEN.test(LAUNCH_DATE)) problems.push(`LAUNCH_DATE "${LAUNCH_DATE}" is not YYYY-MM-DD or YYYY-MM-DDThh:mm:ss±hh:mm`);
+  if (LAUNCH_BASE && gitRun(['merge-base', '--is-ancestor', `${LAUNCH_BASE}^{commit}`, 'HEAD']).status !== 0) problems.push(`LAUNCH_BASE ${LAUNCH_BASE} is not a commit HEAD descends from (it is the main the launch replaces)`);
+  // Clips with no uploadDate (the launch brings them; LAUNCH_DATE unset): a note, a problem in the run before launch.
+  if (undatedClips.length && opts.strict) problems.push(`${undatedClips.length} VideoObject(s) of clips the launch brings have no uploadDate: set LAUNCH_DATE and LAUNCH_BASE (plan 9.4), build again: ${undatedClips.join(', ')}`);
 
   let base = null;
   if (opts.base) {
@@ -1975,6 +2082,7 @@ function check(pages, groups, exclude, opts = {}) {
     console.log(`  JSON-LD @types against ${opts.base}: ${base.problems.length} problem(s), ${base.notes.length} note(s)`);
     for (const n of base.notes) console.log(`  note: ${n}`);
   }
+  if (undatedClips.length && !opts.strict) console.log(`  note: ${undatedClips.length} VideoObject(s) of clips the launch brings have no uploadDate until the launch step sets LAUNCH_DATE and LAUNCH_BASE (plan 9.4; --strict fails them)`);
   const drifted = [...new Set(drift)];
   if (drifted.length) console.log(`  warning: Organization/MobileApplication schema differs from the tool's definition on ${drifted.length} page(s); run the build to rewrite it: ${drifted.join(', ')}`);
   if (staleDates.length) console.log(`  warning: ${staleDates.length} page(s) changed after their visible "Updated"/"Facts current as of" date; update that line if the change matters to readers: ${staleDates.join(', ')}`);
