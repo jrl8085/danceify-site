@@ -2278,11 +2278,11 @@ main > section.section.doc:not(.hero) > .wrap { height: auto; }
    the left line and the split line, as the comparison guide's two text boxes, section 17's .doc__cols):
    - a part of paragraphs (two or more: the opening paragraphs, the parts of several paragraphs, a policy's own
      paragraphs between its rows; or one paragraph of 120 words or more, privacy's Security) runs them in two balanced
-     columns, the gutter between them. The words keep their
-     order, down the first column, then the second; each paragraph stays whole in its column, and only a paragraph of
-     120 words or more (p[data-long], marked by the port) runs on from the first column into the second, as a
-     newspaper's does. The space between blocks is margin, which a column break drops, so both columns open level
-     (neither first line is trimmed to its capitals: the second column's could not be);
+     columns, the gutter between them. The words keep their order, down the first column, then the second; each
+     paragraph stays whole in its column, and only a paragraph of 120 words or more (p[data-long], marked by the port:
+     .work/4d/mark_long.py) runs on from the first column into the second, as a newspaper's does. The space between
+     blocks is margin, which a column break drops, so both columns open level (neither first line is trimmed to its
+     capitals: the second column's could not be);
    - a part that holds a list (the style and fact lists, Related Articles, a policy's plain lists) runs the list in the
      same two columns, its items whole, the list opening the columns so the first item of each stands at their top (a
      list that started lower in the first column than in the second read as staggered rows: consistency's stagger);
