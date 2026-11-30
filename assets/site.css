@@ -1148,6 +1148,26 @@ main > section.section.doc:not(.hero) > .wrap { height: auto; }
   #about.about--statement .group { gap: var(--s-3); }
   #about.about--statement .mo-la__type + .about__lead { margin-top: calc(var(--s-5) - var(--s-3)); }
 }
+/* a story of two paragraphs (.about--short: EDM Shuffle's live #about): one screen at every width. From 1024 the
+   statement stands at the top and the two paragraphs side by side at the screen's foot, each from a line of the grid;
+   below, one under the other. A phone sets the statement at the size its longest word fits the column at (the holiday
+   page's #hat), so the three fill their one screen */
+#about.about--statement.about--short { --hm: 1; }
+@media (min-width: 1024px) {
+  #about.about--statement.about--short > .wrap { grid-template-rows: auto minmax(0, 1fr); }
+  #about.about--statement.about--short .mo-la__type + .about__lead { grid-row: 2; grid-column: 1 / span 6; align-self: end; }
+  #about.about--statement.about--short .about__para { grid-row: 2; grid-column: 7 / span 6; align-self: end; }
+}
+@media (max-width: 639px) {
+  #about.about--statement.about--short .mo-la__type { font-size: 17vw; line-height: 0.98; }
+}
+
+/* ---- a page whose three live answers run long (.qa--dense, Salsa: 210 words): a phone sets the answers on a line of
+   1.45 so the second screen's two answers end above its foot (at 1.55 they ran 26px past the two phone screens) */
+@media (max-width: 639px) { #questions.qa--dense .qa__list > details > p { line-height: 1.45; } }
+/* an answer's link phrase longer than a small phone's column (.qa__long) wraps inside its sentence (section 9 keeps a
+   link phrase on one line, and this one ran 59px past a 320px screen) */
+#questions .qa__list a.qa__long { white-space: normal; }
 
 /* ================================================================ 11. the hub (T3: ai-dance-video-app; the seven locale hubs
    port onto the same sections by swapping the copy, so nothing here names a language or a subject)
