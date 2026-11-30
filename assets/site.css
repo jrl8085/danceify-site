@@ -1162,6 +1162,12 @@ main > section.section.doc:not(.hero) > .wrap { height: auto; }
   #about.about--statement.about--short .mo-la__type { font-size: 17vw; line-height: 0.98; }
 }
 
+/* a story whose first two paragraphs outgrow a phone screen (Bollywood, Greek, K-Pop, TikTok: 674-698px of 636) is read
+   in one stacked run over the band's two phone screens (.g2 without .g2m, the kit's phone flow), the second group set in
+   what the words leave. .about--tail (Greek, the longest: the kit's centring would start its third paragraph under the
+   header at the second screen's top) sets that group at the section's foot instead, clear of both bars */
+@media (max-width: 639px) { #about.about--statement.about--tail:not(.g2m) > .wrap > :last-child { margin-top: auto; margin-bottom: 0; } }
+
 /* ---- a page whose three live answers run long (.qa--dense, Salsa: 210 words): a phone sets the answers on a line of
    1.45 so the second screen's two answers end above its foot (at 1.55 they ran 26px past the two phone screens) */
 @media (max-width: 639px) { #questions.qa--dense .qa__list > details > p { line-height: 1.45; } }
