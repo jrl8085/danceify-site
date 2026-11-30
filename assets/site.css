@@ -2224,3 +2224,30 @@ main > section.section.doc:not(.hero) > .wrap { height: auto; }
   .doc--legal .faq--rows > details .doc__cols { margin-top: var(--s-3); }
   .doc--legal .faq--rows > details .doc__cols > .doc__body { max-width: none; }
 }
+
+/* ================================================================ 19. the 404 (T11: 404.html, English only; plan 2.1 T11 and
+   7.4, addendum default 7 and the phase 4B results). The kit's statement hero (layout.css section 8; .hero--404) as the
+   legal pages build theirs (section 18): main's "404" as its kicker (a read line, so it shows on a phone: section 5),
+   the h1 "Page not found", main's line as the lead, Download for iPhone, and the pages row docked at its foot in the
+   facts row's form: the home, the four subject pages and the styles, each its label (the nav's word) over its link (the
+   shared chrome's own words for that page). No picture and no moment: the page is the hero and the close */
+
+/* ---- the h1 at the system's h1 size, as on every other page (section 18's reason: the statement's quiet size stood
+   level with the h2s); it holds the stress test's 54 characters (heroes.json, statement) on two lines at 1440 across
+   the container. A phone sets the statement's own size, 36px, so the 54 characters keep three lines at 390 */
+.hero--404 h1 { font-size: var(--ly-h1); max-width: none; }
+.hero--404 .hero__kicker + h1 { margin-top: var(--s-3); }
+@media (max-width: 639px) { .hero--404 h1 { font-size: var(--ly-h1-quiet); } }
+/* ---- the pages row: six on the column lines, every row full (span-2 from 1024, three by two on a tablet, two by three
+   on a phone), each label over its link on one top line. The kit leaves a statement hero's facts off a phone; here they
+   are the page's way on, and the hero holds them on its one screen where the screen is tall enough (the kit's
+   short-phone rule, under 700px tall, still takes them off: the close's columns carry every one of them) */
+.hero--404 .hero__pages > div { grid-column: auto / span 2; align-content: start; }
+@media (min-width: 640px) and (max-width: 1023px) { .hero--404 .hero__pages > div { grid-column: auto / span 4; } }
+@media (max-width: 639px) and (min-height: 701px) { .hero--404 .hero__pages { display: grid; } }
+@media (max-width: 639px) { .hero--404 .hero__pages > div { grid-column: auto / span 6; } }
+.hero--404 .hero__pages dd { text-wrap: pretty; }
+/* the link is the motion layer's (.m-link: its rest line, the ink line drawn on hover), and on a phone a thumb's 44px
+   through a transparent layer past its box, so the line stays under the words (as the FAQ page's answer links: section 14) */
+.hero--404 .hero__pages dd a { position: relative; }
+@media (max-width: 639px) { .hero--404 .hero__pages dd a::before { content: ""; position: absolute; inset: -11px -4px; } }
