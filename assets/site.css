@@ -1171,6 +1171,18 @@ main > section.section.doc:not(.hero) > .wrap { height: auto; }
 /* ---- a page whose three live answers run long (.qa--dense, Salsa: 210 words): a phone sets the answers on a line of
    1.45 so the second screen's two answers end above its foot (at 1.55 they ran 26px past the two phone screens) */
 @media (max-width: 639px) { #questions.qa--dense .qa__list > details > p { line-height: 1.45; } }
+/* four live answers in two pairs (.qa--pairs, TikTok): the first list holds two answers, so its rule between them stays
+   at every width, the second answer keeps its air from 1024 (where section 9 sets every answer flush), and on a phone
+   the pair shares out the first screen as the second screen's pair does, the last ending at the screen's foot (left at
+   the top, the two answers left the seam a 308px hole between long lines at 390) */
+#questions.qa--pairs .qa__list--a > details:not(:last-child) { border-bottom: 1px solid var(--line); }
+@media (min-width: 1024px) and (max-width: 1279px), (min-width: 1280px) and (max-height: 879px) {
+  #questions.qa--pairs .qa__list--a > details + details { padding-top: var(--s-5); }
+}
+@media (max-width: 639px) {
+  #questions.qa--pairs .qa__g--1 { display: flex; flex-direction: column; align-self: stretch; }
+  #questions.qa--pairs .qa__list--a { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: space-between; }
+}
 /* an answer's link phrase longer than a small phone's column (.qa__long) wraps inside its sentence (section 9 keeps a
    link phrase on one line, and this one ran 59px past a 320px screen) */
 #questions .qa__list a.qa__long { white-space: normal; }
