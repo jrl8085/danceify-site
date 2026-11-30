@@ -2256,3 +2256,91 @@ main > section.section.doc:not(.hero) > .wrap { height: auto; }
    through a transparent layer past its box, so the line stays under the words (as the FAQ page's answer links: section 14) */
 .hero--404 .hero__pages dd a { position: relative; }
 @media (max-width: 639px) { .hero--404 .hero__pages dd a::before { content: ""; position: absolute; inset: -11px -4px; } }
+
+/* ================================================================ 20. the long-form parts across (guides and legal pages;
+   the hole: addendum, "Defaults for phase 4D": no part of a guide or a policy leaves the left column empty beside the
+   right column over 35% of a screen, at 1440 and at 1024, the words unchanged). From 1024 section 7's split (the h2 on
+   the left line beside its text from the split line) holds a part of one paragraph. A part of more (two or more blocks,
+   or a list: the style and fact lists, Related Articles, the opening paragraphs, the parts of several paragraphs) sets
+   its h2 across the top on the left line and its words under it in two balanced columns across the container, the
+   gutter between them, so the two columns stand on columns 1-6 and 7-12: the left line and the split line, as the
+   comparison guide's two text boxes do (section 17's .doc__cols), here set by the browser at every width rather than
+   split by the port script. The words keep their order, down the first column, then the second: a paragraph may run on
+   from the foot of the first into the second, a list item never does. The space between blocks and between a list's
+   items is margin, which a column break drops, so each column opens on its first line and both start level (neither
+   first line is trimmed to its capitals: the second column's could not be). The heading-less opening part (#intro) and
+   a rows part's own paragraphs (.doc__lead) of two or more blocks take the same two columns; a step whose text holds a
+   list (.doc__row) sets its h3 across its row the same way, as the tools' rows do. A part that holds a fact table sets
+   the table across the container (the compare table's form, section 17), its own lines on the split line. Stacked
+   (under 1024) nothing changes: the h2 over its text, one column */
+@media (min-width: 1024px) {
+  :is(#guide, #questions, .doc--legal) :is(.doc__part, .doc__lead).grid:has(> .doc__body > :is(:nth-child(2), ul, ol)):not(:has(> .doc__body > table)),
+  :is(#guide, #questions, .doc--legal) .doc__row.grid:has(> .doc__body > :is(ul, ol)),
+  :is(#guide, #questions, .doc--legal) .doc__part.grid:has(> .doc__body > table) { row-gap: 0; }
+  :is(#guide, #questions, .doc--legal) .doc__part.grid:has(> .doc__body > :is(:nth-child(2), ul, ol, table)) > h2,
+  :is(#guide, #questions, .doc--legal) .doc__row.grid:has(> .doc__body > :is(ul, ol)) > h3 { grid-column: 1 / -1; }
+  :is(#guide, #questions, .doc--legal) .doc__part.grid:has(> .doc__body > :is(:nth-child(2), ul, ol, table)) > h2 + .doc__body { margin-top: var(--head-gap); }
+  :is(#guide, #questions, .doc--legal) .doc__row.grid:has(> .doc__body > :is(ul, ol)) > h3 + .doc__body { margin-top: var(--s-5); }
+
+  /* the two columns */
+  :is(#guide, #questions, .doc--legal) :is(.doc__part, .doc__lead).grid:has(> .doc__body > :is(:nth-child(2), ul, ol)):not(:has(> .doc__body > table)) > .doc__body,
+  :is(#guide, #questions, .doc--legal) .doc__row.grid:has(> .doc__body > :is(ul, ol)) > .doc__body {
+    grid-column: 1 / -1; max-width: none; columns: 2; column-gap: var(--gutter);
+  }
+  :is(#guide, #questions, .doc--legal) :is(.doc__part, .doc__lead).grid:has(> .doc__body > :is(:nth-child(2), ul, ol)):not(:has(> .doc__body > table)) > .doc__body > *,
+  :is(#guide, #questions, .doc--legal) .doc__row.grid:has(> .doc__body > :is(ul, ol)) > .doc__body > * { max-width: none; }
+  :is(#guide, #questions, .doc--legal) :is(.doc__part, .doc__lead).grid:has(> .doc__body > :is(:nth-child(2), ul, ol)):not(:has(> .doc__body > table)) > .doc__body > :first-child,
+  :is(#guide, #questions, .doc--legal) .doc__row.grid:has(> .doc__body > :is(ul, ol)) > .doc__body > :first-child { text-box: none; }
+  /* a list item and a paragraph stay whole in their column; a paragraph of 120 words or more (p[data-long], marked by
+     the port) may run on from the first column into the second, as a newspaper's does, so a long one never stands
+     alone beside an empty column (orphans and widows ask for four lines on each side of the break where a browser
+     honours them in columns) */
+  :is(#guide, #questions, .doc--legal) .doc__body :is(li, p) { break-inside: avoid; }
+  :is(#guide, #questions, .doc--legal) .doc__body p[data-long] { break-inside: auto; orphans: 4; widows: 4; }
+  :is(#guide, #questions, .doc--legal) :is(.doc__part, .doc__lead).grid:has(> .doc__body > :is(:nth-child(2), ul, ol)):not(:has(> .doc__body > table)) > .doc__body ul:not(.doc__links) > li,
+  :is(#guide, #questions, .doc--legal) .doc__row.grid:has(> .doc__body > :is(ul, ol)) > .doc__body ul:not(.doc__links) > li { padding-block: 0 var(--s-3); }
+  :is(#guide, #questions, .doc--legal) :is(.doc__part, .doc__lead).grid:has(> .doc__body > :is(:nth-child(2), ul, ol)):not(:has(> .doc__body > table)) > .doc__body ul:not(.doc__links) > li + li,
+  :is(#guide, #questions, .doc--legal) .doc__row.grid:has(> .doc__body > :is(ul, ol)) > .doc__body ul:not(.doc__links) > li + li { margin-top: var(--s-3); }
+
+  /* a part that holds a fact table: the table across the container, the part's own lines on the split line */
+  :is(#guide, #questions, .doc--legal) .doc__part.grid:has(> .doc__body > table) > .doc__body { grid-column: 1 / -1; max-width: none; }
+  :is(#guide, #questions, .doc--legal) .doc__part.grid:has(> .doc__body > table) > .doc__body > :not(table) { margin-left: calc(50% + var(--gutter) / 2); max-width: none; }
+  :is(#guide, #questions, .doc--legal) .doc__part.grid:has(> .doc__body > table) > .doc__body > table { margin-top: var(--s-6); }
+}
+
+/* ---- a long row ([data-long]: the port marks a row of 120 words or more; an attribute, so the row stays a sibling of
+   its list's kind, SR-3). From 1024 a list-of-lead-ins row whose words, or an open question whose answer, run that long
+   (privacy's App activity, Ad attribution, Kie.ai and Regular videos, the terms' Creation plan, the support page's coin
+   answer: 290 to 500px beside a one-line lead-in at 1024) sets its lead-in or question across the top of the row on the
+   left line and its words under it in the same two columns, as the support page's six-paragraph answer does
+   (section 18). Stacked, the row as before */
+@media (min-width: 1024px) {
+  :is(#guide, .doc--legal) ul.doc__pairs > li[data-long] > :is(strong, span) { grid-column: 1 / -1; }
+  :is(#guide, .doc--legal) ul.doc__pairs > li[data-long] > span { margin-top: var(--s-3); max-width: none; columns: 2; column-gap: var(--gutter); orphans: 4; widows: 4; }
+  :is(#questions, .doc--legal) .faq--rows > details[data-long] > summary { grid-column: 1 / -1; }
+  :is(#questions, .doc--legal) .faq--rows > details[data-long]::details-content { grid-column: 1 / -1; grid-row: 2; }
+  :is(#questions, .doc--legal) .faq--rows > details[data-long] > p { margin-top: var(--s-3); max-width: none; columns: 2; column-gap: var(--gutter); orphans: 4; widows: 4; }
+}
+
+/* ---- a policy's own paragraphs between its rows (.doc__lead in .doc--legal: the terms' group heads, "Weekly
+   subscriptions (auto-renewing).", "Legacy plans (no longer offered in the current App).", each opening with its bold
+   name, and privacy's opening and closing lines): from 1024 they take the same two columns from the left line, so a
+   short one stands on the left line over the rows it opens (a group's head, not a row's words) and a long one runs on
+   into the second column; the left column is never left empty beside them and the rows around them */
+@media (min-width: 1024px) {
+  .doc--legal .doc__lead.grid { row-gap: 0; }
+  .doc--legal .doc__lead.grid > .doc__body { grid-column: 1 / -1; max-width: none; columns: 2; column-gap: var(--gutter); }
+  .doc--legal .doc__lead.grid > .doc__body > * { max-width: none; }
+  .doc--legal .doc__lead.grid > .doc__body > :first-child { text-box: none; }
+}
+
+/* ---- a guide's opening of one paragraph (#intro holding one paragraph, with or without its link line: the free-photo
+   guide's short answer, the Android guide's answer) on a small laptop (1024-1279): the paragraph runs from the left line
+   at the 62-character measure, its link line under it, so it stays one block and its lines cross the container's
+   middle, leaving neither half empty beside it (in the two columns the short answer stood whole in the first beside its
+   one link line, the second empty for 294px at 1024; from the split line the first was empty for 299px). From 1280 the
+   wider columns hold it as above: the split, or the short answer in the first column beside its link line */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  #guide #intro.doc__part.grid:has(> .doc__body > p:only-of-type) > .doc__body { grid-column: 1 / -1; max-width: 62ch; columns: auto; }
+  #guide #intro.doc__part.grid:has(> .doc__body > p:only-of-type) > .doc__body > :first-child { text-box: trim-start cap alphabetic; }
+}
