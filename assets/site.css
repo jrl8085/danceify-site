@@ -2152,7 +2152,9 @@ main > section.section.doc:not(.hero) > .wrap { height: auto; }
    the screen is tall enough (the kit's short-phone rule, under 700px tall, still takes them off) */
 @media (max-width: 639px) and (min-height: 701px) { .hero--legal .hero__facts { display: grid; } }
 /* the address in a fact is a link as in the text (section 7's look), and a thumb's 44px target on a phone (tap-size) */
-.hero--legal .hero__facts dd a { text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 4px; }
+.hero--legal .hero__facts dd a { text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 4px;
+  transition: text-decoration-color var(--m-out) var(--m-ease); }
+.hero--legal .hero__facts dd a:is(:hover, :focus-visible) { text-decoration-color: currentColor; transition-duration: var(--m-in); }
 @media (max-width: 639px) { .hero--legal .hero__facts dd a { display: inline-flex; align-items: center; min-height: 44px; } }
 /* the four facts stand on one top line, each label over its value (the kit's grid stretched a one-line value's box to
    the tallest fact's height, which left the values at two heights) */
@@ -2190,6 +2192,13 @@ main > section.section.doc:not(.hero) > .wrap { height: auto; }
 @media (max-width: 639px) {
   .doc--legal :is(ul.doc__pairs > li > span, .doc__body :is(p, li), .faq p) > a[data-wrap] { display: inline-block; max-width: 100%; white-space: normal; }
 }
+/* ---- a part of the split (its h2 on the left line beside its text) runs its text column to the container's right line,
+   as a split does (SR-8: the support page's Contact, the only part of its kind there, ended 19px short at 1440), its
+   paragraphs keeping the 62-character measure; a list's ruled rows end on the line (as T9c's guides do, section 17) */
+@media (min-width: 1024px) {
+  .doc--legal .doc__part.grid > .doc__body { max-width: none; }
+  .doc--legal .doc__part.grid > .doc__body > p { max-width: 62ch; }
+}
 /* ---- the support page's six questions as the guides' FAQ rows (section 17's .faq--rows): each question (the kit's .faq
    > details > summary, every answer open) on the left line beside its answer from the split line, the kit's hairline
    closing each row across the container; the answer takes its column's width. Stacked, the kit's FAQ */
@@ -2200,3 +2209,18 @@ main > section.section.doc:not(.hero) > .wrap { height: auto; }
   .doc--legal .faq--rows > details p { max-width: none; }
 }
 .doc--legal .faq p a { text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 4px; }
+/* an answer of several paragraphs keeps them apart, as the text's paragraphs are (the kit's .faq sets none between) */
+.doc--legal .faq details p + p { margin-top: var(--s-3); }
+/* a long answer (the first, six paragraphs: 600px in one column beside its one-line question, the guide hole): its
+   question across the top of the row on the left line, its paragraphs in two text boxes under it (T9c's .doc__cols:
+   the first from the left line, the second from the split line to the right line), split by the port script where
+   the two hold about as many words; stacked (under 1024) the second box follows the first. The row keeps its siblings'
+   kind (no class of its own; :has() finds it), so its closing hairline stays one of the list's rows (SR-3) */
+.doc--legal .faq--rows > details .doc__cols { row-gap: var(--s-3); }
+.doc--legal .faq--rows > details .doc__cols > .doc__body > * + * { margin-top: var(--s-3); }
+@media (min-width: 1024px) {
+  .doc--legal .faq--rows > details:has(> .doc__cols) > summary { grid-column: 1 / -1; }
+  .doc--legal .faq--rows > details:has(> .doc__cols)::details-content { grid-column: 1 / -1; grid-row: 2; }
+  .doc--legal .faq--rows > details .doc__cols { margin-top: var(--s-3); }
+  .doc--legal .faq--rows > details .doc__cols > .doc__body { max-width: none; }
+}
