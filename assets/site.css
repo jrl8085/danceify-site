@@ -1726,8 +1726,10 @@ main > section.section.doc:not(.hero) > .wrap { height: auto; }
 }
 
 /* ---- a style page's facts line (the live SEO pass's style-facts: the app's name, iPhone only, the price), in #who under
-   the style's subject paragraph: body text in the muted ink, so the lead paragraph above it stays the section's voice */
-.style-facts { margin-top: var(--s-4); font-size: var(--t-body); line-height: 1.5; color: var(--muted); max-width: 62ch; }
+   the style's subject paragraph: body text in the ink at the body size, so the lead paragraph above it stays the
+   section's voice by its size (the muted ink read 6.04:1 on the ground, under the 7:1 body text needs: the 4D sweep's
+   text-contrast FAIL on Ballet and Irish; grey stays for labels) */
+.style-facts { margin-top: var(--s-4); font-size: var(--t-body); line-height: 1.5; color: var(--ink); max-width: 62ch; }
 .more__head > p.style-facts { margin-top: var(--s-4); font-size: var(--t-body); }
 
 /* ---- #who on a facts page: a link phrase in its line stays on one line (one tap target, never a box across the column;
