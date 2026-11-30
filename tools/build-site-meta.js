@@ -1511,6 +1511,45 @@ function inlineText(s) {
   return decodeEntities(s.replace(/<[^>]+>/g, '')).replace(/\s+/g, ' ').trim();
 }
 
+// The top-level pieces of an HTML fragment: each element at depth 0 with all it holds, and each run of text between
+// them.
+function topLevelParts(html) {
+  const parts = [];
+  const re = /<(\/?)([a-z][a-z0-9-]*)\b[^>]*?(\/?)>/gi;
+  let depth = 0;
+  let start = 0;
+  let m;
+  while ((m = re.exec(html))) {
+    const voidTag = !!m[3] || /^(img|br|hr|input|meta|link|source|wbr|track)$/i.test(m[2]);
+    if (m[1]) {
+      depth = Math.max(0, depth - 1);
+      if (depth === 0) {
+        parts.push(html.slice(start, re.lastIndex));
+        start = re.lastIndex;
+      }
+    } else if (!voidTag) {
+      if (depth === 0) {
+        if (html.slice(start, m.index).trim()) parts.push(html.slice(start, m.index));
+        start = m.index;
+      }
+      depth++;
+    }
+  }
+  if (html.slice(start).trim()) parts.push(html.slice(start));
+  return parts;
+}
+
+// A list item as llms-full.txt writes it. A row of the new system's .rows lists (<li><span class="rows__name">App
+// Store ID</span><p>6760788471</p></li>, or a name, a .rows__value and a note) reads "App Store ID: 6760788471", its
+// other parts apart ("One-time coin packs: from $3.99 (US); no subscription"), as live's <dt>/<dd> lists read; any
+// other item, its text.
+function listItemText(c) {
+  const name = c.match(/^\s*<(span|strong|b|dt)\b[^>]*\bclass="(?:[^"]*\s)?rows__name(?:\s[^"]*)?"[^>]*>([\s\S]*?)<\/\1>/i);
+  if (!name) return inlineText(c);
+  const parts = topLevelParts(c.slice(name[0].length)).map(inlineText).filter(Boolean);
+  return parts.length ? `${inlineText(name[2])}: ${parts.join('; ')}` : inlineText(name[2]);
+}
+
 // Drops every element marked data-llms="skip" (the page's chrome: eyebrows such as "Who dances 01 / 04", the film's
 // "Now playing" line) with all it holds, counting nested tags of its own name so the cut ends at its own close.
 function dropSkipped(html) {
@@ -1564,7 +1603,7 @@ function htmlToText(html) {
     row.replace(/<t[hd]\b[^>]*>([\s\S]*?)<\/t[hd]>/gi, (mm, c) => cells.push(inlineText(c)));
     return `\n${cells.join(' | ')}\n`;
   });
-  b = b.replace(/<li\b[^>]*>([\s\S]*?)<\/li>/gi, (m, c) => `\n- ${inlineText(c)}\n`);
+  b = b.replace(/<li\b[^>]*>([\s\S]*?)<\/li>/gi, (m, c) => `\n- ${listItemText(c)}\n`);
   b = b.replace(/<br\s*\/?>/gi, '\n');
   b = b.replace(/<\/(p|div|section|article|ul|ol|dl|table|blockquote|figure|figcaption|details|summary|aside|main)>/gi, '\n\n');
   b = b.replace(/<[^>]+>/g, '');

@@ -161,16 +161,16 @@ It makes your dog, cat, baby or you dance: one photo becomes a 10-second dance v
 
 Facts current as of November 29, 2026.
 
-- App Store nameDanceify: AI Dog & Cat Dance (on the US App Store and other English-language stores; called Danceify - AI Dance Videos until November 24, 2026)
-- App Store subtitle (US)Make My Pet, Baby or Me Dance
-- App Store ID6760788471
-- PlatformiPhone, on the App Store; it also runs on iPad. Not on Android or the web. Requires iOS 17.2 or later.
-- Who can danceA person, a baby, a dog or a cat, from one photo
-- What you getA dance video of about 10 seconds that saves to your phone and can be shared
-- Styles17 dance styles, plus Premium themed templates
-- Holiday styleJingle Bells, for the 2026 holidays: the app adds a red Santa hat to the photo, then the dog, cat, baby or person dances to Jingle Bells
-- LanguagesEnglish, Japanese, Spanish, Portuguese (Brazil), Korean, German, French and Italian; the app follows your iPhone's language
-- Rating5.0 from 12 ratings on the App Store (US), as of November 26, 2026.
+- App Store name: Danceify: AI Dog & Cat Dance (on the US App Store and other English-language stores; called Danceify - AI Dance Videos until November 24, 2026)
+- App Store subtitle (US): Make My Pet, Baby or Me Dance
+- App Store ID: 6760788471
+- Platform: iPhone, on the App Store; it also runs on iPad. Not on Android or the web. Requires iOS 17.2 or later.
+- Who can dance: A person, a baby, a dog or a cat, from one photo
+- What you get: A dance video of about 10 seconds that saves to your phone and can be shared
+- Styles: 17 dance styles, plus Premium themed templates
+- Holiday style: Jingle Bells, for the 2026 holidays: the app adds a red Santa hat to the photo, then the dog, cat, baby or person dances to Jingle Bells
+- Languages: English, Japanese, Spanish, Portuguese (Brazil), Korean, German, French and Italian; the app follows your iPhone's language
+- Rating: 5.0 from 12 ratings on the App Store (US), as of November 26, 2026.
 
 ### Who can dance.
 
@@ -206,9 +206,9 @@ All 17 style pages
 
 To cancel a subscription or restore purchases, see Support.
 
-- PriceVideos use coins (◆): one-time coin packs start at $3.99 (US), and Creation Weekly is $11.99 a week in the US with 4,000 coins a week; eligible new subscribers may get the first week for $2.99 (US) with 1,200 coins. A Regular video uses 250 coins in app version 5.38 and later (150 coins in earlier versions). The App Store shows the price for your country.
-- Free trialNone. Eligible new Creation Weekly subscribers get the first week for $2.99 (US) with 1,200 coins, then $11.99 a week; one introductory offer per Apple Account
-- AccountNo account, sign-up or email; purchases go through your Apple Account. See the privacy policy.
+- Price: Videos use coins (◆): one-time coin packs start at $3.99 (US), and Creation Weekly is $11.99 a week in the US with 4,000 coins a week; eligible new subscribers may get the first week for $2.99 (US) with 1,200 coins. A Regular video uses 250 coins in app version 5.38 and later (150 coins in earlier versions). The App Store shows the price for your country.
+- Free trial: None. Eligible new Creation Weekly subscribers get the first week for $2.99 (US) with 1,200 coins, then $11.99 a week; one introductory offer per Apple Account
+- Account: No account, sign-up or email; purchases go through your Apple Account. See the privacy policy.
 
 ### Questions.
 
@@ -627,9 +627,9 @@ Photo to dance video
 
 It is free to download, with no account, sign-up or email; purchases go through your Apple Account. There is no Android or web version.
 
-- One-time coin packsfrom $3.99 (US)no subscription
-- Creation Weekly (optional)$11.99 a week in the US, 4,000 coins a weeka subscription; no free trial; eligible new subscribers may get the first week for $2.99 (US) with 1,200 coins
-- No account, no sign-upThere is no account, sign-up or email. Purchases go through your Apple Account.
+- One-time coin packs: from $3.99 (US); no subscription
+- Creation Weekly (optional): $11.99 a week in the US, 4,000 coins a week; a subscription; no free trial; eligible new subscribers may get the first week for $2.99 (US) with 1,200 coins
+- No account, no sign-up: There is no account, sign-up or email. Purchases go through your Apple Account.
 
 The App Store shows the price for your country before you buy.
 
@@ -1338,16 +1338,16 @@ Download for iPhone
 
 ### Danceify vs Viggle
 
-- Inputone photo (no reference video or prompt)
-- Who can dancea person, a baby, a dog or a cat
-- Pricefree to download; videos use coins: one-time packs from $3.99 (US), or Creation Weekly
-- PlatformiPhone (it also runs on iPad), on the App Store
-- Who can danceA person, a baby, a dog or a cat
-- What you give itOne photo and a dance style
-- Styles17 dance styles, plus Premium themed templates
-- Video10 seconds, saves to your phone, can be shared
-- AccountNone (no account, sign-up or email)
-- PriceVideos use coins (◆): one-time coin packs start at $3.99 (US), and Creation Weekly is $11.99 a week in the US with 4,000 coins a week; eligible new subscribers may get the first week for $2.99 (US) with 1,200 coins. A Regular video uses 250 coins in app version 5.38 and later (150 coins in earlier versions). The App Store shows the price for your country.
+- Input: one photo (no reference video or prompt)
+- Who can dance: a person, a baby, a dog or a cat
+- Price: free to download; videos use coins: one-time packs from $3.99 (US), or Creation Weekly
+- Platform: iPhone (it also runs on iPad), on the App Store
+- Who can dance: A person, a baby, a dog or a cat
+- What you give it: One photo and a dance style
+- Styles: 17 dance styles, plus Premium themed templates
+- Video: 10 seconds, saves to your phone, can be shared
+- Account: None (no account, sign-up or email)
+- Price: Videos use coins (◆): one-time coin packs start at $3.99 (US), and Creation Weekly is $11.99 a week in the US with 4,000 coins a week; eligible new subscribers may get the first week for $2.99 (US) with 1,200 coins. A Regular video uses 250 coins in app version 5.38 and later (150 coins in earlier versions). The App Store shows the price for your country.
 
 Guide: AI dance video generators compared
 
