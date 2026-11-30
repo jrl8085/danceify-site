@@ -1466,6 +1466,22 @@ main > section.section.doc:not(.hero) > .wrap { height: auto; }
   #how-it-works > .wrap > .topic__g { align-self: stretch; min-height: 0; }
   #how-it-works > .wrap > .topic__g > .topic__row:last-child { align-self: stretch; flex: 1 1 auto; min-height: 0; }
 }
+/* How's nine answers from 1280 (the live SEO pass, 82466c6, added "How do I make my dog dance in a video?" and "What app
+   can make my cat dance?" after "How do pets dance?"): beside the app's screen they need about 2.4 screens (the second
+   screen's right column ran 360px past its foot at 1440, over Price), so the screen steps aside here as it does on a 1024
+   laptop, and the two screens hold the words alone: the first the heading and the first two answers on the left line and
+   the styles answer on the split line, the second the six later answers in two columns of three, read down each column
+   (the page's order), each pair's rules on one line. The two screens and their seam stay the kit's .g2 rows */
+@media (min-width: 1280px) {
+  #how-it-works > .wrap { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gutter); }
+  #how-it-works .topic__g, #how-it-works .topic__row { display: contents; }
+  #how-it-works .topic__words { grid-column: 1; grid-row: 1; align-self: start; }
+  #how-it-works .topic__pic { display: none; }
+  #how-it-works .topic__g--2 .topic__list:first-child { grid-column: 2; grid-row: 1; align-self: start; }
+  #how-it-works .topic__g--2 .topic__list + .topic__list { grid-column: 1 / -1; grid-row: 2; align-self: start; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(3, auto); grid-auto-flow: column; column-gap: var(--gutter); }
+  #how-it-works .topic__g--2 .topic__list + .topic__list > .faq__item { align-content: start; }   /* the shorter of a pair keeps its question tight */
+  #how-it-works .topic__g--2 .topic__list + .topic__list > .faq__item:nth-child(3n + 1) { padding-top: 0; }
+}
 
 /* ---- a desktop screen under 900px tall (a 1366x768 laptop, a 13-inch MacBook's browser window): the answers need more
    than its screens, so each topic grows with what it holds there, as every section does under 1280 (the kit), rather than
@@ -1542,6 +1558,10 @@ main > section.section.doc:not(.hero) > .wrap { height: auto; }
   #devices .mo-lt__type { font-size: var(--t-h2); }
   #how-it-works.topic { --hm: 5; }
   :is(#price, #photos).topic { --hm: 2; }   /* .topic: these ids are this page's sections only (T6 scoped them) */
+  /* Price's five answers since the live SEO pass (the free answer's "but making a video is not" sentence, the trial
+     answer's "More:" line) measure 1,520px, past the 1,480 two phone screens hold inside their padding: three screens,
+     the rows shared out to the foot as How's are */
+  #price.topic { --hm: 3; }
 }
 
 /* ================================================================ 15. the facts pages (T6: about/, ai-dance-app-without-
