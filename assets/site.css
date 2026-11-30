@@ -502,6 +502,11 @@ h1 .accent { color: var(--accent); }
   #faq .facts-line { grid-row: 4; }
 }
 @media (max-width: 639px) { #faq .faq__all { margin-top: var(--s-3); } }
+/* a phone: the home FAQ's eyebrow steps aside (the heading names the section, as on the FAQ page's topics and the blog
+   index), so its first screen holds the heading and questions 1 to 3 whole. The first answer's live wording (82466c6,
+   GEO-02: "free to download, but making a video is not") is three lines longer at 390, and with the eyebrow the first
+   group ran 23px past its screen's 636px: both rows grew, the section took 2.06 screens and the gap to the close 374px */
+@media (max-width: 639px) { #faq.faqs.g2m > .wrap > .group > .eyebrow { display: none; } }
 .facts-line { margin-top: var(--s-6); color: var(--muted); }
 .facts-line a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 4px; }
 
