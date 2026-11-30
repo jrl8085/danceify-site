@@ -1115,11 +1115,22 @@ main > section.section.doc:not(.hero) > .wrap { height: auto; }
   #who.who--trio.who--one { --hm: 1; }
   #who.who--trio.who--one > .wrap { grid-template-rows: none; row-gap: var(--head-gap); }
 }
-/* the hero's band on a phone: while the film plays, "Now playing" and the style's name no longer fit beside "Style
-   preview" and wrap to a second line, which section 5's margin-left: auto pushed to the right, off every left line
-   (container-edges, SR-6); the wrapped line now starts on the left line like the first, and on one line the band's
-   space-between still sets it at the right */
-@media (max-width: 639px) { .hero--dancer .band__now { margin-left: 0; } }
+/* the hero's band on a phone: while the film plays, "Now playing" and the dancer style's name (Bollywood, EDM Shuffle,
+   Greek Dance, TikTok Viral, Irish Dance) no longer fit beside "Style preview" and wrapped to a second line, its words
+   off every left line (container-edges, SR-6). A phone keeps the band on one row: "Style preview", then the live dot and
+   the style's name; the dot alone says whether the film plays (the film's own button names it), the words "Now playing"
+   / "Paused" stay in the markup for site.js and step aside from 640 down */
+@media (max-width: 639px) {
+  .hero--dancer .band__now { margin-left: 0; }
+  .hero--dancer .band__status { font-size: 0; gap: 0; }
+  .hero--dancer .band__status > .live-dot { margin-right: var(--s-2); }
+}
+/* the band's story on a tablet (.g2, two screens): the statement stays at the top of the first screen and its two
+   paragraphs move to the screen's foot (as from 1024), so the air the words leave sits under the statement, not across
+   the seam (left at the top, they left a 364px hole across it at 768x1024 on the longest statement) */
+@media (min-width: 640px) and (max-width: 1023px) {
+  #about.about--statement.g2 .about__g1 > .mo-la__type + .about__lead { margin-top: auto; }
+}
 
 /* ---- the style's story (#about.about--statement), the band's two screens (.g2; .g2m on a phone). Two groups, each one
    screen on a phone and a tablet: the dealt statement (the h2, set very large by letters-assemble's own CSS), the first
