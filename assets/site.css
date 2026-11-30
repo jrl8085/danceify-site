@@ -816,6 +816,35 @@ main > section.section.doc:not(.hero) > .wrap { height: auto; }
   #faq.faqs--split > .wrap { justify-content: space-between; }
   #faq.faqs--split .faqs__screen, #faq.faqs--split .faqs__more, #faq.faqs--split .faq { display: contents; }
 }
+/* nine questions (.faqs--nine: the dog page since the live SEO pass, 82466c6, which added "How do I make my dog dance in
+   a video?" first and the longer free answer): the first screen keeps its four in pairs; the second holds five. On a
+   wide screen (1440 and 880 tall or more) its first two pair up across the width and the other three run in one
+   column on span-6 beside the picture, the picture's top on the third's question; between 1280 and 1439 (and on a
+   short one, as from 1024) the five run in pairs across the width, the picture out. Where nine answers do not fit two
+   screens (1024x768 2.23 screens, 1280x800 2.01, 640x960 2.24) the screens' rows and the section grow past them
+   rather than lay the last answers over the next section (the kit's rule from 640 to 1279); a phone gives them four
+   screens (2,395px of content: three hold 2,324 inside their padding). Words unchanged */
+@media (min-width: 640px) {
+  #faq.faqs--nine > .wrap { grid-template-rows: repeat(2, minmax(calc(100svh - var(--padt) - var(--padb) - var(--bar)), auto)); }
+}
+@media (min-width: 1280px) {
+  main > #faq.faqs--nine { height: auto; min-height: calc(2 * 100vh); min-height: calc(2 * 100svh); }
+}
+@media (min-width: 1280px) and (max-width: 1439px) and (min-height: 880px) {
+  .faqs--nine .faqs__late { grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: space-between; }
+  .faqs--nine .faqs__late > details:nth-child(2) { padding-top: 0; }
+  .faqs--nine .faqs__pic { display: none; }
+  .faqs--nine .faqs__more > .faq { grid-column: 1 / -1; }
+}
+@media (min-width: 1440px) and (min-height: 880px) {
+  .faqs--nine .faqs__more { grid-template-rows: auto auto auto minmax(0, 1fr); row-gap: 0; }
+  .faqs--nine .faqs__late { display: contents; }
+  .faqs--nine .faqs__late > details { grid-column: 1 / span 6; align-self: start; }
+  .faqs--nine .faqs__late > details:nth-child(1) { grid-row: 1; }
+  .faqs--nine .faqs__late > details:nth-child(2) { grid-column: 7 / span 6; grid-row: 1; padding-top: 0; }
+  .faqs--nine .faqs__pic { grid-column: 7 / span 6; grid-row: 2 / -1; height: auto; margin-top: var(--s-4); }
+}
+@media (max-width: 639px) { #faq.faqs--nine { --hm: 4; } }
 .faqs__head > h2 { margin: 0; }
 @media (min-width: 1024px) { .faqs__all { text-align: right; } }
 
