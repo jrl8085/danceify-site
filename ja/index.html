@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="ja" data-type="software" data-radius="sharp" data-buttons="solid" data-motion>
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Danceify - AIダンス動画｜人も犬も猫も赤ちゃんも踊るiPhoneアプリ</title>
-<meta name="description" content="Danceify - AIダンス動画は、人・赤ちゃん・犬・猫の写真1枚から10秒のダンス動画を作るiPhoneアプリ。17種類のダンススタイル。ダウンロード無料、アカウント登録不要。">
+<meta name="description" content="Danceify - AIダンス動画は、犬・猫・赤ちゃん・人の写真1枚から10秒のダンス動画を作るiPhoneアプリです。EDMシャッフル、サルサ、TikTokダンスなど17種類のダンススタイルから選べます。ダウンロード無料、アカウント登録もメールアドレスも不要です。">
+<meta name="robots" content="index, follow, max-image-preview:large, max-video-preview:-1, max-snippet:-1">
 <link rel="canonical" href="https://danceifyapp.com/ja/">
 <!-- hreflang:start -->
 <meta http-equiv="content-language" content="ja">
@@ -35,82 +36,135 @@
 <meta name="color-scheme" content="dark">
 <!-- icons:end -->
 <meta name="apple-itunes-app" content="app-id=6760788471">
-<meta name="robots" content="index, follow, max-image-preview:large, max-video-preview:-1, max-snippet:-1">
-
-<!-- Open Graph -->
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
 <meta property="og:title" content="Danceify - AIダンス動画｜人も犬も猫も赤ちゃんも踊るiPhoneアプリ">
-<meta property="og:description" content="Danceify - AIダンス動画は、人・赤ちゃん・犬・猫の写真1枚から10秒のダンス動画を作るiPhoneアプリ。17種類のダンススタイル。ダウンロード無料、アカウント登録不要。">
-<meta property="og:image" content="https://danceifyapp.com/og-image.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Danceify：人・赤ちゃん・犬・猫が踊る動画">
-<meta property="og:url" content="https://danceifyapp.com/ja/">
+<meta property="og:description" content="Danceify - AIダンス動画は、犬・猫・赤ちゃん・人の写真1枚から10秒のダンス動画を作るiPhoneアプリです。EDMシャッフル、サルサ、TikTokダンスなど17種類のダンススタイルから選べます。ダウンロード無料、アカウント登録もメールアドレスも不要です。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Danceify">
+<meta property="og:image" content="https://danceifyapp.com/media/og/home.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Danceify、iPhoneアプリ：雪の中、サンタ帽をかぶって後ろ足で立って踊るゴールデンレトリバー">
+<meta property="og:url" content="https://danceifyapp.com/ja/">
 <meta property="og:locale" content="ja_JP">
-
-<!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Danceify - AIダンス動画｜人も犬も猫も赤ちゃんも踊るiPhoneアプリ">
-<meta name="twitter:description" content="Danceify - AIダンス動画は、人・赤ちゃん・犬・猫の写真1枚から10秒のダンス動画を作るiPhoneアプリ。17種類のダンススタイル。ダウンロード無料、アカウント登録不要。">
-<meta name="twitter:image" content="https://danceifyapp.com/og-image.png">
-
-<!-- Google Analytics 4 -->
-<script>if (location.hostname === "danceifyapp.com") { document.head.appendChild(Object.assign(document.createElement('script'),{async:true,src:'https://www.googletagmanager.com/gtag/js?id=G-S0LME60XS4'}));window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-S0LME60XS4');document.addEventListener('click',function(e){var el=e.target.closest('[data-event]');if(!el)return;var ev=el.getAttribute('data-event');var isAS=ev.indexOf('appstore')!==-1;gtag('event',isAS?'app_store_click':ev,{event_label:ev,link_url:el.href||''});}); }</script>
-
-<link rel="stylesheet" href="/style.css">
-<style>
-  .lede{font-size:1.08rem;color:var(--dim);max-width:720px;margin:20px auto 0;line-height:1.7;}
-  .lede strong{color:var(--ink);font-weight:600;}
-  .narrow{max-width:720px;margin-left:auto;margin-right:auto;}
-  .preview-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin-top:14px;}
-  .preview-card{position:relative;display:block;aspect-ratio:4/5;overflow:hidden;background:var(--card);}
-  .preview-card video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;}
-  .preview-card .style-card__overlay{position:absolute;bottom:0;left:0;right:0;padding:20px 14px 14px;background:linear-gradient(to top,rgba(0,0,0,.75) 0%,rgba(0,0,0,.3) 50%,transparent 100%);pointer-events:none;}
-  .preview-note{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:1.2px;color:var(--faint);text-transform:uppercase;margin-top:10px;}
-  .related-grid{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;}
-  .related-grid a{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;padding:8px 14px;border:1px solid var(--line);color:var(--dim);border-bottom:1px solid var(--line);}
-  .related-grid a:hover{border-color:var(--accent);color:var(--accent);}
-  .faq-item{border:1px solid var(--line);padding:20px;margin-bottom:8px;}
-  .faq-item h3{font-family:'Inter',sans-serif;font-weight:800;font-size:.95rem;text-transform:uppercase;letter-spacing:.04em;color:var(--ink);margin-bottom:10px;}
-  .faq-item p{margin-bottom:0;font-size:.92rem;}
-  .faq-item p+p{margin-top:10px;}
-  .usecase-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0;border:1px solid var(--line);margin-top:14px;}
-  .usecase{display:flex;flex-direction:column;gap:4px;padding:24px 20px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);transition:background .15s;}
-  .usecase:nth-child(2n){border-right:0;}
-  .usecase:nth-child(n+3){border-bottom:0;}
-  .usecase:hover{background:rgba(255,45,111,.06);border-bottom-color:var(--line);}
-  .usecase strong{font-family:'Inter',sans-serif;font-weight:900;font-stretch:75%;font-size:.95rem;letter-spacing:.04em;text-transform:uppercase;color:var(--ink);}
-  .usecase span{font-size:.85rem;color:var(--dim);line-height:1.55;}
-  .usecase em{font-family:'JetBrains Mono',monospace;font-style:normal;font-size:10px;letter-spacing:1.5px;color:var(--accent);text-transform:uppercase;margin-top:6px;}
-  @media (max-width:640px){.preview-grid{grid-template-columns:repeat(2,1fr);}.usecase-grid{grid-template-columns:1fr;}.usecase{border-right:0;}.usecase:nth-child(n+3){border-bottom:1px solid var(--line);}.usecase:last-child{border-bottom:0;}}
-  .lang-switch{font-size:.8rem;color:var(--faint);margin:-12px 0 20px;text-align:right}
-  .lang-switch a{color:var(--dim)}
-  .footer .links{flex-wrap:wrap;gap:10px 22px}
-  .footer .footer-langs{flex-basis:100%;gap:10px 18px}
-  html[lang=ja] body{font-family:'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic',sans-serif}
-  html[lang=ja] h1,html[lang=ja] h2,html[lang=ja] h3{word-break:auto-phrase;letter-spacing:0}
-  html[lang=ja] .preview-note,html[lang=ja] .related-grid a,html[lang=ja] .usecase em,html[lang=ja] .faq-item h3,html[lang=ja] .step-card__title{font-family:inherit;letter-spacing:0;text-transform:none}
-  a.preview-card{border-bottom:0}
-  .preview-grid--two{grid-template-columns:repeat(2,1fr);max-width:480px}
-  .byline{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:1.2px;color:var(--faint);text-transform:uppercase;margin:14px 0 0}
-  .fact-table{width:100%;border-collapse:collapse;margin-top:14px;font-size:.88rem}
-  .fact-table th{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:1.2px;color:var(--accent);text-transform:uppercase;font-weight:500;text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
-  .fact-table td{padding:12px 10px;color:var(--dim);border-bottom:1px solid var(--line);vertical-align:top;line-height:1.55}
-  .fact-table td:first-child{color:var(--ink);font-weight:600}
-  .answer-box{border-left:3px solid var(--accent);padding:16px 20px;margin:14px 0 0;background:rgba(255,45,111,.04)}
-  .answer-box ul{margin-bottom:0}
-  .answer-box ul li:last-child{margin-bottom:0}
-  .glance{display:grid;grid-template-columns:minmax(140px,220px) 1fr;border:1px solid var(--line);margin:14px 0 0}
-  .glance dt,.glance dd{padding:12px 16px;border-bottom:1px solid var(--line);margin:0}
-  .glance dt{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--faint);padding-top:15px}
-  .glance dd{color:var(--ink);font-size:.92rem;line-height:1.6}
-  .glance dt:last-of-type,.glance dd:last-of-type{border-bottom:0}
-  .glance-note{font-size:.85rem;margin-top:12px}
-  @media (max-width:640px){.glance{grid-template-columns:1fr}.glance dt{border-bottom:0;padding-bottom:0}}
-  html[lang=ja] .glance dt{font-family:inherit;letter-spacing:0}
-</style>
-
+<meta name="twitter:description" content="Danceify - AIダンス動画は、犬・猫・赤ちゃん・人の写真1枚から10秒のダンス動画を作るiPhoneアプリです。EDMシャッフル、サルサ、TikTokダンスなど17種類のダンススタイルから選べます。ダウンロード無料、アカウント登録もメールアドレスも不要です。">
+<meta name="twitter:image" content="https://danceifyapp.com/media/og/home.jpg">
+<link rel="preload" href="/assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="/media/pairs/dog-northpole/dance-poster-540.jpg" imagesrcset="/media/pairs/dog-northpole/dance-poster-360.jpg 360w, /media/pairs/dog-northpole/dance-poster-540.jpg 540w" imagesizes="(max-width: 639px) 210px, (max-width: 1023px) 320px, (max-width: 1279px) 310px, 370px" fetchpriority="high">
+<link rel="stylesheet" href="/assets/system.css">
+<link rel="stylesheet" href="/assets/motion/motion.css">
+<link rel="stylesheet" href="/assets/layout/layout.css">
+<link rel="stylesheet" href="/assets/site.css?v=20261128">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="/assets/moments/moments.js"><link rel="modulepreload" href="/assets/moments/lib.js"><link rel="modulepreload" href="/assets/moments/word-highlight/moment.js"><link rel="modulepreload" href="/assets/moments/line-carries-colour/moment.js">
+<!-- Google Analytics 4: only on danceifyapp.com, so previews and checks never reach the live property -->
+<script>
+  if (location.hostname === "danceifyapp.com") {
+    document.head.appendChild(Object.assign(document.createElement('script'), { async: true, src: 'https://www.googletagmanager.com/gtag/js?id=G-S0LME60XS4' }));
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-S0LME60XS4');
+    document.addEventListener('click', function(e) {
+      var el = e.target.closest('[data-event]');
+      if (!el) return;
+      var ev = el.getAttribute('data-event');
+      var isAppStore = ev.indexOf('appstore') !== -1;
+      gtag('event', isAppStore ? 'app_store_click' : ev, {
+        event_label: ev,
+        link_url: el.href || ''
+      });
+    });
+  }
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Danceifyとは？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Danceify - AIダンス動画（英語名 Danceify: AI Dog & Cat Dance、App Store ID 6760788471）は、人・赤ちゃん・犬・猫の写真1枚から10秒のダンス動画を作るiPhoneアプリで、iPadでも使えます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "何を踊らせられますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "人・赤ちゃん・犬・猫の写真1枚から作れます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "無料ですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "ダウンロードは無料です。動画にはコイン（◆）を使います。買い切りのコインパックはUS$3.99から（App Storeに日本の価格が表示されます）。Creation Weeklyは週 ¥1,800で、毎週4,000コインです。無料トライアルはありません。2026年11月10日から、対象となる新規登録者は初週 ¥500、その後 週 ¥1,800です（初週は1,200コイン、その後は毎週4,000コイン）。初回特典はAppleアカウントごとに1回です。レギュラー動画は、アプリのバージョン5.38以降で1本あたり250コインです（それより前のバージョンでは150コイン）。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "登録は必要ですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "いいえ。アカウント登録もメールアドレスも不要です。購入はAppleアカウントで行います。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "日本語で使えますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "はい。iPhoneの言語が日本語なら、アプリの画面も日本語で表示されます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "動画は保存・シェアできますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "はい。スマホに保存して、LINE・Instagram・TikTokなどでシェアできます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "正しいアプリの見分け方は？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "App Storeでの名前は「Danceify - AIダンス動画」、IDは6760788471です。IDが違う場合は別のアプリです。"
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Danceify",
+      "item": "https://danceifyapp.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "日本語",
+      "item": "https://danceifyapp.com/ja/"
+    }
+  ]
+}
+</script>
 <!-- schema:org -->
 <script type="application/ld+json">
 {
@@ -236,287 +290,465 @@
         "@id": "https://danceifyapp.com/#app"
       },
       "dateModified": "2026-11-29",
-      "description": "Danceify - AIダンス動画は、人・赤ちゃん・犬・猫の写真1枚から10秒のダンス動画を作るiPhoneアプリ。17種類のダンススタイル。ダウンロード無料、アカウント登録不要。"
-    }
-  ]
-}
-</script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "Danceifyとは？",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Danceify - AIダンス動画（英語名 Danceify: AI Dog & Cat Dance、App Store ID 6760788471）は、人・赤ちゃん・犬・猫の写真1枚から10秒のダンス動画を作るiPhone・iPadアプリです。"
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "何を踊らせられますか？",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "人・赤ちゃん・犬・猫の写真1枚から作れます。"
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "無料ですか？",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "ダウンロードは無料です。動画にはコイン（◆）を使います。買い切りのコインパックはUS$3.99から（App Storeに日本の価格が表示されます）。Creation Weeklyは週 ¥1,800で、毎週4,000コインです。無料トライアルはありません。2026年11月10日から、対象となる新規登録者は初週 ¥500、その後 週 ¥1,800です（初週は1,200コイン、その後は毎週4,000コイン）。初回特典はAppleアカウントごとに1回です。レギュラー動画は、アプリのバージョン5.38以降で1本あたり250コインです（それより前のバージョンでは150コイン）。"
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "登録は必要ですか？",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "いいえ。アカウント登録もメールアドレスも不要です。購入はAppleアカウントで行います。"
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "日本語で使えますか？",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "はい。iPhoneの言語が日本語なら、アプリの画面も日本語で表示されます。"
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "動画は保存・シェアできますか？",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "はい。スマホに保存して、LINE・Instagram・TikTokなどでシェアできます。"
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "正しいアプリの見分け方は？",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "App Storeでの名前は「Danceify - AIダンス動画」、IDは6760788471です。IDが違う場合は別のアプリです。"
-      }
-    }
-  ]
-}
-</script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    {
-      "@type": "ListItem",
-      "position": 1,
-      "name": "Danceify",
-      "item": "https://danceifyapp.com/"
-    },
-    {
-      "@type": "ListItem",
-      "position": 2,
-      "name": "日本語",
-      "item": "https://danceifyapp.com/ja/"
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://danceifyapp.com/media/pairs/dog-northpole/dance-poster-540.jpg",
+        "width": 540,
+        "height": 946
+      },
+      "description": "Danceify - AIダンス動画は、犬・猫・赤ちゃん・人の写真1枚から10秒のダンス動画を作るiPhoneアプリです。EDMシャッフル、サルサ、TikTokダンスなど17種類のダンススタイルから選べます。ダウンロード無料、アカウント登録もメールアドレスも不要です。"
     }
   ]
 }
 </script>
 </head>
 <body>
-<div class="container container--wide">
-
-  <header class="topbar">
-    <a href="/ja/" style="border:0;">
-      <div class="brand">
-        <span class="dot"></span>
-        <span class="tag">Danceify</span>
-      </div>
-    </a>
-    <nav class="nav">
-      <a href="/ja/make-my-dog-dance-video/">犬</a>
-      <a href="/ja/ai-cat-dance/">猫</a>
-      <a href="/ja/dancing-baby-video/">赤ちゃん</a>
-      <a href="/ja/photo-to-dance-video/">写真</a>
+<!-- type: software (an iPhone app)
+     ja: the Japanese home on this template (phase 5C): the gated English home’s sections, deal, moments and media,
+           plus the live ja home’s facts block (#glance, the hub’s component, no moment); ui.json’s ja strings (the
+           new pet-first h1 home.h1); the live ja home’s (82466c6) own title, description, steps, facts, seven FAQ
+           answers and breadcrumbs
+     deal: the client's board (Main.dc.html), built as drawn, not re-dealt (plan 3.3): hero split, the kit's plain nav bar,
+           close close-word, footer footer-columns, rhythm surface-pairs (the price band on #111114), buttons solid,
+           mark: the client's wordmark; palette and type: the client's own (start.mjs brand, Mona Sans + JetBrains Mono)
+     moments: word-highlight on #privacy (a statement section of its own), dealt by moments.mjs pick --page software
+           --count 2 --fits section,statement, history .taste-skill/history.json, seed cf8ced4f; line-carries-colour on
+           #price (the band on the surface), the band's moment dealt again Nov 28 without iris-opens (its ring moved the
+           page: layout shift 0.377): moments.mjs pick --page software --count 1 --fits section --exclude
+           iris-opens,marquee-row,counter-rolls,giant-type-pass dealt pinned-chapters (seed cd751131: nothing to carry
+           on a price list, and a second scroll moment beside word-highlight), so it was dealt again with it excluded:
+           line-carries-colour, seed 2b39599a
+     media: honest pairs (the North Pole dog in the hero, the green-top woman in YOU, the living-room dog in How) beside
+           their own photos only; catalog posters and tiles as style previews only; every dog whole, from /media (v2) -->
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">本文へスキップ</a>
+    <a class="nav__logo" href="/ja/"><img src="/media/brand/wordmark.svg" alt="Danceify" width="94" height="28"></a>
+    <nav class="nav__links" aria-label="メイン">
+      <div class="nav__item"><a class="nav__link" href="/ja/make-my-dog-dance-video/">犬</a></div>
+      <div class="nav__item"><a class="nav__link" href="/ja/ai-cat-dance/">猫</a></div>
+      <div class="nav__item"><a class="nav__link" href="/ja/dancing-baby-video/">赤ちゃん</a></div>
+      <div class="nav__item"><a class="nav__link" href="/ja/photo-to-dance-video/">人物</a></div>
+      <div class="nav__item"><a class="nav__link" href="/dance-styles/" hreflang="en">スタイル</a></div>
+      <div class="nav__item"><a class="nav__link" href="/ja/faq.html">FAQ</a></div>
     </nav>
-  </header>
-  <!-- lang-switch:start -->
-  <nav class="lang-switch" aria-label="言語"><a href="/" hreflang="en" lang="en">English</a> &middot; <a href="/de/" hreflang="de" lang="de">Deutsch</a> &middot; <a href="/es/" hreflang="es" lang="es">Español</a> &middot; <a href="/fr/" hreflang="fr" lang="fr">Français</a> &middot; <a href="/it/" hreflang="it" lang="it">Italiano</a> &middot; <span aria-current="page" lang="ja">日本語</span> &middot; <a href="/ko/" hreflang="ko" lang="ko">한국어</a> &middot; <a href="/pt-br/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></nav>
-  <!-- lang-switch:end -->
-
-  <section class="hero hero--home">
-    <h1 class="hero__headline">AIダンス動画アプリ Danceify</h1>
-    <p class="lede">「Danceify - AIダンス動画」（App Store ID 6760788471）は、人・赤ちゃん・犬・猫の写真1枚から10秒のダンス動画を作るiPhone・iPadアプリです。ダウンロードは無料で、アカウント登録もメールアドレスも不要です。</p>
-    <a href="https://apps.apple.com/app/id6760788471" class="cta-badge cta-badge--hero" data-event="ja_home_hero_appstore_click" aria-label="App StoreでDanceifyをダウンロード"><svg class="cta-badge__icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg><span class="cta-badge__text"><span class="cta-badge__pre">App Storeから</span><span class="cta-badge__title">ダウンロード</span></span></a>
-    <p class="hero__proof">iPhoneアプリ &middot; 10秒のダンス動画 &middot; 17種類のスタイル &middot; 登録不要</p>
-  </section>
-
-  <section class="section-block">
-    <h2 data-num="01">人も犬も猫も赤ちゃんも踊れる</h2>
-    <div class="preview-grid">
-      <div class="preview-card">
-        <video loop muted playsinline preload="none" poster="https://storage.googleapis.com/danceify-assets/regular/previews/dog/hiphop/tile-48efb4ad.jpg" aria-label="プレビュー：DanceifyでHip-hopを踊る犬">
-          <source src="https://storage.googleapis.com/danceify-assets/regular/previews/dog/hiphop/tile-e002760f.mp4" type="video/mp4">
-        </video>
-        <div class="style-card__overlay"><span class="style-card__name">犬 · Hip-hop</span></div>
-      </div>
-      <div class="preview-card">
-        <video loop muted playsinline preload="none" poster="https://storage.googleapis.com/danceify-assets/regular/previews/cat/hula/tile-738260e4.jpg" aria-label="プレビュー：DanceifyでHulaを踊る猫">
-          <source src="https://storage.googleapis.com/danceify-assets/regular/previews/cat/hula/tile-13893289.mp4" type="video/mp4">
-        </video>
-        <div class="style-card__overlay"><span class="style-card__name">猫 · Hula</span></div>
-      </div>
-      <div class="preview-card">
-        <video loop muted playsinline preload="none" poster="https://storage.googleapis.com/danceify-assets/regular/previews/baby/kpop/tile-28fd5bc4.jpg" aria-label="プレビュー：DanceifyでK-Popを踊る赤ちゃん">
-          <source src="https://storage.googleapis.com/danceify-assets/regular/previews/baby/kpop/tile-c57b58fa.mp4" type="video/mp4">
-        </video>
-        <div class="style-card__overlay"><span class="style-card__name">赤ちゃん · K-Pop</span></div>
-      </div>
-      <div class="preview-card">
-        <video loop muted playsinline preload="none" poster="https://storage.googleapis.com/danceify-assets/regular/previews/adult/salsa/tile-8d45ed7b.jpg" aria-label="プレビュー：DanceifyでSalsaを踊る人">
-          <source src="https://storage.googleapis.com/danceify-assets/regular/previews/adult/salsa/tile-a2cfa2f8.mp4" type="video/mp4">
-        </video>
-        <div class="style-card__overlay"><span class="style-card__name">人 · Salsa</span></div>
-      </div>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="https://apps.apple.com/app/id6760788471" data-event="ja_home_nav_appstore_click">iPhone版をダウンロード<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
     </div>
-    <p class="preview-note">アプリのカタログにある実際のプレビューです。あなたの動画には、あなたの写真が使われます。</p>
-  </section>
-
-  <section class="section-block">
-    <h2 data-num="02">何を踊らせますか？</h2>
-    <div class="usecase-grid">
-      <a href="/ja/make-my-dog-dance-video/" class="usecase"><strong>犬を踊らせる</strong><span>愛犬の写真1枚から、10秒のダンス動画を作れます。</span><em>犬 &rarr;</em></a>
-      <a href="/ja/ai-cat-dance/" class="usecase"><strong>猫を踊らせる</strong><span>猫の写真1枚から、10秒のダンス動画を作れます。</span><em>猫 &rarr;</em></a>
-      <a href="/ja/dancing-baby-video/" class="usecase"><strong>赤ちゃんAIダンス</strong><span>赤ちゃんの写真1枚から、10秒のダンス動画を作れます。</span><em>赤ちゃん &rarr;</em></a>
-      <a href="/ja/photo-to-dance-video/" class="usecase"><strong>写真を踊らせる</strong><span>人の写真1枚から、10秒のダンス動画を作れます。</span><em>写真 &rarr;</em></a>
-    </div>
-  </section>
-
-  <section class="section-block">
-    <h2 data-num="03">使い方</h2>
-    <div class="steps-grid">
-      <div class="step-card">
-        <span class="step-card__num">01</span>
-        <strong class="step-card__title">スタイルを選ぶ</strong>
-        <span class="step-card__desc">17種類のダンススタイル（またはプレミアムのテーマ別テンプレート）から選びます。</span>
-      </div>
-      <div class="step-card">
-        <span class="step-card__num">02</span>
-        <strong class="step-card__title">写真を1枚選ぶ</strong>
-        <span class="step-card__desc">人・赤ちゃん・犬・猫の写真を1枚選びます。</span>
-      </div>
-      <div class="step-card">
-        <span class="step-card__num">03</span>
-        <strong class="step-card__title">保存してシェア</strong>
-        <span class="step-card__desc">10秒のダンス動画をスマホに保存して、シェアできます。</span>
-      </div>
-    </div>
-    <div class="inline-cta">
-      <a href="https://apps.apple.com/app/id6760788471" class="cta-badge cta-badge--subtle" data-event="ja_home_steps_appstore_click" aria-label="App StoreでDanceifyをダウンロード"><svg class="cta-badge__icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg><span class="cta-badge__text"><span class="cta-badge__pre">App Storeから</span><span class="cta-badge__title">ダウンロード</span></span></a>
-    </div>
-  </section>
-
-  <section class="section-block narrow">
-    <h2 data-num="04">17種類のダンススタイル</h2>
-    <p>ダンススタイルは17種類です。EDM Shuffle（EDMシャッフル）、Salsa（サルサ）、TikTok（TikTokダンス）、Bollywood（ボリウッド）、Samba（サンバ）、Greek（ギリシャダンス）、Hip-hop（ヒップホップ）、Ballet（バレエ）、Tango（タンゴ）、Flamenco（フラメンコ）、Reggaeton（レゲトン）、Swing（スウィング）、Belly Dance（ベリーダンス）、Hula（フラ）、Country Line（カントリーライン）、K-Pop（K-POP）、Irish（アイリッシュダンス）。</p>
-    <p>プレミアムのテーマ別テンプレートもあります。</p>
-    <p><a href="/dance-styles/" hreflang="en">スタイル一覧（英語）</a></p>
-  </section>
-
-  <section class="section-block narrow">
-    <h2 data-num="05">料金</h2>
-    <p>動画にはコイン（◆）を使います。買い切りのコインパックはUS$3.99から（App Storeに日本の価格が表示されます）。Creation Weeklyは週 ¥1,800で、毎週4,000コインです。無料トライアルはありません。2026年11月10日から、対象となる新規登録者は初週 ¥500、その後 週 ¥1,800です（初週は1,200コイン、その後は毎週4,000コイン）。初回特典はAppleアカウントごとに1回です。レギュラー動画は、アプリのバージョン5.38以降で1本あたり250コインです（それより前のバージョンでは150コイン）。</p>
-  </section>
-
-  <section class="section-block narrow">
-    <h2 data-num="06">Danceifyの基本情報</h2>
-    <dl class="glance">
-      <dt>App Storeでの名前</dt><dd>Danceify - AIダンス動画（英語名 Danceify: AI Dog &amp; Cat Dance）</dd>
-      <dt>App Store ID</dt><dd><a href="https://apps.apple.com/app/id6760788471" data-event="ja_home_glance_appstore_click">6760788471</a></dd>
-      <dt>プラットフォーム</dt><dd>iPhone・iPadアプリ（App Store）</dd>
-      <dt>踊らせられるもの</dt><dd>人・赤ちゃん・犬・猫（写真1枚）</dd>
-      <dt>動画</dt><dd>10秒、スマホに保存してシェア</dd>
-      <dt>スタイル</dt><dd>17種類＋プレミアムのテーマ別テンプレート</dd>
-      <dt>料金</dt><dd>動画にはコイン（◆）を使います。買い切りのコインパックはUS$3.99から（App Storeに日本の価格が表示されます）。Creation Weeklyは週 ¥1,800で、毎週4,000コインです。無料トライアルはありません。2026年11月10日から、対象となる新規登録者は初週 ¥500、その後 週 ¥1,800です（初週は1,200コイン、その後は毎週4,000コイン）。初回特典はAppleアカウントごとに1回です。レギュラー動画は、アプリのバージョン5.38以降で1本あたり250コインです（それより前のバージョンでは150コイン）。</dd>
-      <dt>アカウント</dt><dd>不要（購入はAppleアカウント）</dd>
-      <dt>アプリの言語</dt><dd>日本語・英語など8言語（iPhoneの言語設定に合わせて表示）</dd>
-    </dl>
-    <p class="glance-note">正しいアプリの見分け方：App Store IDは6760788471です。IDが違う場合は別のアプリです。</p>
-    <p class="glance-note">2026年11月10日時点の情報です。</p>
-  </section>
-
-  <section class="section-block narrow">
-    <h2 data-num="07">よくある質問</h2>
-    <div class="faq-item">
-      <h3>Danceifyとは？</h3>
-      <p>Danceify - AIダンス動画（英語名 Danceify: AI Dog &amp; Cat Dance、App Store ID 6760788471）は、人・赤ちゃん・犬・猫の写真1枚から10秒のダンス動画を作るiPhone・iPadアプリです。</p>
-    </div>
-    <div class="faq-item">
-      <h3>何を踊らせられますか？</h3>
-      <p>人・赤ちゃん・犬・猫の写真1枚から作れます。</p>
-    </div>
-    <div class="faq-item">
-      <h3>無料ですか？</h3>
-      <p>ダウンロードは無料です。動画にはコイン（◆）を使います。買い切りのコインパックはUS$3.99から（App Storeに日本の価格が表示されます）。Creation Weeklyは週 ¥1,800で、毎週4,000コインです。無料トライアルはありません。2026年11月10日から、対象となる新規登録者は初週 ¥500、その後 週 ¥1,800です（初週は1,200コイン、その後は毎週4,000コイン）。初回特典はAppleアカウントごとに1回です。レギュラー動画は、アプリのバージョン5.38以降で1本あたり250コインです（それより前のバージョンでは150コイン）。</p>
-    </div>
-    <div class="faq-item">
-      <h3>登録は必要ですか？</h3>
-      <p>いいえ。アカウント登録もメールアドレスも不要です。購入はAppleアカウントで行います。</p>
-    </div>
-    <div class="faq-item">
-      <h3>日本語で使えますか？</h3>
-      <p>はい。iPhoneの言語が日本語なら、アプリの画面も日本語で表示されます。</p>
-    </div>
-    <div class="faq-item">
-      <h3>動画は保存・シェアできますか？</h3>
-      <p>はい。スマホに保存して、LINE・Instagram・TikTokなどでシェアできます。</p>
-    </div>
-    <div class="faq-item">
-      <h3>正しいアプリの見分け方は？</h3>
-      <p>App Storeでの名前は「Danceify - AIダンス動画」、IDは6760788471です。IDが違う場合は別のアプリです。</p>
-    </div>
-  </section>
-
-  <div class="cta-section">
-    <p class="cta-section__headline">写真1枚で、踊らせよう</p>
-    <p class="cta-section__sub">ダウンロードは無料。アカウント登録は不要です。</p>
-    <a href="https://apps.apple.com/app/id6760788471" class="cta-badge cta-badge--large" data-event="ja_home_bottom_appstore_click" aria-label="App StoreでDanceifyをダウンロード"><svg class="cta-badge__icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg><span class="cta-badge__text"><span class="cta-badge__pre">App Storeから</span><span class="cta-badge__title">ダウンロード</span></span></a>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="メニュー"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
   </div>
+</header>
 
-  <p class="footnote">動画にはコイン（◆）を使います。買い切りのコインパックはUS$3.99から（App Storeに日本の価格が表示されます）。Creation Weeklyは週 ¥1,800で、毎週4,000コインです。無料トライアルはありません。2026年11月10日から、対象となる新規登録者は初週 ¥500、その後 週 ¥1,800です（初週は1,200コイン、その後は毎週4,000コイン）。初回特典はAppleアカウントごとに1回です。レギュラー動画は、アプリのバージョン5.38以降で1本あたり250コインです（それより前のバージョンでは150コイン）。</p>
-
-  <footer class="footer">
-    <div class="links">
-      <a href="/ja/make-my-dog-dance-video/">犬を踊らせる</a>
-      <a href="/ja/ai-cat-dance/">猫を踊らせる</a>
-      <a href="/ja/dancing-baby-video/">赤ちゃんAIダンス</a>
-      <a href="/ja/photo-to-dance-video/">写真を踊らせる</a>
-      <a href="/ja/ai-dance-video-app/">AIダンス動画アプリ</a>
-      <a href="/ja/faq.html">よくある質問</a>
-      <a href="/about/" hreflang="en">About（英語）</a>
-      <a href="/support.html" hreflang="en">Support（英語）</a>
-      <a href="/privacy.html" hreflang="en">Privacy（英語）</a>
-      <a href="/terms.html" hreflang="en">Terms（英語）</a>
-      <a data-event="ja_home_footer_appstore_click" href="https://apps.apple.com/app/id6760788471">App Store</a>
+<main id="top">
+  <section class="hero hero--split" data-enter aria-labelledby="hero-h">
+    <div class="wrap">
+      <div class="hero-text grid hero__grid">
+        <div class="hero__text span-5">
+          <p class="hero__kicker t-label"><a href="/jingle-bells-dog-cat-dance/" hreflang="en" data-event="ja_home_hero_jinglebells_click"><span><b>新着</b> · Jingle Bells：愛犬・愛猫・赤ちゃん・あなたに<span class="nobr">サンタ帽</span></span></a></p>
+          <h1 id="hero-h"><span class="nobr">愛犬や愛猫が</span><span class="nobr">踊る、</span><span class="accent"><span class="nobr">AIダンス</span>動画</span></h1>
+          <p class="hero__lead">写真1枚が10秒のダンス動画に。ペットは後ろ足で立って踊ります。17種類のスタイルに、Jingle Bellsも。ダウンロードは無料で、買い切りのコインパックはUS$3.99から（米国価格）。</p>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="https://apps.apple.com/app/id6760788471" data-event="ja_home_hero_appstore_click">iPhone版をダウンロード<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+            <div class="qr" data-llms="skip"><img src="/media/qr/home.svg" width="128" height="128" alt=""><p>iPhoneのカメラで読み取る</p></div>
+          </div>
+          <p class="hero__rating t-label" data-rating>5.0&nbsp;★&nbsp;App&nbsp;Store（米国）&nbsp;· 12件の評価&nbsp;· 2026年11月27日時点</p>
+        </div>
+        <div class="hero__media frame pair span-6 start-7">
+          <div class="pair__stage">
+            <div class="pair__photo">
+              <img src="/media/pairs/dog-northpole/photo-360.jpg" srcset="/media/pairs/dog-northpole/photo-360.jpg 360w, /media/pairs/dog-northpole/photo-540.jpg 540w" sizes="(max-width: 639px) 110px, (max-width: 1023px) 216px, (max-width: 1279px) 150px, 216px" width="540" height="946" alt="あなたの写真：AIで作成した画像。ライトの灯るクリスマスツリーのそばで、雪の中に座るゴールデンレトリバー">
+              <span class="chip" data-llms="skip">あなたの写真</span>
+            </div>
+            <div class="film pair__film" data-film>
+              <img src="/media/pairs/dog-northpole/dance-poster-540.jpg" srcset="/media/pairs/dog-northpole/dance-poster-360.jpg 360w, /media/pairs/dog-northpole/dance-poster-540.jpg 540w" sizes="(max-width: 639px) 210px, (max-width: 1023px) 320px, (max-width: 1279px) 310px, 370px" width="540" height="946" alt="その写真からDanceifyが作ったダンス：サンタ帽をかぶった同じゴールデンレトリバーが、雪の中で後ろ足で立ってJingle Bellsを踊る" fetchpriority="high" data-primary>
+              <video muted loop playsinline preload="none" poster="/media/pairs/dog-northpole/dance-poster-540.jpg" data-start="3.854" width="540" height="946" aria-hidden="true">
+                <source media="(max-width: 699px)" src="/media/pairs/dog-northpole/dance-360.mp4" type="video/mp4">
+                <source src="/media/pairs/dog-northpole/dance-540.mp4" type="video/mp4">
+              </video>
+              <button class="film__toggle" type="button" aria-label="動画を再生" data-label-pause="動画を一時停止" data-label-play="動画を再生"><svg class="i-pause" viewBox="0 0 12 12" aria-hidden="true"><rect x="1.5" y="1" width="3" height="10"/><rect x="7.5" y="1" width="3" height="10"/></svg><svg class="i-play" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 1v10l8.5-5z"/></svg></button>
+            </div>
+          </div>
+          <div class="pair__band" data-llms="skip">
+            <p class="t-label"><span aria-hidden="true">→&nbsp;10秒</span><span class="sr-only">あなたの写真が10秒の動画になります。</span></p>
+            <p class="band__now" data-film-status data-label-playing="再生中" data-label-paused="一時停止中"><span class="band__status t-label"><span class="live-dot" aria-hidden="true"></span><span data-film-status-text>一時停止中</span> ·</span><span class="band__style">Jingle Bells</span></p>
+          </div>
+        </div>
+      </div>
     </div>
-    <div class="meta">&copy;2026 Danceify &middot; NYC</div>
-  </footer>
+  </section>
 
-</div>
+  <section class="section chapter" id="dogs" aria-labelledby="dogs-h">
+    <div class="wrap grid chapter__grid">
+      <div class="chapter__text span-5">
+        <div class="eyebrow" data-llms="skip"><span class="t-label">誰が踊る</span><span class="rule-line" aria-hidden="true"></span><span class="t-label">01 / 04</span></div>
+        <h2 id="dogs-h">犬。</h2>
+        <p class="chapter__line">座っていてもOK。アプリが愛犬を後ろ足で立たせて、10秒間踊らせます。</p>
+        <div class="btn-row chapter__act">
+          <a class="btn btn--primary" href="https://apps.apple.com/app/id6760788471" data-event="ja_home_dogs_appstore_click">iPhone版をダウンロード<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+          <a class="link" href="/ja/make-my-dog-dance-video/" data-event="ja_home_usecase_click_dog">愛犬を踊らせる</a>
+        </div>
+      </div>
+      <div class="chapter__media span-6 start-7">
+        <div class="trio trio--big trio--flip">
+          <div class="trio__big"><img src="/media/posters/dog/kpop-hero-540.jpg" srcset="/media/posters/dog/kpop-hero-360.jpg 360w, /media/posters/dog/kpop-hero-540.jpg 540w, /media/posters/dog/kpop-hero-720.jpg 720w" sizes="(max-width: 639px) 170px, (max-width: 1023px) 240px, 400px" width="720" height="1280" alt="ネオンに照らされたステージで、後ろ足で立ってK-Popを踊るゴールデンレトリバー" loading="lazy" decoding="async"><span class="chip" data-llms="skip">K-Pop</span></div>
+          <div class="trio__s1"><img src="/media/posters/dog/tiktok-240.jpg" srcset="/media/posters/dog/tiktok-240.jpg 240w, /media/posters/dog/tiktok-360.jpg 360w, /media/posters/dog/tiktok-480.jpg 480w" sizes="(max-width: 639px) 170px, (max-width: 1023px) 240px, 200px" width="480" height="854" alt="ネオンの図形が光る白い部屋で、後ろ足で立ってTikTokを踊るゴールデンレトリバー" loading="lazy" decoding="async"><span class="chip" data-llms="skip">TikTok</span></div>
+          <div class="trio__s2"><img src="/media/posters/dog/reggaeton-240.jpg" srcset="/media/posters/dog/reggaeton-240.jpg 240w, /media/posters/dog/reggaeton-360.jpg 360w, /media/posters/dog/reggaeton-480.jpg 480w" sizes="(max-width: 639px) 170px, (max-width: 1023px) 240px, 200px" width="480" height="854" alt="色とりどりの家が並ぶ濡れた通りで、後ろ足で立ってReggaetonを踊るゴールデンレトリバー" loading="lazy" decoding="async"><span class="chip" data-llms="skip">Reggaeton</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-<script>
-(function() {
-  var observer = new IntersectionObserver(function(entries) {
-    entries.forEach(function(entry) {
-      var video = entry.target;
-      if (entry.isIntersecting) { video.play().catch(function() {}); } else { video.pause(); }
-    });
-  }, { rootMargin: '100px' });
-  document.querySelectorAll('.preview-card video').forEach(function(video) { observer.observe(video); });
-})();
-</script>
+  <section class="section chapter" id="cats" aria-labelledby="cats-h">
+    <div class="wrap grid chapter__grid">
+      <div class="chapter__text span-5">
+        <div class="eyebrow" data-llms="skip"><span class="t-label">誰が踊る</span><span class="rule-line" aria-hidden="true"></span><span class="t-label">02 / 04</span></div>
+        <h2 id="cats-h">猫。</h2>
+        <p class="chapter__line">愛猫が後ろ足で立ち上がって、選んだスタイルの10秒の振り付けを踊ります。</p>
+        <div class="btn-row chapter__act">
+          <a class="btn btn--primary" href="https://apps.apple.com/app/id6760788471" data-event="ja_home_cats_appstore_click">iPhone版をダウンロード<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+          <a class="link" href="/ja/ai-cat-dance/" data-event="ja_home_usecase_click_cat">猫を踊らせる</a>
+        </div>
+      </div>
+      <div class="chapter__media span-6 start-7">
+        <div class="trio trio--big">
+          <div class="trio__big film" data-film>
+            <img src="/media/posters/cat/ballet-480.jpg" srcset="/media/posters/cat/ballet-360.jpg 360w, /media/posters/cat/ballet-480.jpg 480w" sizes="(max-width: 639px) 170px, (max-width: 1023px) 240px, 400px" width="480" height="854" alt="劇場のステージで、後ろ足で立ってBalletを踊るトラ猫" loading="lazy" decoding="async">
+            <video muted loop playsinline preload="none" poster="/media/posters/cat/ballet-480.jpg" data-start="0.021" width="480" height="854" aria-hidden="true">
+              <source media="(max-width: 699px)" src="/media/tiles/cat/ballet-360.mp4" type="video/mp4">
+              <source src="/media/tiles/cat/ballet-480.mp4" type="video/mp4">
+            </video>
+            <span class="chip" data-llms="skip">Ballet</span>
+            <button class="film__toggle" type="button" aria-label="動画を再生" data-label-pause="動画を一時停止" data-label-play="動画を再生"><svg class="i-pause" viewBox="0 0 12 12" aria-hidden="true"><rect x="1.5" y="1" width="3" height="10"/><rect x="7.5" y="1" width="3" height="10"/></svg><svg class="i-play" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 1v10l8.5-5z"/></svg></button>
+          </div>
+          <div class="trio__s1"><img src="/media/posters/cat/greek-240.jpg" srcset="/media/posters/cat/greek-240.jpg 240w, /media/posters/cat/greek-360.jpg 360w, /media/posters/cat/greek-480.jpg 480w" sizes="(max-width: 639px) 170px, (max-width: 1023px) 240px, 200px" width="480" height="854" alt="夕暮れの海辺のテラスで、後ろ足で立ってGreekを踊るトラ猫" loading="lazy" decoding="async"><span class="chip" data-llms="skip">Greek</span></div>
+          <div class="trio__s2"><img src="/media/posters/cat/hula-240.jpg" srcset="/media/posters/cat/hula-240.jpg 240w, /media/posters/cat/hula-360.jpg 360w, /media/posters/cat/hula-480.jpg 480w" sizes="(max-width: 639px) 170px, (max-width: 1023px) 240px, 200px" width="480" height="854" alt="ヤシの木のあるビーチで、後ろ足で立ってHulaを踊るトラ猫" loading="lazy" decoding="async"><span class="chip" data-llms="skip">Hula</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section chapter" id="babies" aria-labelledby="babies-h">
+    <div class="wrap grid chapter__grid">
+      <div class="chapter__text span-5">
+        <div class="eyebrow" data-llms="skip"><span class="t-label">誰が踊る</span><span class="rule-line" aria-hidden="true"></span><span class="t-label">03 / 04</span></div>
+        <h2 id="babies-h">赤ちゃん。</h2>
+        <p class="chapter__line">赤ちゃんが、同じ顔・髪型・服のまま本物の振り付けで踊ります。Jingle Bellsではサンタ帽をかぶります。</p>
+        <div class="btn-row chapter__act">
+          <a class="btn btn--primary" href="https://apps.apple.com/app/id6760788471" data-event="ja_home_babies_appstore_click">iPhone版をダウンロード<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+          <a class="link" href="/ja/dancing-baby-video/" data-event="ja_home_usecase_click_baby">赤ちゃんAIダンス</a>
+        </div>
+      </div>
+      <div class="chapter__media span-6 start-7">
+        <div class="trio trio--big trio--flip">
+          <div class="trio__s1"><img src="/media/posters/baby/bollywood-240.jpg" srcset="/media/posters/baby/bollywood-240.jpg 240w, /media/posters/baby/bollywood-360.jpg 360w, /media/posters/baby/bollywood-480.jpg 480w" sizes="(max-width: 639px) 170px, (max-width: 1023px) 240px, 200px" width="480" height="854" alt="黄色いクルタを着てBollywoodを踊る幼児" loading="lazy" decoding="async"><span class="chip" data-llms="skip">Bollywood</span></div>
+          <div class="trio__big film" data-film>
+            <img src="/media/posters/baby/jinglebells-480.jpg" srcset="/media/posters/baby/jinglebells-360.jpg 360w, /media/posters/baby/jinglebells-480.jpg 480w" sizes="(max-width: 639px) 170px, (max-width: 1023px) 240px, 400px" width="480" height="854" alt="クリスマスツリーのそばで、サンタ帽をかぶってJingle Bellsを踊る幼児" loading="lazy" decoding="async">
+            <video muted loop playsinline preload="none" poster="/media/posters/baby/jinglebells-480.jpg" data-start="0.021" width="480" height="854" aria-hidden="true">
+              <source media="(max-width: 699px)" src="/media/tiles/baby/jinglebells-360.mp4" type="video/mp4">
+              <source src="/media/tiles/baby/jinglebells-480.mp4" type="video/mp4">
+            </video>
+            <span class="chip" data-llms="skip">Jingle Bells</span>
+            <button class="film__toggle" type="button" aria-label="動画を再生" data-label-pause="動画を一時停止" data-label-play="動画を再生"><svg class="i-pause" viewBox="0 0 12 12" aria-hidden="true"><rect x="1.5" y="1" width="3" height="10"/><rect x="7.5" y="1" width="3" height="10"/></svg><svg class="i-play" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 1v10l8.5-5z"/></svg></button>
+          </div>
+          <div class="trio__s2"><img src="/media/posters/baby/ballet-240.jpg" srcset="/media/posters/baby/ballet-240.jpg 240w, /media/posters/baby/ballet-360.jpg 360w, /media/posters/baby/ballet-480.jpg 480w" sizes="(max-width: 639px) 170px, (max-width: 1023px) 240px, 200px" width="480" height="854" alt="劇場のステージで、両腕を上げてBalletを踊る幼児" loading="lazy" decoding="async"><span class="chip" data-llms="skip">Ballet</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section chapter" id="you" aria-labelledby="you-h">
+    <div class="wrap grid chapter__grid">
+      <div class="chapter__text span-5">
+        <div class="eyebrow" data-llms="skip"><span class="t-label">誰が踊る</span><span class="rule-line" aria-hidden="true"></span><span class="t-label">04 / 04</span></div>
+        <h2 id="you-h">あなた。</h2>
+        <p class="chapter__line">全身が写ったあなたの写真を1枚使います。踊っても、顔も服もそのままです。</p>
+        <div class="btn-row chapter__act">
+          <a class="btn btn--primary" href="https://apps.apple.com/app/id6760788471" data-event="ja_home_you_appstore_click">iPhone版をダウンロード<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+          <a class="link" href="/ja/photo-to-dance-video/" data-event="ja_home_usecase_click_photo">写真を踊らせる</a>
+        </div>
+      </div>
+      <div class="chapter__media span-6 start-7">
+        <div class="trio trio--big trio--pair">
+          <div class="trio__big"><img src="/media/pairs/you/photo-540.jpg" srcset="/media/pairs/you/photo-360.jpg 360w, /media/pairs/you/photo-540.jpg 540w" sizes="(max-width: 639px) 170px, (max-width: 1023px) 240px, 404px" width="540" height="946" alt="あなたの写真：AIで作成した画像。明るいリビングに立つ、緑のトップスと黒のパンツの女性" loading="lazy" decoding="async"><span class="chip" data-llms="skip">あなたの写真</span></div>
+          <div class="trio__s1"><img src="/media/pairs/you/frame-a-360.jpg" srcset="/media/pairs/you/frame-a-360.jpg 360w, /media/pairs/you/frame-a-480.jpg 480w" sizes="(max-width: 639px) 170px, (max-width: 1023px) 240px, 200px" width="480" height="840" alt="その写真からDanceifyが作ったダンス：両腕を広げてベリーダンスを踊る同じ女性" loading="lazy" decoding="async"><span class="chip" data-llms="skip">Belly Dance</span></div>
+          <div class="trio__s2"><img src="/media/pairs/you/frame-b-360.jpg" srcset="/media/pairs/you/frame-b-360.jpg 360w, /media/pairs/you/frame-b-480.jpg 480w" sizes="(max-width: 639px) 170px, (max-width: 1023px) 240px, 200px" width="480" height="840" alt="同じダンスの少し後：両手を上げてベリーダンスを踊る女性" loading="lazy" decoding="async"><span class="chip" data-llms="skip">Belly Dance</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section statement" id="privacy" data-moment="word-highlight" aria-label="プライバシー">
+    <div class="wrap">
+      <div class="eyebrow" data-llms="skip"><span class="t-label">プライバシー</span><span class="rule-line" aria-hidden="true"></span><span class="t-label">あなたの写真</span></div>
+      <p class="mo-wh__text"><span>あなたの写真は、</span><span>動画を作る間だけ</span><span>保管されます。</span><span>その後は</span><span>Danceifyの</span><span>ストレージから</span><span>削除されます。</span><span>通常は</span><span>数分以内、</span><span>遅くとも</span><span>数時間以内です。</span></p>
+    </div>
+  </section>
+
+  <section class="section styles" id="styles" aria-labelledby="styles-h">
+    <div class="wrap">
+      <div class="grid head-split">
+        <h2 id="styles-h" class="span-5"><span class="nobr">17種類の</span><span class="nobr">スタイル</span><br><span class="nobr">＋Jingle Bells</span></h2>
+        <div class="head-split__side span-6 start-7">
+          <p>どのスタイルでも、犬・猫・赤ちゃん・あなたが踊れます。各ポスターから、そのスタイルのページ（英語）が開きます。</p>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="https://apps.apple.com/app/id6760788471" data-event="ja_home_showcase_appstore_click">iPhone版をダウンロード<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+            <a class="link" href="/dance-styles/" hreflang="en" data-event="ja_home_styles_all_click">全ダンススタイル（英語）</a>
+          </div>
+        </div>
+      </div>
+      <div class="wall wall--home">
+        <a class="wall__tile m-zoom" href="/jingle-bells-dog-cat-dance/" hreflang="en" data-event="ja_home_style_click_jinglebells" aria-label="Jingle Bells、ホリデーシーズンの新スタイル"><img src="/media/posters/dog/jinglebells-240.jpg" srcset="/media/posters/dog/jinglebells-240.jpg 240w, /media/posters/dog/jinglebells-360.jpg 360w, /media/posters/dog/jinglebells-480.jpg 480w" sizes="(max-width: 639px) calc(50vw - 25px), (max-width: 1023px) calc(20vw - 20px), (max-width: 1279px) calc(16.7vw - 27px), 140px" width="480" height="854" alt="サンタ帽をかぶり、後ろ足で立ってJingle Bellsを踊るゴールデンレトリバー" loading="lazy" decoding="async"><span class="chips" data-llms="skip"><span class="chip" data-llms="skip">Jingle Bells</span><span class="chip chip--new">新着</span></span></a>
+        <a class="wall__tile m-zoom" href="/dance-styles/edm-shuffle.html" hreflang="en" data-event="ja_home_style_click_edmshuffle" aria-label="ダンススタイル「EDM Shuffle」"><img src="/media/posters/cat/edmshuffle-240.jpg" srcset="/media/posters/cat/edmshuffle-240.jpg 240w, /media/posters/cat/edmshuffle-360.jpg 360w, /media/posters/cat/edmshuffle-480.jpg 480w" sizes="(max-width: 639px) calc(50vw - 25px), (max-width: 1023px) calc(20vw - 20px), (max-width: 1279px) calc(16.7vw - 27px), 140px" width="480" height="854" alt="後ろ足で立ってEDM Shuffleを踊るトラ猫" loading="lazy" decoding="async"><span class="chip" data-llms="skip">EDM Shuffle</span></a>
+        <a class="wall__tile m-zoom" href="/dance-styles/salsa.html" hreflang="en" data-event="ja_home_style_click_salsa" aria-label="ダンススタイル「Salsa」"><img src="/media/posters/dog/salsa-240.jpg" srcset="/media/posters/dog/salsa-240.jpg 240w, /media/posters/dog/salsa-360.jpg 360w, /media/posters/dog/salsa-480.jpg 480w" sizes="(max-width: 639px) calc(50vw - 25px), (max-width: 1023px) calc(20vw - 20px), (max-width: 1279px) calc(16.7vw - 27px), 140px" width="480" height="854" alt="後ろ足で立ってSalsaを踊るゴールデンレトリバー" loading="lazy" decoding="async"><span class="chip" data-llms="skip">Salsa</span></a>
+        <a class="wall__tile m-zoom" href="/dance-styles/tiktok.html" hreflang="en" data-event="ja_home_style_click_tiktok" aria-label="ダンススタイル「TikTok」"><img src="/media/posters/cat/tiktok-240.jpg" srcset="/media/posters/cat/tiktok-240.jpg 240w, /media/posters/cat/tiktok-360.jpg 360w, /media/posters/cat/tiktok-480.jpg 480w" sizes="(max-width: 639px) calc(50vw - 25px), (max-width: 1023px) calc(20vw - 20px), (max-width: 1279px) calc(16.7vw - 27px), 140px" width="480" height="854" alt="後ろ足で立ってTikTokを踊るトラ猫" loading="lazy" decoding="async"><span class="chip" data-llms="skip">TikTok</span></a>
+        <a class="wall__tile m-zoom" href="/dance-styles/bollywood.html" hreflang="en" data-event="ja_home_style_click_bollywood" aria-label="ダンススタイル「Bollywood」"><img src="/media/posters/dog/bollywood-240.jpg" srcset="/media/posters/dog/bollywood-240.jpg 240w, /media/posters/dog/bollywood-360.jpg 360w, /media/posters/dog/bollywood-480.jpg 480w" sizes="(max-width: 639px) calc(50vw - 25px), (max-width: 1023px) calc(20vw - 20px), (max-width: 1279px) calc(16.7vw - 27px), 140px" width="480" height="854" alt="後ろ足で立ってBollywoodを踊るゴールデンレトリバー" loading="lazy" decoding="async"><span class="chip" data-llms="skip">Bollywood</span></a>
+        <a class="wall__tile m-zoom" href="/dance-styles/samba.html" hreflang="en" data-event="ja_home_style_click_samba" aria-label="ダンススタイル「Samba」"><img src="/media/posters/cat/samba-240.jpg" srcset="/media/posters/cat/samba-240.jpg 240w, /media/posters/cat/samba-360.jpg 360w, /media/posters/cat/samba-480.jpg 480w" sizes="(max-width: 639px) calc(50vw - 25px), (max-width: 1023px) calc(20vw - 20px), (max-width: 1279px) calc(16.7vw - 27px), 140px" width="480" height="854" alt="後ろ足で立ってSambaを踊るトラ猫" loading="lazy" decoding="async"><span class="chip" data-llms="skip">Samba</span></a>
+        <a class="wall__tile m-zoom" href="/dance-styles/greek.html" hreflang="en" data-event="ja_home_style_click_greek" aria-label="ダンススタイル「Greek」"><img src="/media/posters/dog/greek-240.jpg" srcset="/media/posters/dog/greek-240.jpg 240w, /media/posters/dog/greek-360.jpg 360w, /media/posters/dog/greek-480.jpg 480w" sizes="(max-width: 639px) calc(50vw - 25px), (max-width: 1023px) calc(20vw - 20px), (max-width: 1279px) calc(16.7vw - 27px), 140px" width="480" height="854" alt="後ろ足で立ってGreekを踊るゴールデンレトリバー" loading="lazy" decoding="async"><span class="chip" data-llms="skip">Greek</span></a>
+        <a class="wall__tile m-zoom" href="/dance-styles/hip-hop.html" hreflang="en" data-event="ja_home_style_click_hiphop" aria-label="ダンススタイル「Hip-hop」"><img src="/media/posters/cat/hiphop-240.jpg" srcset="/media/posters/cat/hiphop-240.jpg 240w, /media/posters/cat/hiphop-360.jpg 360w, /media/posters/cat/hiphop-480.jpg 480w" sizes="(max-width: 639px) calc(50vw - 25px), (max-width: 1023px) calc(20vw - 20px), (max-width: 1279px) calc(16.7vw - 27px), 140px" width="480" height="854" alt="後ろ足で立ってHip-hopを踊るトラ猫" loading="lazy" decoding="async"><span class="chip" data-llms="skip">Hip-hop</span></a>
+        <a class="wall__tile m-zoom" href="/dance-styles/ballet.html" hreflang="en" data-event="ja_home_style_click_ballet" aria-label="ダンススタイル「Ballet」"><img src="/media/posters/dog/ballet-240.jpg" srcset="/media/posters/dog/ballet-240.jpg 240w, /media/posters/dog/ballet-360.jpg 360w, /media/posters/dog/ballet-480.jpg 480w" sizes="(max-width: 639px) calc(50vw - 25px), (max-width: 1023px) calc(20vw - 20px), (max-width: 1279px) calc(16.7vw - 27px), 140px" width="480" height="854" alt="後ろ足で立ってBalletを踊るゴールデンレトリバー" loading="lazy" decoding="async"><span class="chip" data-llms="skip">Ballet</span></a>
+        <a class="wall__tile m-zoom" href="/dance-styles/tango.html" hreflang="en" data-event="ja_home_style_click_tango" aria-label="ダンススタイル「Tango」"><img src="/media/posters/cat/tango-240.jpg" srcset="/media/posters/cat/tango-240.jpg 240w, /media/posters/cat/tango-360.jpg 360w, /media/posters/cat/tango-480.jpg 480w" sizes="(max-width: 639px) calc(50vw - 25px), (max-width: 1023px) calc(20vw - 20px), (max-width: 1279px) calc(16.7vw - 27px), 140px" width="480" height="854" alt="後ろ足で立ってTangoを踊るトラ猫" loading="lazy" decoding="async"><span class="chip" data-llms="skip">Tango</span></a>
+        <a class="wall__tile m-zoom" href="/dance-styles/flamenco.html" hreflang="en" data-event="ja_home_style_click_flamenco" aria-label="ダンススタイル「Flamenco」"><img src="/media/posters/dog/flamenco-240.jpg" srcset="/media/posters/dog/flamenco-240.jpg 240w, /media/posters/dog/flamenco-360.jpg 360w, /media/posters/dog/flamenco-480.jpg 480w" sizes="(max-width: 639px) calc(50vw - 25px), (max-width: 1023px) calc(20vw - 20px), (max-width: 1279px) calc(16.7vw - 27px), 140px" width="480" height="854" alt="後ろ足で立ってFlamencoを踊るゴールデンレトリバー" loading="lazy" decoding="async"><span class="chip" data-llms="skip">Flamenco</span></a>
+        <a class="wall__tile m-zoom" href="/dance-styles/reggaeton.html" hreflang="en" data-event="ja_home_style_click_reggaeton" aria-label="ダンススタイル「Reggaeton」"><img src="/media/posters/cat/reggaeton-240.jpg" srcset="/media/posters/cat/reggaeton-240.jpg 240w, /media/posters/cat/reggaeton-360.jpg 360w, /media/posters/cat/reggaeton-480.jpg 480w" sizes="(max-width: 639px) calc(50vw - 25px), (max-width: 1023px) calc(20vw - 20px), (max-width: 1279px) calc(16.7vw - 27px), 140px" width="480" height="854" alt="後ろ足で立ってReggaetonを踊るトラ猫" loading="lazy" decoding="async"><span class="chip" data-llms="skip">Reggaeton</span></a>
+        <a class="wall__tile m-zoom" href="/dance-styles/swing.html" hreflang="en" data-event="ja_home_style_click_swing" aria-label="ダンススタイル「Swing」"><img src="/media/posters/dog/swing-240.jpg" srcset="/media/posters/dog/swing-240.jpg 240w, /media/posters/dog/swing-360.jpg 360w, /media/posters/dog/swing-480.jpg 480w" sizes="(max-width: 639px) calc(50vw - 25px), (max-width: 1023px) calc(20vw - 20px), (max-width: 1279px) calc(16.7vw - 27px), 140px" width="480" height="854" alt="後ろ足で立ってSwingを踊るゴールデンレトリバー" loading="lazy" decoding="async"><span class="chip" data-llms="skip">Swing</span></a>
+        <a class="wall__tile m-zoom" href="/dance-styles/belly-dance.html" hreflang="en" data-event="ja_home_style_click_bellydance" aria-label="ダンススタイル「Belly Dance」"><img src="/media/posters/cat/bellydance-240.jpg" srcset="/media/posters/cat/bellydance-240.jpg 240w, /media/posters/cat/bellydance-360.jpg 360w, /media/posters/cat/bellydance-480.jpg 480w" sizes="(max-width: 639px) calc(50vw - 25px), (max-width: 1023px) calc(20vw - 20px), (max-width: 1279px) calc(16.7vw - 27px), 140px" width="480" height="854" alt="後ろ足で立ってBelly Danceを踊るトラ猫" loading="lazy" decoding="async"><span class="chip" data-llms="skip">Belly Dance</span></a>
+        <a class="wall__tile m-zoom" href="/dance-styles/hula.html" hreflang="en" data-event="ja_home_style_click_hula" aria-label="ダンススタイル「Hula」"><img src="/media/posters/dog/hula-240.jpg" srcset="/media/posters/dog/hula-240.jpg 240w, /media/posters/dog/hula-360.jpg 360w, /media/posters/dog/hula-480.jpg 480w" sizes="(max-width: 639px) calc(50vw - 25px), (max-width: 1023px) calc(20vw - 20px), (max-width: 1279px) calc(16.7vw - 27px), 140px" width="480" height="854" alt="後ろ足で立ってHulaを踊るゴールデンレトリバー" loading="lazy" decoding="async"><span class="chip" data-llms="skip">Hula</span></a>
+        <a class="wall__tile m-zoom" href="/dance-styles/country.html" hreflang="en" data-event="ja_home_style_click_country" aria-label="ダンススタイル「Country Line」"><img src="/media/posters/cat/countryline-240.jpg" srcset="/media/posters/cat/countryline-240.jpg 240w, /media/posters/cat/countryline-360.jpg 360w, /media/posters/cat/countryline-480.jpg 480w" sizes="(max-width: 639px) calc(50vw - 25px), (max-width: 1023px) calc(20vw - 20px), (max-width: 1279px) calc(16.7vw - 27px), 140px" width="480" height="854" alt="後ろ足で立ってCountry Lineを踊るトラ猫" loading="lazy" decoding="async"><span class="chip" data-llms="skip">Country Line</span></a>
+        <a class="wall__tile m-zoom" href="/dance-styles/kpop.html" hreflang="en" data-event="ja_home_style_click_kpop" aria-label="ダンススタイル「K-Pop」"><img src="/media/posters/cat/kpop-240.jpg" srcset="/media/posters/cat/kpop-240.jpg 240w, /media/posters/cat/kpop-360.jpg 360w, /media/posters/cat/kpop-480.jpg 480w" sizes="(max-width: 639px) calc(50vw - 25px), (max-width: 1023px) calc(20vw - 20px), (max-width: 1279px) calc(16.7vw - 27px), 140px" width="480" height="854" alt="後ろ足で立ってK-Popを踊るトラ猫" loading="lazy" decoding="async"><span class="chip" data-llms="skip">K-Pop</span></a>
+        <a class="wall__tile m-zoom" href="/dance-styles/irish.html" hreflang="en" data-event="ja_home_style_click_irish" aria-label="ダンススタイル「Irish」"><img src="/media/posters/dog/irishdance-240.jpg" srcset="/media/posters/dog/irishdance-240.jpg 240w, /media/posters/dog/irishdance-360.jpg 360w, /media/posters/dog/irishdance-480.jpg 480w" sizes="(max-width: 639px) calc(50vw - 25px), (max-width: 1023px) calc(20vw - 20px), (max-width: 1279px) calc(16.7vw - 27px), 140px" width="480" height="854" alt="後ろ足で立ってIrishを踊るゴールデンレトリバー" loading="lazy" decoding="async"><span class="chip" data-llms="skip">Irish</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section how" id="how" aria-labelledby="how-h">
+    <div class="wrap">
+      <div class="eyebrow" data-llms="skip"><span class="t-label">使い方</span><span class="rule-line" aria-hidden="true"></span><span class="t-label">3ステップ</span></div>
+      <div class="section-head section-head--row">
+        <h2 id="how-h"><span class="nobr">写真を入れる。</span><span class="muted nobr">ダンスが出てくる。</span></h2>
+        <a class="btn btn--primary" href="https://apps.apple.com/app/id6760788471" data-event="ja_home_steps_appstore_click">iPhone版をダウンロード<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      </div>
+      <div class="grid how__steps fill">
+        <div class="how__col">
+          <ol class="steps">
+            <li class="step">
+              <div class="step__frame"><img class="step__pic" src="/media/captures/cat-styles.jpg" width="590" height="894" alt="Danceifyのスタイル選択画面。Catタブを選択中で、Hip-hop、Ballet、Tango、Flamencoが並ぶ" loading="lazy" decoding="async"></div>
+              <p class="step__num t-label">01 · アプリ内</p>
+              <h3>スタイルを選ぶ</h3>
+              <p>17種類のダンススタイル（またはプレミアムのテーマ別テンプレート）から選びます。</p>
+            </li>
+            <li class="step">
+              <div class="step__frame"><img class="step__pic" src="/media/captures/dog-create.jpg" width="590" height="1080" alt="Danceifyの作成画面：Salsaを選択、ゴールデンレトリバーの写真を追加済みで、「Dog detected. Sitting is fine — we stand them up for the dance.」というメッセージ" loading="lazy" decoding="async"></div>
+              <p class="step__num t-label">02 · アプリ内</p>
+              <h3>写真を1枚選ぶ</h3>
+              <p>人・赤ちゃん・犬・猫の写真を1枚選びます。</p>
+            </li>
+          </ol>
+        </div>
+        <div class="how__col">
+          <ol class="steps" start="3">
+            <li class="step">
+              <div class="step__frame">
+                <div class="film step__film" data-film>
+                  <img src="/media/pairs/dog-livingroom/dance-poster-540.jpg" srcset="/media/pairs/dog-livingroom/dance-poster-360.jpg 360w, /media/pairs/dog-livingroom/dance-poster-540.jpg 540w" sizes="(max-width: 639px) 290px, 260px" width="540" height="946" alt="ステップ2の写真からDanceifyが作ったダンス：サンタ帽をかぶった同じゴールデンレトリバーが、リビングで後ろ足で立っている" loading="lazy" decoding="async">
+                  <video muted loop playsinline preload="none" poster="/media/pairs/dog-livingroom/dance-poster-540.jpg" data-start="3.521" width="540" height="946" aria-hidden="true">
+                    <source media="(max-width: 699px)" src="/media/pairs/dog-livingroom/dance-360.mp4" type="video/mp4">
+                    <source src="/media/pairs/dog-livingroom/dance-540.mp4" type="video/mp4">
+                  </video>
+                  <button class="film__toggle" type="button" aria-label="動画を再生" data-label-pause="動画を一時停止" data-label-play="動画を再生"><svg class="i-pause" viewBox="0 0 12 12" aria-hidden="true"><rect x="1.5" y="1" width="3" height="10"/><rect x="7.5" y="1" width="3" height="10"/></svg><svg class="i-play" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 1v10l8.5-5z"/></svg></button>
+                </div>
+              </div>
+              <p class="step__num t-label">03 · 完成</p>
+              <h3>保存してシェア</h3>
+              <p>10秒のダンス動画をスマホに保存して、シェアできます。</p>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ground-surface price" id="price" aria-labelledby="price-h" data-moment="line-carries-colour" data-moment-opts='{"from": "base"}'>
+    <div class="wrap">
+      <div class="eyebrow" data-llms="skip"><span class="t-label">料金</span><span class="rule-line" aria-hidden="true"></span><span class="t-label">日本と米国の価格</span></div>
+      <div class="section-head">
+        <h2 id="price-h"><span class="nobr">料金。</span><span class="muted nobr">ダウンロードは無料。</span></h2>
+        <p>動画にはコイン（◆）を使います。レギュラー動画は1本あたり<span class="coin">250&nbsp;◆</span>です。アカウント不要：購入はAppleアカウントで行います。</p>
+      </div>
+      <div class="grid price__cols">
+        <div class="price__col span-6">
+          <p class="t-label">コインパック · 買い切り</p>
+          <p class="price__figure"><span class="t-label">最低価格</span> US$3.99</p>
+          <p>動画を作りたいときにパックを購入。サブスクは不要です。パックのコインは失効しません。</p>
+        </div>
+        <div class="price__col span-6">
+          <p class="t-label">Creation Weekly · サブスクリプション</p>
+          <p class="price__figure">¥1,800 <span class="t-label">/週</span></p>
+          <p>毎週<span class="coin">4,000&nbsp;◆</span>まで補充されます。対象となる新規登録者は、初週&nbsp;¥500で<span class="coin">1,200&nbsp;◆</span>、その後は週&nbsp;¥1,800です。</p>
+        </div>
+      </div>
+      <p class="price__note t-label">無料トライアルなし · App Storeには国ごとの価格が表示されます</p>
+      <p class="price__more"><a class="link" href="/blog/danceify-pricing-explained.html" hreflang="en">料金のしくみ（英語）</a></p>
+    </div>
+  </section>
+
+  <section class="section glance g2m" id="glance" aria-labelledby="glance-h">
+    <div class="wrap">
+      <div class="group glance__g glance__g--1">
+        <div class="grid glance__head">
+          <h2 id="glance-h" class="span-6"><span class="nobr">Danceifyの</span><span class="nobr">基本情報</span></h2>
+          <p class="glance__note span-6 start-7">2026年11月29日時点の情報です。すべての情報を1ページで：<a href="/about/" hreflang="en">Danceifyの基本情報（英語）</a>。</p>
+        </div>
+        <dl class="glance__list glance__list--a">
+          <div class="glance__row"><dt class="t-label">App Storeでの名前</dt><dd class="glance__app"><img src="/media/brand/app-icon-256.png" width="40" height="40" alt="Danceifyのアプリアイコン" loading="lazy" decoding="async"><span>Danceify - AIダンス動画（英語名 Danceify: AI Dog &amp; Cat Dance）</span></dd></div>
+          <div class="glance__row"><dt class="t-label">App Store ID</dt><dd><a class="glance__id" href="https://apps.apple.com/app/id6760788471" data-event="ja_home_glance_appstore_click">6760788471</a></dd></div>
+          <div class="glance__row"><dt class="t-label">プラットフォーム</dt><dd>iPhoneアプリ（iPadでも使えます）、App Store。Android版とWeb版はありません。</dd></div>
+          <div class="glance__row"><dt class="t-label">踊らせられるもの</dt><dd>人・赤ちゃん・犬・猫（写真1枚）</dd></div>
+          <div class="glance__row"><dt class="t-label">動画</dt><dd>10秒、スマホに保存してシェア</dd></div>
+          <div class="glance__row"><dt class="t-label">スタイル</dt><dd>17種類＋プレミアムのテーマ別テンプレート</dd></div>
+        </dl>
+      </div>
+      <div class="group glance__g glance__g--2">
+        <dl class="glance__list glance__list--b">
+          <div class="glance__row"><dt class="t-label">料金</dt><dd>動画にはコイン（◆）を使います。買い切りのコインパックはUS$3.99から（App Storeに日本の価格が表示されます）。Creation Weeklyは週 ¥1,800で、毎週4,000コインです。無料トライアルはありません。2026年11月10日から、対象となる新規登録者は初週 ¥500、その後 週 ¥1,800です（初週は1,200コイン、その後は毎週4,000コイン）。初回特典はAppleアカウントごとに1回です。レギュラー動画は、アプリのバージョン5.38以降で1本あたり250コインです（それより前のバージョンでは150コイン）。</dd></div>
+          <div class="glance__row"><dt class="t-label">アカウント</dt><dd>不要（購入はAppleアカウント）</dd></div>
+          <div class="glance__row"><dt class="t-label">アプリの言語</dt><dd>日本語・英語など8言語（iPhoneの言語設定に合わせて表示）</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="section faqs" id="faq" style="--hm: 2" aria-labelledby="faq-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="eyebrow" data-llms="skip"><span class="t-label">よくある質問</span><span class="rule-line" aria-hidden="true"></span><span class="t-label">7件の回答</span></div>
+        <div class="section-head">
+          <h2 id="faq-h">よくある質問。</h2>
+        </div>
+        <div class="faq faq--a">
+          <details open><summary>Danceifyとは？</summary><p>Danceify - AIダンス動画（英語名 Danceify: AI Dog &amp; Cat Dance、App Store ID 6760788471）は、人・赤ちゃん・犬・猫の写真1枚から10秒のダンス動画を作るiPhoneアプリで、iPadでも使えます。</p></details>
+          <details open><summary>何を踊らせられますか？</summary><p>人・赤ちゃん・犬・猫の写真1枚から作れます。</p></details>
+          <details open><summary>無料ですか？</summary><p>ダウンロードは無料です。動画にはコイン（◆）を使います。買い切りのコインパックはUS$3.99から（App Storeに日本の価格が表示されます）。Creation Weeklyは週 ¥1,800で、毎週4,000コインです。無料トライアルはありません。2026年11月10日から、対象となる新規登録者は初週 ¥500、その後 週 ¥1,800です（初週は1,200コイン、その後は毎週4,000コイン）。初回特典はAppleアカウントごとに1回です。レギュラー動画は、アプリのバージョン5.38以降で1本あたり250コインです（それより前のバージョンでは150コイン）。</p></details>
+        </div>
+      </div>
+      <div class="group">
+        <div class="faq faq--b">
+          <details open><summary>登録は必要ですか？</summary><p>いいえ。アカウント登録もメールアドレスも不要です。購入はAppleアカウントで行います。</p></details>
+          <details open><summary>日本語で使えますか？</summary><p>はい。iPhoneの言語が日本語なら、アプリの画面も日本語で表示されます。</p></details>
+          <details open><summary>動画は保存・シェアできますか？</summary><p>はい。スマホに保存して、LINE・Instagram・TikTokなどでシェアできます。</p></details>
+          <details open><summary>正しいアプリの見分け方は？</summary><p>App Storeでの名前は「Danceify - AIダンス動画」、IDは6760788471です。IDが違う場合は別のアプリです。</p></details>
+        </div>
+        <p class="faq__all"><a class="link" href="/ja/faq.html" data-event="ja_home_faq_all_click">すべての質問を見る</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing g2" id="get" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--word">
+      <div class="eyebrow" data-llms="skip"><span class="t-label">App Storeで無料</span><span class="rule-line" aria-hidden="true"></span><span class="t-label">iPhone</span></div>
+      <h2 id="close-h" class="close-mark"><img src="/media/brand/wordmark.svg" alt="Danceify" width="681" height="202" loading="lazy" decoding="async"></h2>
+      <p class="close-bill t-label">写真1枚 · 10秒の動画 · 17種類のスタイル＋Jingle Bells · 犬・猫・赤ちゃん・あなた · iOS&nbsp;17.2以降</p>
+      <div class="close-act">
+        <div class="close-act__go">
+          <a class="btn btn--primary" href="https://apps.apple.com/app/id6760788471" data-event="ja_home_bottom_appstore_click">iPhone版をダウンロード<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+          <div class="qr" data-llms="skip"><img src="/media/qr/home.svg" width="128" height="128" alt="" loading="lazy" decoding="async"><p>iPhoneのカメラで読み取る</p></div>
+        </div>
+        <div class="app-line">
+          <img src="/media/brand/app-icon-256.png" width="56" height="56" alt="" loading="lazy" decoding="async">
+          <div>
+            <p class="app-line__name"><a href="https://apps.apple.com/app/id6760788471" data-event="ja_home_keyfacts_appstore_click">Danceify - AIダンス動画</a></p>
+            <p class="t-label" data-rating>5.0&nbsp;★&nbsp;App&nbsp;Store（米国）&nbsp;· 12件の評価&nbsp;· 2026年11月27日時点</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="footer__col span-2">
+          <h3>誰が踊る</h3>
+          <ul>
+            <li><a href="/ja/make-my-dog-dance-video/">犬を踊らせる</a></li>
+            <li><a href="/ja/ai-cat-dance/">猫を踊らせる</a></li>
+            <li><a href="/ja/dancing-baby-video/">赤ちゃんAIダンス</a></li>
+            <li><a href="/ja/photo-to-dance-video/">写真を踊らせる</a></li>
+          </ul>
+        </div>
+        <div class="footer__col footer__col--guides span-2">
+          <h3>ガイド</h3>
+          <ul>
+            <li><a href="/blog/make-dog-dance-video.html" hreflang="en">犬のダンス動画のコツ（英語）</a></li>
+            <li><a href="/blog/ai-pet-dance-video.html" hreflang="en">ペットのAIダンス動画（英語）</a></li>
+            <li><a href="/blog/christmas-dance-video-from-a-photo.html" hreflang="en">クリスマスダンス動画（英語）</a></li>
+            <li><a href="/blog/danceify-pricing-explained.html" hreflang="en">料金のしくみ（英語）</a></li>
+            <li><a href="/blog/is-danceify-on-android.html" hreflang="en">Android版はありますか？（英語）</a></li>
+            <li><a href="/blog/tiktok-dance-video-from-a-photo.html" hreflang="en">TikTokダンス動画（英語）</a></li>
+            <li><a href="/blog/" hreflang="en">ガイド一覧（英語）</a></li>
+          </ul>
+        </div>
+        <div class="footer__col span-2">
+          <h3>ヘルプ</h3>
+          <ul>
+            <li><a href="/ja/faq.html">よくある質問</a></li>
+            <li><a href="/support.html" hreflang="en">サポート（英語）</a></li>
+            <li><a href="/about/" hreflang="en">Danceifyの基本情報（英語）</a></li>
+            <li><a href="/privacy.html" hreflang="en">プライバシー（英語）</a></li>
+            <li><a href="/terms.html" hreflang="en">利用規約（英語）</a></li>
+          </ul>
+        </div>
+        <div class="footer__col footer__col--styles span-6 start-7">
+          <h3>ダンススタイル</h3>
+          <ul class="footer__list-cols">
+            <li><a href="/dance-styles/edm-shuffle.html" hreflang="en">EDM Shuffle</a></li>
+            <li><a href="/dance-styles/salsa.html" hreflang="en">Salsa</a></li>
+            <li><a href="/dance-styles/tiktok.html" hreflang="en">TikTok</a></li>
+            <li><a href="/dance-styles/bollywood.html" hreflang="en">Bollywood</a></li>
+            <li><a href="/dance-styles/samba.html" hreflang="en">Samba</a></li>
+            <li><a href="/dance-styles/greek.html" hreflang="en">Greek</a></li>
+            <li><a href="/dance-styles/hip-hop.html" hreflang="en">Hip-hop</a></li>
+            <li><a href="/dance-styles/ballet.html" hreflang="en">Ballet</a></li>
+            <li><a href="/dance-styles/tango.html" hreflang="en">Tango</a></li>
+            <li><a href="/dance-styles/flamenco.html" hreflang="en">Flamenco</a></li>
+            <li><a href="/dance-styles/reggaeton.html" hreflang="en">Reggaeton</a></li>
+            <li><a href="/dance-styles/swing.html" hreflang="en">Swing</a></li>
+            <li><a href="/dance-styles/belly-dance.html" hreflang="en">Belly Dance</a></li>
+            <li><a href="/dance-styles/hula.html" hreflang="en">Hula</a></li>
+            <li><a href="/dance-styles/country.html" hreflang="en">Country Line</a></li>
+            <li><a href="/dance-styles/kpop.html" hreflang="en">K-Pop</a></li>
+            <li><a href="/dance-styles/irish.html" hreflang="en">Irish</a></li>
+            <li><a href="/jingle-bells-dog-cat-dance/" hreflang="en">Jingle Bells</a></li>
+            <li><a href="/dance-styles/" hreflang="en">全ダンススタイル（英語）</a></li>
+          </ul>
+        </div>
+      </div>
+      <nav class="footer__langs" aria-label="言語">
+        <!-- footer-langs:start -->
+        <div class="links footer-langs">
+          <a href="/" hreflang="en" lang="en">English</a>
+          <a href="/de/" hreflang="de" lang="de">Deutsch</a>
+          <a href="/es/" hreflang="es" lang="es">Español</a>
+          <a href="/fr/" hreflang="fr" lang="fr">Français</a>
+          <a href="/it/" hreflang="it" lang="it">Italiano</a>
+          <span aria-current="page" lang="ja">日本語</span>
+          <a href="/ko/" hreflang="ko" lang="ko">한국어</a>
+          <a href="/pt-br/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a>
+        </div>
+        <!-- footer-langs:end -->
+      </nav>
+      <div class="footer__legal">
+        <p>© 2026 Danceify</p>
+        <p><a href="https://apps.apple.com/app/id6760788471" data-event="ja_home_footer_appstore_click">App Store ID 6760788471</a> · iPhone・iPad対応 · iOS&nbsp;17.2以降</p>
+        <p class="footer__ai">このページのペット・赤ちゃん・人物はAIで作成したものです。各ダンスは、その写真からDanceifyで作成しました。</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<nav class="actionbar" aria-label="アプリを入手">
+  <a class="btn btn--primary" href="https://apps.apple.com/app/id6760788471" data-event="ja_home_sticky_appstore_click">iPhone版をダウンロード<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+</nav>
+<script type="module" src="/assets/system.js"></script>
+<script type="module" src="/assets/motion/motion.js"></script>
+<script type="module" src="/assets/layout/layout.js"></script>
+<script type="module" src="/assets/site.js?v=20261128"></script>
 </body>
 </html>
