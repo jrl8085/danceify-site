@@ -1,11 +1,10 @@
-// verify6/lib.mjs: shared helpers for the phase-6 structure checks (read-only; parse5 from verify6/deps).
-// Every script here takes its folders as arguments and writes only under the --out folder it is given.
+// lib.mjs: helpers for compare-main.mjs (read-only). It needs parse5: VERIFY_DEPS=<a folder where npm install parse5 was run>.
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 const HERE = path.dirname(new URL(import.meta.url).pathname);
-export const DEPS = process.env.VERIFY6_DEPS || path.join(HERE, 'deps');
+export const DEPS = process.env.VERIFY_DEPS || path.join(HERE, 'deps'); // a folder where `npm install parse5` was run (outside the repo)
 const parse5 = await import(pathToFileURL(path.join(DEPS, 'node_modules/parse5/dist/index.js')).href);
 
 export const SITE = 'https://danceifyapp.com';
