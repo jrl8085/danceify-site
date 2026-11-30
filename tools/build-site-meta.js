@@ -869,11 +869,67 @@ function applyIcons(html) {
 // the line only after a '·' (a phone had broken it as "… 12 RATINGS · AS / OF NOV 27, 2026"). A phrase never wraps,
 // so each stays short enough for a 320px phone's column: 30 characters at most in the label face.
 const MON_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+// The seven languages (phase 5C): tools/i18n/ui.json's rating.store, rating.count_one / rating.count_other and
+// rating.as_of in each, with the glossary's short date (the language's medium date, CLDR; French, Italian and
+// Brazilian Portuguese write the first of a month as an ordinal), the rating with the language's decimal sign as the
+// locale pages write it. The store is the US one (tools/rating.mjs reads country us), named each language's way; a
+// rating.json of another store names it by its code. Plain spaces only: the step writes them as &nbsp;.
+const RATING_MON = {
+  de: ['Jan.', 'Feb.', 'März', 'Apr.', 'Mai', 'Juni', 'Juli', 'Aug.', 'Sept.', 'Okt.', 'Nov.', 'Dez.'],
+  es: ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sept', 'oct', 'nov', 'dic'],
+  fr: ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'],
+  it: ['gen', 'feb', 'mar', 'apr', 'mag', 'giu', 'lug', 'ago', 'set', 'ott', 'nov', 'dic'],
+  'pt-br': ['jan.', 'fev.', 'mar.', 'abr.', 'mai.', 'jun.', 'jul.', 'ago.', 'set.', 'out.', 'nov.', 'dez.'],
+};
+const RATING_COUNTRY = { us: { de: 'US', es: 'EE. UU.', fr: 'US', it: 'USA', ja: '米国', ko: '미국', 'pt-br': 'EUA' } };
+const ratingCountry = (r, lang) => (RATING_COUNTRY[r.country] || {})[lang] || r.country.toUpperCase();
+const ratingDay = (r) => r.asOf.split('-').map(Number); // [year, month, day]
+const decimalComma = (s) => s.replace('.', ',');
 const RATING_LINES = {
   en: (r) => {
     const [y, mo, d] = r.asOf.split('-').map(Number);
     const n = r.userRatingCount;
     return [`${r.rating} ★ App Store (${r.country.toUpperCase()})`, `${n} rating${n === 1 ? '' : 's'}`, `as of ${MON_SHORT[mo - 1]} ${d}, ${y}`];
+  },
+  // 5,0 ★ App Store (US) · 12 Bewertungen · Stand: 27. Nov. 2026
+  de: (r) => {
+    const [y, mo, d] = ratingDay(r);
+    const n = r.userRatingCount;
+    return [`${decimalComma(r.rating)} ★ App Store (${ratingCountry(r, 'de')})`, `${n} Bewertung${n === 1 ? '' : 'en'}`, `Stand: ${d}. ${RATING_MON.de[mo - 1]} ${y}`];
+  },
+  // 5.0 ★ App Store (EE. UU.) · 12 calificaciones · al 27 nov 2026 (one text for Spain and Mexico: the point, as live)
+  es: (r) => {
+    const [y, mo, d] = ratingDay(r);
+    const n = r.userRatingCount;
+    return [`${r.rating} ★ App Store (${ratingCountry(r, 'es')})`, `${n} ${n === 1 ? 'calificación' : 'calificaciones'}`, `al ${d} ${RATING_MON.es[mo - 1]} ${y}`];
+  },
+  // 5,0 ★ App Store (US) · 12 notes · au 27 nov. 2026
+  fr: (r) => {
+    const [y, mo, d] = ratingDay(r);
+    const n = r.userRatingCount;
+    return [`${decimalComma(r.rating)} ★ App Store (${ratingCountry(r, 'fr')})`, `${n} note${n === 1 ? '' : 's'}`, `au ${d === 1 ? '1er' : d} ${RATING_MON.fr[mo - 1]} ${y}`];
+  },
+  // 5,0 ★ App Store (USA) · 12 valutazioni · aggiornato al 27 nov 2026
+  it: (r) => {
+    const [y, mo, d] = ratingDay(r);
+    const n = r.userRatingCount;
+    return [`${decimalComma(r.rating)} ★ App Store (${ratingCountry(r, 'it')})`, `${n} ${n === 1 ? 'valutazione' : 'valutazioni'}`, `aggiornato al ${d === 1 ? '1°' : d} ${RATING_MON.it[mo - 1]} ${y}`];
+  },
+  // 5.0 ★ App Store（米国） · 12件の評価 · 2026年11月27日時点
+  ja: (r) => {
+    const [y, mo, d] = ratingDay(r);
+    return [`${r.rating} ★ App Store（${ratingCountry(r, 'ja')}）`, `${r.userRatingCount}件の評価`, `${y}年${mo}月${d}日時点`];
+  },
+  // 5.0 ★ App Store (미국) · 평가 12개 · 2026년 11월 27일 기준
+  ko: (r) => {
+    const [y, mo, d] = ratingDay(r);
+    return [`${r.rating} ★ App Store (${ratingCountry(r, 'ko')})`, `평가 ${r.userRatingCount}개`, `${y}년 ${mo}월 ${d}일 기준`];
+  },
+  // 5,0 ★ App Store (EUA) · 12 avaliações · em 27 de nov. de 2026
+  'pt-br': (r) => {
+    const [y, mo, d] = ratingDay(r);
+    const n = r.userRatingCount;
+    return [`${decimalComma(r.rating)} ★ App Store (${ratingCountry(r, 'pt-br')})`, `${n} ${n === 1 ? 'avaliação' : 'avaliações'}`, `em ${d === 1 ? '1º' : d} de ${RATING_MON['pt-br'][mo - 1]} de ${y}`];
   },
 };
 let ratingMemo;
@@ -1176,6 +1232,33 @@ function withArticle(name) {
 // (a [data-film] holding its <img alt> and then its <video poster> with its <source>s, the last the desktop file),
 // named from that picture's alt text, which says what the film shows. The hero film marked data-vo is "#video".
 const FILM_ATTR = /\sdata-film(?=[\s=>])/g;
+// A film's name and description in its page's language (the locale pages' alt texts are ui.json's alt.*, plan 6): the
+// alt's lead goes ("The dance Danceify made from that photo:", "A Danceify style preview:"; up to 80 characters in a
+// locale, whose leads run longer, and a Japanese lead ends on a full-width colon), the subject the photo showed is named
+// as a new one ("the same golden retriever" → "a golden retriever"), and the description names the photo it refers to
+// as one photo (in ja and ko ui.json's own words for it, 写真1枚 and 사진 한 장). Japanese and Korean put "the same"
+// (同じ, 같은) before the subject's noun, not first: there it goes only from a film made from a photo, the subject's
+// one (the first 同じ, the last 같은), so "in the same bright room" stays, as it does in English. English is as before.
+const FILM_LEAD = /^[^:：]{1,80}[:：]\s*/;
+const FILM_WORDS = {
+  en: { lead: /^[^:]{1,60}:\s*/, same: [[/^the same\s+/i, 'a ']], photo: [[/^(The dance Danceify made from )(?:that photo|the photo in step \d+)/i, '$1one photo']] },
+  de: { same: [[/^derselbe\s+/i, 'ein '], [/^dieselbe\s+/i, 'eine '], [/^dasselbe\s+/i, 'ein ']], photo: [[/^(Der Tanz, den Danceify )aus (?:diesem Foto|dem Foto in Schritt \d+)/, '$1aus einem Foto']] },
+  es: { same: [[/^el mismo\s+/i, 'un '], [/^la misma\s+/i, 'una ']], photo: [[/^(El baile que Danceify creó )a partir de (?:esa foto|la foto del paso \d+)/, '$1a partir de una foto']] },
+  fr: { same: [[/^le même\s+/i, 'un '], [/^la même\s+/i, 'une ']], photo: [[/^(La danse que Danceify a créée )à partir de (?:cette photo|la photo de l[’']étape \d+)/, '$1à partir d’une photo']] },
+  it: { same: [[/^lo stesso\s+/i, 'un '], [/^la stessa\s+/i, 'una ']], photo: [[/^(La danza che Danceify ha creato )(?:da quella foto|dalla foto del passaggio \d+)/, '$1da una foto']] },
+  ja: { inside: true, same: [[/同じ/, '']], photo: [[/^(?:その写真|ステップ\d+の写真)から(Danceifyが作ったダンス)/, '写真1枚から$1']] },
+  ko: { inside: true, same: [[/같은 (?!.*같은 )/, '']], photo: [[/^(?:그 사진|\d+단계의 사진)으로( Danceify가 만든 댄스)/, '사진 한 장으로$1']] },
+  'pt-br': { same: [[/^o mesmo\s+/i, 'um '], [/^a mesma\s+/i, 'uma ']], photo: [[/^(A dança que o Danceify fez )a partir (?:dessa foto|da foto do passo \d+)/, '$1a partir de uma foto']] },
+};
+function filmWords(alt, locale) {
+  const L = FILM_WORDS[locale] || { same: [], photo: [] };
+  const fromPhoto = L.photo.some(([re]) => re.test(alt));
+  let name = alt.replace(L.lead || FILM_LEAD, '');
+  if (!L.inside || fromPhoto) for (const [re, to] of L.same) name = name.replace(re, to);
+  let description = alt;
+  for (const [re, to] of L.photo) description = description.replace(re, to);
+  return { name: name.charAt(0).toUpperCase() + name.slice(1), description };
+}
 function previewClipsOf(page) {
   if (page.key === 'index.html' || page.rel === STYLE_DIR + 'index.html') return [];
   const out = [];
@@ -1207,9 +1290,8 @@ function previewClipsOf(page) {
       const alt = decodeEntities(imgs[imgs.length - 1][1]).trim();
       // "The dance Danceify made from that photo: the same golden retriever …" → "A golden retriever …";
       // "A Danceify style preview: a golden retriever …" → "A golden retriever …". The description keeps the whole
-      // text, with the photo it refers to named as one photo.
-      name = cap(alt.replace(/^[^:]{1,60}:\s*/, '').replace(/^the same\s+/i, 'a '));
-      description = alt.replace(/^(The dance Danceify made from )(?:that photo|the photo in step \d+)/i, '$1one photo');
+      // text, with the photo it refers to named as one photo (each language its own way: filmWords).
+      ({ name, description } = filmWords(alt, page.locale));
       src = sources[sources.length - 1];
     }
     const content = refOf(page, src);
