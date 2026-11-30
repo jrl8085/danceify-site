@@ -2277,7 +2277,8 @@ main > section.section.doc:not(.hero) > .wrap { height: auto; }
    the top on the left line and its words under it across the container, on the grid's two halves (columns 1-6 and 7-12:
    the left line and the split line, as the comparison guide's two text boxes, section 17's .doc__cols):
    - a part of paragraphs (two or more: the opening paragraphs, the parts of several paragraphs, a policy's own
-     paragraphs between its rows) runs them in two balanced columns, the gutter between them. The words keep their
+     paragraphs between its rows; or one paragraph of 120 words or more, privacy's Security) runs them in two balanced
+     columns, the gutter between them. The words keep their
      order, down the first column, then the second; each paragraph stays whole in its column, and only a paragraph of
      120 words or more (p[data-long], marked by the port) runs on from the first column into the second, as a
      newspaper's does. The space between blocks is margin, which a column break drops, so both columns open level
@@ -2293,20 +2294,20 @@ main > section.section.doc:not(.hero) > .wrap { height: auto; }
    Stacked (under 1024) nothing changes: the h2 over its text, one column */
 @media (min-width: 1024px) {
   /* the heading across the top */
-  :is(#guide, #questions, .doc--legal) .doc__part.grid:has(> .doc__body > :is(:nth-child(2), ul, ol, table)),
+  :is(#guide, #questions, .doc--legal) .doc__part.grid:has(> .doc__body > :is(:nth-child(2), ul, ol, table, p[data-long])),
   :is(#guide, #questions, .doc--legal) .doc__row.grid:has(> .doc__body > :is(ul, ol) > li + li),
   :is(#guide, #questions, .doc--legal) .doc__lead.grid:has(> .doc__body > :nth-child(2)) { row-gap: 0; }
-  :is(#guide, #questions, .doc--legal) .doc__part.grid:has(> .doc__body > :is(:nth-child(2), ul, ol, table)) > h2,
+  :is(#guide, #questions, .doc--legal) .doc__part.grid:has(> .doc__body > :is(:nth-child(2), ul, ol, table, p[data-long])) > h2,
   :is(#guide, #questions, .doc--legal) .doc__row.grid:has(> .doc__body > :is(ul, ol) > li + li) > h3 { grid-column: 1 / -1; }
-  :is(#guide, #questions, .doc--legal) .doc__part.grid:has(> .doc__body > :is(:nth-child(2), ul, ol, table)) > h2 + .doc__body { margin-top: var(--head-gap); }
+  :is(#guide, #questions, .doc--legal) .doc__part.grid:has(> .doc__body > :is(:nth-child(2), ul, ol, table, p[data-long])) > h2 + .doc__body { margin-top: var(--head-gap); }
   :is(#guide, #questions, .doc--legal) .doc__row.grid:has(> .doc__body > :is(ul, ol) > li + li) > h3 + .doc__body { margin-top: var(--s-5); }
 
   /* paragraphs in two balanced columns */
-  :is(#guide, #questions, .doc--legal) :is(.doc__part, .doc__lead).grid:has(> .doc__body > :nth-child(2)):not(:has(> .doc__body > table, > .doc__body > :is(ul, ol) > li + li)) > .doc__body {
+  :is(#guide, #questions, .doc--legal) :is(.doc__part, .doc__lead).grid:has(> .doc__body > :is(:nth-child(2), p[data-long])):not(:has(> .doc__body > table, > .doc__body > :is(ul, ol) > li + li)) > .doc__body {
     grid-column: 1 / -1; max-width: none; columns: 2; column-gap: var(--gutter);
   }
-  :is(#guide, #questions, .doc--legal) :is(.doc__part, .doc__lead).grid:has(> .doc__body > :nth-child(2)):not(:has(> .doc__body > table, > .doc__body > :is(ul, ol) > li + li)) > .doc__body > * { max-width: none; }
-  :is(#guide, #questions, .doc--legal) :is(.doc__part, .doc__lead).grid:has(> .doc__body > :nth-child(2)):not(:has(> .doc__body > table, > .doc__body > :is(ul, ol) > li + li)) > .doc__body > :first-child { text-box: none; }
+  :is(#guide, #questions, .doc--legal) :is(.doc__part, .doc__lead).grid:has(> .doc__body > :is(:nth-child(2), p[data-long])):not(:has(> .doc__body > table, > .doc__body > :is(ul, ol) > li + li)) > .doc__body > * { max-width: none; }
+  :is(#guide, #questions, .doc--legal) :is(.doc__part, .doc__lead).grid:has(> .doc__body > :is(:nth-child(2), p[data-long])):not(:has(> .doc__body > table, > .doc__body > :is(ul, ol) > li + li)) > .doc__body > :first-child { text-box: none; }
   :is(#guide, #questions, .doc--legal) .doc__body :is(li, p) { break-inside: avoid; }
   /* (orphans and widows ask for four lines on each side of the break where a browser honours them in columns) */
   :is(#guide, #questions, .doc--legal) .doc__body p[data-long] { break-inside: auto; orphans: 4; widows: 4; }
@@ -2330,10 +2331,11 @@ main > section.section.doc:not(.hero) > .wrap { height: auto; }
   :is(#guide, #questions, .doc--legal) .doc__part.grid:has(> .doc__body > table) > .doc__body > table { margin-top: var(--s-6); }
 }
 
-/* ---- a long row ([data-long]: the port marks a row of 120 words or more; an attribute, so the row stays a sibling of
+/* ---- a long row ([data-long]: the port marks a row of 100 words or more; an attribute, so the row stays a sibling of
    its list's kind, SR-3). From 1024 a list-of-lead-ins row whose words, or an open question whose answer, run that long
-   (privacy's App activity, Ad attribution, Kie.ai and Regular videos, the terms' Creation plan, the support page's coin
-   answer: 290 to 500px beside a one-line lead-in at 1024) sets its lead-in or question across the top of the row on the
+   (privacy's Photos you upload, App activity, Ad attribution, Kie.ai and Regular videos, the terms' Creation plan, the
+   support page's cancel, coin and delete answers, the comparison guide's free answer: 270 to 500px beside a one-line
+   lead-in at 1024, where a third of the screen is 269px) sets its lead-in or question across the top of the row on the
    left line and its words under it in the same two columns, as the support page's six-paragraph answer does
    (section 18). Stacked, the row as before */
 @media (min-width: 1024px) {
