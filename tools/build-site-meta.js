@@ -544,9 +544,10 @@ function contentFingerprint(html, readerOnly) {
     // The icon block (icons step) and the rating lines (rating step, from tools/rating.json): generated here.
     .replace(/<!-- icons:start -->[\s\S]*?<!-- icons:end -->/g, '')
     .replace(RATING_EL, (m, open, tag, inner, close) => open + close)
-    // Site-wide <head> plumbing that says nothing about the page: icons, the manifest, preconnects, preloads,
-    // stylesheets (their ?v= stamps), the kit's module scripts, theme colours, robots.
-    .replace(/<link rel="(?:icon|apple-touch-icon|manifest|preconnect|preload|stylesheet)"[^>]*>/g, '')
+    // Site-wide <head> plumbing that says nothing about the page: icons, the manifest, preconnects, preloads (fonts,
+    // the hero poster, the dealt moments' modules), stylesheets (their ?v= stamps), the kit's module scripts, theme
+    // colours, robots.
+    .replace(/<link rel="(?:icon|apple-touch-icon|manifest|preconnect|preload|modulepreload|stylesheet)"[^>]*>/g, '')
     .replace(/<script type="module" src="[^"]*"><\/script>/g, '')
     .replace(/<meta name="(?:robots|theme-color|color-scheme)" content="[^"]*">/g, '');
   // For the reader: the words only, not the markup (a changed link target or poster is not new text).
