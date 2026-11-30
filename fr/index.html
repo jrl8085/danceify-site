@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-type="software" data-radius="sharp" data-buttons="solid" data-motion>
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Danceify : app de vidéo de danse IA pour iPhone | Faites danser une photo, un chien, un chat ou un bébé</title>
 <meta name="description" content="Danceify est une app iPhone qui transforme une photo d'une personne, d'un bébé, d'un chien ou d'un chat en vidéo de danse de 10 secondes, dans 17 styles. Gratuite à télécharger, sans compte.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-video-preview:-1, max-snippet:-1">
 <link rel="canonical" href="https://danceifyapp.com/fr/">
 <!-- hreflang:start -->
 <meta http-equiv="content-language" content="fr">
@@ -35,39 +36,72 @@
 <meta name="color-scheme" content="dark">
 <!-- icons:end -->
 <meta name="apple-itunes-app" content="app-id=6760788471">
-<meta name="robots" content="index, follow, max-image-preview:large, max-video-preview:-1, max-snippet:-1">
-
-<!-- Open Graph -->
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
 <meta property="og:title" content="Danceify : faites danser une personne, un bébé, un chien ou un chat à partir d'une photo">
 <meta property="og:description" content="Danceify est une app iPhone qui transforme une photo d'une personne, d'un bébé, d'un chien ou d'un chat en vidéo de danse de 10 secondes, dans 17 styles. Gratuite à télécharger, sans compte.">
-<meta property="og:image" content="https://danceifyapp.com/og-image.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Danceify : une personne, un bébé, un chien et un chat qui dansent">
-<meta property="og:url" content="https://danceifyapp.com/fr/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Danceify">
+<meta property="og:image" content="https://danceifyapp.com/media/og/home.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Danceify, app iPhone : un golden retriever en bonnet de Père Noël dansant sur ses pattes arrière dans la neige">
+<meta property="og:url" content="https://danceifyapp.com/fr/">
 <meta property="og:locale" content="fr_FR">
-
-<!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Danceify : faites danser une personne, un bébé, un chien ou un chat à partir d'une photo">
 <meta name="twitter:description" content="Danceify est une app iPhone qui transforme une photo d'une personne, d'un bébé, d'un chien ou d'un chat en vidéo de danse de 10 secondes, dans 17 styles. Gratuite à télécharger, sans compte.">
-<meta name="twitter:image" content="https://danceifyapp.com/og-image.png">
-
-<!-- Google Analytics 4 -->
-<script>if (location.hostname === "danceifyapp.com") { document.head.appendChild(Object.assign(document.createElement('script'),{async:true,src:'https://www.googletagmanager.com/gtag/js?id=G-S0LME60XS4'}));window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-S0LME60XS4');document.addEventListener('click',function(e){var el=e.target.closest('[data-event]');if(!el)return;var ev=el.getAttribute('data-event');var isAS=ev.indexOf('appstore')!==-1;gtag('event',isAS?'app_store_click':ev,{event_label:ev,link_url:el.href||''});}); }</script>
-
-<link rel="stylesheet" href="/style.css">
-<style>
-  .lang-switch{font-size:.8rem;color:var(--faint);margin:-12px 0 20px;text-align:right}
-  .lang-switch a{color:var(--dim)}
-  .lede{font-size:1.08rem;color:var(--dim);max-width:720px;margin:20px auto 0;line-height:1.7;}
-  .lede strong{color:var(--ink);font-weight:600;}
-  .footer .links{flex-wrap:wrap;gap:10px 22px}
-  .footer .footer-langs{flex-basis:100%;gap:10px 18px}
-</style>
-
+<meta name="twitter:image" content="https://danceifyapp.com/media/og/home.jpg">
+<link rel="preload" href="/assets/fonts/mona-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="/media/pairs/dog-northpole/dance-poster-540.jpg" imagesrcset="/media/pairs/dog-northpole/dance-poster-360.jpg 360w, /media/pairs/dog-northpole/dance-poster-540.jpg 540w" imagesizes="(max-width: 639px) 210px, (max-width: 1023px) 320px, (max-width: 1279px) 310px, 370px" fetchpriority="high">
+<link rel="stylesheet" href="/assets/system.css">
+<link rel="stylesheet" href="/assets/motion/motion.css">
+<link rel="stylesheet" href="/assets/layout/layout.css">
+<link rel="stylesheet" href="/assets/site.css?v=20261128">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="/assets/moments/moments.js"><link rel="modulepreload" href="/assets/moments/lib.js"><link rel="modulepreload" href="/assets/moments/word-highlight/moment.js"><link rel="modulepreload" href="/assets/moments/line-carries-colour/moment.js">
+<!-- Google Analytics 4: only on danceifyapp.com, so previews and checks never reach the live property -->
+<script>
+  if (location.hostname === "danceifyapp.com") {
+    document.head.appendChild(Object.assign(document.createElement('script'), { async: true, src: 'https://www.googletagmanager.com/gtag/js?id=G-S0LME60XS4' }));
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-S0LME60XS4');
+    document.addEventListener('click', function(e) {
+      var el = e.target.closest('[data-event]');
+      if (!el) return;
+      var ev = el.getAttribute('data-event');
+      var isAppStore = ev.indexOf('appstore') !== -1;
+      gtag('event', isAppStore ? 'app_store_click' : ev, {
+        event_label: ev,
+        link_url: el.href || ''
+      });
+    });
+  }
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Danceify",
+      "item": "https://danceifyapp.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Français",
+      "item": "https://danceifyapp.com/fr/"
+    }
+  ]
+}
+</script>
 <!-- schema:org -->
 <script type="application/ld+json">
 {
@@ -193,480 +227,437 @@
         "@id": "https://danceifyapp.com/#app"
       },
       "dateModified": "2026-11-29",
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://danceifyapp.com/media/pairs/dog-northpole/dance-poster-540.jpg",
+        "width": 540,
+        "height": 946
+      },
       "description": "Danceify est une app iPhone qui transforme une photo d'une personne, d'un bébé, d'un chien ou d'un chat en vidéo de danse de 10 secondes, dans 17 styles. Gratuite à télécharger, sans compte."
-    }
-  ]
-}
-</script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    {
-      "@type": "ListItem",
-      "position": 1,
-      "name": "Danceify",
-      "item": "https://danceifyapp.com/"
-    },
-    {
-      "@type": "ListItem",
-      "position": 2,
-      "name": "Français",
-      "item": "https://danceifyapp.com/fr/"
     }
   ]
 }
 </script>
 </head>
 <body>
-<div class="container container--wide">
-
-  <header class="topbar">
-    <a href="/fr/" style="border:0;">
-      <div class="brand">
-        <span class="dot"></span>
-        <span class="tag">Danceify</span>
-      </div>
-    </a>
-    <nav class="nav">
-      <a href="/fr/ai-dance-video-app/">Cas d'usage</a>
-      <a href="/fr/make-my-dog-dance-video/">Chien</a>
-      <a href="/fr/ai-cat-dance/">Chat</a>
-      <a href="/fr/dancing-baby-video/">Bébé</a>
-      <a href="/fr/photo-to-dance-video/">Photo</a>
-      <a href="/fr/faq.html">FAQ</a>
+<!-- type: software (an iPhone app)
+     deal: the client's board (Main.dc.html), built as drawn, not re-dealt (plan 3.3): hero split, the kit's plain nav bar,
+           close close-word, footer footer-columns, rhythm surface-pairs (the price band on #111114), buttons solid,
+           mark: the client's wordmark; palette and type: the client's own (start.mjs brand, Mona Sans + JetBrains Mono)
+     moments: word-highlight on #privacy (a statement section of its own), dealt by moments.mjs pick --page software
+           --count 2 --fits section,statement, history .taste-skill/history.json, seed cf8ced4f; line-carries-colour on
+           #price (the band on the surface), the band's moment dealt again Nov 28 without iris-opens (its ring moved the
+           page: layout shift 0.377): moments.mjs pick --page software --count 1 --fits section --exclude
+           iris-opens,marquee-row,counter-rolls,giant-type-pass dealt pinned-chapters (seed cd751131: nothing to carry
+           on a price list, and a second scroll moment beside word-highlight), so it was dealt again with it excluded:
+           line-carries-colour, seed 2b39599a
+     media: honest pairs (the North Pole dog in the hero, the green-top woman in YOU, the living-room dog in How) beside
+           their own photos only; catalog posters and tiles as style previews only; every dog whole, from /media (v2)
+     locale: fr (phase 5C), the English page's sections, deal, moments, media and scripts; its words the live fr page's
+           (82466c6: title, description, robots, the steps word for word; the FAQ from the live fr FAQ and hub pages, the breadcrumbs) and tools/i18n/ui.json's
+           "fr" strings; the captures stay English (decision 6) -->
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Aller au contenu</a>
+    <a class="nav__logo" href="/fr/"><img src="/media/brand/wordmark.svg" alt="Danceify" width="94" height="28"></a>
+    <nav class="nav__links" aria-label="Menu principal">
+      <div class="nav__item"><a class="nav__link" href="/fr/make-my-dog-dance-video/">Chiens</a></div>
+      <div class="nav__item"><a class="nav__link" href="/fr/ai-cat-dance/">Chats</a></div>
+      <div class="nav__item"><a class="nav__link" href="/fr/dancing-baby-video/">Bébés</a></div>
+      <div class="nav__item"><a class="nav__link" href="/fr/photo-to-dance-video/">Personnes</a></div>
+      <div class="nav__item"><a class="nav__link" href="/dance-styles/" hreflang="en">Styles</a></div>
+      <div class="nav__item"><a class="nav__link" href="/fr/faq.html">FAQ</a></div>
     </nav>
-  </header>
-  <!-- lang-switch:start -->
-  <nav class="lang-switch" aria-label="Langue"><a href="/" hreflang="en" lang="en">English</a> &middot; <a href="/de/" hreflang="de" lang="de">Deutsch</a> &middot; <a href="/es/" hreflang="es" lang="es">Español</a> &middot; <span aria-current="page" lang="fr">Français</span> &middot; <a href="/it/" hreflang="it" lang="it">Italiano</a> &middot; <a href="/ja/" hreflang="ja" lang="ja">日本語</a> &middot; <a href="/ko/" hreflang="ko" lang="ko">한국어</a> &middot; <a href="/pt-br/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></nav>
-  <!-- lang-switch:end -->
-
-  <!-- ============================================================ -->
-  <!-- HERO                                                          -->
-  <!-- ============================================================ -->
-  <section class="hero hero--home">
-    <div class="wordmark">DANCEIFY</div>
-    <h1 class="hero__headline">Transformez n'importe quelle photo en vidéo de danse grâce à l'IA</h1>
-    <p class="hero__sub">Personnes. Bébés. Chiens. Chats. 17 styles de danse.</p>
-    <p class="lede"><strong>Danceify: AI Dog &amp; Cat Dance</strong> est une app iPhone et iPad disponible sur l'App Store qui transforme une photo d'une personne, d'un bébé, d'un chien ou d'un chat en vidéo de danse de 10 secondes. Gratuite à télécharger, sans compte, inscription ni e-mail.</p>
-    <a href="https://apps.apple.com/app/id6760788471" class="cta-badge cta-badge--hero" data-event="fr_home_hero_appstore_click" aria-label="Télécharger Danceify sur l'App Store"><svg class="cta-badge__icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg><span class="cta-badge__text"><span class="cta-badge__pre">Télécharger dans l'</span><span class="cta-badge__title">App Store</span></span></a>
-    <p class="hero__proof">Sans compte. Packs de pièces ponctuels à partir de 3,99 $ (US ; l'App Store affiche le prix de votre pays), ou Creation Weekly à 11,99 € par semaine avec 4 000 pièces par semaine.</p>
-  </section>
-
-  <!-- ============================================================ -->
-  <!-- PREMIUM SHOWCASE                                              -->
-  <!-- ============================================================ -->
-  <section class="section-block">
-    <h2 data-num="01">Modèles Premium à thème</h2>
-    <p class="showcase-sub">Aperçus des modèles Premium à thème de Danceify. Les 17 styles de danse sont ci-dessous.</p>
-    <div class="showcase-grid showcase-grid--featured">
-      <div class="showcase-card showcase-card--large">
-        <video loop muted playsinline preload="none">
-          <source src="https://storage.googleapis.com/danceify-assets/templates/kpop_anthem/preview_480.mp4" type="video/mp4">
-        </video>
-        <div class="style-card__overlay"><span class="style-card__name">K-Pop</span></div>
-      </div>
-      <div class="showcase-card showcase-card--large">
-        <video loop muted playsinline preload="none">
-          <source src="https://storage.googleapis.com/danceify-assets/templates/golden_salsa/preview_480.mp4" type="video/mp4">
-        </video>
-        <div class="style-card__overlay"><span class="style-card__name">Golden Salsa (Chien)</span></div>
-      </div>
-      <div class="showcase-card showcase-card--large">
-        <video loop muted playsinline preload="none">
-          <source src="https://storage.googleapis.com/danceify-assets/templates/tango_fuego/preview_480.mp4" type="video/mp4">
-        </video>
-        <div class="style-card__overlay"><span class="style-card__name">Tango Fuego</span></div>
-      </div>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="https://apps.apple.com/app/id6760788471" data-event="fr_home_nav_appstore_click">Télécharger pour iPhone<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
     </div>
-    <div class="showcase-grid">
-      <div class="showcase-card">
-        <video loop muted playsinline preload="none">
-          <source src="https://storage.googleapis.com/danceify-assets/templates/disco/preview_480.mp4" type="video/mp4">
-        </video>
-        <div class="style-card__overlay"><span class="style-card__name">Disco</span></div>
-      </div>
-      <div class="showcase-card">
-        <video loop muted playsinline preload="none">
-          <source src="https://storage.googleapis.com/danceify-assets/templates/rio_carnaval_samba/preview_480.mp4" type="video/mp4">
-        </video>
-        <div class="style-card__overlay"><span class="style-card__name">Carnaval</span></div>
-      </div>
-      <div class="showcase-card">
-        <video loop muted playsinline preload="none">
-          <source src="https://storage.googleapis.com/danceify-assets/templates/kpop_pup/preview_480.mp4" type="video/mp4">
-        </video>
-        <div class="style-card__overlay"><span class="style-card__name">K-Pop Pup (Chien)</span></div>
-      </div>
-      <div class="showcase-card">
-        <video loop muted playsinline preload="none">
-          <source src="https://storage.googleapis.com/danceify-assets/templates/edm_thunder/preview_480.mp4" type="video/mp4">
-        </video>
-        <div class="style-card__overlay"><span class="style-card__name">EDM Thunder</span></div>
-      </div>
-      <div class="showcase-card">
-        <video loop muted playsinline preload="none">
-          <source src="https://storage.googleapis.com/danceify-assets/templates/greek_taverna/preview_480.mp4" type="video/mp4">
-        </video>
-        <div class="style-card__overlay"><span class="style-card__name">Greek</span></div>
-      </div>
-      <div class="showcase-card">
-        <video loop muted playsinline preload="none">
-          <source src="https://storage.googleapis.com/danceify-assets/templates/chacha/preview_480.mp4" type="video/mp4">
-        </video>
-        <div class="style-card__overlay"><span class="style-card__name">Cha Cha (Chien)</span></div>
-      </div>
-      <div class="showcase-card">
-        <video loop muted playsinline preload="none">
-          <source src="https://storage.googleapis.com/danceify-assets/templates/classic_tap/preview_480.mp4" type="video/mp4">
-        </video>
-        <div class="style-card__overlay"><span class="style-card__name">Classic Tap</span></div>
-      </div>
-    </div>
-
-    <div class="inline-cta">
-      <a href="https://apps.apple.com/app/id6760788471" class="cta-badge " data-event="fr_home_showcase_appstore_click" aria-label="Télécharger Danceify sur l'App Store"><svg class="cta-badge__icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg><span class="cta-badge__text"><span class="cta-badge__pre">Télécharger dans l'</span><span class="cta-badge__title">App Store</span></span></a>
-    </div>
-  </section>
-
-  <!-- ============================================================ -->
-  <!-- DANCE STYLES                                                  -->
-  <!-- ============================================================ -->
-  <section class="section-block">
-    <h2 data-num="02">Choisissez votre style</h2>
-    <p class="showcase-sub">17 styles de danse, d'EDM Shuffle à Irish Dance (pages de styles en anglais)</p>
-    <div class="styles-grid">
-      <a href="/dance-styles/edm-shuffle.html" hreflang="en" class="style-card" data-event="fr_style_click_edmshuffle">
-        <video loop muted playsinline preload="none" poster="https://storage.googleapis.com/danceify-assets/regular/previews/adult/edmshuffle/tile-cb15678b.jpg">
-          <source src="https://storage.googleapis.com/danceify-assets/regular/previews/adult/edmshuffle/tile-2a3cc98b.mp4" type="video/mp4">
-        </video>
-        <div class="style-card__overlay">
-          <span class="style-card__name">EDM Shuffle</span>
-        </div>
-      </a>
-      <a href="/dance-styles/salsa.html" hreflang="en" class="style-card" data-event="fr_style_click_salsa">
-        <video loop muted playsinline preload="none">
-          <source src="/videos/salsa.mp4" type="video/mp4">
-        </video>
-        <div class="style-card__overlay">
-          <span class="style-card__name">Salsa</span>
-        </div>
-      </a>
-      <a href="/dance-styles/tiktok.html" hreflang="en" class="style-card" data-event="fr_style_click_tiktok">
-        <video loop muted playsinline preload="none">
-          <source src="/videos/tiktok.mp4" type="video/mp4">
-        </video>
-        <div class="style-card__overlay">
-          <span class="style-card__name">TikTok Viral</span>
-        </div>
-      </a>
-      <a href="/dance-styles/bollywood.html" hreflang="en" class="style-card" data-event="fr_style_click_bollywood">
-        <video loop muted playsinline preload="none">
-          <source src="/videos/bollywood.mp4" type="video/mp4">
-        </video>
-        <div class="style-card__overlay">
-          <span class="style-card__name">Bollywood</span>
-        </div>
-      </a>
-      <a href="/dance-styles/samba.html" hreflang="en" class="style-card" data-event="fr_style_click_samba">
-        <video loop muted playsinline preload="none">
-          <source src="/videos/samba.mp4" type="video/mp4">
-        </video>
-        <div class="style-card__overlay">
-          <span class="style-card__name">Samba</span>
-        </div>
-      </a>
-      <a href="/dance-styles/greek.html" hreflang="en" class="style-card" data-event="fr_style_click_greek">
-        <video loop muted playsinline preload="none">
-          <source src="/videos/greek.mp4" type="video/mp4">
-        </video>
-        <div class="style-card__overlay">
-          <span class="style-card__name">Greek Dance</span>
-        </div>
-      </a>
-      <a href="/dance-styles/hip-hop.html" hreflang="en" class="style-card" data-event="fr_style_click_hiphop">
-        <video loop muted playsinline preload="none">
-          <source src="/videos/hiphop.mp4" type="video/mp4">
-        </video>
-        <div class="style-card__overlay">
-          <span class="style-card__name">Hip-Hop</span>
-        </div>
-      </a>
-      <a href="/dance-styles/ballet.html" hreflang="en" class="style-card" data-event="fr_style_click_ballet">
-        <video loop muted playsinline preload="none">
-          <source src="/videos/ballet.mp4" type="video/mp4">
-        </video>
-        <div class="style-card__overlay">
-          <span class="style-card__name">Ballet</span>
-        </div>
-      </a>
-      <a href="/dance-styles/tango.html" hreflang="en" class="style-card" data-event="fr_style_click_tango">
-        <video loop muted playsinline preload="none">
-          <source src="/videos/tango.mp4" type="video/mp4">
-        </video>
-        <div class="style-card__overlay">
-          <span class="style-card__name">Tango</span>
-        </div>
-      </a>
-      <a href="/dance-styles/flamenco.html" hreflang="en" class="style-card" data-event="fr_style_click_flamenco">
-        <video loop muted playsinline preload="none">
-          <source src="/videos/flamenco.mp4" type="video/mp4">
-        </video>
-        <div class="style-card__overlay">
-          <span class="style-card__name">Flamenco</span>
-        </div>
-      </a>
-      <a href="/dance-styles/reggaeton.html" hreflang="en" class="style-card" data-event="fr_style_click_reggaeton">
-        <video loop muted playsinline preload="none">
-          <source src="/videos/reggaeton.mp4" type="video/mp4">
-        </video>
-        <div class="style-card__overlay">
-          <span class="style-card__name">Reggaeton</span>
-        </div>
-      </a>
-      <a href="/dance-styles/swing.html" hreflang="en" class="style-card" data-event="fr_style_click_swing">
-        <video loop muted playsinline preload="none">
-          <source src="/videos/swing.mp4" type="video/mp4">
-        </video>
-        <div class="style-card__overlay">
-          <span class="style-card__name">Swing</span>
-        </div>
-      </a>
-      <a href="/dance-styles/belly-dance.html" hreflang="en" class="style-card" data-event="fr_style_click_bellydance">
-        <video loop muted playsinline preload="none">
-          <source src="/videos/bellydance.mp4" type="video/mp4">
-        </video>
-        <div class="style-card__overlay">
-          <span class="style-card__name">Belly Dance</span>
-        </div>
-      </a>
-      <a href="/dance-styles/hula.html" hreflang="en" class="style-card" data-event="fr_style_click_hula">
-        <video loop muted playsinline preload="none">
-          <source src="/videos/hula.mp4" type="video/mp4">
-        </video>
-        <div class="style-card__overlay">
-          <span class="style-card__name">Hula</span>
-        </div>
-      </a>
-      <a href="/dance-styles/country.html" hreflang="en" class="style-card" data-event="fr_style_click_country">
-        <video loop muted playsinline preload="none">
-          <source src="/videos/countryline.mp4" type="video/mp4">
-        </video>
-        <div class="style-card__overlay">
-          <span class="style-card__name">Country Line</span>
-        </div>
-      </a>
-      <a href="/dance-styles/kpop.html" hreflang="en" class="style-card" data-event="fr_style_click_kpop">
-        <video loop muted playsinline preload="none">
-          <source src="/videos/kpop.mp4" type="video/mp4">
-        </video>
-        <div class="style-card__overlay">
-          <span class="style-card__name">K-Pop</span>
-        </div>
-      </a>
-      <a href="/dance-styles/irish.html" hreflang="en" class="style-card" data-event="fr_style_click_irish">
-        <video loop muted playsinline preload="none">
-          <source src="/videos/irishdance.mp4" type="video/mp4">
-        </video>
-        <div class="style-card__overlay">
-          <span class="style-card__name">Irish Dance</span>
-        </div>
-      </a>
-    </div>
-  </section>
-
-  <!-- ============================================================ -->
-  <!-- HOW IT WORKS                                                  -->
-  <!-- ============================================================ -->
-  <section class="section-block">
-    <h2 data-num="03">Comment ça marche</h2>
-    <div class="steps-grid">
-      <div class="step-card">
-        <span class="step-card__num">01</span>
-        <strong class="step-card__title">Choisissez un style</strong>
-        <span class="step-card__desc">Choisissez l'un des 17 styles de danse (EDM Shuffle, Salsa, K-Pop, Hip-hop et plus) ou un modèle Premium à thème.</span>
-      </div>
-      <div class="step-card">
-        <span class="step-card__num">02</span>
-        <strong class="step-card__title">Ajoutez une photo</strong>
-        <span class="step-card__desc">Choisissez une photo d'une personne, d'un bébé, d'un chien ou d'un chat.</span>
-      </div>
-      <div class="step-card">
-        <span class="step-card__num">03</span>
-        <strong class="step-card__title">Récupérez votre vidéo</strong>
-        <span class="step-card__desc">Choisissez un morceau pour votre style (les modèles Premium ont leur propre musique) et touchez CRÉER. Vous obtenez une vidéo de danse d'environ 10 secondes. Enregistrez-la sur votre téléphone et partagez-la.</span>
-      </div>
-    </div>
-
-    <div class="inline-cta">
-      <a href="https://apps.apple.com/app/id6760788471" class="cta-badge cta-badge--subtle" data-event="fr_home_howitworks_appstore_click" aria-label="Télécharger Danceify sur l'App Store"><svg class="cta-badge__icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg><span class="cta-badge__text"><span class="cta-badge__pre">Commencer</span><span class="cta-badge__title">App Store</span></span></a>
-    </div>
-  </section>
-
-  <!-- ============================================================ -->
-  <!-- FEATURES                                                      -->
-  <!-- ============================================================ -->
-  <section class="section-block">
-    <h2 data-num="04">Ce qui fait la différence</h2>
-    <div class="feature-block">
-      <div class="feature">
-        <span class="num">01</span>
-        <div class="body">
-          <strong>Les animaux dansent aussi</strong>
-          <span>Chiens et chats se dressent sur leurs pattes arrière et enchaînent de vrais pas. L'IA gère l'anatomie automatiquement.</span>
-        </div>
-      </div>
-      <div class="feature">
-        <span class="num">02</span>
-        <div class="body">
-          <strong>Aucune inscription</strong>
-          <span>Gratuite à télécharger. Pas de compte, pas d'e-mail, rien à remplir. Choisissez une photo et c'est parti.</span>
-        </div>
-      </div>
-      <div class="feature">
-        <span class="num">03</span>
-        <div class="body">
-          <strong>Votre identité préservée</strong>
-          <span>L'IA conserve votre visage, vos traits et votre apparence. C'est vous qui dansez, pas un deepfake.</span>
-        </div>
-      </div>
-      <div class="feature">
-        <span class="num">04</span>
-        <div class="body">
-          <strong>Prêt pour les réseaux sociaux</strong>
-          <span>Les vidéos sont au format TikTok, Instagram Reels et Stories. Enregistrez-les dans votre pellicule et publiez-les où vous voulez.</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================================================ -->
-  <!-- USE CASES                                                     -->
-  <!-- ============================================================ -->
-  <section class="section-block">
-    <h2 data-num="05">Qui danse ?</h2>
-    <p class="showcase-sub">Chiens, chats, bébés et personnes : une page chacun, avec de vrais aperçus</p>
-    <div class="use-cases-grid">
-      <a href="/fr/make-my-dog-dance-video/" class="use-case-card" data-event="fr_usecase_click_dog">
-        <span class="use-case-card__num">CHIENS</span>
-        <strong>Faire danser mon chien</strong>
-        <span>Votre chien debout sur ses pattes arrière en Hip-Hop, Salsa, TikTok Viral, K-Pop et plus.</span>
-      </a>
-      <a href="/fr/ai-cat-dance/" class="use-case-card" data-event="fr_usecase_click_cat">
-        <span class="use-case-card__num">CHATS</span>
-        <strong>Chat qui danse avec l'IA</strong>
-        <span>Votre chat danse le Hula, le Ballet, la K-Pop, le Flamenco et plus, moustaches comprises.</span>
-      </a>
-      <a href="/fr/dancing-baby-video/" class="use-case-card" data-event="fr_usecase_click_baby">
-        <span class="use-case-card__num">BÉBÉS</span>
-        <strong>Vidéo de bébé qui danse</strong>
-        <span>Votre bébé ou votre tout-petit, même visage et même tenue, dansant une vraie chorégraphie pour le groupe familial.</span>
-      </a>
-      <a href="/fr/photo-to-dance-video/" class="use-case-card" data-event="fr_usecase_click_photo">
-        <span class="use-case-card__num">PERSONNES</span>
-        <strong>Photo en vidéo de danse</strong>
-        <span>Transformez une photo de vous ou d'un ami en clip de danse de 10 secondes avec musique.</span>
-      </a>
-    </div>
-    <ul style="margin-top:14px;">
-      <li><a href="/fr/ai-dance-video-app/">Tout sur l'app en une page</a></li>
-      <li><a href="/about/" hreflang="en">Danceify en chiffres : prix, styles, identifiant App Store (en anglais)</a></li>
-      <li><a href="/ai-dance-app-without-subscription/" hreflang="en">App de danse IA sans abonnement (en anglais)</a></li>
-      <li><a href="/viggle-alternative/" hreflang="en">Alternative à Viggle pour iPhone (en anglais)</a></li>
-    </ul>
-  </section>
-
-  <!-- ============================================================ -->
-  <!-- BLOG / GUIDES                                                 -->
-  <!-- ============================================================ -->
-  <section class="section-block">
-    <h2 data-num="06">Guides &amp; conseils</h2>
-    <p class="showcase-sub">Comment obtenir les meilleures vidéos de danse IA (blog en anglais)</p>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:14px;">
-      <a href="/blog/how-to-make-ai-dance-video.html" hreflang="en" style="display:block;padding:20px;border:1px solid var(--line,#333);transition:border-color .15s;" onmouseover="this.style.borderColor='var(--accent,#FF2D6F)'" onmouseout="this.style.borderColor='var(--line,#333)'">
-        <strong style="display:block;margin-bottom:6px;">Comment créer une vidéo de danse IA (en anglais)</strong>
-        <span style="font-size:.9rem;color:var(--dim,#888);">Guide pas à pas, de la photo à la vidéo finie.</span>
-      </a>
-      <a href="/blog/make-dog-dance-video.html" hreflang="en" style="display:block;padding:20px;border:1px solid var(--line,#333);transition:border-color .15s;" onmouseover="this.style.borderColor='var(--accent,#FF2D6F)'" onmouseout="this.style.borderColor='var(--line,#333)'">
-        <strong style="display:block;margin-bottom:6px;">Faites danser votre chien avec l'IA (en anglais)</strong>
-        <span style="font-size:.9rem;color:var(--dim,#888);">Transformez les photos de votre animal en vidéos de danse hilarantes.</span>
-      </a>
-      <a href="/blog/ai-dance-video-from-photo-free.html" hreflang="en" style="display:block;padding:20px;border:1px solid var(--line,#333);transition:border-color .15s;" onmouseover="this.style.borderColor='var(--accent,#FF2D6F)'" onmouseout="this.style.borderColor='var(--line,#333)'">
-        <strong style="display:block;margin-bottom:6px;">Vidéo de danse IA à partir d'une photo (en anglais)</strong>
-        <span style="font-size:.9rem;color:var(--dim,#888);">Pas à pas, avec les prix : téléchargement gratuit, packs de pièces à partir de 3,99 $ (US).</span>
-      </a>
-      <a href="/blog/make-baby-dance-video.html" hreflang="en" style="display:block;padding:20px;border:1px solid var(--line,#333);transition:border-color .15s;" onmouseover="this.style.borderColor='var(--accent,#FF2D6F)'" onmouseout="this.style.borderColor='var(--line,#333)'">
-        <strong style="display:block;margin-bottom:6px;">Faites danser votre bébé avec l'IA (en anglais)</strong>
-        <span style="font-size:.9rem;color:var(--dim,#888);">Des vidéos de bébé qui danse pour toute la famille.</span>
-      </a>
-      <a href="/blog/best-ai-dance-generators.html" hreflang="en" style="display:block;padding:20px;border:1px solid var(--line,#333);transition:border-color .15s;" onmouseover="this.style.borderColor='var(--accent,#FF2D6F)'" onmouseout="this.style.borderColor='var(--line,#333)'">
-        <strong style="display:block;margin-bottom:6px;">Les 5 meilleurs générateurs de danse IA en 2026 (en anglais)</strong>
-        <span style="font-size:.9rem;color:var(--dim,#888);">Comparatif des principaux outils.</span>
-      </a>
-      <a href="/blog/ai-pet-dance-video.html" hreflang="en" style="display:block;padding:20px;border:1px solid var(--line,#333);transition:border-color .15s;" onmouseover="this.style.borderColor='var(--accent,#FF2D6F)'" onmouseout="this.style.borderColor='var(--line,#333)'">
-        <strong style="display:block;margin-bottom:6px;">Vidéos de danse IA avec animaux (chiens &amp; chats) (en anglais)</strong>
-        <span style="font-size:.9rem;color:var(--dim,#888);">Bonnes pratiques pour les vidéos de danse à partir de photos d'animaux.</span>
-      </a>
-    </div>
-  </section>
-
-  <!-- ============================================================ -->
-  <!-- FINAL CTA                                                     -->
-  <!-- ============================================================ -->
-  <div class="cta-section">
-    <p class="cta-section__headline">Prêt à faire danser quelqu'un ?</p>
-    <p class="cta-section__sub">Gratuite sur l'App Store. Sans compte ni inscription.</p>
-    <a href="https://apps.apple.com/app/id6760788471" class="cta-badge cta-badge--large" data-event="fr_home_bottom_appstore_click" aria-label="Télécharger Danceify sur l'App Store"><svg class="cta-badge__icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg><span class="cta-badge__text"><span class="cta-badge__pre">Télécharger dans l'</span><span class="cta-badge__title">App Store</span></span></a>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
   </div>
+</header>
 
-  <!-- ============================================================ -->
-  <!-- PRICING                                                       -->
-  <!-- ============================================================ -->
-  <p class="footnote">Gratuite à télécharger. Les vidéos utilisent des pièces : packs de pièces ponctuels à partir de 3,99 $ (US ; l'App Store affiche le prix de votre pays), ou Creation Weekly à 11,99 € par semaine avec 4 000 pièces par semaine (les nouveaux abonnés éligibles peuvent obtenir la première semaine à 2,99 € avec 1 200 pièces). Une vidéo Standard utilise 250 pièces à partir de la version 5.38 de l'app (150 pièces dans les versions antérieures).</p>
-
-  <!-- ============================================================ -->
-  <!-- FOOTER                                                        -->
-  <!-- ============================================================ -->
-  <footer class="footer">
-    <div class="links">
-      <a href="/fr/">Accueil</a>
-      <a href="/fr/ai-dance-video-app/">Cas d'usage</a>
-      <a href="/fr/make-my-dog-dance-video/">Chien</a>
-      <a href="/fr/ai-cat-dance/">Chat</a>
-      <a href="/fr/dancing-baby-video/">Bébé</a>
-      <a href="/fr/photo-to-dance-video/">Photo</a>
-      <a href="/fr/faq.html">FAQ</a>
-      <a href="/dance-styles/" hreflang="en">Styles de danse (en anglais)</a>
-      <a href="/blog/" hreflang="en">Blog (en anglais)</a>
-      <a href="/about/" hreflang="en">À propos (en anglais)</a>
-      <a href="/support.html" hreflang="en">Assistance (en anglais)</a>
-      <a href="/privacy.html" hreflang="en">Confidentialité (en anglais)</a>
-      <a href="/terms.html" hreflang="en">Conditions (en anglais)</a>
-      <a data-event="fr_home_footer_appstore_click" href="https://apps.apple.com/app/id6760788471">App Store</a>
+<main id="top">
+  <section class="hero hero--split" data-enter aria-labelledby="hero-h">
+    <div class="wrap">
+      <div class="hero-text grid hero__grid">
+        <div class="hero__text span-5">
+          <p class="hero__kicker t-label"><a href="/jingle-bells-dog-cat-dance/" hreflang="en" data-event="fr_home_hero_jinglebells_click"><span><b>Nouveau</b> · Jingle Bells : chien, chat, bébé ou vous en bonnet de Père Noël</span></a></p>
+          <h1 id="hero-h">L’IA fait danser votre <span class="accent">chien ou votre&nbsp;chat</span></h1>
+          <p class="hero__lead">Une photo, une vidéo de 10 secondes : votre animal danse debout sur ses pattes arrière. 17 styles + Jingle Bells. Gratuite à télécharger ; packs de pièces dès 3,99 $ (US).</p>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="https://apps.apple.com/app/id6760788471" data-event="fr_home_hero_appstore_click">Télécharger pour iPhone<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+            <div class="qr" data-llms="skip"><img src="/media/qr/home.svg" width="128" height="128" alt=""><p>Scannez avec l’appareil photo de votre iPhone</p></div>
+          </div>
+          <p class="hero__rating t-label" data-rating>5,0&nbsp;★&nbsp;App&nbsp;Store&nbsp;(US)&nbsp;· 12&nbsp;notes&nbsp;· au&nbsp;27&nbsp;nov.&nbsp;2026</p>
+        </div>
+        <div class="hero__media frame pair span-6 start-7">
+          <div class="pair__stage">
+            <div class="pair__photo">
+              <img src="/media/pairs/dog-northpole/photo-360.jpg" srcset="/media/pairs/dog-northpole/photo-360.jpg 360w, /media/pairs/dog-northpole/photo-540.jpg 540w" sizes="(max-width: 639px) 110px, (max-width: 1023px) 216px, (max-width: 1279px) 150px, 216px" width="540" height="946" alt="Votre photo : une image générée par IA d’un golden retriever assis dans la neige près d’un sapin de Noël illuminé">
+              <span class="chip" data-llms="skip">Votre photo</span>
+            </div>
+            <div class="film pair__film" data-film>
+              <img src="/media/pairs/dog-northpole/dance-poster-540.jpg" srcset="/media/pairs/dog-northpole/dance-poster-360.jpg 360w, /media/pairs/dog-northpole/dance-poster-540.jpg 540w" sizes="(max-width: 639px) 210px, (max-width: 1023px) 320px, (max-width: 1279px) 310px, 370px" width="540" height="946" alt="La danse que Danceify a créée à partir de cette photo : le même golden retriever en bonnet de Père Noël, debout sur ses pattes arrière, dansant Jingle Bells dans la neige" fetchpriority="high" data-primary>
+              <video muted loop playsinline preload="none" poster="/media/pairs/dog-northpole/dance-poster-540.jpg" data-start="3.854" width="540" height="946" aria-hidden="true">
+                <source media="(max-width: 699px)" src="/media/pairs/dog-northpole/dance-360.mp4" type="video/mp4">
+                <source src="/media/pairs/dog-northpole/dance-540.mp4" type="video/mp4">
+              </video>
+              <button class="film__toggle" type="button" aria-label="Lire la vidéo" data-label-pause="Mettre la vidéo en pause" data-label-play="Lire la vidéo"><svg class="i-pause" viewBox="0 0 12 12" aria-hidden="true"><rect x="1.5" y="1" width="3" height="10"/><rect x="7.5" y="1" width="3" height="10"/></svg><svg class="i-play" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 1v10l8.5-5z"/></svg></button>
+            </div>
+          </div>
+          <div class="pair__band" data-llms="skip">
+            <p class="t-label"><span aria-hidden="true">→ 10 s</span><span class="sr-only">Votre photo devient une vidéo de 10 secondes.</span></p>
+            <p class="band__now" data-film-status data-label-playing="En lecture" data-label-paused="En pause"><span class="band__status t-label"><span class="live-dot" aria-hidden="true"></span><span data-film-status-text>En pause</span> ·</span><span class="band__style">Jingle Bells</span></p>
+          </div>
+        </div>
+      </div>
     </div>
-    <div class="meta">&copy;2026 Danceify &middot; NYC</div>
-  </footer>
+  </section>
 
-</div>
+  <section class="section chapter" id="dogs" aria-labelledby="dogs-h">
+    <div class="wrap grid chapter__grid">
+      <div class="chapter__text span-5">
+        <div class="eyebrow" data-llms="skip"><span class="t-label">Qui danse</span><span class="rule-line" aria-hidden="true"></span><span class="t-label">01 / 04</span></div>
+        <h2 id="dogs-h">Chiens.</h2>
+        <p class="chapter__line">Assis, c’est parfait : l’app met votre chien debout sur ses pattes arrière pour une danse de 10 secondes.</p>
+        <div class="btn-row chapter__act">
+          <a class="btn btn--primary" href="https://apps.apple.com/app/id6760788471" data-event="fr_home_dogs_appstore_click">Télécharger pour iPhone<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+          <a class="link" href="/fr/make-my-dog-dance-video/" data-event="fr_usecase_click_dog">Faire danser mon chien</a>
+        </div>
+      </div>
+      <div class="chapter__media span-6 start-7">
+        <div class="trio trio--big trio--flip">
+          <div class="trio__big"><img src="/media/posters/dog/kpop-hero-540.jpg" srcset="/media/posters/dog/kpop-hero-360.jpg 360w, /media/posters/dog/kpop-hero-540.jpg 540w, /media/posters/dog/kpop-hero-720.jpg 720w" sizes="(max-width: 639px) 170px, (max-width: 1023px) 240px, 400px" width="720" height="1280" alt="Un golden retriever debout sur ses pattes arrière, dansant K-Pop sur une scène éclairée au néon" loading="lazy" decoding="async"><span class="chip" data-llms="skip">K-Pop</span></div>
+          <div class="trio__s1"><img src="/media/posters/dog/tiktok-240.jpg" srcset="/media/posters/dog/tiktok-240.jpg 240w, /media/posters/dog/tiktok-360.jpg 360w, /media/posters/dog/tiktok-480.jpg 480w" sizes="(max-width: 639px) 170px, (max-width: 1023px) 240px, 200px" width="480" height="854" alt="Un golden retriever debout sur ses pattes arrière, dansant TikTok dans une pièce blanche ornée de formes au néon" loading="lazy" decoding="async"><span class="chip" data-llms="skip">TikTok</span></div>
+          <div class="trio__s2"><img src="/media/posters/dog/reggaeton-240.jpg" srcset="/media/posters/dog/reggaeton-240.jpg 240w, /media/posters/dog/reggaeton-360.jpg 360w, /media/posters/dog/reggaeton-480.jpg 480w" sizes="(max-width: 639px) 170px, (max-width: 1023px) 240px, 200px" width="480" height="854" alt="Un golden retriever debout sur ses pattes arrière, dansant Reggaeton dans une rue mouillée bordée de maisons colorées" loading="lazy" decoding="async"><span class="chip" data-llms="skip">Reggaeton</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-<script>
-(function() {
-  var observer = new IntersectionObserver(function(entries) {
-    entries.forEach(function(entry) {
-      var video = entry.target;
-      if (entry.isIntersecting) {
-        video.play().catch(function() {});
-      } else {
-        video.pause();
-      }
-    });
-  }, { rootMargin: '100px' });
+  <section class="section chapter" id="cats" aria-labelledby="cats-h">
+    <div class="wrap grid chapter__grid">
+      <div class="chapter__text span-5">
+        <div class="eyebrow" data-llms="skip"><span class="t-label">Qui danse</span><span class="rule-line" aria-hidden="true"></span><span class="t-label">02 / 04</span></div>
+        <h2 id="cats-h">Chats.</h2>
+        <p class="chapter__line">Votre chat se dresse sur ses pattes arrière et danse une chorégraphie de 10 secondes dans le style de votre choix.</p>
+        <div class="btn-row chapter__act">
+          <a class="btn btn--primary" href="https://apps.apple.com/app/id6760788471" data-event="fr_home_cats_appstore_click">Télécharger pour iPhone<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+          <a class="link" href="/fr/ai-cat-dance/" data-event="fr_usecase_click_cat">Chat qui danse avec l’IA</a>
+        </div>
+      </div>
+      <div class="chapter__media span-6 start-7">
+        <div class="trio trio--big">
+          <div class="trio__big film" data-film>
+            <img src="/media/posters/cat/ballet-480.jpg" srcset="/media/posters/cat/ballet-360.jpg 360w, /media/posters/cat/ballet-480.jpg 480w" sizes="(max-width: 639px) 170px, (max-width: 1023px) 240px, 400px" width="480" height="854" alt="Un chat tigré debout sur ses pattes arrière, dansant Ballet sur une scène de théâtre" loading="lazy" decoding="async">
+            <video muted loop playsinline preload="none" poster="/media/posters/cat/ballet-480.jpg" data-start="0.021" width="480" height="854" aria-hidden="true">
+              <source media="(max-width: 699px)" src="/media/tiles/cat/ballet-360.mp4" type="video/mp4">
+              <source src="/media/tiles/cat/ballet-480.mp4" type="video/mp4">
+            </video>
+            <span class="chip" data-llms="skip">Ballet</span>
+            <button class="film__toggle" type="button" aria-label="Lire la vidéo" data-label-pause="Mettre la vidéo en pause" data-label-play="Lire la vidéo"><svg class="i-pause" viewBox="0 0 12 12" aria-hidden="true"><rect x="1.5" y="1" width="3" height="10"/><rect x="7.5" y="1" width="3" height="10"/></svg><svg class="i-play" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 1v10l8.5-5z"/></svg></button>
+          </div>
+          <div class="trio__s1"><img src="/media/posters/cat/greek-240.jpg" srcset="/media/posters/cat/greek-240.jpg 240w, /media/posters/cat/greek-360.jpg 360w, /media/posters/cat/greek-480.jpg 480w" sizes="(max-width: 639px) 170px, (max-width: 1023px) 240px, 200px" width="480" height="854" alt="Un chat tigré debout sur ses pattes arrière, dansant Greek sur une terrasse en bord de mer au coucher du soleil" loading="lazy" decoding="async"><span class="chip" data-llms="skip">Greek</span></div>
+          <div class="trio__s2"><img src="/media/posters/cat/hula-240.jpg" srcset="/media/posters/cat/hula-240.jpg 240w, /media/posters/cat/hula-360.jpg 360w, /media/posters/cat/hula-480.jpg 480w" sizes="(max-width: 639px) 170px, (max-width: 1023px) 240px, 200px" width="480" height="854" alt="Un chat tigré debout sur ses pattes arrière, dansant Hula sur une plage bordée de palmiers" loading="lazy" decoding="async"><span class="chip" data-llms="skip">Hula</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-  document.querySelectorAll('.style-card video, .showcase-card video').forEach(function(video) {
-    observer.observe(video);
-  });
-})();
-</script>
+  <section class="section chapter" id="babies" aria-labelledby="babies-h">
+    <div class="wrap grid chapter__grid">
+      <div class="chapter__text span-5">
+        <div class="eyebrow" data-llms="skip"><span class="t-label">Qui danse</span><span class="rule-line" aria-hidden="true"></span><span class="t-label">03 / 04</span></div>
+        <h2 id="babies-h">Bébés.</h2>
+        <p class="chapter__line">Votre bébé garde son visage, ses cheveux et sa tenue, et danse une vraie chorégraphie. Jingle Bells ajoute un bonnet de Père Noël.</p>
+        <div class="btn-row chapter__act">
+          <a class="btn btn--primary" href="https://apps.apple.com/app/id6760788471" data-event="fr_home_babies_appstore_click">Télécharger pour iPhone<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+          <a class="link" href="/fr/dancing-baby-video/" data-event="fr_usecase_click_baby">Vidéo de bébé qui danse</a>
+        </div>
+      </div>
+      <div class="chapter__media span-6 start-7">
+        <div class="trio trio--big trio--flip">
+          <div class="trio__s1"><img src="/media/posters/baby/bollywood-240.jpg" srcset="/media/posters/baby/bollywood-240.jpg 240w, /media/posters/baby/bollywood-360.jpg 360w, /media/posters/baby/bollywood-480.jpg 480w" sizes="(max-width: 639px) 170px, (max-width: 1023px) 240px, 200px" width="480" height="854" alt="Un tout-petit en kurta jaune dansant Bollywood" loading="lazy" decoding="async"><span class="chip" data-llms="skip">Bollywood</span></div>
+          <div class="trio__big film" data-film>
+            <img src="/media/posters/baby/jinglebells-480.jpg" srcset="/media/posters/baby/jinglebells-360.jpg 360w, /media/posters/baby/jinglebells-480.jpg 480w" sizes="(max-width: 639px) 170px, (max-width: 1023px) 240px, 400px" width="480" height="854" alt="Un tout-petit en bonnet de Père Noël dansant Jingle Bells près d’un sapin de Noël" loading="lazy" decoding="async">
+            <video muted loop playsinline preload="none" poster="/media/posters/baby/jinglebells-480.jpg" data-start="0.021" width="480" height="854" aria-hidden="true">
+              <source media="(max-width: 699px)" src="/media/tiles/baby/jinglebells-360.mp4" type="video/mp4">
+              <source src="/media/tiles/baby/jinglebells-480.mp4" type="video/mp4">
+            </video>
+            <span class="chip" data-llms="skip">Jingle Bells</span>
+            <button class="film__toggle" type="button" aria-label="Lire la vidéo" data-label-pause="Mettre la vidéo en pause" data-label-play="Lire la vidéo"><svg class="i-pause" viewBox="0 0 12 12" aria-hidden="true"><rect x="1.5" y="1" width="3" height="10"/><rect x="7.5" y="1" width="3" height="10"/></svg><svg class="i-play" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 1v10l8.5-5z"/></svg></button>
+          </div>
+          <div class="trio__s2"><img src="/media/posters/baby/ballet-240.jpg" srcset="/media/posters/baby/ballet-240.jpg 240w, /media/posters/baby/ballet-360.jpg 360w, /media/posters/baby/ballet-480.jpg 480w" sizes="(max-width: 639px) 170px, (max-width: 1023px) 240px, 200px" width="480" height="854" alt="Un tout-petit, les bras levés, dansant Ballet sur une scène de théâtre" loading="lazy" decoding="async"><span class="chip" data-llms="skip">Ballet</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section chapter" id="you" aria-labelledby="you-h">
+    <div class="wrap grid chapter__grid">
+      <div class="chapter__text span-5">
+        <div class="eyebrow" data-llms="skip"><span class="t-label">Qui danse</span><span class="rule-line" aria-hidden="true"></span><span class="t-label">04 / 04</span></div>
+        <h2 id="you-h">Vous.</h2>
+        <p class="chapter__line">Utilisez une photo de vous, visible en entier. La danse conserve votre visage et vos vêtements.</p>
+        <div class="btn-row chapter__act">
+          <a class="btn btn--primary" href="https://apps.apple.com/app/id6760788471" data-event="fr_home_you_appstore_click">Télécharger pour iPhone<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+          <a class="link" href="/fr/photo-to-dance-video/" data-event="fr_usecase_click_photo">Photo en vidéo de danse</a>
+        </div>
+      </div>
+      <div class="chapter__media span-6 start-7">
+        <div class="trio trio--big trio--pair">
+          <div class="trio__big"><img src="/media/pairs/you/photo-540.jpg" srcset="/media/pairs/you/photo-360.jpg 360w, /media/pairs/you/photo-540.jpg 540w" sizes="(max-width: 639px) 170px, (max-width: 1023px) 240px, 404px" width="540" height="946" alt="Votre photo : une image générée par IA d’une femme en haut vert et pantalon noir, debout dans un salon lumineux" loading="lazy" decoding="async"><span class="chip" data-llms="skip">Votre photo</span></div>
+          <div class="trio__s1"><img src="/media/pairs/you/frame-a-360.jpg" srcset="/media/pairs/you/frame-a-360.jpg 360w, /media/pairs/you/frame-a-480.jpg 480w" sizes="(max-width: 639px) 170px, (max-width: 1023px) 240px, 200px" width="480" height="840" alt="La danse que Danceify a créée à partir de cette photo : la même femme faisant de la danse orientale, les bras écartés" loading="lazy" decoding="async"><span class="chip" data-llms="skip">Belly Dance</span></div>
+          <div class="trio__s2"><img src="/media/pairs/you/frame-b-360.jpg" srcset="/media/pairs/you/frame-b-360.jpg 360w, /media/pairs/you/frame-b-480.jpg 480w" sizes="(max-width: 639px) 170px, (max-width: 1023px) 240px, 200px" width="480" height="840" alt="La même danse un instant plus tard : la femme faisant de la danse orientale, les mains levées" loading="lazy" decoding="async"><span class="chip" data-llms="skip">Belly Dance</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section statement" id="privacy" data-moment="word-highlight" aria-label="Vie privée">
+    <div class="wrap">
+      <div class="eyebrow" data-llms="skip"><span class="t-label">Vie privée</span><span class="rule-line" aria-hidden="true"></span><span class="t-label">Votre photo</span></div>
+      <p class="mo-wh__text">Votre photo n’est conservée que le temps de créer votre vidéo, puis supprimée du stockage de Danceify, en général en quelques minutes et dans tous les cas sous quelques heures.</p>
+    </div>
+  </section>
+
+  <section class="section styles" id="styles" aria-labelledby="styles-h">
+    <div class="wrap">
+      <div class="grid head-split">
+        <h2 id="styles-h" class="span-5">17 styles<br> et Jingle Bells</h2>
+        <div class="head-split__side span-6 start-7">
+          <p>Chaque style fonctionne pour un chien, un chat, un bébé ou vous. Chaque vignette ouvre la page du style (en anglais).</p>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="https://apps.apple.com/app/id6760788471" data-event="fr_home_showcase_appstore_click">Télécharger pour iPhone<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+            <a class="link" href="/dance-styles/" hreflang="en" data-event="fr_home_styles_all_click">Tous les styles de danse (en anglais)</a>
+          </div>
+        </div>
+      </div>
+      <div class="wall wall--home">
+        <a class="wall__tile m-zoom" href="/jingle-bells-dog-cat-dance/" hreflang="en" data-event="fr_style_click_jinglebells" aria-label="Jingle Bells, nouveau pour les fêtes"><img src="/media/posters/dog/jinglebells-240.jpg" srcset="/media/posters/dog/jinglebells-240.jpg 240w, /media/posters/dog/jinglebells-360.jpg 360w, /media/posters/dog/jinglebells-480.jpg 480w" sizes="(max-width: 639px) calc(50vw - 25px), (max-width: 1023px) calc(20vw - 20px), (max-width: 1279px) calc(16.7vw - 27px), 140px" width="480" height="854" alt="Un golden retriever en bonnet de Père Noël, debout sur ses pattes arrière, dansant Jingle Bells" loading="lazy" decoding="async"><span class="chips" data-llms="skip"><span class="chip" data-llms="skip">Jingle Bells</span><span class="chip chip--new">Nouveau</span></span></a>
+        <a class="wall__tile m-zoom" href="/dance-styles/edm-shuffle.html" hreflang="en" data-event="fr_style_click_edmshuffle" aria-label="Style de danse EDM Shuffle"><img src="/media/posters/cat/edmshuffle-240.jpg" srcset="/media/posters/cat/edmshuffle-240.jpg 240w, /media/posters/cat/edmshuffle-360.jpg 360w, /media/posters/cat/edmshuffle-480.jpg 480w" sizes="(max-width: 639px) calc(50vw - 25px), (max-width: 1023px) calc(20vw - 20px), (max-width: 1279px) calc(16.7vw - 27px), 140px" width="480" height="854" alt="Un chat tigré debout sur ses pattes arrière, dansant EDM Shuffle" loading="lazy" decoding="async"><span class="chip" data-llms="skip">EDM Shuffle</span></a>
+        <a class="wall__tile m-zoom" href="/dance-styles/salsa.html" hreflang="en" data-event="fr_style_click_salsa" aria-label="Style de danse Salsa"><img src="/media/posters/dog/salsa-240.jpg" srcset="/media/posters/dog/salsa-240.jpg 240w, /media/posters/dog/salsa-360.jpg 360w, /media/posters/dog/salsa-480.jpg 480w" sizes="(max-width: 639px) calc(50vw - 25px), (max-width: 1023px) calc(20vw - 20px), (max-width: 1279px) calc(16.7vw - 27px), 140px" width="480" height="854" alt="Un golden retriever debout sur ses pattes arrière, dansant Salsa" loading="lazy" decoding="async"><span class="chip" data-llms="skip">Salsa</span></a>
+        <a class="wall__tile m-zoom" href="/dance-styles/tiktok.html" hreflang="en" data-event="fr_style_click_tiktok" aria-label="Style de danse TikTok"><img src="/media/posters/cat/tiktok-240.jpg" srcset="/media/posters/cat/tiktok-240.jpg 240w, /media/posters/cat/tiktok-360.jpg 360w, /media/posters/cat/tiktok-480.jpg 480w" sizes="(max-width: 639px) calc(50vw - 25px), (max-width: 1023px) calc(20vw - 20px), (max-width: 1279px) calc(16.7vw - 27px), 140px" width="480" height="854" alt="Un chat tigré debout sur ses pattes arrière, dansant TikTok" loading="lazy" decoding="async"><span class="chip" data-llms="skip">TikTok</span></a>
+        <a class="wall__tile m-zoom" href="/dance-styles/bollywood.html" hreflang="en" data-event="fr_style_click_bollywood" aria-label="Style de danse Bollywood"><img src="/media/posters/dog/bollywood-240.jpg" srcset="/media/posters/dog/bollywood-240.jpg 240w, /media/posters/dog/bollywood-360.jpg 360w, /media/posters/dog/bollywood-480.jpg 480w" sizes="(max-width: 639px) calc(50vw - 25px), (max-width: 1023px) calc(20vw - 20px), (max-width: 1279px) calc(16.7vw - 27px), 140px" width="480" height="854" alt="Un golden retriever debout sur ses pattes arrière, dansant Bollywood" loading="lazy" decoding="async"><span class="chip" data-llms="skip">Bollywood</span></a>
+        <a class="wall__tile m-zoom" href="/dance-styles/samba.html" hreflang="en" data-event="fr_style_click_samba" aria-label="Style de danse Samba"><img src="/media/posters/cat/samba-240.jpg" srcset="/media/posters/cat/samba-240.jpg 240w, /media/posters/cat/samba-360.jpg 360w, /media/posters/cat/samba-480.jpg 480w" sizes="(max-width: 639px) calc(50vw - 25px), (max-width: 1023px) calc(20vw - 20px), (max-width: 1279px) calc(16.7vw - 27px), 140px" width="480" height="854" alt="Un chat tigré debout sur ses pattes arrière, dansant Samba" loading="lazy" decoding="async"><span class="chip" data-llms="skip">Samba</span></a>
+        <a class="wall__tile m-zoom" href="/dance-styles/greek.html" hreflang="en" data-event="fr_style_click_greek" aria-label="Style de danse Greek"><img src="/media/posters/dog/greek-240.jpg" srcset="/media/posters/dog/greek-240.jpg 240w, /media/posters/dog/greek-360.jpg 360w, /media/posters/dog/greek-480.jpg 480w" sizes="(max-width: 639px) calc(50vw - 25px), (max-width: 1023px) calc(20vw - 20px), (max-width: 1279px) calc(16.7vw - 27px), 140px" width="480" height="854" alt="Un golden retriever debout sur ses pattes arrière, dansant Greek" loading="lazy" decoding="async"><span class="chip" data-llms="skip">Greek</span></a>
+        <a class="wall__tile m-zoom" href="/dance-styles/hip-hop.html" hreflang="en" data-event="fr_style_click_hiphop" aria-label="Style de danse Hip-hop"><img src="/media/posters/cat/hiphop-240.jpg" srcset="/media/posters/cat/hiphop-240.jpg 240w, /media/posters/cat/hiphop-360.jpg 360w, /media/posters/cat/hiphop-480.jpg 480w" sizes="(max-width: 639px) calc(50vw - 25px), (max-width: 1023px) calc(20vw - 20px), (max-width: 1279px) calc(16.7vw - 27px), 140px" width="480" height="854" alt="Un chat tigré debout sur ses pattes arrière, dansant Hip-hop" loading="lazy" decoding="async"><span class="chip" data-llms="skip">Hip-hop</span></a>
+        <a class="wall__tile m-zoom" href="/dance-styles/ballet.html" hreflang="en" data-event="fr_style_click_ballet" aria-label="Style de danse Ballet"><img src="/media/posters/dog/ballet-240.jpg" srcset="/media/posters/dog/ballet-240.jpg 240w, /media/posters/dog/ballet-360.jpg 360w, /media/posters/dog/ballet-480.jpg 480w" sizes="(max-width: 639px) calc(50vw - 25px), (max-width: 1023px) calc(20vw - 20px), (max-width: 1279px) calc(16.7vw - 27px), 140px" width="480" height="854" alt="Un golden retriever debout sur ses pattes arrière, dansant Ballet" loading="lazy" decoding="async"><span class="chip" data-llms="skip">Ballet</span></a>
+        <a class="wall__tile m-zoom" href="/dance-styles/tango.html" hreflang="en" data-event="fr_style_click_tango" aria-label="Style de danse Tango"><img src="/media/posters/cat/tango-240.jpg" srcset="/media/posters/cat/tango-240.jpg 240w, /media/posters/cat/tango-360.jpg 360w, /media/posters/cat/tango-480.jpg 480w" sizes="(max-width: 639px) calc(50vw - 25px), (max-width: 1023px) calc(20vw - 20px), (max-width: 1279px) calc(16.7vw - 27px), 140px" width="480" height="854" alt="Un chat tigré debout sur ses pattes arrière, dansant Tango" loading="lazy" decoding="async"><span class="chip" data-llms="skip">Tango</span></a>
+        <a class="wall__tile m-zoom" href="/dance-styles/flamenco.html" hreflang="en" data-event="fr_style_click_flamenco" aria-label="Style de danse Flamenco"><img src="/media/posters/dog/flamenco-240.jpg" srcset="/media/posters/dog/flamenco-240.jpg 240w, /media/posters/dog/flamenco-360.jpg 360w, /media/posters/dog/flamenco-480.jpg 480w" sizes="(max-width: 639px) calc(50vw - 25px), (max-width: 1023px) calc(20vw - 20px), (max-width: 1279px) calc(16.7vw - 27px), 140px" width="480" height="854" alt="Un golden retriever debout sur ses pattes arrière, dansant Flamenco" loading="lazy" decoding="async"><span class="chip" data-llms="skip">Flamenco</span></a>
+        <a class="wall__tile m-zoom" href="/dance-styles/reggaeton.html" hreflang="en" data-event="fr_style_click_reggaeton" aria-label="Style de danse Reggaeton"><img src="/media/posters/cat/reggaeton-240.jpg" srcset="/media/posters/cat/reggaeton-240.jpg 240w, /media/posters/cat/reggaeton-360.jpg 360w, /media/posters/cat/reggaeton-480.jpg 480w" sizes="(max-width: 639px) calc(50vw - 25px), (max-width: 1023px) calc(20vw - 20px), (max-width: 1279px) calc(16.7vw - 27px), 140px" width="480" height="854" alt="Un chat tigré debout sur ses pattes arrière, dansant Reggaeton" loading="lazy" decoding="async"><span class="chip" data-llms="skip">Reggaeton</span></a>
+        <a class="wall__tile m-zoom" href="/dance-styles/swing.html" hreflang="en" data-event="fr_style_click_swing" aria-label="Style de danse Swing"><img src="/media/posters/dog/swing-240.jpg" srcset="/media/posters/dog/swing-240.jpg 240w, /media/posters/dog/swing-360.jpg 360w, /media/posters/dog/swing-480.jpg 480w" sizes="(max-width: 639px) calc(50vw - 25px), (max-width: 1023px) calc(20vw - 20px), (max-width: 1279px) calc(16.7vw - 27px), 140px" width="480" height="854" alt="Un golden retriever debout sur ses pattes arrière, dansant Swing" loading="lazy" decoding="async"><span class="chip" data-llms="skip">Swing</span></a>
+        <a class="wall__tile m-zoom" href="/dance-styles/belly-dance.html" hreflang="en" data-event="fr_style_click_bellydance" aria-label="Style de danse Belly Dance"><img src="/media/posters/cat/bellydance-240.jpg" srcset="/media/posters/cat/bellydance-240.jpg 240w, /media/posters/cat/bellydance-360.jpg 360w, /media/posters/cat/bellydance-480.jpg 480w" sizes="(max-width: 639px) calc(50vw - 25px), (max-width: 1023px) calc(20vw - 20px), (max-width: 1279px) calc(16.7vw - 27px), 140px" width="480" height="854" alt="Un chat tigré debout sur ses pattes arrière, dansant Belly Dance" loading="lazy" decoding="async"><span class="chip" data-llms="skip">Belly Dance</span></a>
+        <a class="wall__tile m-zoom" href="/dance-styles/hula.html" hreflang="en" data-event="fr_style_click_hula" aria-label="Style de danse Hula"><img src="/media/posters/dog/hula-240.jpg" srcset="/media/posters/dog/hula-240.jpg 240w, /media/posters/dog/hula-360.jpg 360w, /media/posters/dog/hula-480.jpg 480w" sizes="(max-width: 639px) calc(50vw - 25px), (max-width: 1023px) calc(20vw - 20px), (max-width: 1279px) calc(16.7vw - 27px), 140px" width="480" height="854" alt="Un golden retriever debout sur ses pattes arrière, dansant Hula" loading="lazy" decoding="async"><span class="chip" data-llms="skip">Hula</span></a>
+        <a class="wall__tile m-zoom" href="/dance-styles/country.html" hreflang="en" data-event="fr_style_click_country" aria-label="Style de danse Country Line"><img src="/media/posters/cat/countryline-240.jpg" srcset="/media/posters/cat/countryline-240.jpg 240w, /media/posters/cat/countryline-360.jpg 360w, /media/posters/cat/countryline-480.jpg 480w" sizes="(max-width: 639px) calc(50vw - 25px), (max-width: 1023px) calc(20vw - 20px), (max-width: 1279px) calc(16.7vw - 27px), 140px" width="480" height="854" alt="Un chat tigré debout sur ses pattes arrière, dansant Country Line" loading="lazy" decoding="async"><span class="chip" data-llms="skip">Country Line</span></a>
+        <a class="wall__tile m-zoom" href="/dance-styles/kpop.html" hreflang="en" data-event="fr_style_click_kpop" aria-label="Style de danse K-Pop"><img src="/media/posters/cat/kpop-240.jpg" srcset="/media/posters/cat/kpop-240.jpg 240w, /media/posters/cat/kpop-360.jpg 360w, /media/posters/cat/kpop-480.jpg 480w" sizes="(max-width: 639px) calc(50vw - 25px), (max-width: 1023px) calc(20vw - 20px), (max-width: 1279px) calc(16.7vw - 27px), 140px" width="480" height="854" alt="Un chat tigré debout sur ses pattes arrière, dansant K-Pop" loading="lazy" decoding="async"><span class="chip" data-llms="skip">K-Pop</span></a>
+        <a class="wall__tile m-zoom" href="/dance-styles/irish.html" hreflang="en" data-event="fr_style_click_irish" aria-label="Style de danse Irish"><img src="/media/posters/dog/irishdance-240.jpg" srcset="/media/posters/dog/irishdance-240.jpg 240w, /media/posters/dog/irishdance-360.jpg 360w, /media/posters/dog/irishdance-480.jpg 480w" sizes="(max-width: 639px) calc(50vw - 25px), (max-width: 1023px) calc(20vw - 20px), (max-width: 1279px) calc(16.7vw - 27px), 140px" width="480" height="854" alt="Un golden retriever debout sur ses pattes arrière, dansant Irish" loading="lazy" decoding="async"><span class="chip" data-llms="skip">Irish</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section how" id="how" aria-labelledby="how-h">
+    <div class="wrap">
+      <div class="eyebrow" data-llms="skip"><span class="t-label">Comment ça marche</span><span class="rule-line" aria-hidden="true"></span><span class="t-label">3 étapes</span></div>
+      <div class="section-head section-head--row">
+        <h2 id="how-h">Votre photo. <span class="muted">Votre danse.</span></h2>
+        <a class="btn btn--primary" href="https://apps.apple.com/app/id6760788471" data-event="fr_home_howitworks_appstore_click">Télécharger pour iPhone<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      </div>
+      <div class="grid how__steps fill">
+        <div class="how__col">
+          <ol class="steps">
+            <li class="step">
+              <div class="step__frame"><img class="step__pic" src="/media/captures/cat-styles.jpg" width="590" height="894" alt="La grille des styles de Danceify, onglet Cat sélectionné : Hip-hop, Ballet, Tango et Flamenco" loading="lazy" decoding="async"></div>
+              <p class="step__num t-label">01 · Dans l’app</p>
+              <h3>Choisissez un style</h3>
+              <p>Choisissez l'un des 17 styles de danse (EDM Shuffle, Salsa, K-Pop, Hip-hop et plus) ou un modèle Premium à thème.</p>
+            </li>
+            <li class="step">
+              <div class="step__frame"><img class="step__pic" src="/media/captures/dog-create.jpg" width="590" height="1080" alt="L’écran de création de Danceify : style Salsa sélectionné, photo d’un golden retriever ajoutée, et la note « Dog detected. Sitting is fine — we stand them up for the dance. »" loading="lazy" decoding="async"></div>
+              <p class="step__num t-label">02 · Dans l’app</p>
+              <h3>Ajoutez une photo</h3>
+              <p>Choisissez une photo d'une personne, d'un bébé, d'un chien ou d'un chat.</p>
+            </li>
+          </ol>
+        </div>
+        <div class="how__col">
+          <ol class="steps" start="3">
+            <li class="step">
+              <div class="step__frame">
+                <div class="film step__film" data-film>
+                  <img src="/media/pairs/dog-livingroom/dance-poster-540.jpg" srcset="/media/pairs/dog-livingroom/dance-poster-360.jpg 360w, /media/pairs/dog-livingroom/dance-poster-540.jpg 540w" sizes="(max-width: 639px) 290px, 260px" width="540" height="946" alt="La danse que Danceify a créée à partir de la photo de l’étape 2 : le même golden retriever en bonnet de Père Noël, debout sur ses pattes arrière dans le salon" loading="lazy" decoding="async">
+                  <video muted loop playsinline preload="none" poster="/media/pairs/dog-livingroom/dance-poster-540.jpg" data-start="3.521" width="540" height="946" aria-hidden="true">
+                    <source media="(max-width: 699px)" src="/media/pairs/dog-livingroom/dance-360.mp4" type="video/mp4">
+                    <source src="/media/pairs/dog-livingroom/dance-540.mp4" type="video/mp4">
+                  </video>
+                  <button class="film__toggle" type="button" aria-label="Lire la vidéo" data-label-pause="Mettre la vidéo en pause" data-label-play="Lire la vidéo"><svg class="i-pause" viewBox="0 0 12 12" aria-hidden="true"><rect x="1.5" y="1" width="3" height="10"/><rect x="7.5" y="1" width="3" height="10"/></svg><svg class="i-play" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 1v10l8.5-5z"/></svg></button>
+                </div>
+              </div>
+              <p class="step__num t-label">03 · Le résultat</p>
+              <h3>Récupérez votre vidéo</h3>
+              <p>Choisissez un morceau pour votre style (les modèles Premium ont leur propre musique) et touchez CRÉER. Vous obtenez une vidéo de danse d'environ 10 secondes. Enregistrez-la sur votre téléphone et partagez-la.</p>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ground-surface price" id="price" aria-labelledby="price-h" data-moment="line-carries-colour" data-moment-opts='{"from": "base"}'>
+    <div class="wrap">
+      <div class="eyebrow" data-llms="skip"><span class="t-label">Prix</span><span class="rule-line" aria-hidden="true"></span><span class="t-label">Prix US et France</span></div>
+      <div class="section-head">
+        <h2 id="price-h">Tarifs. <span class="muted">Gratuit à télécharger.</span></h2>
+        <p>Les vidéos utilisent des pièces (◆). Une vidéo Standard utilise <span class="coin">250&nbsp;◆</span>. Sans compte : les achats passent par votre compte Apple.</p>
+      </div>
+      <div class="grid price__cols">
+        <div class="price__col span-6">
+          <p class="t-label">Packs de pièces · achat unique</p>
+          <p class="price__figure"><span class="t-label">Dès</span> 3,99&nbsp;$ <span class="t-label">(US)</span></p>
+          <p>Achetez un pack quand vous voulez des vidéos. Pas besoin d’abonnement. Les pièces des packs n’expirent pas.</p>
+        </div>
+        <div class="price__col span-6">
+          <p class="t-label">Creation Weekly · abonnement</p>
+          <p class="price__figure">11,99&nbsp;€ <span class="t-label">par semaine</span></p>
+          <p>Solde rechargé à <span class="coin">4&nbsp;000&nbsp;◆</span> chaque semaine. Les nouveaux abonnés éligibles peuvent obtenir la première semaine à 2,99 € avec <span class="coin">1&nbsp;200&nbsp;◆</span>, puis 11,99 € par semaine.</p>
+        </div>
+      </div>
+      <p class="price__note t-label">Pas d’essai gratuit · L’App Store affiche le prix de chaque pays</p>
+      <p class="price__more"><a class="link" href="/blog/danceify-pricing-explained.html" hreflang="en">Les prix expliqués (en anglais)</a></p>
+    </div>
+  </section>
+
+  <section class="section faqs g2m" id="faq" aria-labelledby="faq-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="eyebrow" data-llms="skip"><span class="t-label">FAQ</span><span class="rule-line" aria-hidden="true"></span><span class="t-label">5 réponses</span></div>
+        <div class="section-head">
+          <h2 id="faq-h">Questions.</h2>
+        </div>
+        <div class="faq faq--a">
+          <details open><summary>Combien coûte Danceify ?</summary><p>Les vidéos utilisent des pièces (◆) : les packs de pièces ponctuels sont à partir de 3,99 $ (US) ; l'App Store affiche le prix de votre pays. Creation Weekly coûte 11,99 € par semaine en France avec 4 000 pièces par semaine ; les nouveaux abonnés éligibles peuvent obtenir la première semaine à 2,99 € avec 1 200 pièces. Une vidéo Standard utilise 250 pièces à partir de la version 5.38 de l'app (150 pièces dans les versions antérieures).</p></details>
+          <details open><summary>Faut-il un compte ?</summary><p>Non. Il n'y a ni inscription, ni e-mail, ni mot de passe. Installez l'app et commencez avec une photo.</p></details>
+        </div>
+      </div>
+      <div class="group">
+        <div class="faq faq--b">
+          <details open><summary>Sur quels appareils fonctionne l'app ?</summary><p>Danceify est une app iPhone qui fonctionne aussi sur iPad. Il n'y a pas de version Android ni web. Téléchargez-la sur l'<a href="https://apps.apple.com/app/id6760788471" data-event="fr_home_faq_appstore_click">App Store</a>.</p></details>
+          <details open><summary>Dans quelle langue est l'app ?</summary><p>Anglais, japonais, espagnol, portugais (Brésil), coréen, allemand, français et italien. L'app suit la langue de votre iPhone.</p></details>
+          <details open><summary>Puis-je partager les vidéos ?</summary><p>Bien sûr. Enregistrez votre vidéo de danse dans votre pellicule et partagez-la où vous voulez : <strong>TikTok</strong>, <strong>Instagram Reels</strong>, <strong>Stories</strong>, <strong>iMessage</strong>, <strong>WhatsApp</strong>, e-mail ou toute autre plateforme. Les vidéos sont rendues au format vertical, prêt pour les réseaux sociaux.</p></details>
+        </div>
+        <p class="facts-line t-label">Informations à jour au 29 novembre 2026 · <a href="/about/" hreflang="en">Tous les faits (en anglais)</a></p>
+        <p class="faq__all"><a class="link" href="/fr/faq.html" data-event="fr_home_faq_all_click">Toutes les questions</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing g2" id="get" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--word">
+      <div class="eyebrow" data-llms="skip"><span class="t-label">Gratuite · App Store</span><span class="rule-line" aria-hidden="true"></span><span class="t-label">iPhone</span></div>
+      <h2 id="close-h" class="close-mark"><img src="/media/brand/wordmark.svg" alt="Danceify" width="681" height="202" loading="lazy" decoding="async"></h2>
+      <p class="close-bill t-label">Une photo · Vidéo de 10 secondes · 17 styles + Jingle Bells · Chien, chat, bébé ou vous · iOS 17.2 ou version ultérieure</p>
+      <div class="close-act">
+        <div class="close-act__go">
+          <a class="btn btn--primary" href="https://apps.apple.com/app/id6760788471" data-event="fr_home_bottom_appstore_click">Télécharger pour iPhone<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+          <div class="qr" data-llms="skip"><img src="/media/qr/home.svg" width="128" height="128" alt="" loading="lazy" decoding="async"><p>Scannez avec l’appareil photo de votre iPhone</p></div>
+        </div>
+        <div class="app-line">
+          <img src="/media/brand/app-icon-256.png" width="56" height="56" alt="" loading="lazy" decoding="async">
+          <div>
+            <p class="app-line__name"><a href="https://apps.apple.com/app/id6760788471" data-event="fr_home_close_appstore_click">Danceify - Vidéos Danse IA</a></p>
+            <p class="t-label" data-rating>5,0&nbsp;★&nbsp;App&nbsp;Store&nbsp;(US)&nbsp;· 12&nbsp;notes&nbsp;· au&nbsp;27&nbsp;nov.&nbsp;2026</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="footer__col span-2">
+          <h3>Qui danse</h3>
+          <ul>
+            <li><a href="/fr/make-my-dog-dance-video/">Faire danser mon chien</a></li>
+            <li><a href="/fr/ai-cat-dance/">Chat qui danse avec l’IA</a></li>
+            <li><a href="/fr/dancing-baby-video/">Vidéo de bébé qui danse</a></li>
+            <li><a href="/fr/photo-to-dance-video/">Photo en vidéo de danse</a></li>
+          </ul>
+        </div>
+        <div class="footer__col footer__col--guides span-2">
+          <h3>Guides</h3>
+          <ul>
+            <li><a href="/blog/make-dog-dance-video.html" hreflang="en">Chien qui danse : conseils (en anglais)</a></li>
+            <li><a href="/blog/ai-pet-dance-video.html" hreflang="en">Vidéos de danse IA d’animaux (en anglais)</a></li>
+            <li><a href="/blog/christmas-dance-video-from-a-photo.html" hreflang="en">Vidéo de danse de Noël (en anglais)</a></li>
+            <li><a href="/blog/danceify-pricing-explained.html" hreflang="en">Les prix expliqués (en anglais)</a></li>
+            <li><a href="/blog/is-danceify-on-android.html" hreflang="en">Danceify sur Android ? (en anglais)</a></li>
+            <li><a href="/blog/tiktok-dance-video-from-a-photo.html" hreflang="en">Vidéo de danse TikTok (en anglais)</a></li>
+            <li><a href="/blog/" hreflang="en">Tous les guides (en anglais)</a></li>
+          </ul>
+        </div>
+        <div class="footer__col span-2">
+          <h3>Aide</h3>
+          <ul>
+            <li><a href="/fr/faq.html">FAQ</a></li>
+            <li><a href="/support.html" hreflang="en">Assistance (en anglais)</a></li>
+            <li><a href="/about/" hreflang="en">Danceify en chiffres (en anglais)</a></li>
+            <li><a href="/privacy.html" hreflang="en">Confiden­tialité (en anglais)</a></li>
+            <li><a href="/terms.html" hreflang="en">Conditions (en anglais)</a></li>
+          </ul>
+        </div>
+        <div class="footer__col footer__col--styles span-6 start-7">
+          <h3>Styles de danse</h3>
+          <ul class="footer__list-cols">
+            <li><a href="/dance-styles/edm-shuffle.html" hreflang="en">EDM Shuffle</a></li>
+            <li><a href="/dance-styles/salsa.html" hreflang="en">Salsa</a></li>
+            <li><a href="/dance-styles/tiktok.html" hreflang="en">TikTok</a></li>
+            <li><a href="/dance-styles/bollywood.html" hreflang="en">Bollywood</a></li>
+            <li><a href="/dance-styles/samba.html" hreflang="en">Samba</a></li>
+            <li><a href="/dance-styles/greek.html" hreflang="en">Greek</a></li>
+            <li><a href="/dance-styles/hip-hop.html" hreflang="en">Hip-hop</a></li>
+            <li><a href="/dance-styles/ballet.html" hreflang="en">Ballet</a></li>
+            <li><a href="/dance-styles/tango.html" hreflang="en">Tango</a></li>
+            <li><a href="/dance-styles/flamenco.html" hreflang="en">Flamenco</a></li>
+            <li><a href="/dance-styles/reggaeton.html" hreflang="en">Reggaeton</a></li>
+            <li><a href="/dance-styles/swing.html" hreflang="en">Swing</a></li>
+            <li><a href="/dance-styles/belly-dance.html" hreflang="en">Belly Dance</a></li>
+            <li><a href="/dance-styles/hula.html" hreflang="en">Hula</a></li>
+            <li><a href="/dance-styles/country.html" hreflang="en">Country Line</a></li>
+            <li><a href="/dance-styles/kpop.html" hreflang="en">K-Pop</a></li>
+            <li><a href="/dance-styles/irish.html" hreflang="en">Irish</a></li>
+            <li><a href="/jingle-bells-dog-cat-dance/" hreflang="en">Jingle Bells</a></li>
+            <li><a href="/dance-styles/" hreflang="en">Tous les styles de danse (en anglais)</a></li>
+          </ul>
+        </div>
+      </div>
+      <nav class="footer__langs" aria-label="Langue">
+        <!-- footer-langs:start -->
+        <div class="links footer-langs">
+          <a href="/" hreflang="en" lang="en">English</a>
+          <a href="/de/" hreflang="de" lang="de">Deutsch</a>
+          <a href="/es/" hreflang="es" lang="es">Español</a>
+          <span aria-current="page" lang="fr">Français</span>
+          <a href="/it/" hreflang="it" lang="it">Italiano</a>
+          <a href="/ja/" hreflang="ja" lang="ja">日本語</a>
+          <a href="/ko/" hreflang="ko" lang="ko">한국어</a>
+          <a href="/pt-br/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a>
+        </div>
+        <!-- footer-langs:end -->
+      </nav>
+      <div class="footer__legal">
+        <p>© 2026 Danceify</p>
+        <p><a href="https://apps.apple.com/app/id6760788471" data-event="fr_home_footer_appstore_click">Identifiant App Store 6760788471</a> · iPhone et iPad · iOS 17.2 ou version ultérieure</p>
+        <p class="footer__ai">Les animaux, les bébés et les personnes de cette page ont été générés par IA ; chaque danse a été réalisée à partir de sa photo avec Danceify.</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<nav class="actionbar" aria-label="Obtenir l’app">
+  <a class="btn btn--primary" href="https://apps.apple.com/app/id6760788471" data-event="fr_home_sticky_appstore_click">Télécharger pour iPhone<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+</nav>
+<script type="module" src="/assets/system.js"></script>
+<script type="module" src="/assets/motion/motion.js"></script>
+<script type="module" src="/assets/layout/layout.js"></script>
+<script type="module" src="/assets/site.js?v=20261128"></script>
 </body>
 </html>
