@@ -2144,6 +2144,9 @@ main > section.section.doc:not(.hero) > .wrap { height: auto; }
 /* on a phone the statement's own size (36px, still over the h2s' 32px): at the split heroes' 42px the stress test's 54
    characters took a fourth line at 390 on the terms (its lead's long words), and the hero ran 20px past its screen */
 @media (max-width: 639px) { .hero--legal h1 { font-size: var(--ly-h1-quiet); } }
+/* the lead's link phrase on one line from 640 (one tap target, as the guides' leads are: section 17); a phone keeps it
+   wrapping, since the terms' "Standard End User License Agreement" is wider than a 320 screen's column */
+@media (min-width: 640px) { .hero--legal .hero__lead > a { white-space: nowrap; } }
 /* ---- the facts row on a phone: the kit leaves a statement hero's facts off under 640 (a desktop line the next section
    carries); here no section carries them, and the hero holds them on its one screen, two by two (heroes.json), where
    the screen is tall enough (the kit's short-phone rule, under 700px tall, still takes them off) */
@@ -2161,14 +2164,16 @@ main > section.section.doc:not(.hero) > .wrap { height: auto; }
    top on the left line, its own paragraphs from the split line (.doc__lead), and each item of the list as a row
    (ul.doc__pairs): its bold lead-in on the left line beside its words from the split line, the hairline closing the row
    across the container, so the left column holds a lead-in beside every block of words. The words are the live
-   item's, wrapped in a span; stacked (under 1024) each lead-in stands over its words. A part of paragraphs alone keeps
-   section 7's split */
+   item's, wrapped in a span; stacked (under 1024) each row reads as the live item, its lead-in then its words. A part
+   of paragraphs alone keeps section 7's split */
 .doc--legal .doc__part--rows > h2 + * { margin-top: var(--head-gap); }
 .doc--legal .doc__part--rows > * + :is(.doc__lead, ul.doc__pairs) { margin-top: var(--s-7); }
 .doc--legal ul.doc__pairs > li { padding-block: var(--s-4); border-bottom: 1px solid var(--line); text-wrap: pretty; }
 .doc--legal ul.doc__pairs > li:first-child { padding-top: 0; }
 .doc--legal ul.doc__pairs > li > strong { font-weight: 500; }
-.doc--legal ul.doc__pairs > li > span { display: block; margin-top: var(--s-2); max-width: 62ch; }
+/* stacked (under 1024) a row reads as the live page's item: its bold lead-in, then its words in the same run of lines,
+   across the row (a lead-in on a line of its own left the short rows' right half empty: the terms' weekly plans stood
+   a hole 160x352 beside them at 390) */
 @media (min-width: 1024px) {
   .doc--legal ul.doc__pairs > li { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
   .doc--legal ul.doc__pairs > li > strong { grid-column: 1 / span 5; }
