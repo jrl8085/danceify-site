@@ -1096,6 +1096,12 @@ main > section.section.doc:not(.hero) > .wrap { height: auto; }
 #who.who--small .more__card > .tile__media { max-height: 300px; }
 #who.who--small .more__card > .tile__media > img { object-fit: contain; }
 @media (min-width: 640px) { #who.who--small .more__card > .tile__media { aspect-ratio: auto; height: 300px; } }
+/* from 1280 the box stands 400px tall, the picture at its foot still 300px (a stage as the hero's, section 9's .solo):
+   with 300px boxes the section's words and tiles filled 49% of its screen at 1440x900 (check.mjs sparse) */
+@media (min-width: 1280px) {
+  #who.who--small .more__card > .tile__media { max-height: none; height: 400px; display: flex; align-items: flex-end; justify-content: center; }
+  #who.who--small .more__card > .tile__media > img { width: auto; height: 300px; }
+}
 @media (max-width: 639px) and (min-width: 380px) and (min-height: 800px) {
   #about.about--dense .about__col > p { line-height: 1.45; }
   #about.about--run > .wrap > .about__grid { display: flex; row-gap: var(--card-gap); }
