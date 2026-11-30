@@ -2741,6 +2741,13 @@ main > section.section.doc:not(.hero) > .wrap { height: auto; }
   :lang(ko) #faq.faqs.g2m:not(.faqs--split) .faq > details:first-child { padding-top: 0; }
 }
 
+/* the Japanese home's seven answers on a tablet (one screen from 640, two columns): at 768x1024 they ran 40px past it
+   (#faq 1064px, consistency SR-2, the footer then 40px off the screen grid); their rows close up a step there (16px of air) */
+@media (min-width: 640px) and (max-width: 1023px) {
+  :lang(ja) #faq.faqs:not(.faqs--split) .faq > details { padding-block: var(--s-4); }
+  :lang(ja) #faq.faqs:not(.faqs--split) .faq > details:first-child { padding-top: 0; }
+}
+
 /* ---- the subject pages' and the hub's FAQ on a phone (section 8, three or four screens, the air shared out): the
    eight French answers on the dog page ran 6px past three screens, the ten Italian ones on the hub 22px; their rows close
    up a step (12px of air), so each ends on its screens */
