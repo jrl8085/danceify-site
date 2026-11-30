@@ -991,7 +991,7 @@
     "it": "Video di danza con l'IA del tuo cane o gatto",
     "ja": "愛犬や愛猫が踊る、AIダンス動画",
     "ko": "AI 댄스 영상 속 우리 강아지·고양이",
-    "pt-br": "Seu cão ou gato dançando com IA",
+    "pt-br": "Cachorro ou gato dançando com IA",
     "context": "The home’s h1. Locale homes get a NEW pet-first h1 written for that market’s search words (plan 6.4 and seo.md #19: lead with dogs and cats, not \"any photo\"), not a word-for-word translation; the live h1s lead with \"any photo\" and are replaced. The pink accent falls on its last words (\"dog or cat\"). Split hero: 45 characters and 3 lines at most at 1440, 1024 and 390. ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
     "max": 45
   },
