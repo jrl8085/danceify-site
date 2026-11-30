@@ -1109,6 +1109,12 @@ main > section.section.doc:not(.hero) > .wrap { height: auto; }
   #who.who--trio { --hm: 2; }
   #who.who--trio > .wrap { grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); row-gap: calc(var(--padt) + var(--padb) + var(--bar)); }
 }
+/* a page whose live paragraph is one sentence (.who--one, EDM Shuffle) keeps #who on one phone screen: its words and the
+   two pictures fit there, and two screens would leave 56% of the section empty */
+@media (max-width: 639px) {
+  #who.who--trio.who--one { --hm: 1; }
+  #who.who--trio.who--one > .wrap { grid-template-rows: none; row-gap: var(--head-gap); }
+}
 /* the hero's band on a phone: while the film plays, "Now playing" and the style's name no longer fit beside "Style
    preview" and wrap to a second line, which section 5's margin-left: auto pushed to the right, off every left line
    (container-edges, SR-6); the wrapped line now starts on the left line like the first, and on one line the band's
@@ -1149,17 +1155,36 @@ main > section.section.doc:not(.hero) > .wrap { height: auto; }
   #about.about--statement .mo-la__type + .about__lead { margin-top: calc(var(--s-5) - var(--s-3)); }
 }
 /* a story of two paragraphs (.about--short: EDM Shuffle's live #about): one screen at every width. From 1024 the
-   statement stands at the top and the two paragraphs side by side at the screen's foot, each from a line of the grid;
-   below, one under the other. A phone sets the statement at the size its longest word fits the column at (the holiday
-   page's #hat), so the three fill their one screen */
+   statement stands at the top on two lines and the two paragraphs side by side under it, each from a line of the grid
+   (set at the screen's foot they left a 324px hole between; one screen is no .g2, so the band's .wrap is made the grid
+   here); below, one under the other. A tablet sets the
+   statement on three lines across the column (its letters still fly in), a phone at the size its longest word fits the
+   column at (the holiday page's #hat), so the three fill their one screen (at the moment's own size they filled 40-46%
+   of a tablet's) */
 #about.about--statement.about--short { --hm: 1; }
 @media (min-width: 1024px) {
-  #about.about--statement.about--short > .wrap { grid-template-rows: auto minmax(0, 1fr); }
-  #about.about--statement.about--short .mo-la__type + .about__lead { grid-row: 2; grid-column: 1 / span 6; align-self: end; }
-  #about.about--statement.about--short .about__para { grid-row: 2; grid-column: 7 / span 6; align-self: end; }
+  #about.about--statement.about--short > .wrap { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: auto auto; align-content: start; column-gap: var(--gutter); row-gap: var(--head-gap); }
+  #about.about--statement.about--short .mo-la__type + .about__lead { grid-row: 2; grid-column: 1 / span 6; align-self: start; margin-top: 0; }
+  #about.about--statement.about--short .about__para { grid-row: 2; grid-column: 7 / span 6; align-self: start; }
+  #about.about--statement.about--short .mo-la__type { max-width: 10ch; }   /* two lines over the two paragraphs */
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  #about.about--statement.about--short .mo-la__type { font-size: 20vw; line-height: 0.98; max-width: 7ch; }
 }
 @media (max-width: 639px) {
   #about.about--statement.about--short .mo-la__type { font-size: 17vw; line-height: 0.98; }
+}
+/* three live steps (.steps--three, EDM Shuffle): on a tablet they share out the screen beside the app's style grid, the
+   last ending at the screen's foot, as a phone sets every page's steps (stacked at their own height they filled 46% of
+   820x1180) */
+@media (min-width: 640px) and (max-width: 1023px) {
+  #steps.steps--three > .wrap.steps__grid { height: calc(100svh - var(--padt) - var(--padb) - var(--bar)); }
+  #steps.steps--three .steps__list { align-self: stretch; align-content: space-between; }
+}
+/* three short live answers (.qa--short, EDM Shuffle: 136 words, a third of the other pages'): a tablet sets them at the
+   lead size, so they fill their screen (at the body size 49% of 820x1180) */
+@media (min-width: 640px) and (max-width: 1023px) {
+  #questions.qa--short .qa__list > details > p { font-size: var(--t-lead); line-height: 1.5; }
 }
 
 /* a story whose first two paragraphs outgrow a phone screen (Bollywood, Greek, K-Pop, TikTok: 674-698px of 636) is read
