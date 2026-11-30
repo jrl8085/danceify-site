@@ -335,6 +335,14 @@ h1 .accent { color: var(--accent); }
 .footer-langs > :is(a, span) { display: inline-flex; align-items: center; min-height: 44px; color: var(--muted); }
 .footer-langs > a:hover { color: var(--ink); }
 .footer-langs > span[aria-current] { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+/* a small laptop (1024 to 1279): the guides column (seven links, the Android and TikTok guides with them) takes three
+   of the grid's columns, so each link stays on one line and the four columns keep the styles' seven rows; the styles
+   run in their three columns on the five columns left (at 1024x768 the links fill the second screen's 576px exactly:
+   a column of two-line links would push the close and its links past their two screens) */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .closing__links .footer__col--guides { grid-column: auto / span 3; }
+  .closing__links .footer__col--styles { grid-column: 8 / -1; }
+}
 /* a tablet: the three short columns side by side, the styles under them across the row in four columns */
 @media (min-width: 640px) and (max-width: 1023px) {
   .closing__links .footer__col { grid-column: auto / span 4; }
@@ -343,11 +351,14 @@ h1 .accent { color: var(--accent); }
 }
 /* a phone: two screens of two groups. The first: the close, then the three short columns three across; the second:
    the styles in three columns, the languages, the legal row, held to the foot by an empty row that takes what the
-   two screens leave (the directory runs past one screen at a thumb's 44px a row, so no fixed halves) */
+   two screens leave (the directory runs past one screen at a thumb's 44px a row, so no fixed halves). The rows' 24px
+   is each lower row's own top margin, not a gap, so the empty row costs no gap of its own when the columns leave it
+   nothing (the guides' seven links on the home) */
 @media (max-width: 639px) {
   footer.closing.g2 > .wrap { grid-template-rows: auto minmax(0, 1fr); row-gap: var(--s-7); }
   footer.closing.g2 > .wrap > .closing__links { align-self: stretch; }
-  .closing__links { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto minmax(0, 1fr) auto auto auto; column-gap: var(--gutter); }
+  .closing__links { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto minmax(0, 1fr) auto auto auto; column-gap: var(--gutter); row-gap: 0; }
+  .closing__links :is(.footer__col--styles, .footer__langs, .footer__legal) { margin-top: var(--s-5); }
   .closing__links > .grid { display: contents; }
   .closing__links .footer__col { grid-column: auto; grid-row: 1; }
   .closing__links .footer__col--styles { grid-column: 1 / -1; grid-row: 3; }
