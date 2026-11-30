@@ -1087,7 +1087,8 @@ main > section.section.doc:not(.hero) > .wrap { height: auto; }
                        Ballet's does
      .about--run       a story whose first group stays too long for one phone screen even so (Hula: its second
                        paragraph runs 105 words, 739px): a phone runs the four paragraphs on through the band's two
-                       screens, the air the words leave shared out between them, as a smaller phone reads every story */
+                       screens, the air the words leave shared out between them, as a smaller phone reads every story
+     .about--spread    a short story's second phone screen (Hip-hop), below */
 @media (max-width: 639px) { .hero--name-long .band__now { margin-left: 0; } }
 @media (max-width: 639px), (min-width: 1024px) and (max-width: 1279px) {
   .hero--name-long .band__status { font-size: 0; gap: 0; }
@@ -1108,6 +1109,14 @@ main > section.section.doc:not(.hero) > .wrap { height: auto; }
   #about.about--run .about__col { display: contents; }
   #about.about--run .about__col > h2 { margin-bottom: 0; }
   #about.about--run .about__col > p + p { margin-top: 0; }
+}
+/* .about--spread: a story whose third and fourth paragraphs leave the second phone screen short (Hip-hop: 468px of
+   636): the second group shares that screen out, the fourth paragraph ending at the section's foot, as a phone sets
+   the steps and the answers (left at the top, they left 377px to the next section, +74% against the page's median:
+   consistency section-gaps) */
+@media (max-width: 639px) and (min-width: 380px) and (min-height: 800px) {
+  #about.about--spread > .wrap > .about__grid { grid-template-rows: calc(100lvh - var(--padt) - var(--padb) - var(--bar)) minmax(0, 1fr); }
+  #about.about--spread .about__col + .about__col { align-self: stretch; display: flex; flex-direction: column; justify-content: space-between; }
 }
 
 /* ================================================================ 10. the dancer-led style pages (T4a: Irish Dance; the other
