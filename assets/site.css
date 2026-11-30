@@ -467,6 +467,17 @@ h1 .accent { color: var(--accent); }
 .step__num { margin-top: var(--s-5); color: var(--muted); }
 .step > h3 { margin-top: var(--s-2); font: var(--display-weight) 28px/1 var(--font-display); font-stretch: var(--display-stretch); letter-spacing: -0.02em; text-transform: uppercase; }
 .step > h3 + p { margin-top: var(--s-2); max-width: 36ch; }
+/* the three steps share their rows from 640 (the home's How; the hub's and the holiday page's longer How keep
+   section 11's rows): the two lists and each step pass the steps grid's four rows down as subgrids (the frame, the
+   label, the title, the line), so the three frames end on one line and the labels, titles and lines start on one line
+   each, whatever a title or a line wraps to (the frames had ended 28px apart at 640-820, where step 3's title takes two
+   lines, and 25px apart at 1024, where step 2's line takes four) */
+@media (min-width: 640px) {
+  #how.how:not(.how--long) .how__steps { grid-template-rows: minmax(0, 1fr) auto auto auto; row-gap: 0; }
+  #how.how:not(.how--long) .how__col { grid-row: 1 / -1; display: grid; grid-template-rows: subgrid; }
+  #how.how:not(.how--long) .how__col > .steps { grid-row: 1 / -1; grid-template-rows: subgrid; row-gap: 0; }
+  #how.how:not(.how--long) .step { grid-row: 1 / -1; display: grid; grid-template-rows: subgrid; }
+}
 @media (max-width: 639px) {
   #how.how { --hm: 2; }
   .how__steps { grid-template-rows: minmax(0, 1fr) calc(100lvh - var(--padt) - var(--padb) - var(--bar)); row-gap: calc(var(--padt) + var(--padb) + var(--bar)); }
