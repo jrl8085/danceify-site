@@ -1609,6 +1609,29 @@ main > section.section.doc:not(.hero) > .wrap { height: auto; }
   .facts .group, .facts .facts__list { display: contents; }
   .facts .facts__line { font-size: var(--t-body); }
 }
+/* About's glance since the live SEO pass (82466c6: the lede's "Making a video is not free" sentence, the App Store subtitle
+   row, the longer Platform row) ran 71px past its screen at 1440x900. From 1024 the date steps under the h2 into the
+   space the one-line heading leaves (the lede alone sets the head's height), and "What you get" opens the second list
+   (the page's order kept: it was the first list's last row), so the two lists end level, 30px above the foot at
+   1440x900. Where the facts still need more than the screen (1280x900, a short desktop) the section grows rather than
+   run into the next one, as every section does from 640 to 1279 (the kit) */
+@media (min-width: 1024px) {
+  #glance .facts__head { grid-template-rows: auto 1fr; }
+  #glance .facts__side { display: contents; }
+  #glance .facts__head > h2 { grid-column: 1 / span 6; grid-row: 1; }
+  #glance .facts__line { grid-column: 7 / span 6; grid-row: 1 / span 2; }
+  #glance .facts__date { grid-column: 1 / span 6; grid-row: 2; align-self: start; }
+}
+@media (min-width: 1280px) {
+  main > #glance.section.facts { display: flex; flex-direction: column; height: auto; min-height: 100vh; min-height: 100svh; }
+  main > #glance.section.facts > .wrap { flex: 1 0 auto; height: auto; min-height: 0; }
+}
+/* the facts pages' questions (.faqs--six) the same on a short desktop: About's seven answers since the SEO pass ("Is
+   Danceify on Android?") ran 100px past a 1366x768 screen into the close; where they fit they still share out the screen */
+@media (min-width: 1280px) {
+  main > #questions.section.faqs--six { display: flex; flex-direction: column; height: auto; min-height: 100vh; min-height: 100svh; }
+  main > #questions.section.faqs--six > .wrap { flex: 1 0 auto; height: auto; min-height: 0; }
+}
 
 /* ---- the band (.facts--band): the price list on #111114. About's (.facts--split) takes the kit's FAQ split
    (sections-library.md, faq): on the left half the heading and the support line under it (its link the band's way on),
@@ -1624,6 +1647,13 @@ main > section.section.doc:not(.hero) > .wrap { height: auto; }
   .facts--split .facts__head--side { grid-column: 1; grid-row: 1; margin-bottom: 0; }
   .facts--split .facts__list--band { grid-column: 2; grid-row: 1; }
   .facts--split .facts__head--side > h2, .facts--split .facts__list--band > li:first-child > :first-child { text-box: trim-start cap alphabetic; }
+}
+/* from 1024 About's three rows share out the band's screen, the last closing at its foot, as the facts pages' questions do
+   (.faqs--six): packed at the top they left the band's lower 192px empty, the page's one gap far off the others (384px
+   to the questions; +77% once the SEO pass's facts filled the glance's screen, which set the page's median gap lower) */
+@media (min-width: 1024px) {
+  main > #price.section.facts--split > .wrap { grid-template-rows: minmax(0, 1fr); }
+  #price.facts--split .facts__list--band { display: flex; flex-direction: column; justify-content: space-between; align-self: stretch; }
 }
 @media (max-width: 639px) {
   .facts--split .facts__head--side { margin-bottom: var(--s-5); gap: var(--s-3); }
