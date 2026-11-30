@@ -2640,3 +2640,127 @@ main > section.section.doc:not(.hero) > .wrap { height: auto; }
 /* a meta line that is read (the dates) runs the words' column on a tablet; the half-width measure is the notice line's
    (section 5), whose words wrap round its one link */
 @media (min-width: 640px) and (max-width: 1023px) { .hero__kicker:not(.t-label) { max-width: none; } }
+
+/* ================================================================ 21. the locale pages' own lengths (phase 5C: the 49 pages
+   of de, es, fr, it, ja, ko and pt-br on the English templates, their live words from 82466c6). The words run longer
+   than the English ones, and a few sections that hold an English page's words to its screens ran past them in a
+   language. Every rule here names its language (:lang(), so no English page changes) and, where only some of that
+   language's pages need it, the hook the page carries (.tips--tight, .glance--long, .faqs--seven, .how--grow,
+   .price--long, .topic--seven, .topic--long). Measured with the skill's layout check on each language's pages (and
+   with consistency where a rule answers one of its findings). */
+
+/* ---- the split heroes in German from 1024: the h1 a tenth smaller, so a German compound holds it to three lines at
+   1440 (the check's stress line opens with "Wochenendöffnungszeiten" and took four on the dog, FAQ and hub pages); the
+   pages' own h1s take one or two */
+@media (min-width: 1024px) { :lang(de) .hero--split h1 { font-size: calc(var(--ly-h1) * 0.9); } }
+
+/* ---- the photo tips on a phone (section 8, .g2m: the words on the first screen, the photo on the second): the longer
+   German, French, Italian, Japanese and Portuguese tips, and the Spanish cat page's, ran 5 to 66px past the first screen
+   (#tips 2.01 to 2.08 screens at 390x844). Their rows close up a step (8px of air, the answer 4px under its head, the
+   list 16px under the line), so the words keep the first screen and the photo the second; Korean fits as it is */
+@media (max-width: 639px) {
+  :is(:lang(de), :lang(fr), :lang(it), :lang(ja), :lang(pt-BR)) #tips .tips__list, :lang(es) #tips.tips--tight .tips__list { margin-top: var(--s-4); }
+  :is(:lang(de), :lang(fr), :lang(it), :lang(ja), :lang(pt-BR)) #tips .tip, :lang(es) #tips.tips--tight .tip { padding: var(--s-2) 0; }
+  :is(:lang(de), :lang(fr), :lang(it), :lang(ja), :lang(pt-BR)) #tips .tip:first-child, :lang(es) #tips.tips--tight .tip:first-child { padding-top: 0; }
+  :is(:lang(de), :lang(fr), :lang(it), :lang(ja), :lang(pt-BR)) #tips .tip > p, :lang(es) #tips.tips--tight .tip > p { margin-top: var(--s-1); }
+}
+
+/* ---- How it works on a small phone (section 8's pinned How at rest, two screens of fixed rows): the live steps run
+   longer than the English ones, and under 390 (375x667, 320x640) step 2's German and Spanish words ran under step 3's
+   label (consistency collide). There, in every language but English, the two groups grow with what they hold (a group
+   that fits keeps its screen); from 390 each group keeps its screen, the longer words running on into its foot, well
+   above the next group (at 390x844 a German or Spanish step 2 ends 47 to 97px into it, the next group 208px down) */
+@media (max-width: 389px) {
+  #how:not(:lang(en)):not(.is-live) .mo-pc__text { grid-template-rows: repeat(2, minmax(calc(100lvh - var(--padt) - var(--padb) - var(--bar)), auto)); }
+}
+
+/* ---- the hub's facts on a phone (section 11, .g2m): the German rows ran 9px and the French 17px past the second screen
+   (2.02 screens), so their values close up under their labels (de) or the rows a step (fr, .glance--long); the nine
+   Spanish rows need 1,457px, so the Spanish facts take three screens, the air shared out between the rows (.glance--long),
+   as the subject pages' answers share theirs (section 8) */
+@media (max-width: 639px) {
+  :lang(de) #glance .glance__row > dd { margin-top: 0; }
+  :lang(fr) #glance.glance--long .glance__row { padding-block: 6px; }
+  :lang(fr) #glance.glance--long .glance__row:first-child { padding-top: 0; }
+  :lang(es) #glance.glance.glance--long { --hm: 3; }
+  :lang(es) #glance.glance.glance--long > .wrap { display: flex; flex-direction: column; justify-content: space-between; row-gap: 0; }
+  :lang(es) #glance.glance.glance--long > .wrap > .group, :lang(es) #glance.glance.glance--long .glance__list { display: contents; }
+}
+
+/* ---- the hub's price band on a tall desktop (section 11, .price--long): the Spanish weekly line and support sentence
+   run a line longer each, and the band's last link ran 13px into its foot at 1440x900 (consistency SR-2): its columns
+   keep 32px of air top and bottom there */
+@media (min-width: 1024px) and (min-height: 860px) {
+  :lang(es) #price.price--hub.price--long .price__col { padding-block: var(--s-6); }
+}
+
+/* ---- the home's FAQ on a phone (section 5, .g2m): the seven live Spanish, Italian and Portuguese answers need more than
+   the two screens six English answers take (2.31 to 2.60 screens), so they take three, the air shared out between the
+   answers so the last one ends at the section's foot, as the subject pages' answers do (section 8). From 640 the Spanish
+   facts line stands under the second column (.faqs--seven), which is the shorter one: under both it ran 67px into the
+   band's foot at 1440 (consistency SR-2) */
+@media (max-width: 639px) {
+  :is(:lang(es), :lang(it), :lang(pt-BR)) #faq.faqs.g2m:not(.faqs--split) { --hm: 3; }
+  :is(:lang(es), :lang(it), :lang(pt-BR)) #faq.faqs.g2m:not(.faqs--split) > .wrap { display: flex; flex-direction: column; justify-content: space-between; row-gap: 0; }
+  :is(:lang(es), :lang(it), :lang(pt-BR)) #faq.faqs.g2m:not(.faqs--split) > .wrap > .group, :is(:lang(es), :lang(it), :lang(pt-BR)) #faq.faqs.g2m:not(.faqs--split) .faq { display: contents; }
+}
+@media (min-width: 640px) {
+  :lang(es) #faq.faqs--seven .faq--a { grid-row: 3 / span 2; }
+  :lang(es) #faq.faqs--seven .facts-line { grid-column: 2; grid-row: 4; }
+}
+
+/* the seven Korean answers on a phone take the two screens six English ones do: their rows were 30px (the heading with
+   answers 1 to 3) and 16px (answers 4 to 7) past them (#faq 2.07 screens at 390x844); the rows close up a step (12px of
+   air, the answer 4px under its question). Shared out over three screens, as in es, it and pt-br, the shorter Korean
+   answers would leave about 100px of air between each two */
+@media (max-width: 639px) {
+  :lang(ko) #faq.faqs.g2m:not(.faqs--split) .faq > details { padding-block: var(--s-3); gap: var(--s-1); }
+  :lang(ko) #faq.faqs.g2m:not(.faqs--split) .faq > details:first-child { padding-top: 0; }
+}
+
+/* ---- the subject pages' and the hub's FAQ on a phone (section 8, three or four screens, the air shared out): the
+   eight French answers on the dog page ran 6px past three screens, the ten Italian ones on the hub 22px; their rows close
+   up a step (12px of air), so each ends on its screens */
+@media (max-width: 639px) {
+  :is(:lang(fr), :lang(it)) #faq.faqs--split .faq > details { padding-block: var(--s-3); }
+  :is(:lang(fr), :lang(it)) #faq.faqs--split .faq > details:first-child { padding-top: 0; }
+}
+
+/* ---- the FAQ page's How from 1280 (section 14): every locale FAQ holds seven How answers, not the English nine, so the
+   second screen's list holds four, not six, and the three-row columns set them three and one: the right column empty
+   but for one answer, the screen's lower part bare before Price (consistency section-gaps in es and ja). Where the four
+   fit one column (Japanese and Korean from 1280, Spanish and Italian from 1440, measured: their last answer ends 2 to
+   126px above the screen's foot) they run down the left column, and the app's Create screen, which the English page sets
+   aside to make room for its six, stands beside them from the split line, as at 1024. German, French and Portuguese keep
+   the three and one: in one column their four ran 23 to 98px past the screen's foot, and two and two leave 290px of the
+   screen bare before Price */
+@media (min-width: 1280px) {
+  :is(:lang(ja), :lang(ko)) #how-it-works .topic__g--2 .topic__list + .topic__list:has(> .faq__item:nth-child(4):last-child) { grid-column: 1; grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-auto-flow: row; }
+  :is(:lang(ja), :lang(ko)) #how-it-works .topic__g--2 .topic__list + .topic__list:has(> .faq__item:nth-child(4):last-child) > .faq__item:nth-child(3n + 1) { padding-top: var(--s-4); }
+  :is(:lang(ja), :lang(ko)) #how-it-works .topic__g--2 .topic__list + .topic__list:has(> .faq__item:nth-child(4):last-child) > .faq__item:first-child { padding-top: 0; }
+  :is(:lang(ja), :lang(ko)) #how-it-works:has(.topic__g--2 .topic__list + .topic__list > .faq__item:nth-child(4):last-child) .topic__pic { display: flex; grid-column: 2; grid-row: 2; }
+}
+@media (min-width: 1440px) {
+  :is(:lang(es), :lang(it)) #how-it-works .topic__g--2 .topic__list + .topic__list:has(> .faq__item:nth-child(4):last-child) { grid-column: 1; grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-auto-flow: row; }
+  :is(:lang(es), :lang(it)) #how-it-works .topic__g--2 .topic__list + .topic__list:has(> .faq__item:nth-child(4):last-child) > .faq__item:nth-child(3n + 1) { padding-top: var(--s-4); }
+  :is(:lang(es), :lang(it)) #how-it-works .topic__g--2 .topic__list + .topic__list:has(> .faq__item:nth-child(4):last-child) > .faq__item:first-child { padding-top: 0; }
+  :is(:lang(es), :lang(it)) #how-it-works:has(.topic__g--2 .topic__list + .topic__list > .faq__item:nth-child(4):last-child) .topic__pic { display: flex; grid-column: 2; grid-row: 2; }
+}
+/* the Spanish price topic on a tall desktop (.topic--long): its columns ran 6px into the band's foot at 1440 (SR-2); its
+   rows keep 12px of air there */
+@media (min-width: 1280px) and (min-height: 900px) {
+  :lang(es) #price.topic.topic--long .faq > .faq__item { padding-block: var(--s-3); }
+  :lang(es) #price.topic.topic--long .faq > .faq__item:first-child { padding-top: 0; }
+}
+
+/* ---- the FAQ page's #devices heading in Portuguese from 1024 (section 14): "iPhone, iPad e 8 idiomas." fits one line,
+   where the template sets the heading on two, and the section filled 47% of its screen at 1440 (sparse): the heading
+   keeps its two lines */
+@media (min-width: 1024px) { :lang(pt-BR) #devices .mo-lt__type { max-width: 12ch; } }
+
+/* ---- the footer on a phone in Portuguese (section 5, two screens): the seven guide links, each marked "(em inglês)",
+   wrap to two or three lines, and the footer ran 2.04 screens at 390x844: its groups close up a step */
+@media (max-width: 639px) {
+  :lang(pt-BR) footer.closing.g2 > .wrap { row-gap: var(--s-5); }
+  :lang(pt-BR) .closing__links :is(.footer__col--styles, .footer__langs, .footer__legal) { margin-top: var(--s-4); }
+}
