@@ -1950,6 +1950,9 @@ main > section.section.doc:not(.hero) > .wrap { height: auto; }
 #guide .doc__body .fact-table td:first-child { font-weight: 500; }
 #guide .doc__body .fact-table :is(th, td):last-child { padding-right: 0; }
 @media (max-width: 639px) { #guide .doc__body .fact-table { font-size: var(--t-small); } }
+/* a link standing alone in a cell (the Christmas guide's style names) is a thumb's 44px target on a phone, as the related
+   row's links are (tap-size); several in one cell keep their commas between them */
+@media (max-width: 639px) { #guide .doc__body .fact-table td > a { display: inline-flex; align-items: center; min-height: 44px; } }
 
 /* ---- a row's text column runs to the container's right line, as the split it is (SR-8: a split runs edge to edge; a
    part of two rows, the Android guide's two options, is judged as two splits), its paragraphs keeping the 62-character
@@ -2014,6 +2017,10 @@ main > section.section.doc:not(.hero) > .wrap { height: auto; }
   #guide ul.doc__pairs > li > span { grid-column: 7 / span 6; margin-top: 0; }
 }
 @media (max-width: 1023px) { #guide .doc__part > h2 + ul.doc__pairs { margin-top: var(--s-5); } }
+/* a link in a pair's words (the Christmas guide's Jingle Bells fact) looks and answers as a link in the text does */
+#guide ul.doc__pairs > li > span a { text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 4px;
+  white-space: nowrap; transition: text-decoration-color var(--m-out) var(--m-ease); }
+#guide ul.doc__pairs > li > span a:is(:hover, :focus-visible) { text-decoration-color: currentColor; transition-duration: var(--m-in); }
 
 /* ---- the compare table (.doc__part--table): the part's h2 across the top on the left line, then the table across the
    part from the left line to the right line (six columns need the container, not the 62-character column): the column
@@ -2057,4 +2064,12 @@ main > section.section.doc:not(.hero) > .wrap { height: auto; }
 @media (min-width: 1024px) {
   #guide .doc__part.grid > .doc__body:not(:has(> :not(p))) { max-width: none; }
   #guide .doc__part.grid > .doc__body:not(:has(> :not(p))) > p { max-width: 62ch; }
+}
+
+/* ---- a related list whose first row holds several links (the Christmas guide's "Swing, Ballet, Irish, Country Line"):
+   the row's 44px links are taller than its trimmed first line, so the cap trim (section 7) would hang them 16px above the
+   heading's top line (SR-8: a split's two columns start level); that list keeps its first line whole, its links' tops on
+   the heading's line */
+@media (min-width: 1024px) {
+  :is(#guide, #questions).doc .doc__body > ul.doc__links:first-child:has(> li:first-child > a ~ a) { text-box: none; }
 }
