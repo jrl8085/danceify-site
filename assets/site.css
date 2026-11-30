@@ -1097,6 +1097,23 @@ main > section.section.doc:not(.hero) > .wrap { height: auto; }
   .who__line { margin-top: var(--s-4); font-size: var(--t-body); }
   .who__links { display: none; }
 }
+/* phase 5: since the SEO pass's style-facts line joined the live paragraph (4D), the words fill the column on their
+   own wherever a screen is under 1280 wide or 880 tall (1366x768, 1280x800, 1024x768, the tablets): there the links
+   step aside as they do on a phone (the nav and the footer's Who dances column carry them), so #who stays one screen
+   (measured: 1366x768 and 1280x800 ran 65px and 59px into the section's foot, 1024x768 grew to 1.10 screens, 768x1024
+   to 1.09). A phone gives #who two screens, laid out as the kit's .g2m: the words on the first, the dog and the cat's
+   film two-up on the second (the trio's phone form, each 170px wide: the size its sources are cut for); one screen ran
+   121px over at 390x844 */
+@media (max-width: 1279px), (max-height: 879px) { #who.who--trio .who__links { display: none; } }
+@media (max-width: 639px) {
+  #who.who--trio { --hm: 2; }
+  #who.who--trio > .wrap { grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); row-gap: calc(var(--padt) + var(--padb) + var(--bar)); }
+}
+/* the hero's band on a phone: while the film plays, "Now playing" and the style's name no longer fit beside "Style
+   preview" and wrap to a second line, which section 5's margin-left: auto pushed to the right, off every left line
+   (container-edges, SR-6); the wrapped line now starts on the left line like the first, and on one line the band's
+   space-between still sets it at the right */
+@media (max-width: 639px) { .hero--dancer .band__now { margin-left: 0; } }
 
 /* ---- the style's story (#about.about--statement), the band's two screens (.g2; .g2m on a phone). Two groups, each one
    screen on a phone and a tablet: the dealt statement (the h2, set very large by letters-assemble's own CSS), the first
