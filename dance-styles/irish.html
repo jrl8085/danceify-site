@@ -121,6 +121,15 @@
       },
       "sameAs": [
         "https://apps.apple.com/app/id6760788471"
+      ],
+      "email": "danceify.app@gmail.com",
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "contactType": "customer support",
+          "email": "danceify.app@gmail.com",
+          "url": "https://danceifyapp.com/support.html"
+        }
       ]
     },
     {
@@ -182,6 +191,7 @@
           "name": "Coin packs (one-time)",
           "price": "3.99",
           "priceCurrency": "USD",
+          "eligibleRegion": "US",
           "description": "One-time coin packs start at $3.99 (US)."
         },
         {
@@ -189,10 +199,21 @@
           "name": "Creation Weekly",
           "price": "11.99",
           "priceCurrency": "USD",
+          "eligibleRegion": "US",
+          "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": "11.99",
+            "priceCurrency": "USD",
+            "referenceQuantity": {
+              "@type": "QuantitativeValue",
+              "value": 1,
+              "unitCode": "WEE"
+            }
+          },
           "description": "$11.99 a week in the US with 4,000 coins a week. No free trial; eligible new subscribers may get the first week for $2.99 (US) with 1,200 coins, then $11.99 a week."
         }
       ],
-      "dateModified": "2026-11-26"
+      "dateModified": "2026-11-29"
     },
     {
       "@type": "WebPage",
@@ -207,10 +228,15 @@
       "about": {
         "@id": "https://danceifyapp.com/#app"
       },
-      "dateModified": "2026-11-06",
-      "video": {
-        "@id": "https://danceifyapp.com/dance-styles/irish.html#video"
-      },
+      "dateModified": "2026-11-29",
+      "video": [
+        {
+          "@id": "https://danceifyapp.com/dance-styles/irish.html#video"
+        },
+        {
+          "@id": "https://danceifyapp.com/dance-styles/irish.html#video-1"
+        }
+      ],
       "primaryImageOfPage": {
         "@type": "ImageObject",
         "url": "https://danceifyapp.com/media/dancers/irishdance-poster-720.jpg",
@@ -233,6 +259,21 @@
       "creator": {
         "@id": "https://danceifyapp.com/#org"
       },
+      "publisher": {
+        "@id": "https://danceifyapp.com/#org"
+      }
+    },
+    {
+      "@type": "VideoObject",
+      "@id": "https://danceifyapp.com/dance-styles/irish.html#video-1",
+      "name": "A ginger tabby cat up on its hind legs, doing an Irish step dance in a stone hall",
+      "description": "A Danceify style preview: a ginger tabby cat up on its hind legs, doing an Irish step dance in a stone hall",
+      "thumbnailUrl": [
+        "https://danceifyapp.com/media/styles/irishdance/cat-dance-poster-360.jpg"
+      ],
+      "contentUrl": "https://danceifyapp.com/media/styles/irishdance/cat-dance-540.mp4",
+      "uploadDate": "2026-11-29",
+      "duration": "PT4S",
       "publisher": {
         "@id": "https://danceifyapp.com/#org"
       }

@@ -215,6 +215,18 @@
       <a href="../privacy.html">Privacy</a>
       <a href="../terms.html">Terms</a>
     </div>
+    <!-- footer-langs:start home -->
+    <div class="links footer-langs">
+      <a href="/" hreflang="en" lang="en">English</a>
+      <a href="/de/" hreflang="de" lang="de">Deutsch</a>
+      <a href="/es/" hreflang="es" lang="es">Español</a>
+      <a href="/fr/" hreflang="fr" lang="fr">Français</a>
+      <a href="/it/" hreflang="it" lang="it">Italiano</a>
+      <a href="/ja/" hreflang="ja" lang="ja">日本語</a>
+      <a href="/ko/" hreflang="ko" lang="ko">한국어</a>
+      <a href="/pt-br/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a>
+    </div>
+    <!-- footer-langs:end -->
     <div class="meta">&copy;2026 &middot; Danceify &middot; NYC</div>
   </footer>
 
@@ -324,6 +336,15 @@
       },
       "sameAs": [
         "https://apps.apple.com/app/id6760788471"
+      ],
+      "email": "danceify.app@gmail.com",
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "contactType": "customer support",
+          "email": "danceify.app@gmail.com",
+          "url": "https://danceifyapp.com/support.html"
+        }
       ]
     },
     {
@@ -385,6 +406,7 @@
           "name": "Coin packs (one-time)",
           "price": "3.99",
           "priceCurrency": "USD",
+          "eligibleRegion": "US",
           "description": "One-time coin packs start at $3.99 (US)."
         },
         {
@@ -392,10 +414,21 @@
           "name": "Creation Weekly",
           "price": "11.99",
           "priceCurrency": "USD",
+          "eligibleRegion": "US",
+          "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": "11.99",
+            "priceCurrency": "USD",
+            "referenceQuantity": {
+              "@type": "QuantitativeValue",
+              "value": 1,
+              "unitCode": "WEE"
+            }
+          },
           "description": "$11.99 a week in the US with 4,000 coins a week. No free trial; eligible new subscribers may get the first week for $2.99 (US) with 1,200 coins, then $11.99 a week."
         }
       ],
-      "dateModified": "2026-11-26"
+      "dateModified": "2026-11-29"
     },
     {
       "@type": "WebPage",
@@ -409,7 +442,97 @@
       "about": {
         "@id": "https://danceifyapp.com/#app"
       },
-      "dateModified": "2026-11-10"
+      "dateModified": "2026-11-29",
+      "description": "Make an EDM Shuffle dance video from one photo of a person, baby, dog or cat with Danceify, an iPhone app. A 10-second video. Free to download, no account.",
+      "video": [
+        {
+          "@id": "https://danceifyapp.com/dance-styles/edm-shuffle.html#video"
+        },
+        {
+          "@id": "https://danceifyapp.com/dance-styles/edm-shuffle.html#video-1"
+        },
+        {
+          "@id": "https://danceifyapp.com/dance-styles/edm-shuffle.html#video-2"
+        },
+        {
+          "@id": "https://danceifyapp.com/dance-styles/edm-shuffle.html#video-3"
+        },
+        {
+          "@id": "https://danceifyapp.com/dance-styles/edm-shuffle.html#video-4"
+        }
+      ]
+    },
+    {
+      "@type": "VideoObject",
+      "@id": "https://danceifyapp.com/dance-styles/edm-shuffle.html#video",
+      "name": "EDM Shuffle dance preview made with Danceify",
+      "description": "A 4-second preview of an EDM Shuffle dance made with Danceify, an iPhone app that turns one photo into a 10-second dance video.",
+      "thumbnailUrl": [
+        "https://storage.googleapis.com/danceify-assets/regular/previews/adult/edmshuffle/hero-c1d21c5c.jpg"
+      ],
+      "contentUrl": "https://storage.googleapis.com/danceify-assets/regular/previews/adult/edmshuffle/hero-5b7541dc.mp4",
+      "uploadDate": "2026-10-27T19:35:51-05:00",
+      "duration": "PT4S",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://danceifyapp.com/#org"
+      }
+    },
+    {
+      "@type": "VideoObject",
+      "@id": "https://danceifyapp.com/dance-styles/edm-shuffle.html#video-1",
+      "name": "A person dancing EDM Shuffle in Danceify",
+      "description": "Preview: a person dancing EDM Shuffle in Danceify",
+      "thumbnailUrl": [
+        "https://storage.googleapis.com/danceify-assets/regular/previews/adult/edmshuffle/tile-cb15678b.jpg"
+      ],
+      "contentUrl": "https://storage.googleapis.com/danceify-assets/regular/previews/adult/edmshuffle/tile-2a3cc98b.mp4",
+      "uploadDate": "2026-10-26T18:09:36-05:00",
+      "publisher": {
+        "@id": "https://danceifyapp.com/#org"
+      }
+    },
+    {
+      "@type": "VideoObject",
+      "@id": "https://danceifyapp.com/dance-styles/edm-shuffle.html#video-2",
+      "name": "A baby dancing EDM Shuffle in Danceify",
+      "description": "Preview: a baby dancing EDM Shuffle in Danceify",
+      "thumbnailUrl": [
+        "https://storage.googleapis.com/danceify-assets/regular/previews/baby/edmshuffle/tile-396f7c96.jpg"
+      ],
+      "contentUrl": "https://storage.googleapis.com/danceify-assets/regular/previews/baby/edmshuffle/tile-e0c540f7.mp4",
+      "uploadDate": "2026-10-27T19:35:51-05:00",
+      "publisher": {
+        "@id": "https://danceifyapp.com/#org"
+      }
+    },
+    {
+      "@type": "VideoObject",
+      "@id": "https://danceifyapp.com/dance-styles/edm-shuffle.html#video-3",
+      "name": "A dog dancing EDM Shuffle in Danceify",
+      "description": "Preview: a dog dancing EDM Shuffle in Danceify",
+      "thumbnailUrl": [
+        "https://storage.googleapis.com/danceify-assets/regular/previews/dog/edmshuffle/tile-1e22b1f9.jpg"
+      ],
+      "contentUrl": "https://storage.googleapis.com/danceify-assets/regular/previews/dog/edmshuffle/tile-6ac2da86.mp4",
+      "uploadDate": "2026-10-27T19:35:51-05:00",
+      "publisher": {
+        "@id": "https://danceifyapp.com/#org"
+      }
+    },
+    {
+      "@type": "VideoObject",
+      "@id": "https://danceifyapp.com/dance-styles/edm-shuffle.html#video-4",
+      "name": "A cat dancing EDM Shuffle in Danceify",
+      "description": "Preview: a cat dancing EDM Shuffle in Danceify",
+      "thumbnailUrl": [
+        "https://storage.googleapis.com/danceify-assets/regular/previews/cat/edmshuffle/tile-1b659cca.jpg"
+      ],
+      "contentUrl": "https://storage.googleapis.com/danceify-assets/regular/previews/cat/edmshuffle/tile-a953a85a.mp4",
+      "uploadDate": "2026-10-27T19:35:51-05:00",
+      "publisher": {
+        "@id": "https://danceifyapp.com/#org"
+      }
     }
   ]
 }

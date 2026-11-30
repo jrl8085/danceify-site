@@ -171,6 +171,15 @@
       },
       "sameAs": [
         "https://apps.apple.com/app/id6760788471"
+      ],
+      "email": "danceify.app@gmail.com",
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "contactType": "customer support",
+          "email": "danceify.app@gmail.com",
+          "url": "https://danceifyapp.com/support.html"
+        }
       ]
     },
     {
@@ -232,6 +241,7 @@
           "name": "Coin packs (one-time)",
           "price": "3.99",
           "priceCurrency": "USD",
+          "eligibleRegion": "US",
           "description": "One-time coin packs start at $3.99 (US)."
         },
         {
@@ -239,16 +249,27 @@
           "name": "Creation Weekly",
           "price": "11.99",
           "priceCurrency": "USD",
+          "eligibleRegion": "US",
+          "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": "11.99",
+            "priceCurrency": "USD",
+            "referenceQuantity": {
+              "@type": "QuantitativeValue",
+              "value": 1,
+              "unitCode": "WEE"
+            }
+          },
           "description": "$11.99 a week in the US with 4,000 coins a week. No free trial; eligible new subscribers may get the first week for $2.99 (US) with 1,200 coins, then $11.99 a week."
         }
       ],
-      "dateModified": "2026-11-26"
+      "dateModified": "2026-11-29"
     },
     {
       "@type": "WebPage",
       "@id": "https://danceifyapp.com/blog/make-baby-dance-video.html#webpage",
       "url": "https://danceifyapp.com/blog/make-baby-dance-video.html",
-      "name": "Baby Dance Video Tips: Best Photos and Styles for an AI Dancing Baby Video",
+      "name": "Baby Dance Video Tips: Best Photos and Styles | Danceify",
       "inLanguage": "en",
       "isPartOf": {
         "@id": "https://danceifyapp.com/#website"
@@ -262,6 +283,25 @@
         "url": "https://danceifyapp.com/media/pairs/baby/dance-poster-540.jpg",
         "width": 540,
         "height": 946
+      },
+      "description": "Photo tips and dance styles for a dancing baby video with Danceify, an iPhone app that turns one baby photo into a 10-second dance video in 17 styles.",
+      "video": {
+        "@id": "https://danceifyapp.com/blog/make-baby-dance-video.html#video-1"
+      }
+    },
+    {
+      "@type": "VideoObject",
+      "@id": "https://danceifyapp.com/blog/make-baby-dance-video.html#video-1",
+      "name": "A toddler dancing Belly Dance with both arms out, in the same room",
+      "description": "The dance Danceify made from one photo: the same toddler dancing Belly Dance with both arms out, in the same room",
+      "thumbnailUrl": [
+        "https://danceifyapp.com/media/pairs/baby/dance-poster-540.jpg"
+      ],
+      "contentUrl": "https://danceifyapp.com/media/pairs/baby/dance-540.mp4",
+      "uploadDate": "2026-11-10",
+      "duration": "PT4S",
+      "publisher": {
+        "@id": "https://danceifyapp.com/#org"
       }
     }
   ]

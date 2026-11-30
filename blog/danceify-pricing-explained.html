@@ -195,6 +195,15 @@
       },
       "sameAs": [
         "https://apps.apple.com/app/id6760788471"
+      ],
+      "email": "danceify.app@gmail.com",
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "contactType": "customer support",
+          "email": "danceify.app@gmail.com",
+          "url": "https://danceifyapp.com/support.html"
+        }
       ]
     },
     {
@@ -256,6 +265,7 @@
           "name": "Coin packs (one-time)",
           "price": "3.99",
           "priceCurrency": "USD",
+          "eligibleRegion": "US",
           "description": "One-time coin packs start at $3.99 (US)."
         },
         {
@@ -263,16 +273,27 @@
           "name": "Creation Weekly",
           "price": "11.99",
           "priceCurrency": "USD",
+          "eligibleRegion": "US",
+          "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": "11.99",
+            "priceCurrency": "USD",
+            "referenceQuantity": {
+              "@type": "QuantitativeValue",
+              "value": 1,
+              "unitCode": "WEE"
+            }
+          },
           "description": "$11.99 a week in the US with 4,000 coins a week. No free trial; eligible new subscribers may get the first week for $2.99 (US) with 1,200 coins, then $11.99 a week."
         }
       ],
-      "dateModified": "2026-11-26"
+      "dateModified": "2026-11-29"
     },
     {
       "@type": "WebPage",
       "@id": "https://danceifyapp.com/blog/danceify-pricing-explained.html#webpage",
       "url": "https://danceifyapp.com/blog/danceify-pricing-explained.html",
-      "name": "Danceify Pricing Explained (November 2026): Is It Free, the $2.99 First Week, What Coins Buy",
+      "name": "Danceify Pricing Explained: Is It Free, What Coins Buy | Danceify",
       "inLanguage": "en",
       "isPartOf": {
         "@id": "https://danceifyapp.com/#website"
@@ -281,7 +302,8 @@
         "@id": "https://danceifyapp.com/#app"
       },
       "datePublished": "2026-11-10",
-      "dateModified": "2026-11-10"
+      "dateModified": "2026-11-29",
+      "description": "Danceify is free to download; videos use coins. Coin packs from $3.99 (US), Creation Weekly $11.99 a week with 4,000 coins, first week $2.99 for eligible new subscribers, no free trial. Local prices, how to cancel."
     }
   ]
 }

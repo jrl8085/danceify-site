@@ -7,6 +7,7 @@
 <meta name="description" content="Danceify è un'app per iPhone che trasforma una foto di una persona, un bimbo, un cane o un gatto in un video di danza di 10 secondi in 17 stili. Gratis da scaricare, senza account.">
 <link rel="canonical" href="https://danceifyapp.com/it/">
 <!-- hreflang:start -->
+<meta http-equiv="content-language" content="it">
 <link rel="alternate" hreflang="en" href="https://danceifyapp.com/">
 <link rel="alternate" hreflang="de" href="https://danceifyapp.com/de/">
 <link rel="alternate" hreflang="es" href="https://danceifyapp.com/es/">
@@ -114,6 +115,15 @@
       },
       "sameAs": [
         "https://apps.apple.com/app/id6760788471"
+      ],
+      "email": "danceify.app@gmail.com",
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "contactType": "customer support",
+          "email": "danceify.app@gmail.com",
+          "url": "https://danceifyapp.com/support.html"
+        }
       ]
     },
     {
@@ -175,6 +185,7 @@
           "name": "Coin packs (one-time)",
           "price": "3.99",
           "priceCurrency": "USD",
+          "eligibleRegion": "US",
           "description": "One-time coin packs start at $3.99 (US)."
         },
         {
@@ -182,10 +193,21 @@
           "name": "Creation Weekly",
           "price": "11.99",
           "priceCurrency": "USD",
+          "eligibleRegion": "US",
+          "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": "11.99",
+            "priceCurrency": "USD",
+            "referenceQuantity": {
+              "@type": "QuantitativeValue",
+              "value": 1,
+              "unitCode": "WEE"
+            }
+          },
           "description": "$11.99 a week in the US with 4,000 coins a week. No free trial; eligible new subscribers may get the first week for $2.99 (US) with 1,200 coins, then $11.99 a week."
         }
       ],
-      "dateModified": "2026-11-26"
+      "dateModified": "2026-11-29"
     },
     {
       "@type": "WebPage",
@@ -199,7 +221,8 @@
       "about": {
         "@id": "https://danceifyapp.com/#app"
       },
-      "dateModified": "2026-11-10"
+      "dateModified": "2026-11-29",
+      "description": "Danceify è un'app per iPhone che trasforma una foto di una persona, un bimbo, un cane o un gatto in un video di danza di 10 secondi in 17 stili. Gratis da scaricare, senza account."
     }
   ]
 }
