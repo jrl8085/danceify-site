@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-type="software" data-radius="sharp" data-buttons="solid" data-motion>
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>De foto a video de baile en iPhone — Convierte una foto en un video de baile con IA | Danceify</title>
 <meta name="description" content="Convierte una foto en un video de baile: Danceify, una app para iPhone, hace un video de baile de 10 segundos de una persona, un bebé, un perro o un gato en 17 estilos. Sin cuenta.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-video-preview:-1, max-snippet:-1">
 <link rel="canonical" href="https://danceifyapp.com/es/photo-to-dance-video/">
 <!-- hreflang:start -->
 <meta http-equiv="content-language" content="es">
@@ -35,65 +36,34 @@
 <meta name="color-scheme" content="dark">
 <!-- icons:end -->
 <meta name="apple-itunes-app" content="app-id=6760788471">
-<meta name="robots" content="index, follow, max-image-preview:large, max-video-preview:-1, max-snippet:-1">
-
-<!-- Open Graph -->
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
 <meta property="og:title" content="App de foto a video de baile para iPhone — Danceify">
 <meta property="og:description" content="Convierte una foto en un video de baile: Danceify, una app para iPhone, hace un video de baile de 10 segundos de una persona, un bebé, un perro o un gato en 17 estilos. Sin cuenta.">
-<meta property="og:image" content="https://storage.googleapis.com/danceify-assets/regular/previews/adult/salsa/hero-cb9c833e.jpg">
-<meta property="og:url" content="https://danceifyapp.com/es/photo-to-dance-video/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Danceify">
+<meta property="og:image" content="https://danceifyapp.com/media/og/you.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Danceify, app para iPhone: una mujer con top verde y pantalón negro bailando en una sala de estar luminosa">
+<meta property="og:url" content="https://danceifyapp.com/es/photo-to-dance-video/">
 <meta property="og:locale" content="es_ES">
-
-<!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="App de foto a video de baile para iPhone — Danceify">
 <meta name="twitter:description" content="Convierte una foto en un video de baile: Danceify, una app para iPhone, hace un video de baile de 10 segundos de una persona, un bebé, un perro o un gato en 17 estilos. Sin cuenta.">
-<meta name="twitter:image" content="https://storage.googleapis.com/danceify-assets/regular/previews/adult/salsa/hero-cb9c833e.jpg">
-
+<meta name="twitter:image" content="https://danceifyapp.com/media/og/you.jpg">
+<link rel="preload" href="/assets/fonts/mona-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="/media/pairs/you/dance-poster-540.jpg" imagesrcset="/media/pairs/you/dance-poster-360.jpg 360w, /media/pairs/you/dance-poster-540.jpg 540w" imagesizes="(max-width: 639px) 210px, (max-width: 1023px) 320px, (max-width: 1279px) 310px, 370px" fetchpriority="high">
+<link rel="stylesheet" href="/assets/system.css">
+<link rel="stylesheet" href="/assets/motion/motion.css">
+<link rel="stylesheet" href="/assets/layout/layout.css">
+<link rel="stylesheet" href="/assets/site.css?v=20261128">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="/assets/moments/moments.js"><link rel="modulepreload" href="/assets/moments/lib.js"><link rel="modulepreload" href="/assets/moments/liquid-type/moment.js"><link rel="modulepreload" href="/assets/moments/pinned-chapters/moment.js">
 <!-- Google Analytics 4 -->
 <script>if (location.hostname === "danceifyapp.com") { document.head.appendChild(Object.assign(document.createElement('script'),{async:true,src:'https://www.googletagmanager.com/gtag/js?id=G-S0LME60XS4'}));window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-S0LME60XS4');document.addEventListener('click',function(e){var el=e.target.closest('[data-event]');if(!el)return;var ev=el.getAttribute('data-event');var isAS=ev.indexOf('appstore')!==-1;gtag('event',isAS?'app_store_click':ev,{event_label:ev,link_url:el.href||''});}); }</script>
-
-<link rel="stylesheet" href="/style.css">
-<style>
-  .lede{font-size:1.08rem;color:var(--dim);max-width:720px;margin:20px auto 0;line-height:1.7;}
-  .lede strong{color:var(--ink);font-weight:600;}
-  .narrow{max-width:720px;margin-left:auto;margin-right:auto;}
-  .preview-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin-top:14px;}
-  .preview-card{position:relative;display:block;aspect-ratio:4/5;overflow:hidden;background:var(--card);}
-  .preview-card video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;}
-  .preview-card .style-card__overlay{position:absolute;bottom:0;left:0;right:0;padding:20px 14px 14px;background:linear-gradient(to top,rgba(0,0,0,.75) 0%,rgba(0,0,0,.3) 50%,transparent 100%);pointer-events:none;}
-  .preview-note{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:1.2px;color:var(--faint);text-transform:uppercase;margin-top:10px;}
-  .related-grid{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;}
-  .related-grid a{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;padding:8px 14px;border:1px solid var(--line);color:var(--dim);border-bottom:1px solid var(--line);}
-  .related-grid a:hover{border-color:var(--accent);color:var(--accent);}
-  .faq-item{border:1px solid var(--line);padding:20px;margin-bottom:8px;}
-  .faq-item h3{font-family:'Inter',sans-serif;font-weight:800;font-size:.95rem;text-transform:uppercase;letter-spacing:.04em;color:var(--ink);margin-bottom:10px;}
-  .faq-item p{margin-bottom:0;font-size:.92rem;}
-  .faq-item p+p{margin-top:10px;}
-  .usecase-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0;border:1px solid var(--line);margin-top:14px;}
-  .usecase{display:flex;flex-direction:column;gap:4px;padding:24px 20px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);transition:background .15s;}
-  .usecase:nth-child(2n){border-right:0;}
-  .usecase:nth-child(n+3){border-bottom:0;}
-  .usecase:hover{background:rgba(255,45,111,.06);border-bottom-color:var(--line);}
-  .usecase strong{font-family:'Inter',sans-serif;font-weight:900;font-stretch:75%;font-size:.95rem;letter-spacing:.04em;text-transform:uppercase;color:var(--ink);}
-  .usecase span{font-size:.85rem;color:var(--dim);line-height:1.55;}
-  .usecase em{font-family:'JetBrains Mono',monospace;font-style:normal;font-size:10px;letter-spacing:1.5px;color:var(--accent);text-transform:uppercase;margin-top:6px;}
-  @media (max-width:640px){.preview-grid{grid-template-columns:repeat(2,1fr);}.usecase-grid{grid-template-columns:1fr;}.usecase{border-right:0;}.usecase:nth-child(n+3){border-bottom:1px solid var(--line);}.usecase:last-child{border-bottom:0;}}
-  .glance{display:grid;grid-template-columns:minmax(140px,220px) 1fr;border:1px solid var(--line);margin:14px 0 0}
-  .glance dt,.glance dd{padding:12px 16px;border-bottom:1px solid var(--line);margin:0}
-  .glance dt{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--faint);padding-top:15px}
-  .glance dd{color:var(--ink);font-size:.92rem;line-height:1.6}
-  .glance dt:last-of-type,.glance dd:last-of-type{border-bottom:0}
-  .glance-note{font-size:.85rem;margin-top:12px}
-  @media (max-width:640px){.glance{grid-template-columns:1fr}.glance dt{border-bottom:0;padding-bottom:0}}
-  .lang-switch{font-size:.8rem;color:var(--faint);margin:-12px 0 20px;text-align:right}
-  .lang-switch a{color:var(--dim)}
-  .footer .links{flex-wrap:wrap;gap:10px 22px}
-  .footer .footer-langs{flex-basis:100%;gap:10px 18px}
-</style>
-
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -104,7 +74,7 @@
       "name": "¿Qué app convierte una foto en un video de baile?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Danceify: AI Dog & Cat Dance («Danceify - Videos de Baile IA» en la App Store de México y España), una app para iPhone y iPad (ID de App Store 6760788471). Elige una foto de una persona, un bebé, un perro o un gato y uno de los 17 estilos de baile, y obtienes un video de baile de 10 segundos que puedes guardar y compartir. Es gratis de descargar y no necesita cuenta; los videos usan monedas."
+        "text": "Danceify: AI Dog & Cat Dance («Danceify - Videos de Baile IA» en la App Store de México y España), una app para iPhone que también funciona en iPad (ID de App Store 6760788471). Elige una foto de una persona, un bebé, un perro o un gato y uno de los 17 estilos de baile, y obtienes un video de baile de 10 segundos que puedes guardar y compartir. Es gratis de descargar y no necesita cuenta; los videos usan monedas."
       }
     },
     {
@@ -152,7 +122,7 @@
       "name": "¿Hay versión para Android o web?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Danceify es una app para iPhone y iPad en la App Store. No hay versión para Android ni web. Descárgala en la App Store."
+        "text": "Danceify es una app para iPhone (también funciona en iPad) en la App Store. No hay versión para Android ni web. Descárgala en la App Store."
       }
     },
     {
@@ -162,41 +132,6 @@
         "@type": "Answer",
         "text": "Sí. Cada video dura unos 10 segundos, incluye una pista de música y se guarda en tu carrete, así que puedes publicarlo en TikTok, Instagram Reels o Stories, o enviarlo por iMessage o WhatsApp. Una foto vertical da el mejor encuadre para redes sociales."
       }
-    }
-  ]
-}
-</script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "HowTo",
-  "name": "Cómo convertir una foto en un video de baile con Danceify",
-  "description": "Danceify convierte una foto en un video de baile con IA de 10 segundos: la persona de la foto, con la misma cara, la misma ropa y el mismo cuerpo, bailando una coreografía de verdad con música en cualquiera de los 17 estilos. Tarda unos minutos en la app para iOS y no hay que registrarse; también funciona con bebés, perros y gatos.",
-  "totalTime": "PT5M",
-  "tool": [
-    {
-      "@type": "HowToTool",
-      "name": "Danceify para iOS"
-    }
-  ],
-  "step": [
-    {
-      "@type": "HowToStep",
-      "position": 1,
-      "name": "Elige quién baila y un estilo",
-      "text": "Elige ADULTO (o BEBÉ, PERRO, GATO) y uno de los 17 estilos de baile. Cada estilo tiene su propia coreografía y sus pistas de música; tú eliges la pista."
-    },
-    {
-      "@type": "HowToStep",
-      "position": 2,
-      "name": "Elige una foto",
-      "text": "Una sola persona, de pie, mirando a la cámara, con el cuerpo completo de la cabeza a los pies en el encuadre. La IA conserva la cara, el pelo, el tono de piel y la ropa exactamente como en la foto."
-    },
-    {
-      "@type": "HowToStep",
-      "position": 3,
-      "name": "Recibe tu video",
-      "text": "Elige una pista y toca CREAR. El video de 10 segundos se procesa en los servidores de Danceify en unos minutos y llega a tu Biblioteca. Guárdalo en tu carrete y compártelo donde quieras."
     }
   ]
 }
@@ -365,25 +300,25 @@
         },
         {
           "@id": "https://danceifyapp.com/es/photo-to-dance-video/#video-2"
-        },
-        {
-          "@id": "https://danceifyapp.com/es/photo-to-dance-video/#video-3"
-        },
-        {
-          "@id": "https://danceifyapp.com/es/photo-to-dance-video/#video-4"
         }
-      ]
+      ],
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://danceifyapp.com/media/pairs/you/dance-poster-540.jpg",
+        "width": 540,
+        "height": 946
+      }
     },
     {
       "@type": "VideoObject",
       "@id": "https://danceifyapp.com/es/photo-to-dance-video/#video-1",
-      "name": "Una persona bailando Salsa en Danceify",
-      "description": "Vista previa: una persona bailando Salsa en Danceify",
+      "name": "La misma mujer bailando Belly Dance en la misma sala de estar luminosa",
+      "description": "El baile que Danceify creó a partir de esa foto: la misma mujer bailando Belly Dance en la misma sala de estar luminosa",
       "thumbnailUrl": [
-        "https://storage.googleapis.com/danceify-assets/regular/previews/adult/salsa/tile-8d45ed7b.jpg"
+        "https://danceifyapp.com/media/pairs/you/dance-poster-540.jpg"
       ],
-      "contentUrl": "https://storage.googleapis.com/danceify-assets/regular/previews/adult/salsa/tile-a2cfa2f8.mp4",
-      "uploadDate": "2026-10-26T18:09:36-05:00",
+      "contentUrl": "https://danceifyapp.com/media/pairs/you/dance-540.mp4",
+      "duration": "PT6S",
       "publisher": {
         "@id": "https://danceifyapp.com/#org"
       }
@@ -391,41 +326,13 @@
     {
       "@type": "VideoObject",
       "@id": "https://danceifyapp.com/es/photo-to-dance-video/#video-2",
-      "name": "Una persona bailando Hip-Hop en Danceify",
-      "description": "Vista previa: una persona bailando Hip-Hop en Danceify",
+      "name": "Un joven con sudadera negra con capucha y pantalón cargo bailando EDM Shuffle en un escenario bajo haces de luz cruzados",
+      "description": "Una vista previa de estilo en Danceify: un joven con sudadera negra con capucha y pantalón cargo bailando EDM Shuffle en un escenario bajo haces de luz cruzados",
       "thumbnailUrl": [
-        "https://storage.googleapis.com/danceify-assets/regular/previews/adult/hiphop/tile-60c48d99.jpg"
+        "https://danceifyapp.com/media/dancers/edmshuffle-poster-720.jpg"
       ],
-      "contentUrl": "https://storage.googleapis.com/danceify-assets/regular/previews/adult/hiphop/tile-c7a1d880.mp4",
-      "uploadDate": "2026-10-26T18:09:36-05:00",
-      "publisher": {
-        "@id": "https://danceifyapp.com/#org"
-      }
-    },
-    {
-      "@type": "VideoObject",
-      "@id": "https://danceifyapp.com/es/photo-to-dance-video/#video-3",
-      "name": "Una persona bailando TikTok Viral en Danceify",
-      "description": "Vista previa: una persona bailando TikTok Viral en Danceify",
-      "thumbnailUrl": [
-        "https://storage.googleapis.com/danceify-assets/regular/previews/adult/tiktok/tile-bcfe7423.jpg"
-      ],
-      "contentUrl": "https://storage.googleapis.com/danceify-assets/regular/previews/adult/tiktok/tile-aa95028a.mp4",
-      "uploadDate": "2026-10-26T18:09:36-05:00",
-      "publisher": {
-        "@id": "https://danceifyapp.com/#org"
-      }
-    },
-    {
-      "@type": "VideoObject",
-      "@id": "https://danceifyapp.com/es/photo-to-dance-video/#video-4",
-      "name": "Una persona bailando EDM Shuffle en Danceify",
-      "description": "Vista previa: una persona bailando EDM Shuffle en Danceify",
-      "thumbnailUrl": [
-        "https://storage.googleapis.com/danceify-assets/regular/previews/adult/edmshuffle/tile-cb15678b.jpg"
-      ],
-      "contentUrl": "https://storage.googleapis.com/danceify-assets/regular/previews/adult/edmshuffle/tile-2a3cc98b.mp4",
-      "uploadDate": "2026-10-26T18:09:36-05:00",
+      "contentUrl": "https://danceifyapp.com/videos/edmshuffle.mp4",
+      "duration": "PT10S",
       "publisher": {
         "@id": "https://danceifyapp.com/#org"
       }
@@ -435,213 +342,376 @@
 </script>
 </head>
 <body>
-<div class="container container--wide">
-
-  <header class="topbar">
-    <a href="/es/" style="border:0;">
-      <div class="brand">
-        <span class="dot"></span>
-        <span class="tag">Danceify</span>
-      </div>
-    </a>
-    <nav class="nav">
-      <a href="/es/ai-dance-video-app/">Casos de uso</a>
-      <a href="/es/make-my-dog-dance-video/">Perros</a>
-      <a href="/es/ai-cat-dance/">Gatos</a>
-      <a href="/es/dancing-baby-video/">Bebés</a>
-      <a href="/es/photo-to-dance-video/">Fotos</a>
-      <a href="/es/faq.html">Preguntas</a>
+<!-- type: software (an iPhone app)
+     port (phase 5C): the es page on this template, its words from the live es page (82466c6) and tools/i18n/ui.json (es)
+     deal: the client's board (Dog-page.dc.html), built as drawn, not re-dealt (plan 3.3): hero split, the kit's plain nav
+           bar, close close-word, footer footer-columns, rhythm surface-pairs (the price band on #111114), buttons solid,
+           mark: the client's wordmark; palette and type: the client's own (start.mjs brand, Mona Sans + JetBrains Mono)
+     moments: liquid-type on #sitting (a statement section of its own) and pinned-chapters on #how (three steps beside
+           one frame), dealt by moments.mjs pick --page software --count 2 --fits section,statement
+           --exclude marquee-row,counter-rolls,giant-type-pass, history .taste-skill/history.json, seed 3125d737
+     media: the green-top honest pair in the hero (the photo beside the dance the app made from it); the styles wall is
+           the app's eight clean dancers and the green-top example (addendum default 8: no woman in blue), as the styles
+           index's YOU panel; a style preview in How (the EDM Shuffle dancer, chip "style preview", never beside a "Your
+           photo" card); Tips shows the pair's own photo alone (no second adult pair exists); How uses the Baby tab's
+           captures (no adult capture without the woman in blue, until the re-shoot); the dog poster in More from the
+           retouched set (/media, v2)
+     port: the photo page on the T2 template (phase 5): the dog page's sections, deal and moments, the photo page's own
+           words (82466c6) and media; the statement's id is the page's own (#keeps); copy deck .work/copy/photo.md -->
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Ir al contenido</a>
+    <a class="nav__logo" href="/es/"><img src="/media/brand/wordmark.svg" alt="Danceify" width="94" height="28"></a>
+    <nav class="nav__links" aria-label="Principal">
+      <div class="nav__item"><a class="nav__link" href="/es/make-my-dog-dance-video/">Perros</a></div>
+      <div class="nav__item"><a class="nav__link" href="/es/ai-cat-dance/">Gatos</a></div>
+      <div class="nav__item"><a class="nav__link" href="/es/dancing-baby-video/">Bebés</a></div>
+      <div class="nav__item"><a class="nav__link" href="/es/photo-to-dance-video/" aria-current="page">Personas</a></div>
+      <div class="nav__item"><a class="nav__link" href="/dance-styles/" hreflang="en">Estilos</a></div>
+      <div class="nav__item"><a class="nav__link" href="/es/faq.html">Preguntas</a></div>
     </nav>
-  </header>
-  <!-- lang-switch:start -->
-  <nav class="lang-switch" aria-label="Idioma"><a href="/photo-to-dance-video/" hreflang="en" lang="en">English</a> &middot; <a href="/de/photo-to-dance-video/" hreflang="de" lang="de">Deutsch</a> &middot; <span aria-current="page" lang="es">Español</span> &middot; <a href="/fr/photo-to-dance-video/" hreflang="fr" lang="fr">Français</a> &middot; <a href="/it/photo-to-dance-video/" hreflang="it" lang="it">Italiano</a> &middot; <a href="/ja/photo-to-dance-video/" hreflang="ja" lang="ja">日本語</a> &middot; <a href="/ko/photo-to-dance-video/" hreflang="ko" lang="ko">한국어</a> &middot; <a href="/pt-br/photo-to-dance-video/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></nav>
-  <!-- lang-switch:end -->
-
-  <section class="hero hero--home">
-    <h1 class="hero__headline">De foto a video de baile</h1>
-    <p class="lede"><strong>Danceify</strong> convierte una foto en un video de baile con IA de 10 segundos: la persona de la foto, con la misma cara, la misma ropa y el mismo cuerpo, bailando una coreografía de verdad con música en cualquiera de los 17 estilos. Tarda unos minutos en la app para iPhone y <strong>no hay que registrarse</strong>; también funciona con bebés, perros y gatos.</p>
-    <a href="https://apps.apple.com/app/id6760788471" class="cta-badge cta-badge--hero" data-event="es_adult_page_hero_appstore_click" aria-label="Descarga Danceify en la App Store"><svg class="cta-badge__icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg><span class="cta-badge__text"><span class="cta-badge__pre">Descárgalo en el</span><span class="cta-badge__title">App Store</span></span></a>
-    <p class="hero__proof">Sin registro &middot; iPhone &middot; video de 10 segundos con música &middot; normalmente listo en unos minutos</p>
-  </section>
-
-  <section class="section-block">
-    <h2 data-num="01">Cómo se ve un video de foto a baile</h2>
-    <p class="showcase-sub">Las vistas previas de la app: Salsa, Hip-Hop, TikTok Viral y el nuevo EDM Shuffle</p>
-    <div class="preview-grid">
-      <div class="preview-card">
-        <video loop muted playsinline preload="none" poster="https://storage.googleapis.com/danceify-assets/regular/previews/adult/salsa/tile-8d45ed7b.jpg" aria-label="Vista previa: una persona bailando Salsa en Danceify">
-          <source src="https://storage.googleapis.com/danceify-assets/regular/previews/adult/salsa/tile-a2cfa2f8.mp4" type="video/mp4">
-        </video>
-        <div class="style-card__overlay"><span class="style-card__name">Persona · Salsa</span></div>
-      </div>
-      <div class="preview-card">
-        <video loop muted playsinline preload="none" poster="https://storage.googleapis.com/danceify-assets/regular/previews/adult/hiphop/tile-60c48d99.jpg" aria-label="Vista previa: una persona bailando Hip-Hop en Danceify">
-          <source src="https://storage.googleapis.com/danceify-assets/regular/previews/adult/hiphop/tile-c7a1d880.mp4" type="video/mp4">
-        </video>
-        <div class="style-card__overlay"><span class="style-card__name">Persona · Hip-Hop</span></div>
-      </div>
-      <div class="preview-card">
-        <video loop muted playsinline preload="none" poster="https://storage.googleapis.com/danceify-assets/regular/previews/adult/tiktok/tile-bcfe7423.jpg" aria-label="Vista previa: una persona bailando TikTok Viral en Danceify">
-          <source src="https://storage.googleapis.com/danceify-assets/regular/previews/adult/tiktok/tile-aa95028a.mp4" type="video/mp4">
-        </video>
-        <div class="style-card__overlay"><span class="style-card__name">Persona · TikTok Viral</span></div>
-      </div>
-      <div class="preview-card">
-        <video loop muted playsinline preload="none" poster="https://storage.googleapis.com/danceify-assets/regular/previews/adult/edmshuffle/tile-cb15678b.jpg" aria-label="Vista previa: una persona bailando EDM Shuffle en Danceify">
-          <source src="https://storage.googleapis.com/danceify-assets/regular/previews/adult/edmshuffle/tile-2a3cc98b.mp4" type="video/mp4">
-        </video>
-        <div class="style-card__overlay"><span class="style-card__name">Persona · EDM Shuffle</span></div>
-      </div>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="https://apps.apple.com/app/id6760788471" data-event="es_adult_page_nav_appstore_click">Descargar para iPhone<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
     </div>
-    <p class="preview-note">Clips de vista previa reales del catálogo de la app, tal como aparecen en las tarjetas de estilo. Tu video usa tu propia foto.</p>
-  </section>
-
-  <section class="section-block">
-    <h2 data-num="02">Cómo funciona</h2>
-    <div class="steps-grid">
-      <div class="step-card">
-        <span class="step-card__num">01</span>
-        <strong class="step-card__title">Elige quién baila y un estilo</strong>
-        <span class="step-card__desc">Elige ADULTO (o BEBÉ, PERRO, GATO) y uno de los 17 estilos de baile. Cada estilo tiene su propia coreografía y sus pistas de música; tú eliges la pista.</span>
-      </div>
-      <div class="step-card">
-        <span class="step-card__num">02</span>
-        <strong class="step-card__title">Elige una foto</strong>
-        <span class="step-card__desc">Una sola persona, de pie, mirando a la cámara, con el cuerpo completo de la cabeza a los pies en el encuadre. La IA conserva la cara, el pelo, el tono de piel y la ropa exactamente como en la foto.</span>
-      </div>
-      <div class="step-card">
-        <span class="step-card__num">03</span>
-        <strong class="step-card__title">Recibe tu video</strong>
-        <span class="step-card__desc">Elige una pista y toca CREAR. El video de 10 segundos se procesa en los servidores de Danceify en unos minutos y llega a tu Biblioteca. Guárdalo en tu carrete y compártelo donde quieras.</span>
-      </div>
-    </div>
-    <div class="inline-cta">
-      <a href="https://apps.apple.com/app/id6760788471" class="cta-badge cta-badge--subtle" data-event="es_adult_page_steps_appstore_click" aria-label="Descarga Danceify en la App Store"><svg class="cta-badge__icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg><span class="cta-badge__text"><span class="cta-badge__pre">Empieza ya</span><span class="cta-badge__title">App Store</span></span></a>
-    </div>
-  </section>
-
-  <section class="section-block">
-    <h2 data-num="03">17 estilos de baile</h2>
-    <p>Los estilos que hay hoy en la app: EDM Shuffle, Salsa, TikTok, Bollywood, Samba, Greek (baile griego), Hip-hop, Ballet, Tango, Flamenco, Reggaeton, Swing, Belly Dance (danza del vientre), Hula, Country Line, K-Pop e Irish (baile irlandés). También hay plantillas temáticas Premium. Las páginas de cada estilo están en inglés.</p>
-    <div class="related-grid">
-    <a href="/dance-styles/edm-shuffle.html" hreflang="en">EDM Shuffle</a>
-    <a href="/dance-styles/salsa.html" hreflang="en">Salsa</a>
-    <a href="/dance-styles/tiktok.html" hreflang="en">TikTok Viral</a>
-    <a href="/dance-styles/bollywood.html" hreflang="en">Bollywood</a>
-    <a href="/dance-styles/samba.html" hreflang="en">Samba</a>
-    <a href="/dance-styles/greek.html" hreflang="en">Greek Dance</a>
-    <a href="/dance-styles/hip-hop.html" hreflang="en">Hip-Hop</a>
-    <a href="/dance-styles/ballet.html" hreflang="en">Ballet</a>
-    <a href="/dance-styles/tango.html" hreflang="en">Tango</a>
-    <a href="/dance-styles/flamenco.html" hreflang="en">Flamenco</a>
-    <a href="/dance-styles/reggaeton.html" hreflang="en">Reggaeton</a>
-    <a href="/dance-styles/swing.html" hreflang="en">Swing</a>
-    <a href="/dance-styles/belly-dance.html" hreflang="en">Belly Dance</a>
-    <a href="/dance-styles/hula.html" hreflang="en">Hula</a>
-    <a href="/dance-styles/country.html" hreflang="en">Country Line</a>
-    <a href="/dance-styles/kpop.html" hreflang="en">K-Pop</a>
-    <a href="/dance-styles/irish.html" hreflang="en">Irish Dance</a>
-    <a href="/dance-styles/" hreflang="en">Todas las páginas de estilos (en inglés)</a>
-    </div>
-  </section>
-
-  <section class="section-block narrow">
-    <h2 data-num="04">Cuánto cuesta</h2>
-    <p>Danceify es gratis de descargar, sin cuenta, registro ni correo; las compras se hacen con tu Cuenta de Apple. Los videos usan monedas (◆): los paquetes de monedas de pago único empiezan en US$3.99 (precio en EE. UU.) y Creation Weekly cuesta 11,99 € (España) / MX$239 (México) a la semana, con 4000 monedas a la semana; los nuevos suscriptores que cumplan los requisitos pueden obtener la primera semana por 2,99 € (España) / MX$69 (México) con 1200 monedas, y después 11,99 € / MX$239 a la semana. Un video Estándar usa 250 monedas en la versión 5.38 de la app y posteriores (150 monedas en versiones anteriores). La App Store muestra el precio de cada país.</p>
-    <p>Para cancelar una suscripción o restaurar compras, consulta <a href="/support.html" hreflang="en">Soporte (en inglés)</a>.</p>
-  </section>
-
-  <section class="section-block narrow">
-    <h2 data-num="05">Preguntas que hace la gente</h2>
-    <div class="faq-item">
-      <h3>¿Qué app convierte una foto en un video de baile?</h3>
-      <p>Danceify: AI Dog &amp; Cat Dance («Danceify - Videos de Baile IA» en la App Store de México y España), una app para iPhone y iPad (ID de App Store 6760788471). Elige una foto de una persona, un bebé, un perro o un gato y uno de los 17 estilos de baile, y obtienes un video de baile de 10 segundos que puedes guardar y compartir. Es gratis de descargar y no necesita cuenta; los videos usan monedas.</p>
-    </div>
-    <div class="faq-item">
-      <h3>¿Cómo hago que una foto baile en iPhone?</h3>
-      <p>Descarga Danceify de la App Store, elige un estilo de baile, elige una foto de una persona, un bebé, un perro o un gato, y guarda el video de 10 segundos.</p>
-    </div>
-    <div class="faq-item">
-      <h3>¿Qué foto funciona mejor?</h3>
-      <p>Una foto de cuerpo entero de una sola persona de pie, mirando a la cámara, con buena luz. Las poses sentadas, los primeros planos, las fotos de grupo y las capturas de pantalla dan un baile pobre o ninguno. Una foto vertical encuadra mejor el baile.</p>
-    </div>
-    <div class="faq-item">
-      <h3>¿Conserva mi cara o es un cambio de cara?</h3>
-      <p>Te conserva a ti. La IA anima a la persona de tu foto con su propia cara, pelo, tono de piel y ropa fijos en cada fotograma; no pega tu cara sobre otro bailarín. El resultado depende de la foto.</p>
-    </div>
-    <div class="faq-item">
-      <h3>¿Cuánto tarda?</h3>
-      <p>Unos minutos. El video se crea en los servidores de Danceify; la app muestra una estimación mientras se procesa (normalmente de dos a cinco minutos para los 17 estilos de baile, de cuatro a diez para las plantillas temáticas Premium) y el video terminado aparece en la Biblioteca de la app. Si un video falla, las monedas que usó se devuelven automáticamente.</p>
-    </div>
-    <div class="faq-item">
-      <h3>¿Es gratis y necesito una cuenta?</h3>
-      <p>Danceify es gratis de descargar, sin cuenta, registro ni correo; las compras se hacen con tu Cuenta de Apple. Los videos usan monedas (◆): los paquetes de monedas de pago único empiezan en US$3.99 (precio en EE. UU.) y Creation Weekly cuesta 11,99 € (España) / MX$239 (México) a la semana, con 4000 monedas a la semana; los nuevos suscriptores que cumplan los requisitos pueden obtener la primera semana por 2,99 € (España) / MX$69 (México) con 1200 monedas, y después 11,99 € / MX$239 a la semana. Un video Estándar usa 250 monedas en la versión 5.38 de la app y posteriores (150 monedas en versiones anteriores). La App Store muestra el precio de cada país.</p>
-    </div>
-    <div class="faq-item">
-      <h3>¿Hay versión para Android o web?</h3>
-      <p>Danceify es una app para iPhone y iPad en la App Store. No hay versión para Android ni web. Descárgala en la <a href="https://apps.apple.com/app/id6760788471" data-event="es_adult_page_faq_appstore_click">App Store</a>.</p>
-    </div>
-    <div class="faq-item">
-      <h3>¿Puedo usarlo para TikTok o Instagram?</h3>
-      <p>Sí. Cada video dura unos 10 segundos, incluye una pista de música y se guarda en tu carrete, así que puedes publicarlo en TikTok, Instagram Reels o Stories, o enviarlo por iMessage o WhatsApp. Una foto vertical da el mejor encuadre para redes sociales.</p>
-    </div>
-  </section>
-
-  <section class="section-block narrow">
-    <h2 data-num="06">Más de Danceify</h2>
-    <div class="related-grid">
-    <a href="/es/make-my-dog-dance-video/">Haz bailar a mi perro en un video</a>
-    <a href="/es/ai-cat-dance/">Gato bailando con IA</a>
-    <a href="/es/dancing-baby-video/">Video de bebé bailando</a>
-    <a href="/es/ai-dance-video-app/">App de videos de baile con IA</a>
-    <a href="/blog/how-to-make-ai-dance-video.html" hreflang="en">Guía: cómo hacer un video de baile con IA (en inglés)</a>
-    <a href="/blog/best-ai-dance-generators.html" hreflang="en">Guía: los mejores generadores de baile con IA (en inglés)</a>
-    <a href="/dance-styles/" hreflang="en">Todas las páginas de estilos (en inglés)</a>
-    <a href="/blog/ai-dance-video-from-photo-free.html" hreflang="en">Guía: video de baile con IA a partir de una foto, con precios (en inglés)</a>
-    <a href="/about/" hreflang="en">Datos de Danceify (en inglés)</a>
-    <a href="/ai-dance-app-without-subscription/" hreflang="en">App de baile con IA sin suscripción (en inglés)</a>
-    <a href="/viggle-alternative/" hreflang="en">Alternativa a Viggle para iPhone (en inglés)</a>
-    <a href="/photo-to-dance-video/" hreflang="en" lang="en">English</a>
-    </div>
-  </section>
-
-  <div class="cta-section">
-    <p class="cta-section__headline">¿Quieres hacer bailar a alguien?</p>
-    <p class="cta-section__sub">Sin registro. Gratis de descargar. Unos minutos por video.</p>
-    <a href="https://apps.apple.com/app/id6760788471" class="cta-badge cta-badge--large" data-event="es_adult_page_bottom_appstore_click" aria-label="Descarga Danceify en la App Store"><svg class="cta-badge__icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg><span class="cta-badge__text"><span class="cta-badge__pre">Descárgalo en el</span><span class="cta-badge__title">App Store</span></span></a>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menú"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
   </div>
+</header>
 
-  <p class="footnote">Gratis de descargar. Los videos usan monedas: paquetes de monedas de pago único desde US$3.99 (precio en EE. UU.), o Creation Weekly por 11,99 € (España) / MX$239 (México) a la semana con 4000 monedas a la semana (los nuevos suscriptores que cumplan los requisitos pueden obtener la primera semana por 2,99 € / MX$69 con 1200 monedas). Un video Estándar usa 250 monedas en la versión 5.38 de la app y posteriores (150 monedas en versiones anteriores). La App Store muestra el precio de cada país.</p>
-  <p class="footnote">Actualizado el 10 de noviembre de 2026. Datos actualizados al 10 de noviembre de 2026.</p>
-
-  <footer class="footer">
-    <div class="links">
-      <a href="/es/">Inicio</a>
-      <a href="/es/ai-dance-video-app/">Casos de uso</a>
-      <a href="/dance-styles/" hreflang="en">Estilos de baile (en inglés)</a>
-      <a href="/blog/" hreflang="en">Blog (en inglés)</a>
-      <a href="/es/faq.html">Preguntas</a>
-      <a href="/about/" hreflang="en">Acerca de (en inglés)</a>
-      <a href="/support.html" hreflang="en">Soporte (en inglés)</a>
-      <a href="/privacy.html" hreflang="en">Privacidad (en inglés)</a>
-      <a href="/terms.html" hreflang="en">Términos (en inglés)</a>
-      <a data-event="es_adult_page_footer_appstore_click" href="https://apps.apple.com/app/id6760788471">App Store</a>
+<main id="top">
+  <section class="hero hero--split hero--subject" data-enter aria-labelledby="hero-h">
+    <div class="wrap">
+      <div class="hero-text grid hero__grid">
+        <div class="hero__text span-5">
+          <p class="hero__kicker t-label"><a href="/jingle-bells-dog-cat-dance/" hreflang="en" data-event="es_adult_page_jinglebells_click"><span><b>Nuevo</b> · Jingle Bells: tú con gorro de Papá Noel</span></a></p>
+          <h1 id="hero-h">De foto a video de <span class="accent">baile</span></h1>
+          <p class="hero__lead">Con una foto, la persona que sale en ella baila en un video de 10&nbsp;segundos, con la misma cara, ropa y cuerpo, al estilo que elijas. Gratis de descargar; paquetes de monedas desde US$3.99 (precio en EE.&nbsp;UU.). No hay prueba gratis ni versión para Android.</p>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="https://apps.apple.com/app/id6760788471" data-event="es_adult_page_hero_appstore_click">Descargar para iPhone<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+            <div class="qr" data-llms="skip"><img src="/media/qr/home.svg" width="128" height="128" alt=""><p>Escanea con la cámara de tu iPhone</p></div>
+          </div>
+          <p class="hero__rating t-label" data-rating>5.0&nbsp;★&nbsp;App&nbsp;Store&nbsp;(EE.&nbsp;UU.)&nbsp;· 12&nbsp;calificaciones&nbsp;· al&nbsp;27&nbsp;nov&nbsp;2026</p>
+        </div>
+        <div class="hero__media frame pair span-6 start-7">
+          <div class="pair__stage">
+            <div class="pair__photo">
+              <img src="/media/pairs/you/photo-360.jpg" srcset="/media/pairs/you/photo-360.jpg 360w, /media/pairs/you/photo-540.jpg 540w" sizes="(max-width: 639px) 110px, (max-width: 1023px) 216px, (max-width: 1279px) 150px, 216px" width="540" height="946" alt="Tu foto: una imagen creada con IA de una mujer con top verde y pantalón negro, de pie en una sala de estar luminosa">
+              <span class="chip" data-llms="skip">Tu foto</span>
+            </div>
+            <div class="film pair__film" data-film>
+              <img src="/media/pairs/you/dance-poster-540.jpg" srcset="/media/pairs/you/dance-poster-360.jpg 360w, /media/pairs/you/dance-poster-540.jpg 540w" sizes="(max-width: 639px) 210px, (max-width: 1023px) 320px, (max-width: 1279px) 310px, 370px" width="540" height="946" alt="El baile que Danceify creó a partir de esa foto: la misma mujer bailando Belly Dance en la misma sala de estar luminosa" fetchpriority="high" data-primary>
+              <video muted loop playsinline preload="none" poster="/media/pairs/you/dance-poster-540.jpg" data-start="3.646" width="540" height="946" aria-hidden="true">
+                <source media="(max-width: 699px)" src="/media/pairs/you/dance-360.mp4" type="video/mp4">
+                <source src="/media/pairs/you/dance-540.mp4" type="video/mp4">
+              </video>
+              <button class="film__toggle" type="button" aria-label="Reproducir el video" data-label-pause="Pausar el video" data-label-play="Reproducir el video"><svg class="i-pause" viewBox="0 0 12 12" aria-hidden="true"><rect x="1.5" y="1" width="3" height="10"/><rect x="7.5" y="1" width="3" height="10"/></svg><svg class="i-play" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 1v10l8.5-5z"/></svg></button>
+            </div>
+          </div>
+          <div class="pair__band" data-llms="skip">
+            <p class="t-label"><span aria-hidden="true">→ 10&nbsp;s</span><span class="sr-only">Tu foto se convierte en un video de 10&nbsp;segundos.</span></p>
+            <p class="band__now" data-film-status data-label-playing="Reproduciendo" data-label-paused="En pausa"><span class="band__status t-label"><span class="live-dot" aria-hidden="true"></span><span data-film-status-text>En pausa</span> ·</span><span class="band__style">Belly Dance</span></p>
+          </div>
+        </div>
+      </div>
     </div>
-    <div class="meta">&copy;2026 Danceify &middot; NYC</div>
-  </footer>
+  </section>
 
-</div>
+  <section class="section styles styles--people" id="styles" aria-labelledby="styles-h">
+    <div class="wrap">
+      <div class="grid head-split">
+        <h2 id="styles-h" class="span-5">Elige tu baile.</h2>
+        <div class="head-split__side span-6 start-7">
+          <p>Cada estilo tiene su propia coreografía y sus pistas de música; tú eliges la pista. Cada imagen abre la página de su estilo (en inglés).</p>
+        </div>
+      </div>
+      <div class="wall wall--people">
+        <a class="wall__tile m-zoom" href="/dance-styles/edm-shuffle.html" hreflang="en" data-event="es_adult_page_style_edmshuffle_click" aria-label="Estilo de baile EDM Shuffle"><img src="/media/dancers/edmshuffle-poster-360.jpg" srcset="/media/dancers/edmshuffle-poster-360.jpg 360w, /media/dancers/edmshuffle-poster-480.jpg 480w, /media/dancers/edmshuffle-poster-720.jpg 720w" sizes="(max-width: 639px) 316px, (max-width: 1023px) 260px, 460px" width="480" height="480" alt="Un joven con sudadera negra con capucha y pantalón cargo bailando EDM Shuffle en un escenario bajo haces de luz cruzados" loading="lazy" decoding="async"><span class="chip" data-llms="skip">EDM Shuffle</span></a>
+        <a class="wall__tile m-zoom" href="/dance-styles/salsa.html" hreflang="en" data-event="es_adult_page_style_salsa_click" aria-label="Estilo de baile Salsa"><img src="/media/dancers/salsa-poster-360.jpg" srcset="/media/dancers/salsa-poster-360.jpg 360w, /media/dancers/salsa-poster-480.jpg 480w, /media/dancers/salsa-poster-720.jpg 720w" sizes="(max-width: 639px) 316px, (max-width: 1023px) 260px, 460px" width="480" height="480" alt="Una mujer con un vestido cruzado rojo bailando Salsa en una calle encalada y soleada" loading="lazy" decoding="async"><span class="chip" data-llms="skip">Salsa</span></a>
+        <a class="wall__tile m-zoom" href="/dance-styles/tiktok.html" hreflang="en" data-event="es_adult_page_style_tiktok_click" aria-label="Estilo de baile TikTok"><img src="/media/dancers/tiktok-poster-360.jpg" srcset="/media/dancers/tiktok-poster-360.jpg 360w, /media/dancers/tiktok-poster-480.jpg 480w, /media/dancers/tiktok-poster-720.jpg 720w" sizes="(max-width: 639px) 316px, (max-width: 1023px) 260px, 460px" width="480" height="480" alt="Una mujer con top deportivo negro y mallas bailando TikTok en una habitación iluminada de rosa" loading="lazy" decoding="async"><span class="chip" data-llms="skip">TikTok</span></a>
+        <a class="wall__tile m-zoom" href="/dance-styles/bollywood.html" hreflang="en" data-event="es_adult_page_style_bollywood_click" aria-label="Estilo de baile Bollywood"><img src="/media/dancers/bollywood-poster-360.jpg" srcset="/media/dancers/bollywood-poster-360.jpg 360w, /media/dancers/bollywood-poster-480.jpg 480w, /media/dancers/bollywood-poster-720.jpg 720w" sizes="(max-width: 639px) 316px, (max-width: 1023px) 260px, 460px" width="480" height="480" alt="Una mujer con un lehenga azul y dorado bailando Bollywood en un patio adornado con caléndulas y luces" loading="lazy" decoding="async"><span class="chip" data-llms="skip">Bollywood</span></a>
+        <a class="wall__tile m-zoom" href="/dance-styles/samba.html" hreflang="en" data-event="es_adult_page_style_samba_click" aria-label="Estilo de baile Samba"><img src="/media/dancers/samba-poster-360.jpg" srcset="/media/dancers/samba-poster-360.jpg 360w, /media/dancers/samba-poster-480.jpg 480w, /media/dancers/samba-poster-720.jpg 720w" sizes="(max-width: 639px) 316px, (max-width: 1023px) 260px, 460px" width="480" height="480" alt="Una mujer con traje de carnaval bailando Samba frente a una comparsa de samba" loading="lazy" decoding="async"><span class="chip" data-llms="skip">Samba</span></a>
+        <a class="wall__tile m-zoom" href="/dance-styles/greek.html" hreflang="en" data-event="es_adult_page_style_greek_click" aria-label="Estilo de baile Greek"><img src="/media/dancers/greek-poster-360.jpg" srcset="/media/dancers/greek-poster-360.jpg 360w, /media/dancers/greek-poster-480.jpg 480w, /media/dancers/greek-poster-720.jpg 720w" sizes="(max-width: 639px) 316px, (max-width: 1023px) 260px, 460px" width="480" height="480" alt="Una mujer con un vestido blanco bordado bailando Greek en la terraza encalada de una taberna" loading="lazy" decoding="async"><span class="chip" data-llms="skip">Greek</span></a>
+        <a class="wall__tile m-zoom" href="/dance-styles/belly-dance.html" hreflang="en" data-event="es_adult_page_style_bellydance_click" aria-label="Estilo de baile Belly Dance"><img src="/media/pairs/you/dance-poster-360.jpg" srcset="/media/pairs/you/dance-poster-360.jpg 360w, /media/pairs/you/dance-poster-540.jpg 540w" sizes="(max-width: 639px) calc(50vw - 25px), (max-width: 1023px) calc(20vw - 20px), 260px" width="540" height="946" alt="Una mujer con top verde y pantalón negro bailando Belly Dance en una sala de estar luminosa" loading="lazy" decoding="async"><span class="chip" data-llms="skip">Belly Dance</span></a>
+        <a class="wall__tile m-zoom" href="/dance-styles/kpop.html" hreflang="en" data-event="es_adult_page_style_kpop_click" aria-label="Estilo de baile K-Pop"><img src="/media/dancers/kpop-poster-360.jpg" srcset="/media/dancers/kpop-poster-360.jpg 360w, /media/dancers/kpop-poster-480.jpg 480w, /media/dancers/kpop-poster-720.jpg 720w" sizes="(max-width: 639px) 316px, (max-width: 1023px) 260px, 460px" width="480" height="480" alt="Una joven con camiseta blanca y falda negra bailando K-Pop en un escenario iluminado" loading="lazy" decoding="async"><span class="chip" data-llms="skip">K-Pop</span></a>
+        <a class="wall__tile m-zoom" href="/dance-styles/irish.html" hreflang="en" data-event="es_adult_page_style_irish_click" aria-label="Estilo de baile Irish"><img src="/media/dancers/irishdance-poster-360.jpg" srcset="/media/dancers/irishdance-poster-360.jpg 360w, /media/dancers/irishdance-poster-480.jpg 480w, /media/dancers/irishdance-poster-720.jpg 720w" sizes="(max-width: 639px) 316px, (max-width: 1023px) 260px, 460px" width="480" height="480" alt="Una joven pelirroja con chaqueta verde bordada bailando Irish en un estudio vacío" loading="lazy" decoding="async"><span class="chip" data-llms="skip">Irish</span></a>
+        <div class="wall__foot"><a class="link" href="/dance-styles/" hreflang="en" data-event="es_adult_page_styles_all_click">Todos los estilos (en inglés)</a></div>
+      </div>
+    </div>
+  </section>
 
-<script>
-(function() {
-  var observer = new IntersectionObserver(function(entries) {
-    entries.forEach(function(entry) {
-      var video = entry.target;
-      if (entry.isIntersecting) { video.play().catch(function() {}); } else { video.pause(); }
-    });
-  }, { rootMargin: '100px' });
-  document.querySelectorAll('.preview-card video, .style-card video, .showcase-card video').forEach(function(video) { observer.observe(video); });
-})();
-</script>
+  <section class="section statement" id="keeps" data-moment="liquid-type" aria-labelledby="keeps-h">
+    <div class="wrap">
+      <h2 id="keeps-h" class="mo-lt__type">El baile conserva tu cara.</h2>
+      <p class="statement__line">La IA anima a la persona de tu foto con su propia cara, pelo, tono de piel y ropa fijos en cada fotograma.</p>
+    </div>
+  </section>
+
+  <section class="section chapter tips g2m" id="tips" aria-labelledby="tips-h">
+    <div class="wrap grid chapter__grid">
+      <div class="chapter__text span-6">
+        <div class="eyebrow" data-llms="skip"><span class="t-label">Consejos de foto</span><span class="rule-line" aria-hidden="true"></span><span class="t-label">01 – 04</span></div>
+        <h2 id="tips-h">Una buena foto.</h2>
+        <p class="chapter__line">Es todo lo que la app necesita. Poses sentadas, primeros planos, fotos de grupo y capturas de pantalla dan un baile pobre o ninguno.</p>
+        <ol class="tips__list">
+          <li class="tip"><h3><span class="tip__num t-label">01</span> Una sola persona.</h3><p>Solo una persona en la foto, sin un grupo a su alrededor.</p></li>
+          <li class="tip"><h3><span class="tip__num t-label">02</span> Cuerpo entero.</h3><p>De la cabeza a los pies en el encuadre, de pie.</p></li>
+          <li class="tip"><h3><span class="tip__num t-label">03</span> Buena luz.</h3><p>Luz uniforme y clara, con la persona mirando a la cámara.</p></li>
+          <li class="tip"><h3><span class="tip__num t-label">04</span> Foto vertical.</h3><p>Una foto vertical encuadra mejor el baile. Evita primeros planos y capturas de pantalla.</p></li>
+        </ol>
+      </div>
+      <div class="chapter__media tips__media span-6 start-7">
+        <img class="tips__photo" src="/media/pairs/you/photo-540.jpg" srcset="/media/pairs/you/photo-360.jpg 360w, /media/pairs/you/photo-540.jpg 540w" sizes="(max-width: 639px) 342px, (max-width: 1023px) 350px, 404px" width="540" height="946" alt="Una foto creada con IA de una mujer con top verde y pantalón negro, de pie en una sala de estar luminosa, con todo el cuerpo a la vista" loading="lazy" decoding="async">
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="how" style="--h: 2" data-moment="pinned-chapters" aria-labelledby="how-h">
+    <div class="wrap mo-pc__grid">
+      <div class="mo-pc__text">
+        <div class="how__g how__g--1">
+          <div class="eyebrow" data-llms="skip"><span class="t-label">Cómo funciona</span><span class="rule-line" aria-hidden="true"></span><span class="t-label">3 pasos</span></div>
+          <h2 id="how-h">Entra una foto. <span class="muted">Sale un baile.</span></h2>
+          <ol class="mo-pc__steps">
+            <li class="mo-pc__step">
+              <span class="step__num t-label">01 · En la app</span>
+              <h3>Elige quién baila y un estilo</h3>
+              <p>Elige ADULTO (o BEBÉ, PERRO, GATO) y uno de los 17 estilos de baile. Cada estilo tiene su propia coreografía y sus pistas de música; tú eliges la pista.</p>
+              <figure class="mo-pc__visual"><span class="shot shot--crop"><img src="/media/captures/baby-styles.jpg" width="590" height="894" alt="La cuadrícula de estilos de Danceify con la pestaña Baby elegida y 17 estilos: Hip-hop y Ballet a la vista" loading="lazy" decoding="async"></span></figure>
+            </li>
+            <li class="mo-pc__step">
+              <span class="step__num t-label">02 · En la app</span>
+              <h3>Elige una foto</h3>
+              <p>Una sola persona, de pie, mirando a la cámara, con el cuerpo completo de la cabeza a los pies en el encuadre. La IA conserva la cara, el pelo, el tono de piel y la ropa exactamente como en la foto.</p>
+              <figure class="mo-pc__visual"><span class="shot shot--app"><img src="/media/captures/baby-create.jpg" width="590" height="1080" alt="La pantalla de creación de Danceify: el estilo Salsa elegido, una foto de un niño pequeño agregada y el mensaje «Person detected. Whole body in view. Ready to dance.»" loading="lazy" decoding="async"></span></figure>
+            </li>
+          </ol>
+        </div>
+        <div class="how__g how__g--2">
+          <ol class="mo-pc__steps" start="3">
+            <li class="mo-pc__step">
+              <span class="step__num t-label">03 · El resultado</span>
+              <h3>Recibe tu video</h3>
+              <p>Elige una pista y toca CREAR. El video de 10 segundos se procesa en los servidores de Danceify en unos minutos y llega a tu Biblioteca. Guárdalo en tu carrete y compártelo donde quieras.</p>
+              <figure class="mo-pc__visual">
+                <span class="film shot shot--clip" style="--ar: 1 / 1" data-film>
+                  <img src="/media/dancers/edmshuffle-poster-720.jpg" srcset="/media/dancers/edmshuffle-poster-360.jpg 360w, /media/dancers/edmshuffle-poster-480.jpg 480w, /media/dancers/edmshuffle-poster-720.jpg 720w" sizes="(max-width: 639px) 150px, (max-width: 1023px) 360px, 640px" width="720" height="720" alt="Una vista previa de estilo en Danceify: un joven con sudadera negra con capucha y pantalón cargo bailando EDM Shuffle en un escenario bajo haces de luz cruzados" loading="lazy" decoding="async">
+                  <video muted loop playsinline preload="none" poster="/media/dancers/edmshuffle-poster-720.jpg" data-start="0.021" width="720" height="720" aria-hidden="true">
+                    <source media="(max-width: 699px)" src="/videos/edmshuffle-480.mp4" type="video/mp4">
+                    <source src="/videos/edmshuffle.mp4" type="video/mp4">
+                  </video>
+                  <span class="chip" data-llms="skip" aria-hidden="true"><span class="chip__style">EDM Shuffle · </span>vista previa</span>
+                  <button class="film__toggle" type="button" aria-label="Reproducir el video" data-label-pause="Pausar el video" data-label-play="Reproducir el video"><svg class="i-pause" viewBox="0 0 12 12" aria-hidden="true"><rect x="1.5" y="1" width="3" height="10"/><rect x="7.5" y="1" width="3" height="10"/></svg><svg class="i-play" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 1v10l8.5-5z"/></svg></button>
+                </span>
+              </figure>
+            </li>
+          </ol>
+          <div class="btn-row how__act">
+            <a class="btn btn--primary" href="https://apps.apple.com/app/id6760788471" data-event="es_adult_page_steps_appstore_click">Descargar para iPhone<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+            <p class="t-label">Descarga gratis · Sin cuenta</p>
+          </div>
+        </div>
+      </div>
+      <div class="mo-pc__visuals frame"></div>
+    </div>
+  </section>
+
+  <section class="section ground-surface price--g g2m" id="price" aria-labelledby="price-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="eyebrow" data-llms="skip"><span class="t-label">Precio</span><span class="rule-line" aria-hidden="true"></span><span class="t-label">€ · MX$ · US$</span></div>
+        <div class="grid price__head">
+          <div class="section-head span-6">
+            <h2 id="price-h">Precios. <span class="muted">Gratis de descargar.</span></h2>
+            <p>Los videos usan monedas (◆). Un video Estándar usa <span class="coin">250&nbsp;◆</span>. Sin cuenta: las compras se hacen con tu Cuenta de Apple.</p>
+          </div>
+          <div class="listing span-6 start-7">
+            <img src="/media/brand/app-icon-256.png" width="56" height="56" alt="Icono de la app Danceify" loading="lazy" decoding="async">
+            <div>
+              <span class="listing__name">Danceify - Videos de Baile IA</span>
+              <span class="listing__where t-label">En la App Store · iPhone y iPad</span>
+            </div>
+          </div>
+        </div>
+        <div class="price__col price__col--a">
+          <p class="t-label">Paquetes de monedas · pago único</p>
+          <p class="price__figure"><span class="t-label">Desde</span> US$3.99</p>
+          <p>Compra un paquete cuando quieras videos. No hace falta suscripción. Las monedas de los paquetes no expiran.</p>
+        </div>
+      </div>
+      <div class="group">
+        <div class="price__col price__col--b">
+          <p class="t-label">Creation Weekly · suscripción</p>
+          <p class="price__figure">11,99&nbsp;€ / MX$239 <span class="t-label">a la semana</span></p>
+          <p>Recarga semanal hasta <span class="coin">4000&nbsp;◆</span>. Nuevos suscriptores que cumplan los requisitos: primera semana por 2,99&nbsp;€ / MX$69 con <span class="coin">1200&nbsp;◆</span>; luego, 11,99&nbsp;€ / MX$239 a la semana.</p>
+        </div>
+        <p class="price__note t-label">Sin prueba gratis · La App Store muestra el precio de cada país</p>
+        <p class="price__more"><a class="link" href="/blog/danceify-pricing-explained.html" hreflang="en">Precios explicados (en inglés)</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section faqs faqs--split" id="faq" style="--h: 2" aria-labelledby="faq-h">
+    <div class="wrap">
+      <div class="faqs__screen">
+        <div class="grid faqs__head">
+          <h2 id="faq-h" class="span-6">Preguntas.</h2>
+          <p class="faqs__all span-6 start-7"><a class="link" href="/es/faq.html" data-event="es_adult_page_faq_all_click">Todas las preguntas</a></p>
+        </div>
+        <div class="faq faq--pairs">
+          <details open><summary>¿Qué app convierte una foto en un video de baile?</summary><p>Danceify: AI Dog &amp; Cat Dance («Danceify - Videos de Baile IA» en la App Store de México y España), una app para iPhone que también funciona en iPad (ID de App Store 6760788471). Elige una foto de una persona, un bebé, un perro o un gato y uno de los 17 estilos de baile, y obtienes un video de baile de 10 segundos que puedes guardar y compartir. Es gratis de descargar y no necesita cuenta; los videos usan monedas.</p></details>
+          <details open><summary>¿Cómo hago que una foto baile en iPhone?</summary><p>Descarga Danceify de la App Store, elige un estilo de baile, elige una foto de una persona, un bebé, un perro o un gato, y guarda el video de 10 segundos.</p></details>
+          <details open><summary>¿Qué foto funciona mejor?</summary><p>Una foto de cuerpo entero de una sola persona de pie, mirando a la cámara, con buena luz. Las poses sentadas, los primeros planos, las fotos de grupo y las capturas de pantalla dan un baile pobre o ninguno. Una foto vertical encuadra mejor el baile.</p></details>
+          <details open><summary>¿Conserva mi cara o es un cambio de cara?</summary><p>Te conserva a ti. La IA anima a la persona de tu foto con su propia cara, pelo, tono de piel y ropa fijos en cada fotograma; no pega tu cara sobre otro bailarín. El resultado depende de la foto.</p></details>
+        </div>
+      </div>
+      <div class="faqs__screen">
+        <div class="grid faqs__more">
+          <div class="faq faq--pairs faqs__late span-6">
+            <details open><summary>¿Cuánto tarda?</summary><p>Unos minutos. El video se crea en los servidores de Danceify; la app muestra una estimación mientras se procesa (normalmente de dos a cinco minutos para los 17 estilos de baile, de cuatro a diez para las plantillas temáticas Premium) y el video terminado aparece en la Biblioteca de la app. Si un video falla, las monedas que usó se devuelven automáticamente.</p></details>
+            <details open><summary>¿Es gratis y necesito una cuenta?</summary><p>Danceify es gratis de descargar, sin cuenta, registro ni correo; las compras se hacen con tu Cuenta de Apple. Los videos usan monedas (◆): los paquetes de monedas de pago único empiezan en US$3.99 (precio en EE. UU.) y Creation Weekly cuesta 11,99 € (España) / MX$239 (México) a la semana, con 4000 monedas a la semana; los nuevos suscriptores que cumplan los requisitos pueden obtener la primera semana por 2,99 € (España) / MX$69 (México) con 1200 monedas, y después 11,99 € / MX$239 a la semana. Un video Estándar usa 250 monedas en la versión 5.38 de la app y posteriores (150 monedas en versiones anteriores). La App Store muestra el precio de cada país.</p></details>
+            <details open><summary>¿Hay versión para Android o web?</summary><p>Danceify es una app para iPhone (también funciona en iPad) en la App Store. No hay versión para Android ni web. Descárgala en la <a href="https://apps.apple.com/app/id6760788471" data-event="es_adult_page_faq_appstore_click">App Store</a>.</p></details>
+            <details open><summary>¿Puedo usarlo para TikTok o Instagram?</summary><p>Sí. Cada video dura unos 10 segundos, incluye una pista de música y se guarda en tu carrete, así que puedes publicarlo en TikTok, Instagram Reels o Stories, o enviarlo por iMessage o WhatsApp. Una foto vertical da el mejor encuadre para redes sociales.</p></details>
+          </div>
+          <div class="faqs__pic span-6 start-7"><img src="/media/pairs/you/frame-b-480.jpg" srcset="/media/pairs/you/frame-b-360.jpg 360w, /media/pairs/you/frame-b-480.jpg 480w" sizes="398px" width="480" height="840" alt="Una mujer con top verde y pantalón negro bailando Belly Dance en una sala de estar luminosa" loading="lazy" decoding="async"><span class="chip" data-llms="skip">Belly Dance</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section more" id="more" aria-labelledby="more-h">
+    <div class="wrap">
+      <div class="grid more__grid">
+        <div class="more__head span-3">
+          <h2 id="more-h">Quién más baila.</h2>
+          <p>Cada estilo también tiene una versión para perros, gatos y bebés, cada una en su propia pestaña de la app.</p>
+        </div>
+        <a class="tile more__card span-3" href="/es/make-my-dog-dance-video/" data-event="es_adult_page_more_dog_click">
+          <span class="tile__media more__pic"><img src="/media/posters/dog/hiphop-360.jpg" srcset="/media/posters/dog/hiphop-240.jpg 240w, /media/posters/dog/hiphop-360.jpg 360w, /media/posters/dog/hiphop-480.jpg 480w" sizes="(max-width: 639px) 150px, (max-width: 1023px) 216px, 302px" width="480" height="854" alt="Un golden retriever de pie sobre sus patas traseras, bailando Hip-hop bajo una lámpara junto a una pared con grafitis" loading="lazy" decoding="async"><span class="chip" data-llms="skip">Hip-hop</span></span>
+          <h3>Perros.</h3>
+          <span class="more__go t-label">Video de perro bailando</span>
+        </a>
+        <a class="tile more__card span-3" href="/es/ai-cat-dance/" data-event="es_adult_page_more_cat_click">
+          <span class="tile__media more__pic"><img src="/media/posters/cat/hiphop-360.jpg" srcset="/media/posters/cat/hiphop-240.jpg 240w, /media/posters/cat/hiphop-360.jpg 360w, /media/posters/cat/hiphop-480.jpg 480w" sizes="(max-width: 639px) 150px, (max-width: 1023px) 216px, 302px" width="480" height="854" alt="Un gato atigrado de pie sobre sus patas traseras, bailando Hip-hop junto a una pared con grafitis bajo una lámpara" loading="lazy" decoding="async"><span class="chip" data-llms="skip">Hip-hop</span></span>
+          <h3>Gatos.</h3>
+          <span class="more__go t-label">Gato bailando con IA</span>
+        </a>
+        <a class="tile more__card span-3" href="/es/dancing-baby-video/" data-event="es_adult_page_more_baby_click">
+          <span class="tile__media more__pic"><img src="/media/posters/baby/hiphop-360.jpg" srcset="/media/posters/baby/hiphop-240.jpg 240w, /media/posters/baby/hiphop-360.jpg 360w, /media/posters/baby/hiphop-480.jpg 480w" sizes="(max-width: 639px) 150px, (max-width: 1023px) 216px, 302px" width="480" height="854" alt="Un niño pequeño con camiseta azul claro bailando Hip-hop frente a una pared salpicada de pintura" loading="lazy" decoding="async"><span class="chip" data-llms="skip">Hip-hop</span></span>
+          <h3>Bebés.</h3>
+          <span class="more__go t-label">Video de bebé bailando</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing g2" id="get" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--word">
+      <div class="eyebrow" data-llms="skip"><span class="t-label">Gratis en App Store</span><span class="rule-line" aria-hidden="true"></span><span class="t-label">iPhone</span></div>
+      <h2 id="close-h" class="close-mark"><img src="/media/brand/wordmark.svg" alt="Danceify" width="681" height="202" loading="lazy" decoding="async"></h2>
+      <p class="close-bill t-label">Una foto tuya · Video de 10&nbsp;segundos · 17 estilos + Jingle Bells · Sin cuenta · iOS&nbsp;17.2 o posterior</p>
+      <div class="close-act">
+        <div class="close-act__go">
+          <a class="btn btn--primary" href="https://apps.apple.com/app/id6760788471" data-event="es_adult_page_bottom_appstore_click">Descargar para iPhone<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+          <div class="qr" data-llms="skip"><img src="/media/qr/home.svg" width="128" height="128" alt="" loading="lazy" decoding="async"><p>Escanea con la cámara de tu iPhone</p></div>
+        </div>
+        <div class="app-line">
+          <img src="/media/brand/app-icon-256.png" width="56" height="56" alt="" loading="lazy" decoding="async">
+          <div>
+            <p class="app-line__name">Danceify - Videos de Baile IA</p>
+            <p class="t-label" data-rating>5.0&nbsp;★&nbsp;App&nbsp;Store&nbsp;(EE.&nbsp;UU.)&nbsp;· 12&nbsp;calificaciones&nbsp;· al&nbsp;27&nbsp;nov&nbsp;2026</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="footer__col span-2">
+          <h3>Quién baila</h3>
+          <ul>
+            <li><a href="/es/make-my-dog-dance-video/">Video de perro bailando</a></li>
+            <li><a href="/es/ai-cat-dance/">Gato bailando con IA</a></li>
+            <li><a href="/es/dancing-baby-video/">Video de bebé bailando</a></li>
+            <li><a href="/es/photo-to-dance-video/">De foto a video de baile</a></li>
+          </ul>
+        </div>
+        <div class="footer__col footer__col--guides span-2">
+          <h3>Guías</h3>
+          <ul>
+            <li><a href="/blog/make-dog-dance-video.html" hreflang="en">Consejos: videos de perros (en inglés)</a></li>
+            <li><a href="/blog/ai-pet-dance-video.html" hreflang="en">Mascotas bailando con IA (en inglés)</a></li>
+            <li><a href="/blog/christmas-dance-video-from-a-photo.html" hreflang="en">Video de baile navideño (en inglés)</a></li>
+            <li><a href="/blog/danceify-pricing-explained.html" hreflang="en">Precios explicados (en inglés)</a></li>
+            <li><a href="/blog/is-danceify-on-android.html" hreflang="en">¿Danceify está en Android? (en inglés)</a></li>
+            <li><a href="/blog/tiktok-dance-video-from-a-photo.html" hreflang="en">Video de baile para TikTok (en inglés)</a></li>
+            <li><a href="/blog/" hreflang="en">Todas las guías (en inglés)</a></li>
+          </ul>
+        </div>
+        <div class="footer__col span-2">
+          <h3>Ayuda</h3>
+          <ul>
+            <li><a href="/es/faq.html">Preguntas</a></li>
+            <li><a href="/support.html" hreflang="en">Soporte (en inglés)</a></li>
+            <li><a href="/about/" hreflang="en">Datos de Danceify (en inglés)</a></li>
+            <li><a href="/privacy.html" hreflang="en">Privacidad (en inglés)</a></li>
+            <li><a href="/terms.html" hreflang="en">Términos (en inglés)</a></li>
+          </ul>
+        </div>
+        <div class="footer__col footer__col--styles span-6 start-7">
+          <h3>Estilos de baile</h3>
+          <ul class="footer__list-cols">
+            <li><a href="/dance-styles/edm-shuffle.html" hreflang="en">EDM Shuffle</a></li>
+            <li><a href="/dance-styles/salsa.html" hreflang="en">Salsa</a></li>
+            <li><a href="/dance-styles/tiktok.html" hreflang="en">TikTok</a></li>
+            <li><a href="/dance-styles/bollywood.html" hreflang="en">Bollywood</a></li>
+            <li><a href="/dance-styles/samba.html" hreflang="en">Samba</a></li>
+            <li><a href="/dance-styles/greek.html" hreflang="en">Greek</a></li>
+            <li><a href="/dance-styles/hip-hop.html" hreflang="en">Hip-hop</a></li>
+            <li><a href="/dance-styles/ballet.html" hreflang="en">Ballet</a></li>
+            <li><a href="/dance-styles/tango.html" hreflang="en">Tango</a></li>
+            <li><a href="/dance-styles/flamenco.html" hreflang="en">Flamenco</a></li>
+            <li><a href="/dance-styles/reggaeton.html" hreflang="en">Reggaeton</a></li>
+            <li><a href="/dance-styles/swing.html" hreflang="en">Swing</a></li>
+            <li><a href="/dance-styles/belly-dance.html" hreflang="en">Belly Dance</a></li>
+            <li><a href="/dance-styles/hula.html" hreflang="en">Hula</a></li>
+            <li><a href="/dance-styles/country.html" hreflang="en">Country Line</a></li>
+            <li><a href="/dance-styles/kpop.html" hreflang="en">K-Pop</a></li>
+            <li><a href="/dance-styles/irish.html" hreflang="en">Irish</a></li>
+            <li><a href="/jingle-bells-dog-cat-dance/" hreflang="en">Jingle Bells</a></li>
+            <li><a href="/dance-styles/" hreflang="en">Todos los estilos (en inglés)</a></li>
+          </ul>
+        </div>
+      </div>
+      <nav class="footer__langs" aria-label="Idioma">
+        <!-- footer-langs:start -->
+        <div class="links footer-langs">
+          <a href="/photo-to-dance-video/" hreflang="en" lang="en">English</a>
+          <a href="/de/photo-to-dance-video/" hreflang="de" lang="de">Deutsch</a>
+          <span aria-current="page" lang="es">Español</span>
+          <a href="/fr/photo-to-dance-video/" hreflang="fr" lang="fr">Français</a>
+          <a href="/it/photo-to-dance-video/" hreflang="it" lang="it">Italiano</a>
+          <a href="/ja/photo-to-dance-video/" hreflang="ja" lang="ja">日本語</a>
+          <a href="/ko/photo-to-dance-video/" hreflang="ko" lang="ko">한국어</a>
+          <a href="/pt-br/photo-to-dance-video/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a>
+        </div>
+        <!-- footer-langs:end -->
+      </nav>
+      <div class="footer__legal">
+        <p>© 2026 Danceify</p>
+        <p><a href="https://apps.apple.com/app/id6760788471" data-event="es_adult_page_footer_appstore_click">ID de App Store 6760788471</a> · iPhone y iPad · iOS&nbsp;17.2 o posterior</p>
+        <p class="footer__ai">Las mascotas, los bebés y las personas de esta página se crearon con IA; cada baile se creó a partir de su foto con Danceify.</p>
+        <p>Actualizado el 29 de noviembre de 2026. Datos actualizados al 29 de noviembre de 2026.</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<nav class="actionbar" aria-label="Obtén la app">
+  <a class="btn btn--primary" href="https://apps.apple.com/app/id6760788471" data-event="es_adult_page_sticky_appstore_click">Descargar para iPhone<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+</nav>
+<script type="module" src="/assets/system.js"></script>
+<script type="module" src="/assets/motion/motion.js"></script>
+<script type="module" src="/assets/layout/layout.js"></script>
+<script type="module" src="/assets/site.js?v=20261128"></script>
 </body>
 </html>
