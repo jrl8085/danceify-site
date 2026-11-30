@@ -14,11 +14,13 @@
     nothing until it is to play (preload="none" until then).
   - data-start="<seconds>": the frame its poster shows, when that is not the clip's first (the honest pairs: the
     dancing frame, while the clip opens on the photo's pose; tools/media/manifest.json's posterFrame, written as the
-    frame's middle, (frame + 0.5) / fps, so rounding never lands on its neighbour). Before its first play() the film
-    loads its metadata and moves there once ('loadedmetadata', then currentTime, then 'seeked'), so the first frame
-    on screen is the poster's and the picture does not jump; it plays on from there and loops from the clip's start,
-    as the app made it. A browser that loads no metadata before play() gets play() after 3 s, and the move to the
-    poster's frame still comes with the metadata.
+    frame's middle, (frame + 0.5) / fps, so rounding never lands on its neighbour). play() comes at once and the film
+    moves there once, when its first picture data is in ('loadeddata', then currentTime, then 'seeked'); until 'seeked'
+    (4 s at most) the <video> is transparent over its poster, so the first frame on screen is the poster's and the
+    picture does not jump; it plays on from there and loops from the clip's start, as the app made it. play() never
+    waits for the move, and the move never comes with the metadata alone: iOS Safari loads no picture data before
+    play(), so a seek made at 'loadedmetadata' stays pending ('seeked' never fires), and a film played with that seek
+    pending ran to its end once and froze there.
   - Under prefers-reduced-motion nothing plays by itself and nothing loads: the poster stands. The button stays, for
     anyone who wants the film; a film the visitor did not start that is playing when Reduce Motion comes on stops on
     its poster's frame.
@@ -32,6 +34,10 @@
   so a hidden panel's posters would load with the rest. A panel that waits holds them in a <template data-mount>; the
   first time system.js shows it, this puts the template's content in its place. Nothing else changes: the tabs, their
   keys and the panel's fade are system.js's, and a panel shown at load is plain markup.
+
+  And the comparison table (blog/best-ai-dance-generators.html): on a phone it is laid out as blocks, which takes a
+  table's meaning away from VoiceOver in some versions of Safari, so its roles are said again here. They are set by
+  script because the HTML standard allows none of them in the markup of a table that already is one.
 */
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
 const phone = window.matchMedia('(max-width: 639px)');
@@ -49,8 +55,6 @@ function setup() {
       mounted: false, // loading
       start: start > 0 ? start : 0, // the poster's frame, in seconds
       sought: !(start > 0), // the move to that frame has been made (or there is none to make)
-      ready: !(start > 0), // play() may come: the film stands on the poster's frame (or the wait is over)
-      wait: 0,
       choice: null, // 'play' or 'pause': what the visitor asked for with the button
       playing: false,
     };
@@ -76,7 +80,7 @@ function setup() {
     }
   };
 
-  // load the film; one whose poster is a later frame than its first moves there once, before its first play()
+  // load the film; one whose poster is a later frame than its first moves there once, unseen, as it starts to play
   const mount = (f) => {
     if (f.mounted) return;
     f.mounted = true;
@@ -84,25 +88,26 @@ function setup() {
     v.muted = true;
     v.playsInline = true;
     if (!f.sought) {
+      let wait = 0;
       const there = () => {
-        if (f.ready) return;
-        f.ready = true;
-        clearTimeout(f.wait);
-        sync(f);
+        clearTimeout(wait);
+        v.style.opacity = '';
       };
       const seek = () => {
         if (f.sought) return;
         f.sought = true;
         if (!(v.duration > f.start)) return there(); // no duration, or a clip shorter than the start: as it is
-        if (!f.ready) v.addEventListener('seeked', there, { once: true });
+        wait = setTimeout(there, 4000);
+        v.addEventListener('seeked', there, { once: true });
         try {
           v.currentTime = f.start;
         } catch {
           there();
         }
       };
-      if (v.readyState >= 1) seek();
-      else v.addEventListener('loadedmetadata', seek, { once: true });
+      v.style.opacity = '0'; // the poster under it stands until the film is on the poster's frame
+      if (v.readyState >= 2) seek();
+      else v.addEventListener('loadeddata', seek, { once: true });
     }
     v.preload = 'auto';
   };
@@ -120,12 +125,6 @@ function setup() {
       mount(f);
       f.playing = true;
       show(f);
-      if (!f.ready) {
-        // on its way to the poster's frame: 'seeked' calls sync again (a browser that loads nothing before play()
-        // gets it after 3 s)
-        if (!f.wait) f.wait = setTimeout(() => { if (!f.ready) { f.ready = true; sync(f); } }, 3000);
-        return;
-      }
       if (!f.video.paused) return;
       const p = f.video.play();
       if (p && p.catch) {
@@ -202,6 +201,18 @@ function panels() {
   });
 }
 
+// the comparison table keeps its table, row and cell roles where it is laid out as blocks
+function tables() {
+  const role = (el, name) => el.setAttribute('role', name);
+  document.querySelectorAll('table.compare-table').forEach((t) => {
+    role(t, 'table');
+    t.querySelectorAll('thead, tbody').forEach((el) => role(el, 'rowgroup'));
+    t.querySelectorAll('tr').forEach((el) => role(el, 'row'));
+    t.querySelectorAll('th').forEach((el) => role(el, el.scope === 'row' ? 'rowheader' : 'columnheader'));
+    t.querySelectorAll('td').forEach((el) => role(el, 'cell'));
+  });
+}
+
 try {
   setup();
 } catch (e) {
@@ -211,4 +222,9 @@ try {
   panels();
 } catch (e) {
   console.warn('site.js: panels', e);
+}
+try {
+  tables();
+} catch (e) {
+  console.warn('site.js: tables', e);
 }
