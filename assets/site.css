@@ -1939,20 +1939,20 @@ main > section.section.doc:not(.hero) > .wrap { height: auto; }
    the table's width, which is the column's (the container's on a phone, SR-6), and they are one run of rows (the
    stronger one under the column names is the first row's top), never a lone rule (SR-3); a cell is never a box of its
    own. Two or three columns keep their places on a phone */
-#guide .doc__body .fact-table { width: 100%; border-collapse: collapse; font-size: var(--t-body); line-height: 1.5; }
-#guide .doc__body .fact-table tbody tr { border-bottom: 1px solid var(--line); }
-#guide .doc__body .fact-table tbody tr:first-child { border-top: 1px solid var(--line-strong); }
-#guide .doc__body .fact-table th {
+#guide :is(.doc__body, .doc__table) .fact-table { width: 100%; border-collapse: collapse; font-size: var(--t-body); line-height: 1.5; }
+#guide :is(.doc__body, .doc__table) .fact-table tbody tr { border-bottom: 1px solid var(--line); }
+#guide :is(.doc__body, .doc__table) .fact-table tbody tr:first-child { border-top: 1px solid var(--line-strong); }
+#guide :is(.doc__body, .doc__table) .fact-table th {
   padding: 0 var(--s-4) var(--s-3) 0; text-align: left; vertical-align: bottom;
   font: 500 var(--t-label)/1.4 var(--font-mono); letter-spacing: var(--label-track); text-transform: uppercase; color: var(--muted);
 }
-#guide .doc__body .fact-table td { padding: var(--s-3) var(--s-4) var(--s-3) 0; text-align: left; vertical-align: top; }
-#guide .doc__body .fact-table td:first-child { font-weight: 500; }
-#guide .doc__body .fact-table :is(th, td):last-child { padding-right: 0; }
-@media (max-width: 639px) { #guide .doc__body .fact-table { font-size: var(--t-small); } }
+#guide :is(.doc__body, .doc__table) .fact-table td { padding: var(--s-3) var(--s-4) var(--s-3) 0; text-align: left; vertical-align: top; }
+#guide :is(.doc__body, .doc__table) .fact-table td:first-child { font-weight: 500; }
+#guide :is(.doc__body, .doc__table) .fact-table :is(th, td):last-child { padding-right: 0; }
+@media (max-width: 639px) { #guide :is(.doc__body, .doc__table) .fact-table { font-size: var(--t-small); } }
 /* a link standing alone in a cell (the Christmas guide's style names) is a thumb's 44px target on a phone, as the related
    row's links are (tap-size); several in one cell keep their commas between them */
-@media (max-width: 639px) { #guide .doc__body .fact-table td > a { display: inline-flex; align-items: center; min-height: 44px; } }
+@media (max-width: 639px) { #guide :is(.doc__body, .doc__table) .fact-table td > a { display: inline-flex; align-items: center; min-height: 44px; } }
 
 /* ---- a row's text column runs to the container's right line, as the split it is (SR-8: a split runs edge to edge; a
    part of two rows, the Android guide's two options, is judged as two splits), its paragraphs keeping the 62-character
@@ -2029,6 +2029,10 @@ main > section.section.doc:not(.hero) > .wrap { height: auto; }
    comparison-table: "each option as its own block of rows; never sideways scroll"): its name on the stronger hairline,
    then one row a column, the column's name (its data-label) in the label face beside the cell's words */
 #guide .doc__part--table > h2 + * { margin-top: var(--head-gap); }
+/* a fact table set across its part (the pricing guide's countries): its line above and its closing line under it stay
+   on the split line, the table between them from the left line to the right line */
+#guide .doc__part--table > .doc__lead + .doc__table { margin-top: var(--s-6); }
+#guide .doc__part--table > .doc__table + .doc__lead { margin-top: var(--s-5); }
 #guide .compare-table { width: 100%; border-collapse: collapse; font-size: var(--t-body); line-height: 1.5; }
 #guide .compare-table tbody tr { border-bottom: 1px solid var(--line); }
 #guide .compare-table tbody tr:first-child { border-top: 1px solid var(--line-strong); }
@@ -2072,4 +2076,55 @@ main > section.section.doc:not(.hero) > .wrap { height: auto; }
    the heading's line */
 @media (min-width: 1024px) {
   :is(#guide, #questions).doc .doc__body > ul.doc__links:first-child:has(> li:first-child > a ~ a) { text-box: none; }
+}
+
+/* ---- the pricing guide's picture (.hero--prices; plan 2.1 T9: "pricing = price band"): section 5's price figures,
+   type only (a price list), in the hero's 628x716 frame on the surface: three offers one under another, each its label
+   (the mono face, muted), its figure (the display face at the h2 size, under the h1's) and its line (the ink), the
+   stage shared out among them with a hairline between, the frame's band under them ("US prices", "No free trial").
+   Under 1024 the frame runs the column and its band runs under it on the page ground, as the pair's and the
+   one-picture frame's do; every word is the page's own (Key facts, part 06's table) or the shared price band's */
+.hero--prices .prices.frame { display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; padding: 0; background: var(--p-surface); }
+.hero--prices .prices__stage { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; padding: 0 var(--s-6); }
+.hero--prices .prices__row { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: var(--s-2); }
+.hero--prices .prices__row + .prices__row { border-top: 1px solid var(--line); }
+.hero--prices .prices__row > .t-label { color: var(--muted); }
+/* the figure is one line of type with its small words inline ("From", "a week"), on its baseline (section 5 sets it as a
+   flex row, whose small words would start a text line of their own off the page's lines once stacked, SR-6) */
+.hero--prices .prices .price__figure { display: block; font-size: var(--t-h2); }
+.hero--prices .prices__line { font-size: var(--t-body); line-height: 1.5; }
+.hero--prices .prices > .pair__band > .t-label:first-child { color: var(--muted); }
+/* the band opens with the app's own icon (the close's app line), so the list says whose prices these are */
+.hero--prices .prices__app { display: inline-flex; align-items: center; gap: var(--s-3); }
+.hero--prices .prices__app > img { flex: none; width: 32px; height: 32px; }
+/* stacked (under 1024) the frame runs the column, so its words would stand inset from the container's left line inside a
+   box as wide as the column (SR-6): there the list stands on the page ground, its words on the left line, the offers
+   parted by the hairline and closed by it, the band under them as the pair's is (section 5) */
+@media (max-width: 1023px) {
+  .hero--prices .hero__media.prices.frame { background: none; border: 0; }
+  .hero--prices .prices__stage { padding: 0; border-bottom: 1px solid var(--line); }
+  .hero--prices .prices__row:first-child { border-top: 1px solid var(--line); }
+}
+/* a tablet: the list at its own height under the button row (the frame no longer takes the rest of the screen, where
+   its offers stood 190px tall with their right half empty: the checker's hole at 820), the hero's air under it */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .hero--prices .hero__media.prices { flex: 0 0 auto; margin-bottom: var(--s-6); }
+  .hero--prices .prices__stage, .hero--prices .prices__row { flex: none; }
+  .hero--prices .prices__row { padding-block: var(--s-5); }
+}
+/* a phone: each offer at least as tall as its words (the third's label takes two lines at 320), the frame at least as
+   tall as the three, so nothing lies on anything else (collide); the room the screen leaves is shared among them */
+@media (max-width: 639px) {
+  .hero--prices .hero__media.prices { flex: 1 0 auto; }
+  .hero--prices .prices__stage { flex: 1 0 auto; }
+  .hero--prices .prices__row { flex: 1 0 auto; gap: var(--s-1); padding-block: var(--s-2); }
+  .hero--prices .prices__line { font-size: var(--t-small); }
+}
+
+/* ---- a long link phrase on a phone ([data-wrap]: the port script marks a phrase of over 32 characters, the pricing
+   guide's "AI dance video app without a subscription"): section 7 keeps a link phrase whole on its line, but this one is
+   wider than a 320 screen's column, so it ran past the screen (off-viewport); on a phone it moves to the next line whole
+   when it fits there, and wraps inside its own box when it does not. Every other link is as before */
+@media (max-width: 639px) {
+  #guide .doc__body :is(p, li) > a[data-wrap] { display: inline-block; max-width: 100%; white-space: normal; }
 }
