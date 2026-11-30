@@ -1,0 +1,1727 @@
+{
+  "a11y.skip": {
+    "en": "Skip to content",
+    "context": "The skip link: the first Tab stop on every page, shown only when it has keyboard focus; jumps to <main>. ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 30
+  },
+  "nav.label": {
+    "en": "Main",
+    "context": "aria-label of the header’s page links (a landmark name read by screen readers; never shown).",
+    "max": 30
+  },
+  "nav.dogs": {
+    "en": "Dogs",
+    "context": "Header link to the dog page (/<lang>/make-my-dog-dance-video/); also the 404’s row label over the dog page link. One word, the plural noun. Mono label face, set in capitals by CSS (write sentence case). From 1024px the six header words share one 484px row: keep each under 9 characters and the six together under 45. ja/ko: count each CJK character as 1.6 toward max (in the mono label face a CJK character is about 1.6 Latin characters wide).",
+    "max": 9
+  },
+  "nav.cats": {
+    "en": "Cats",
+    "context": "Header link to the cat page (/<lang>/ai-cat-dance/); also the 404’s row label. Same limits as nav.dogs. Mono label face, set in capitals by CSS (write sentence case). ja/ko: count each CJK character as 1.6 toward max (in the mono label face a CJK character is about 1.6 Latin characters wide).",
+    "max": 9
+  },
+  "nav.babies": {
+    "en": "Babies",
+    "context": "Header link to the baby page (/<lang>/dancing-baby-video/); also the 404’s row label. Babies and toddlers. Same limits as nav.dogs. Mono label face, set in capitals by CSS (write sentence case). ja/ko: count each CJK character as 1.6 toward max (in the mono label face a CJK character is about 1.6 Latin characters wide).",
+    "max": 9
+  },
+  "nav.people": {
+    "en": "People",
+    "context": "Header link to the photo page (/<lang>/photo-to-dance-video/): a person’s photo (the app’s ADULT tab). Also the 404’s row label. Same limits as nav.dogs. Mono label face, set in capitals by CSS (write sentence case). ja/ko: count each CJK character as 1.6 toward max (in the mono label face a CJK character is about 1.6 Latin characters wide).",
+    "max": 9
+  },
+  "nav.styles": {
+    "en": "Styles",
+    "context": "Header link to the dance styles index (/dance-styles/, an English page); also the 404’s row label. The dance styles, not fashion. Same limits as nav.dogs. Mono label face, set in capitals by CSS (write sentence case). ja/ko: count each CJK character as 1.6 toward max (in the mono label face a CJK character is about 1.6 Latin characters wide).",
+    "max": 9
+  },
+  "nav.faq": {
+    "en": "FAQ",
+    "context": "Header link to the FAQ page (/<lang>/faq.html). Keep the abbreviation where the language uses it (the live pages: de/fr/it FAQ, es and pt-br Preguntas, ja よくある質問, ko 자주 묻는 질문). Same limits as nav.dogs. Mono label face, set in capitals by CSS (write sentence case). ja/ko: count each CJK character as 1.6 toward max (in the mono label face a CJK character is about 1.6 Latin characters wide).",
+    "max": 9
+  },
+  "nav.menu": {
+    "en": "Menu",
+    "context": "aria-label of the header’s menu button on phones and tablets (under 1024px). The kit keeps this one name and only flips aria-expanded, so the same word serves open and closed.",
+    "max": 20
+  },
+  "nav.close": {
+    "en": "Close",
+    "context": "Plan Appendix D’s \"Menu / Close\": the closing word for the menu button. Not used by the built templates today (the kit keeps \"Menu\" and switches aria-expanded); kept so a page that needs it has it.",
+    "max": 20
+  },
+  "cta.download": {
+    "en": "Download for iPhone",
+    "context": "The one main action, word for word the same in the header, the hero, the close, the chapters and the phone action bar (copy.md rule 5): a verb plus what you get. Opens the App Store listing. Display face, condensed capitals, one line: it must fit the 272px phone bar at 320 and sit beside the six header words at 1024. ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 24
+  },
+  "cta.qr": {
+    "en": "Scan with your iPhone camera",
+    "context": "The line beside the QR code (desktops with a mouse, from 1280px): point the iPhone camera at the code to open the App Store. In an 8em column, three lines at most. ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 45
+  },
+  "a11y.actionbar": {
+    "en": "Get the app",
+    "context": "aria-label of the phone action bar (the fixed bottom bar that holds the Download button on phones). Never shown.",
+    "max": 30
+  },
+  "rating.store": {
+    "en": "{rating} ★ App Store (US)",
+    "context": "First phrase of the rating line (hero and close), written by tools/build-site-meta.js from tools/rating.json for each language (RATING_LINES). The rating is the US store’s, so the country stays marked: (US) in the page’s own way (addendum default 4). {rating} (e.g. 5.0, written as the language writes decimals) is filled in by the builder and never shows as written. A phrase never wraps: 30 characters at most in the label face. ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 30
+  },
+  "rating.count_other": {
+    "en": "{count} ratings",
+    "context": "Second phrase of the rating line: how many ratings the US App Store shows (plural form). {count} is filled in by the builder and never shows as written. 30 characters at most. ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 30
+  },
+  "rating.count_one": {
+    "en": "{count} rating",
+    "context": "Second phrase of the rating line when the count is 1 (singular form; languages without plurals repeat rating.count_other). {count} is filled in by the builder and never shows as written. 30 characters at most. ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 30
+  },
+  "rating.as_of": {
+    "en": "as of {date}",
+    "context": "Third phrase of the rating line: the day the rating was read (tools/rating.json asOf), so the reader knows the figure’s age. {date} is the short date (en: Nov 27, 2026; glossary \"Nov 27, 2026\"). {date} is filled in by the builder and never shows as written. The three phrases are joined by \" · \". 30 characters at most. ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 30
+  },
+  "label.new": {
+    "en": "New",
+    "context": "The bold first word of the hero notice (\"New · Jingle Bells: …\") and the \"New\" chip on the Jingle Bells wall poster. The app’s own word for its NEW badge (glossary). Chip: beside \"Jingle Bells\" in a 123–170px tile. Mono label face, set in capitals by CSS (write sentence case). ja/ko: count each CJK character as 1.6 toward max (in the mono label face a CJK character is about 1.6 Latin characters wide).",
+    "max": 8
+  },
+  "kicker.jinglebells.all": {
+    "en": "Jingle Bells: a Santa hat on your dog, cat, baby or you",
+    "context": "Hero notice on the home and the hub, after \"New · \": the 2026 holiday style; the app’s photo edit adds a Santa hat to the subject before the dance. A link to the Jingle Bells page (English). Hidden on phones; two lines at most at 1024 (39 characters a line), \"New · \" included. Removed in January (decision 1). Mono label face, set in capitals by CSS (write sentence case). ja/ko: count each CJK character as 1.6 toward max (in the mono label face a CJK character is about 1.6 Latin characters wide).",
+    "max": 69
+  },
+  "kicker.jinglebells.dog": {
+    "en": "Jingle Bells: a Santa hat on your dog",
+    "context": "Hero notice on the dog page, after \"New · \". As kicker.jinglebells.all. Mono label face, set in capitals by CSS (write sentence case). ja/ko: count each CJK character as 1.6 toward max (in the mono label face a CJK character is about 1.6 Latin characters wide).",
+    "max": 69
+  },
+  "kicker.jinglebells.cat": {
+    "en": "Jingle Bells: a Santa hat on your cat",
+    "context": "Hero notice on the cat page, after \"New · \". As kicker.jinglebells.all. Mono label face, set in capitals by CSS (write sentence case). ja/ko: count each CJK character as 1.6 toward max (in the mono label face a CJK character is about 1.6 Latin characters wide).",
+    "max": 69
+  },
+  "kicker.jinglebells.baby": {
+    "en": "Jingle Bells: a Santa hat on your baby",
+    "context": "Hero notice on the baby page, after \"New · \". As kicker.jinglebells.all. Mono label face, set in capitals by CSS (write sentence case). ja/ko: count each CJK character as 1.6 toward max (in the mono label face a CJK character is about 1.6 Latin characters wide).",
+    "max": 69
+  },
+  "kicker.jinglebells.you": {
+    "en": "Jingle Bells: a Santa hat on you",
+    "context": "Hero notice on the photo (people) page, after \"New · \". As kicker.jinglebells.all. Mono label face, set in capitals by CSS (write sentence case). ja/ko: count each CJK character as 1.6 toward max (in the mono label face a CJK character is about 1.6 Latin characters wide).",
+    "max": 69
+  },
+  "pair.chip_photo": {
+    "en": "Your photo",
+    "context": "Chip in the top-left corner of the photo the app was given, beside the dance it made from that photo (hero pairs, the home’s YOU trio, the FAQ’s photo section). Only ever beside its own clip. One line in a 116px photo at 390 (a 320px phone may wrap it). Mono label face, set in capitals by CSS (write sentence case). ja/ko: count each CJK character as 1.6 toward max (in the mono label face a CJK character is about 1.6 Latin characters wide).",
+    "max": 11
+  },
+  "pair.arrow": {
+    "en": "→ 10 s",
+    "context": "Label between the photo and the dance in the hero band: the photo becomes a 10-second video. Keep the arrow; write the seconds as the language abbreviates them (ja 10秒, ko 10초), with a no-break space. Hidden from screen readers (pair.arrow_sr says it). Mono label face, set in capitals by CSS (write sentence case).",
+    "max": 8
+  },
+  "pair.arrow_sr": {
+    "en": "Your photo becomes a 10-second video.",
+    "context": "Screen-reader text for the \"→ 10 s\" label (visually hidden).",
+    "max": 60
+  },
+  "pair.now_playing": {
+    "en": "Now playing",
+    "context": "Hero band status while the film plays, followed by \" · \" and the style’s name (data-label-playing; site.js swaps it). The band holds the status, the dot and \"· Jingle Bells\" on one line at 390. Mono label face, set in capitals by CSS (write sentence case). ja/ko: count each CJK character as 1.6 toward max (in the mono label face a CJK character is about 1.6 Latin characters wide).",
+    "max": 14
+  },
+  "pair.paused": {
+    "en": "Paused",
+    "context": "Hero band status while the film is paused or has not started (data-label-paused, and the band’s first text before the film plays). Same room as pair.now_playing. Mono label face, set in capitals by CSS (write sentence case). ja/ko: count each CJK character as 1.6 toward max (in the mono label face a CJK character is about 1.6 Latin characters wide).",
+    "max": 14
+  },
+  "a11y.film_play": {
+    "en": "Play the video",
+    "context": "aria-label of every film’s play/pause button while the film is paused (and data-label-play). A muted, looping clip; the button is the only way to start it under Reduce Motion.",
+    "max": 30
+  },
+  "a11y.film_pause": {
+    "en": "Pause the video",
+    "context": "aria-label of every film’s play/pause button while the film plays (data-label-pause).",
+    "max": 30
+  },
+  "chip.style_preview": {
+    "en": "style preview",
+    "context": "Chip on the dog, cat, baby and photo pages’ How it works film, after the style name and \" · \" (e.g. \"Ballet · style preview\"): the clip is the app’s own preview of that style, not made from the visitor’s or the page’s photo. Lower case after the middot. Two lines at most in a 111–131px chip. Mono label face, set in capitals by CSS (write sentence case). ja/ko: count each CJK character as 1.6 toward max (in the mono label face a CJK character is about 1.6 Latin characters wide).",
+    "max": 14
+  },
+  "label.who_dances": {
+    "en": "Who dances",
+    "context": "Two places: the left label of the home’s chapter eyebrow (\"Who dances — 01 / 04\") and the footer’s first column head over the four subject pages. The footer column is 106px wide at 390: one line at 11 characters. Mono label face, set in capitals by CSS (write sentence case). An eyebrow label: it never wraps (the hairline between the eyebrow’s two labels shrinks to make room). ja/ko: count each CJK character as 1.6 toward max (in the mono label face a CJK character is about 1.6 Latin characters wide).",
+    "max": 11
+  },
+  "label.count_of": {
+    "en": "{n} / {total}",
+    "context": "The right label of a numbered eyebrow: the home’s chapters (\"01 / 04\") and the FAQ page’s topics (\"FAQ · 01 / 04\"). Digits stay two-digit; keep the spaced slash unless the language writes it differently. {n} and {total} are filled in by the builder and never show as written. An eyebrow label: it never wraps (the hairline between the eyebrow’s two labels shrinks to make room).",
+    "max": 7
+  },
+  "label.range": {
+    "en": "{from} – {to}",
+    "context": "The right label of the subject pages’ Photo tips eyebrow (\"01 – 04\": four tips). Digits stay; en dash with spaces. {from} and {to} are filled in by the builder and never show as written. An eyebrow label: it never wraps (the hairline between the eyebrow’s two labels shrinks to make room).",
+    "max": 7
+  },
+  "subject.dogs": {
+    "en": "Dogs.",
+    "context": "Chapter word: the home’s Dogs chapter h2 (01 / 04), the hub’s Dogs tile (h3) and the Dogs tile in the cat, baby and photo pages’ \"Who else dances.\" section. One plural noun with a full stop. Chapter h2: one line at 1024 (48px condensed capitals, 18 characters a line). ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 16
+  },
+  "subject.cats": {
+    "en": "Cats.",
+    "context": "Chapter word: the home’s Cats chapter h2 (02 / 04), the hub’s and the other subject pages’ Cats tiles. As subject.dogs. ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 16
+  },
+  "subject.babies": {
+    "en": "Babies.",
+    "context": "Chapter word: the home’s Babies chapter h2 (03 / 04), the hub’s and the other subject pages’ Babies tiles. Babies and toddlers. As subject.dogs. ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 16
+  },
+  "subject.you": {
+    "en": "You.",
+    "context": "Chapter word: the home’s YOU chapter h2 (04 / 04): the visitor, from one photo of themselves. The one heading the noun rule lets stand (the board’s chapter word); use the language’s plain \"you\", formal or informal as the live page addresses its reader. As subject.dogs. ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 16
+  },
+  "subject.people": {
+    "en": "People.",
+    "context": "Tile word for the photo (people) page on the hub and in the dog, cat and baby pages’ \"Who else dances.\" section: a person from one photo (the app’s ADULT tab). As subject.dogs. ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 16
+  },
+  "page.dog.name": {
+    "en": "Dog dance video",
+    "context": "Name of the dog page as a link: the footer’s Who dances column, the 404’s pages row, and the Dogs tile on the cat, baby and photo pages. Use the market’s phrase the live 82466c6 locale page already uses for it (glossary: page names), the same one in every place. Footer: 2 lines at 390 (14 characters a line). ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 30
+  },
+  "page.dog.cta": {
+    "en": "Make your dog dance",
+    "context": "Link under the home’s Dogs chapter to the dog page (the page’s own phrase, its h1). As page.dog.name. ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 30
+  },
+  "page.dog.hub": {
+    "en": "Make my dog dance video",
+    "context": "Link on the hub’s Dogs tile to the dog page (the page’s search phrase). As page.dog.name; it may be the same words. ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 30
+  },
+  "page.cat.name": {
+    "en": "AI cat dance",
+    "context": "Name of the cat page as a link: the home’s Cats chapter, the footer, the 404 row, the hub tile and the dog, baby and photo pages’ Cats tile. Use the live locale page’s phrase (glossary). ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 30
+  },
+  "page.baby.name": {
+    "en": "Dancing baby video",
+    "context": "Name of the baby page as a link: the home’s Babies chapter, the footer, the 404 row and the tiles. Use the live locale page’s phrase (glossary). ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 30
+  },
+  "page.photo.name": {
+    "en": "Photo to dance video",
+    "context": "Name of the photo (people) page as a link: the home’s YOU chapter, the footer, the 404 row and the tiles. Use the live locale page’s phrase (glossary). ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 30
+  },
+  "page.hub.name": {
+    "en": "AI dance video app",
+    "context": "Name of the hub page (/<lang>/ai-dance-video-app/) as a footer link (the footer form most pages carry, under Who dances). Use the live locale page’s phrase (glossary). ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 30
+  },
+  "page.faq.name": {
+    "en": "FAQ",
+    "context": "Footer link (Help column) to the FAQ page in the page’s language. As nav.faq. ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 24
+  },
+  "page.support.name": {
+    "en": "Support",
+    "context": "Footer link (Help column) to /support.html, an English page: add lang.english_marker the way the live locale pages do. ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 24
+  },
+  "page.facts.name": {
+    "en": "Danceify facts",
+    "context": "Footer link (Help column) to /about/, the English facts page: add lang.english_marker. Also the end of the hub’s facts note. The live locale pages name it (glossary: Danceify facts). ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 24
+  },
+  "page.privacy.name": {
+    "en": "Privacy",
+    "context": "Footer link (Help column) to /privacy.html, the English privacy policy: add lang.english_marker. The app’s own word (glossary). ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 24
+  },
+  "page.terms.name": {
+    "en": "Terms",
+    "context": "Footer link (Help column) to /terms.html, the English terms of use: add lang.english_marker. The app’s own word (glossary). ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 24
+  },
+  "page.guide.dog_tips": {
+    "en": "Dog dance video tips",
+    "context": "Footer link (Guides column, the home’s and subject pages’ form) to the English guide /blog/make-dog-dance-video.html. Guides are English: mark per lang.english_marker. One line at 1024 (28 characters). ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 28
+  },
+  "page.guide.pet": {
+    "en": "AI pet dance videos",
+    "context": "Footer link (Guides) to the English guide /blog/ai-pet-dance-video.html. As page.guide.dog_tips. ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 28
+  },
+  "page.guide.christmas": {
+    "en": "Christmas dance video",
+    "context": "Footer link (Guides) to the English guide /blog/christmas-dance-video-from-a-photo.html. As page.guide.dog_tips. ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 28
+  },
+  "page.guide.pricing": {
+    "en": "Pricing explained",
+    "context": "Two places: the footer’s Guides link and the link under every price band, both to the English guide /blog/danceify-pricing-explained.html. As page.guide.dog_tips. ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 28
+  },
+  "page.guide.android": {
+    "en": "Is Danceify on Android?",
+    "context": "Footer link (Guides) to the English guide /blog/is-danceify-on-android.html; the guide’s own question (a link, so the question mark stays). As page.guide.dog_tips. ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 28
+  },
+  "page.guide.tiktok": {
+    "en": "TikTok dance video",
+    "context": "Footer link (Guides) to the English guide /blog/tiktok-dance-video-from-a-photo.html. As page.guide.dog_tips. ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 28
+  },
+  "page.guide.all": {
+    "en": "All guides",
+    "context": "Footer link (Guides, last) to the English blog index /blog/. As page.guide.dog_tips. ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 24
+  },
+  "page.nosub.name": {
+    "en": "Without a subscription",
+    "context": "Footer link (Guides column, the form most pages carry) to the English page /ai-dance-app-without-subscription/. As page.guide.dog_tips. ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 28
+  },
+  "page.viggle.name": {
+    "en": "Viggle alternative",
+    "context": "Footer link (Guides column, the form most pages carry) to the English page /viggle-alternative/ (Viggle is another app’s name: keep it). As page.guide.dog_tips. ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 28
+  },
+  "page.styles.all": {
+    "en": "All dance styles",
+    "context": "Link to the styles index /dance-styles/ (English): beside the styles walls’ heading, at the end of the footer’s Dance styles list, and in the 404 row. The app’s own words (glossary: All dance styles); mark it English per lang.english_marker where the live page does (\"All style pages (English)\"). ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 30
+  },
+  "lang.english_marker": {
+    "en": "(English)",
+    "context": "Marker after a link that leads to an English-only page (styles, guides, support, facts, privacy, terms), in the page’s language, as the live locale pages write it (plan 6; glossary: de \"(auf Englisch)\", ja \"（英語）\"…). ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 16
+  },
+  "close.eyebrow_left": {
+    "en": "Free on the App Store",
+    "context": "Left label of the close’s eyebrow over the wordmark, on every page: the app is free to download from the App Store. With close.eyebrow_right it fills a 320px phone’s row; keep within 21 characters. Mono label face, set in capitals by CSS (write sentence case). An eyebrow label: it never wraps (the hairline between the eyebrow’s two labels shrinks to make room). ja/ko: count each CJK character as 1.6 toward max (in the mono label face a CJK character is about 1.6 Latin characters wide).",
+    "max": 21
+  },
+  "close.eyebrow_right": {
+    "en": "iPhone",
+    "context": "Right label of the close’s eyebrow: the platform. The product name stays as Apple writes it. Mono label face, set in capitals by CSS (write sentence case). An eyebrow label: it never wraps (the hairline between the eyebrow’s two labels shrinks to make room).",
+    "max": 8
+  },
+  "close.app_name": {
+    "en": "Danceify: AI Dog & Cat Dance",
+    "context": "The app’s App Store name in the close (beside the app icon and the rating) and in the price listing line. The US store’s name: keep it as is; the local store’s name (glossary: App Store name, e.g. de „Danceify - KI-Tanzvideos“) may stand in its place, as the live pages give both.",
+    "max": 40
+  },
+  "close.bill.all": {
+    "en": "One photo · 10-second video · 17 styles + Jingle Bells · Dog, cat, baby or you · iOS 17.2 or later",
+    "context": "The close’s fact line on the home, the hub, the FAQ and the 404: five short facts joined by \" · \". Hidden on phones; two lines at most at 1024 (97 characters a line). Mono label face, set in capitals by CSS (write sentence case). ja/ko: count each CJK character as 1.6 toward max (in the mono label face a CJK character is about 1.6 Latin characters wide).",
+    "max": 130
+  },
+  "close.bill.dog": {
+    "en": "One photo of your dog · 10-second video · 17 styles + Jingle Bells · No account · iOS 17.2 or later",
+    "context": "The close’s fact line on the dog page. As close.bill.all. Mono label face, set in capitals by CSS (write sentence case). ja/ko: count each CJK character as 1.6 toward max (in the mono label face a CJK character is about 1.6 Latin characters wide).",
+    "max": 130
+  },
+  "close.bill.cat": {
+    "en": "One photo of your cat · 10-second video · 17 styles + Jingle Bells · No account · iOS 17.2 or later",
+    "context": "The close’s fact line on the cat page. As close.bill.all. Mono label face, set in capitals by CSS (write sentence case). ja/ko: count each CJK character as 1.6 toward max (in the mono label face a CJK character is about 1.6 Latin characters wide).",
+    "max": 130
+  },
+  "close.bill.baby": {
+    "en": "One photo of your baby · 10-second video · 17 styles + Jingle Bells · No account · iOS 17.2 or later",
+    "context": "The close’s fact line on the baby page. As close.bill.all. Mono label face, set in capitals by CSS (write sentence case). ja/ko: count each CJK character as 1.6 toward max (in the mono label face a CJK character is about 1.6 Latin characters wide).",
+    "max": 130
+  },
+  "close.bill.you": {
+    "en": "One photo of you · 10-second video · 17 styles + Jingle Bells · No account · iOS 17.2 or later",
+    "context": "The close’s fact line on the photo (people) page. As close.bill.all. Mono label face, set in capitals by CSS (write sentence case). ja/ko: count each CJK character as 1.6 toward max (in the mono label face a CJK character is about 1.6 Latin characters wide).",
+    "max": 130
+  },
+  "footer.head.guides": {
+    "en": "Guides",
+    "context": "Footer column head over the guide links (English guides). Mono label face, set in capitals by CSS (write sentence case). 106px column at 390: one line at 11 characters. ja/ko: count each CJK character as 1.6 toward max (in the mono label face a CJK character is about 1.6 Latin characters wide).",
+    "max": 11
+  },
+  "footer.head.help": {
+    "en": "Help",
+    "context": "Footer column head over FAQ, Support, Danceify facts, Privacy and Terms. Mono label face, set in capitals by CSS (write sentence case). One line at 11 characters. ja/ko: count each CJK character as 1.6 toward max (in the mono label face a CJK character is about 1.6 Latin characters wide).",
+    "max": 11
+  },
+  "footer.head.styles": {
+    "en": "Dance styles",
+    "context": "Footer column head over the 17 style links and Jingle Bells (English style pages; the style names stay English). Mono label face, set in capitals by CSS (write sentence case). ja/ko: count each CJK character as 1.6 toward max (in the mono label face a CJK character is about 1.6 Latin characters wide).",
+    "max": 30
+  },
+  "a11y.footer_langs": {
+    "en": "Language",
+    "context": "aria-label of the footer’s language row (the eight languages, each in its own name). Never shown. The live locale pages already label their switcher (glossary: Language).",
+    "max": 30
+  },
+  "legal.copyright": {
+    "en": "© 2026 Danceify",
+    "context": "First line of the footer’s legal row. The same in every language (the brand and the year).",
+    "max": 20
+  },
+  "legal.app_store_line": {
+    "en": "App Store ID 6760788471 · iPhone and iPad · iOS 17.2 or later",
+    "context": "Second line of the legal row; \"App Store ID 6760788471\" links the listing. The ID and \"iOS 17.2\" stay as they are (the listing’s minimum version); \"iPhone and iPad\": where the app runs. ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 90
+  },
+  "ai_note.pairs": {
+    "en": "The pets, babies and people on this page were made with AI; each dance was made from its photo with Danceify.",
+    "context": "The one AI-disclosure sentence a page (addendum default 5), in the footer’s legal row, never under a picture: on the home, the dog, cat, baby and photo pages and the hub. True as written: the photos are AI-made and the app made each dance from its photo. It must not read as a sample note: never \"sample(s)\", \"example(s)\", \"illustrative\", \"for illustration\", brackets, or \"photos … are examples\" (the checker’s EXAMPLES and CREDIT_W patterns); test the translation against them. ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 145
+  },
+  "ai_note.pets_woman": {
+    "en": "The pets and the woman on this page were made with AI; each dance was made from its photo with Danceify.",
+    "context": "The FAQ page’s AI-disclosure sentence (its pictures: the North Pole cat pair, the Create screen, the green-top woman’s pair). As ai_note.pairs. ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 145
+  },
+  "date.updated": {
+    "en": "Updated {date}",
+    "context": "Date line: the FAQ page’s hero meta line (\"… · Updated November 29, 2026\") and any locale page that shows when it changed. {date} is the long date (glossary \"November 29, 2026\"). build-site-meta reads the English \"Updated Month D, YYYY\" form for lastmod; locale pages keep their live wording (glossary). {date} is filled in by the builder and never shows as written. ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 40
+  },
+  "facts.current": {
+    "en": "Facts current as of {date}",
+    "context": "The home FAQ’s last line (\"Facts current as of November 29, 2026 · All facts\") and the hub’s facts note: the day the facts were last checked (refreshed on launch day). The live locale pages already word it (glossary: Facts current as of). {date} is filled in by the builder and never shows as written. With \" · \" and link.all_facts: two lines at most at 390 (38 characters a line). Mono label face, set in capitals by CSS (write sentence case). ja/ko: count each CJK character as 1.6 toward max (in the mono label face a CJK character is about 1.6 Latin characters wide).",
+    "max": 55
+  },
+  "link.all_facts": {
+    "en": "All facts",
+    "context": "Link after facts.current to /about/, the English facts page (add lang.english_marker where it fits). Mono label face, set in capitals by CSS (write sentence case). ja/ko: count each CJK character as 1.6 toward max (in the mono label face a CJK character is about 1.6 Latin characters wide).",
+    "max": 20
+  },
+  "facts.hub_note": {
+    "en": "Facts current as of {date}. All facts on one page: Danceify facts.",
+    "context": "The hub’s \"at a glance\" note (beside its heading), ending with a link to /about/. The live locale hubs have this very note (glossary: de „Stand der Angaben: 29. November 2026. Alle Fakten auf einer Seite: Danceify-Fakten (auf Englisch).“): keep that wording. {date} is filled in by the builder and never shows as written. ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 120
+  },
+  "home.h1": {
+    "en": "AI dance videos of your dog or cat",
+    "context": "The home’s h1. Locale homes get a NEW pet-first h1 written for that market’s search words (plan 6.4 and seo.md #19: lead with dogs and cats, not \"any photo\"), not a word-for-word translation; the live h1s lead with \"any photo\" and are replaced. The pink accent falls on its last words (\"dog or cat\"). Split hero: 45 characters and 3 lines at most at 1440, 1024 and 390. ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 45
+  },
+  "home.lead": {
+    "en": "One photo becomes a 10-second dance video, with your pet up on its hind legs. 17 styles plus Jingle Bells. Free to download; coin packs from $3.99 (US).",
+    "context": "The home hero’s lead under the h1. Facts: one photo, a 10-second video, the pet stands on its hind legs, 17 styles plus the holiday Jingle Bells, free to download, packs from US$3.99. Locale pages show the live 82466c6 page’s own local prices and wording (plan 6: de/fr/it 11,99 €, es 11,99 € (España) / MX$239 (México), pt-BR R$ 71,90, ja ¥1,800, ko ₩16,800; first week 2,99 € / MX$69 / R$ 19,90 / ¥500 / ₩4,400; packs from US$3.99, marked as the US price); never convert a price or invent one. A number and its unit or currency take a no-break space. Five lines at 1024 already: the hero must stay one screen. ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 175
+  },
+  "home.dogs.line": {
+    "en": "Sitting is fine: the app stands your dog up on its hind legs for a 10-second dance.",
+    "context": "The home’s Dogs chapter line under \"Dogs.\". From the app’s own note \"Sitting is fine — we stand them up for the dance.\" (glossary). Four lines at most at 1024 (37 characters a line). ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 115
+  },
+  "home.cats.line": {
+    "en": "Your cat stands up on its hind legs and dances a 10-second routine in the style you pick.",
+    "context": "The home’s Cats chapter line under \"Cats.\". Four lines at most at 1024. ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 125
+  },
+  "home.babies.line": {
+    "en": "Your baby keeps the same face, hair and outfit and dances a real routine. Jingle Bells adds a Santa hat.",
+    "context": "The home’s Babies chapter line under \"Babies.\". The Santa hat comes from the app’s photo edit for Jingle Bells. Four lines at most at 1024. ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 148
+  },
+  "home.you.line": {
+    "en": "Use one photo of you with your whole body in view. The dance keeps your face and your clothes.",
+    "context": "The home’s YOU chapter line under \"You.\". From the app’s \"One person, whole body in view.\" (glossary). Four lines at most at 1024. ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 148
+  },
+  "home.privacy.eyebrow_left": {
+    "en": "Privacy",
+    "context": "Left label of the home’s privacy statement eyebrow; also that section’s aria-label. The app’s own word (glossary: Privacy). Mono label face, set in capitals by CSS (write sentence case). An eyebrow label: it never wraps (the hairline between the eyebrow’s two labels shrinks to make room). ja/ko: count each CJK character as 1.6 toward max (in the mono label face a CJK character is about 1.6 Latin characters wide).",
+    "max": 14
+  },
+  "home.privacy.eyebrow_right": {
+    "en": "Your photo",
+    "context": "Right label of the home’s privacy statement eyebrow: what the statement is about. Mono label face, set in capitals by CSS (write sentence case). An eyebrow label: it never wraps (the hairline between the eyebrow’s two labels shrinks to make room). ja/ko: count each CJK character as 1.6 toward max (in the mono label face a CJK character is about 1.6 Latin characters wide).",
+    "max": 14
+  },
+  "home.privacy.statement": {
+    "en": "Your photo is kept only while your video is made. Then it is deleted from Danceify’s storage, normally within minutes and in any case within hours.",
+    "context": "The home’s privacy statement (a dealt word-highlight moment lights it word by word: 12 to 40 words). The privacy policy’s facts (privacy.html, word for word in meaning; the app says \"Photos: Deleted from our storage when your video is done, and in any case within hours.\", glossary). Set large: six lines at most at 390. ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 190
+  },
+  "styles.h2": {
+    "en": "17 styles plus Jingle Bells",
+    "context": "The styles wall’s h2 on the home and the hub, on two lines (a line break after \"17 styles\"): the 17 dance styles and the holiday style. A heading with a number (noun rule). Two lines at most at 1024 (21 characters a line). ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 40
+  },
+  "styles.line": {
+    "en": "Every style works for a dog, a cat, a baby or you. Each poster opens the style’s own page.",
+    "context": "Line beside the styles wall’s h2 (home, hub): every style has a version for each subject; each poster links to its style page (English pages). ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 125
+  },
+  "how.eyebrow_left": {
+    "en": "How it works",
+    "context": "Left label of the How it works eyebrow (home, subject pages, hub). The live locale pages’ section heading (glossary: How it works). Mono label face, set in capitals by CSS (write sentence case). An eyebrow label: it never wraps (the hairline between the eyebrow’s two labels shrinks to make room). ja/ko: count each CJK character as 1.6 toward max (in the mono label face a CJK character is about 1.6 Latin characters wide).",
+    "max": 18
+  },
+  "how.eyebrow_right": {
+    "en": "3 steps",
+    "context": "Right label of the How it works eyebrow: three steps in the app. Mono label face, set in capitals by CSS (write sentence case). An eyebrow label: it never wraps (the hairline between the eyebrow’s two labels shrinks to make room). ja/ko: count each CJK character as 1.6 toward max (in the mono label face a CJK character is about 1.6 Latin characters wide).",
+    "max": 12
+  },
+  "how.h2_a": {
+    "en": "Photo in.",
+    "context": "First sentence of the How it works h2 (\"Photo in. Dance out.\"), in the ink; how.h2_b follows in grey. Each half is its own short sentence, the site’s one two-fragment heading. Together: one or two lines at 1024 (19 characters a line). ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 18
+  },
+  "how.h2_b": {
+    "en": "Dance out.",
+    "context": "Second sentence of the How it works h2, in grey (span.muted). As how.h2_a. ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 18
+  },
+  "how.step.app": {
+    "en": "In the app",
+    "context": "Step label after the step number and \" · \" (\"01 · In the app\", \"02 · In the app\"): the step happens in the app. Mono label face, set in capitals by CSS (write sentence case). One line at 390 with the number (18 characters in all). ja/ko: count each CJK character as 1.6 toward max (in the mono label face a CJK character is about 1.6 Latin characters wide).",
+    "max": 13
+  },
+  "how.step.result": {
+    "en": "The result",
+    "context": "Step label for step 3 (\"03 · The result\"): what you get. Mono label face, set in capitals by CSS (write sentence case). As how.step.app. ja/ko: count each CJK character as 1.6 toward max (in the mono label face a CJK character is about 1.6 Latin characters wide).",
+    "max": 13
+  },
+  "how.free_no_account": {
+    "en": "Free to download · No account",
+    "context": "Label beside the Download button under the subject pages’ How it works steps: two facts. The live locale pages’ words (glossary: Free to download, No account). Mono label face, set in capitals by CSS (write sentence case). ja/ko: count each CJK character as 1.6 toward max (in the mono label face a CJK character is about 1.6 Latin characters wide).",
+    "max": 30
+  },
+  "price.eyebrow_left": {
+    "en": "Price",
+    "context": "Left label of the price band’s eyebrow (home, subject pages, hub). Mono label face, set in capitals by CSS (write sentence case). An eyebrow label: it never wraps (the hairline between the eyebrow’s two labels shrinks to make room). ja/ko: count each CJK character as 1.6 toward max (in the mono label face a CJK character is about 1.6 Latin characters wide).",
+    "max": 12
+  },
+  "price.eyebrow_right": {
+    "en": "US prices",
+    "context": "Right label of the price band’s eyebrow: which prices the band shows. On a locale page it names the prices that page shows (its live local prices, plan 6), e.g. the country or the currency. Mono label face, set in capitals by CSS (write sentence case). An eyebrow label: it never wraps (the hairline between the eyebrow’s two labels shrinks to make room). With the left label it shares a 272px row at 320. ja/ko: count each CJK character as 1.6 toward max (in the mono label face a CJK character is about 1.6 Latin characters wide).",
+    "max": 19
+  },
+  "price.h2_a": {
+    "en": "Prices.",
+    "context": "First sentence of the price band’s h2 (\"Prices. Free to download.\"): the section noun (plan 3.10). ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 22
+  },
+  "price.h2_b": {
+    "en": "Free to download.",
+    "context": "Second sentence of the price band’s h2, in grey: the app costs nothing to download. The live locale pages’ words (glossary: Free to download). Both halves: two lines at most at 1024 (24 characters a line). ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 22
+  },
+  "price.line": {
+    "en": "Videos use coins (◆). A Regular video uses 250 ◆. No account: purchases go through your Apple Account.",
+    "context": "Line under the price band’s h2. Coins and the ◆ sign as the app writes them; \"Regular\" is the app’s video mode (glossary); Apple Account as Apple names it in the language. Locale pages show the live 82466c6 page’s own local prices and wording (plan 6: de/fr/it 11,99 €, es 11,99 € (España) / MX$239 (México), pt-BR R$ 71,90, ja ¥1,800, ko ₩16,800; first week 2,99 € / MX$69 / R$ 19,90 / ¥500 / ₩4,400; packs from US$3.99, marked as the US price); never convert a price or invent one. A number and its unit or currency take a no-break space. ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 135
+  },
+  "price.packs.label": {
+    "en": "Coin packs · one-time",
+    "context": "Label over the first offer: coin packs, bought once (not a subscription). The app’s words (glossary: coin packs, one-time). Mono label face, set in capitals by CSS (write sentence case). ja/ko: count each CJK character as 1.6 toward max (in the mono label face a CJK character is about 1.6 Latin characters wide).",
+    "max": 36
+  },
+  "price.packs.from": {
+    "en": "From",
+    "context": "Small label before the lowest pack price at the display size (\"From $3.99\"). The price after it is the page’s own (live) pack price. Mono label face, set in capitals by CSS (write sentence case). Locale pages show the live 82466c6 page’s own local prices and wording (plan 6: de/fr/it 11,99 €, es 11,99 € (España) / MX$239 (México), pt-BR R$ 71,90, ja ¥1,800, ko ₩16,800; first week 2,99 € / MX$69 / R$ 19,90 / ¥500 / ₩4,400; packs from US$3.99, marked as the US price); never convert a price or invent one. A number and its unit or currency take a no-break space. ja/ko: count each CJK character as 1.6 toward max (in the mono label face a CJK character is about 1.6 Latin characters wide).",
+    "max": 10
+  },
+  "price.packs.line": {
+    "en": "Buy a pack when you want videos. No subscription needed. Pack coins do not expire.",
+    "context": "Line under the coin packs’ price. ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 110
+  },
+  "price.weekly.label": {
+    "en": "Creation Weekly · subscription",
+    "context": "Label over the second offer: Creation Weekly (the plan’s product name: never translated) is a subscription. The app’s words (glossary). Mono label face, set in capitals by CSS (write sentence case). ja/ko: count each CJK character as 1.6 toward max (in the mono label face a CJK character is about 1.6 Latin characters wide).",
+    "max": 36
+  },
+  "price.weekly.per": {
+    "en": "a week",
+    "context": "Small label after the weekly price at the display size (\"$11.99 a week\"). The live locale pages’ wording (glossary: a week). Mono label face, set in capitals by CSS (write sentence case). Locale pages show the live 82466c6 page’s own local prices and wording (plan 6: de/fr/it 11,99 €, es 11,99 € (España) / MX$239 (México), pt-BR R$ 71,90, ja ¥1,800, ko ₩16,800; first week 2,99 € / MX$69 / R$ 19,90 / ¥500 / ₩4,400; packs from US$3.99, marked as the US price); never convert a price or invent one. A number and its unit or currency take a no-break space. ja/ko: count each CJK character as 1.6 toward max (in the mono label face a CJK character is about 1.6 Latin characters wide).",
+    "max": 14
+  },
+  "price.weekly.line": {
+    "en": "Refills to 4,000 ◆ every week. Eligible new subscribers may get the first week for $2.99 with 1,200 ◆, then $11.99 a week.",
+    "context": "Line under the weekly price: the weekly refill and the paid first week. The live locale pages already say it with their prices (glossary). Locale pages show the live 82466c6 page’s own local prices and wording (plan 6: de/fr/it 11,99 €, es 11,99 € (España) / MX$239 (México), pt-BR R$ 71,90, ja ¥1,800, ko ₩16,800; first week 2,99 € / MX$69 / R$ 19,90 / ¥500 / ₩4,400; packs from US$3.99, marked as the US price); never convert a price or invent one. A number and its unit or currency take a no-break space. ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 160
+  },
+  "price.note": {
+    "en": "No free trial · The App Store shows each country’s price",
+    "context": "The price band’s last label: there is no free trial, and the App Store shows the local price. Never promise a free trial or a free video. One line at 1024, two at most at 390. Mono label face, set in capitals by CSS (write sentence case). ja/ko: count each CJK character as 1.6 toward max (in the mono label face a CJK character is about 1.6 Latin characters wide).",
+    "max": 76
+  },
+  "price.support": {
+    "en": "To cancel a subscription or restore purchases, see Support.",
+    "context": "Line in the hub’s price band; \"Support\" links /support.html (English). The live locale subject pages say this sentence already (glossary: de „Zum Kündigen eines Abos oder Wiederherstellen von Käufen siehe Support (auf Englisch).“): keep that wording. ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 100
+  },
+  "price.listing.where": {
+    "en": "On the App Store · iPhone and iPad",
+    "context": "Label under the app’s name in the subject pages’ price band listing (app icon, App Store name, this line). Mono label face, set in capitals by CSS (write sentence case). ja/ko: count each CJK character as 1.6 toward max (in the mono label face a CJK character is about 1.6 Latin characters wide).",
+    "max": 40
+  },
+  "price.listing.where_id": {
+    "en": "App Store ID 6760788471 · iPhone and iPad",
+    "context": "Label under the app’s name in the hub’s FAQ and the FAQ page’s price topic. The ID stays. Mono label face, set in capitals by CSS (write sentence case). ja/ko: count each CJK character as 1.6 toward max (in the mono label face a CJK character is about 1.6 Latin characters wide).",
+    "max": 48
+  },
+  "faq.eyebrow_left": {
+    "en": "FAQ",
+    "context": "Left label of the home FAQ’s eyebrow. As nav.faq. Mono label face, set in capitals by CSS (write sentence case). An eyebrow label: it never wraps (the hairline between the eyebrow’s two labels shrinks to make room). ja/ko: count each CJK character as 1.6 toward max (in the mono label face a CJK character is about 1.6 Latin characters wide).",
+    "max": 12
+  },
+  "faq.answers": {
+    "en": "{n} answers",
+    "context": "Right label of a FAQ eyebrow: how many answers follow (home: 6; the FAQ page’s topics: 9, 5, 2, …). Plural form; write the language’s plural for the counts used. {n} is filled in by the builder and never shows as written. Mono label face, set in capitals by CSS (write sentence case). An eyebrow label: it never wraps (the hairline between the eyebrow’s two labels shrinks to make room). ja/ko: count each CJK character as 1.6 toward max (in the mono label face a CJK character is about 1.6 Latin characters wide).",
+    "max": 16
+  },
+  "faq.h2": {
+    "en": "Questions.",
+    "context": "The FAQ section’s h2 on the home, the subject pages and the hub (the section noun). One line in a half-width column at 1024 (22 characters). ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 22
+  },
+  "link.all_questions": {
+    "en": "All questions",
+    "context": "Link after a page’s FAQ answers to the FAQ page in the page’s language. ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 30
+  },
+  "dog.h1": {
+    "en": "Make your dog dance",
+    "context": "The h1 of the dog page (/make-my-dog-dance-video/): the page’s search phrase (plan 5.1 #2). The live 82466c6 locale page’s h1 is that market’s phrase for it (glossary: page names): keep it unless it breaks the split hero’s limit. The pink accent falls on its last word. 45 characters and 3 lines at most at 1440, 1024 and 390. ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 45
+  },
+  "cat.h1": {
+    "en": "AI cat dance",
+    "context": "The h1 of the cat page (/ai-cat-dance/): the page’s search phrase (plan 5.1 #2). The live 82466c6 locale page’s h1 is that market’s phrase for it (glossary: page names): keep it unless it breaks the split hero’s limit. The pink accent falls on its last word. 45 characters and 3 lines at most at 1440, 1024 and 390. ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 45
+  },
+  "baby.h1": {
+    "en": "Dancing baby video",
+    "context": "The h1 of the baby page (/dancing-baby-video/): the page’s search phrase (plan 5.1 #2). The live 82466c6 locale page’s h1 is that market’s phrase for it (glossary: page names): keep it unless it breaks the split hero’s limit. The pink accent falls on its last word. 45 characters and 3 lines at most at 1440, 1024 and 390. ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 45
+  },
+  "you.h1": {
+    "en": "Photo to dance video",
+    "context": "The h1 of the photo (people) page (/photo-to-dance-video/): the page’s search phrase (plan 5.1 #2). The live 82466c6 locale page’s h1 is that market’s phrase for it (glossary: page names): keep it unless it breaks the split hero’s limit. The pink accent falls on its last word. 45 characters and 3 lines at most at 1440, 1024 and 390. ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 45
+  },
+  "dog.lead": {
+    "en": "One photo of your dog becomes a 10-second dance video: your dog up on its hind legs, in the style you pick. Free to download; coin packs from $3.99 (US). There is no free trial, and there is no Android version.",
+    "context": "The hero lead of the dog page (/make-my-dog-dance-video/), from the live page’s own lede (82466c6) and llms.txt. Its last sentence (no free trial, no Android) is from the live SEO pass; the live locale lede says it in its language (and names the local App Store name: keep that). Locale pages show the live 82466c6 page’s own local prices and wording (plan 6: de/fr/it 11,99 €, es 11,99 € (España) / MX$239 (México), pt-BR R$ 71,90, ja ¥1,800, ko ₩16,800; first week 2,99 € / MX$69 / R$ 19,90 / ¥500 / ₩4,400; packs from US$3.99, marked as the US price); never convert a price or invent one. A number and its unit or currency take a no-break space. Six lines at 1024 and 390 already: the hero must stay one screen. ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 240
+  },
+  "cat.lead": {
+    "en": "One photo of your cat becomes a 10-second dance video: your cat up on its hind legs, in the style you choose, with music. Free to download; coin packs from $3.99 (US). There is no free trial, and there is no Android version.",
+    "context": "The hero lead of the cat page (/ai-cat-dance/), from the live page’s own lede (82466c6) and llms.txt. Its last sentence (no free trial, no Android) is from the live SEO pass; the live locale lede says it in its language (and names the local App Store name: keep that). Locale pages show the live 82466c6 page’s own local prices and wording (plan 6: de/fr/it 11,99 €, es 11,99 € (España) / MX$239 (México), pt-BR R$ 71,90, ja ¥1,800, ko ₩16,800; first week 2,99 € / MX$69 / R$ 19,90 / ¥500 / ₩4,400; packs from US$3.99, marked as the US price); never convert a price or invent one. A number and its unit or currency take a no-break space. Six lines at 1024 and 390 already: the hero must stay one screen. ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 255
+  },
+  "baby.lead": {
+    "en": "One photo of your baby or toddler becomes a 10-second dance video: the same face, hair and outfit, in the style you pick. Free to download; coin packs from $3.99 (US). There is no free trial, and there is no Android version.",
+    "context": "The hero lead of the baby page (/dancing-baby-video/), from the live page’s own lede (82466c6) and llms.txt. Its last sentence (no free trial, no Android) is from the live SEO pass; the live locale lede says it in its language (and names the local App Store name: keep that). Locale pages show the live 82466c6 page’s own local prices and wording (plan 6: de/fr/it 11,99 €, es 11,99 € (España) / MX$239 (México), pt-BR R$ 71,90, ja ¥1,800, ko ₩16,800; first week 2,99 € / MX$69 / R$ 19,90 / ¥500 / ₩4,400; packs from US$3.99, marked as the US price); never convert a price or invent one. A number and its unit or currency take a no-break space. Six lines at 1024 and 390 already: the hero must stay one screen. ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 255
+  },
+  "you.lead": {
+    "en": "One photo becomes a 10-second dance video: the person in it, with the same face, clothes and body, in the style you pick. Free to download; coin packs from $3.99 (US). There is no free trial, and there is no Android version.",
+    "context": "The hero lead of the photo (people) page (/photo-to-dance-video/), from the live page’s own lede (82466c6) and llms.txt. Its last sentence (no free trial, no Android) is from the live SEO pass; the live locale lede says it in its language (and names the local App Store name: keep that). Locale pages show the live 82466c6 page’s own local prices and wording (plan 6: de/fr/it 11,99 €, es 11,99 € (España) / MX$239 (México), pt-BR R$ 71,90, ja ¥1,800, ko ₩16,800; first week 2,99 € / MX$69 / R$ 19,90 / ¥500 / ₩4,400; packs from US$3.99, marked as the US price); never convert a price or invent one. A number and its unit or currency take a no-break space. Six lines at 1024 and 390 already: the hero must stay one screen. ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 255
+  },
+  "dog.styles.h2": {
+    "en": "Pick your dog’s dance.",
+    "context": "The styles wall’s h2 on the dog page (/make-my-dog-dance-video/) (the wall shows that subject’s 18 posters). A verb and its object, not a command to buy. Two lines at most at 1024 (19 characters a line). ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 36
+  },
+  "cat.styles.h2": {
+    "en": "Pick your cat’s dance.",
+    "context": "The styles wall’s h2 on the cat page (/ai-cat-dance/) (the wall shows that subject’s 18 posters). A verb and its object, not a command to buy. Two lines at most at 1024 (19 characters a line). ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 36
+  },
+  "baby.styles.h2": {
+    "en": "Pick your baby’s dance.",
+    "context": "The styles wall’s h2 on the baby page (/dancing-baby-video/) (the wall shows that subject’s 18 posters). A verb and its object, not a command to buy. Two lines at most at 1024 (19 characters a line). ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 36
+  },
+  "you.styles.h2": {
+    "en": "Pick your dance.",
+    "context": "The styles wall’s h2 on the photo (people) page (/photo-to-dance-video/) (the wall shows that subject’s 18 posters). A verb and its object, not a command to buy. Two lines at most at 1024 (19 characters a line). ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 36
+  },
+  "dog.styles.line": {
+    "en": "Every style has a dog version, with choreography written for a dog’s body. Each poster opens its style’s page.",
+    "context": "Line beside the styles wall’s h2 on the dog page (/make-my-dog-dance-video/); the posters link to the (English) style pages. ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 145
+  },
+  "cat.styles.line": {
+    "en": "Every style has a cat version, with choreography written for a cat’s body, tail and whiskers. Each poster opens its style’s page.",
+    "context": "Line beside the styles wall’s h2 on the cat page (/ai-cat-dance/); the posters link to the (English) style pages. ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 170
+  },
+  "baby.styles.line": {
+    "en": "Every style has a baby version, and baby mode keeps baby proportions and age. Each poster opens its style’s page.",
+    "context": "Line beside the styles wall’s h2 on the baby page (/dancing-baby-video/); the posters link to the (English) style pages. ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 150
+  },
+  "you.styles.line": {
+    "en": "Each style has its own choreography and music tracks; you pick the track. Each picture opens its style’s page.",
+    "context": "Line beside the styles wall’s h2 on the photo (people) page (/photo-to-dance-video/); the posters link to the (English) style pages. \"Track\" is the app’s word for the music (glossary). ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 145
+  },
+  "dog.statement.h2": {
+    "en": "Sitting dogs dance too.",
+    "context": "The statement headline on the dog page (/make-my-dog-dance-video/) (a dealt liquid-type moment sets it very large: 2 to 6 words; a plain claim that names the subject). Two lines at most at 1440 and 390 (17–19 characters a line). From the app’s note \"Sitting is fine — we stand them up for the dance.\" (glossary). ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 34
+  },
+  "dog.statement.line": {
+    "en": "Your dog can sit or stand in the photo: the app stands it up on its hind legs for the dance.",
+    "context": "The line under that statement on the dog page (/make-my-dog-dance-video/). ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 120
+  },
+  "cat.statement.h2": {
+    "en": "Sitting cats dance too.",
+    "context": "The statement headline on the cat page (/ai-cat-dance/) (a dealt liquid-type moment sets it very large: 2 to 6 words; a plain claim that names the subject). Two lines at most at 1440 and 390 (17–19 characters a line). From the app’s note \"Sitting is fine — we stand them up for the dance.\" (glossary). ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 34
+  },
+  "cat.statement.line": {
+    "en": "Your cat can sit or stand in the photo: the app stands it up on its hind legs for the dance.",
+    "context": "The line under that statement on the cat page (/ai-cat-dance/). ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 120
+  },
+  "baby.statement.h2": {
+    "en": "Your baby stays a baby.",
+    "context": "The statement headline on the baby page (/dancing-baby-video/) (a dealt liquid-type moment sets it very large: 2 to 6 words; a plain claim that names the subject). Two lines at most at 1440 and 390 (17–19 characters a line). ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 34
+  },
+  "baby.statement.line": {
+    "en": "Baby mode locks the age and proportions: the same small size, face, hair and outfit in every frame.",
+    "context": "The line under that statement on the baby page (/dancing-baby-video/). ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 130
+  },
+  "you.statement.h2": {
+    "en": "The dance keeps your face.",
+    "context": "The statement headline on the photo (people) page (/photo-to-dance-video/) (a dealt liquid-type moment sets it very large: 2 to 6 words; a plain claim that names the subject). Two lines at most at 1440 and 390 (17–19 characters a line). ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 34
+  },
+  "you.statement.line": {
+    "en": "The AI animates the person in your photo with their own face, hair, skin tone and clothing locked in every frame.",
+    "context": "The line under that statement on the photo (people) page (/photo-to-dance-video/). ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 150
+  },
+  "tips.eyebrow_left": {
+    "en": "Photo tips",
+    "context": "Left label of the subject pages’ tips eyebrow (right: \"01 – 04\"). Tips for the one photo the app needs. Mono label face, set in capitals by CSS (write sentence case). An eyebrow label: it never wraps (the hairline between the eyebrow’s two labels shrinks to make room). ja/ko: count each CJK character as 1.6 toward max (in the mono label face a CJK character is about 1.6 Latin characters wide).",
+    "max": 18
+  },
+  "tips.h2": {
+    "en": "One good photo.",
+    "context": "The tips section’s h2 on the dog, cat, baby and photo pages: one good photo is all the app needs. One line at 1024 (22 characters). ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 22
+  },
+  "dog.tips.line": {
+    "en": "That’s all the app needs. A clear, front-facing, full-body shot gives the most convincing dog.",
+    "context": "Line under \"One good photo.\" on the dog page (/make-my-dog-dance-video/). Restates the page’s own FAQ answer about the best photo (the live locale page has that answer in its language: use its words). ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 125
+  },
+  "cat.tips.line": {
+    "en": "That’s all the app needs. A clear photo of the cat facing the camera, not curled up asleep, gives the most convincing result.",
+    "context": "Line under \"One good photo.\" on the cat page (/ai-cat-dance/). Restates the page’s own FAQ answer about the best photo (the live locale page has that answer in its language: use its words). ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 165
+  },
+  "baby.tips.line": {
+    "en": "That’s all the app needs. Sleeping, lying-down and close-up photos do not dance well.",
+    "context": "Line under \"One good photo.\" on the baby page (/dancing-baby-video/). Restates the page’s own FAQ answer about the best photo (the live locale page has that answer in its language: use its words). ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 115
+  },
+  "you.tips.line": {
+    "en": "That’s all the app needs. Seated poses, close-ups, group shots and screenshots give poor or no dance.",
+    "context": "Line under \"One good photo.\" on the photo (people) page (/photo-to-dance-video/). Restates the page’s own FAQ answer about the best photo (the live locale page has that answer in its language: use its words). ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 135
+  },
+  "dog.tips.1.h": {
+    "en": "One dog.",
+    "context": "Tip 1 of 4 on the dog page (/make-my-dog-dance-video/): a short heading after its number (\"01\"), a noun phrase with a full stop. Two lines at most at 1024 with the number (17 characters a line). ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 24
+  },
+  "dog.tips.1.p": {
+    "en": "Just your dog in the photo, with no other pets or people in it.",
+    "context": "Tip 1 of 4 on the dog page (/make-my-dog-dance-video/): the line under its heading. From the page’s FAQ answer about the best photo (use the live locale answer’s words). ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 90
+  },
+  "dog.tips.2.h": {
+    "en": "Whole body.",
+    "context": "Tip 2 of 4 on the dog page (/make-my-dog-dance-video/): a short heading after its number (\"02\"), a noun phrase with a full stop. The app’s words \"Whole body in view\" (glossary). Two lines at most at 1024 with the number (17 characters a line). ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 24
+  },
+  "dog.tips.2.p": {
+    "en": "Head to paws in the frame, sitting or standing.",
+    "context": "Tip 2 of 4 on the dog page (/make-my-dog-dance-video/): the line under its heading. From the page’s FAQ answer about the best photo (use the live locale answer’s words). ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 65
+  },
+  "dog.tips.3.h": {
+    "en": "Good light.",
+    "context": "Tip 3 of 4 on the dog page (/make-my-dog-dance-video/): a short heading after its number (\"03\"), a noun phrase with a full stop. The app’s words \"Good lighting, no blur\" (glossary). Two lines at most at 1024 with the number (17 characters a line). ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 24
+  },
+  "dog.tips.3.p": {
+    "en": "Even, bright light, with your dog looking roughly at the camera.",
+    "context": "Tip 3 of 4 on the dog page (/make-my-dog-dance-video/): the line under its heading. From the page’s FAQ answer about the best photo (use the live locale answer’s words). ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 90
+  },
+  "dog.tips.4.h": {
+    "en": "Plain background.",
+    "context": "Tip 4 of 4 on the dog page (/make-my-dog-dance-video/): a short heading after its number (\"04\"), a noun phrase with a full stop. The app’s words \"Plain background\" (glossary). Two lines at most at 1024 with the number (17 characters a line). ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 24
+  },
+  "dog.tips.4.p": {
+    "en": "A plain backdrop keeps the eye on your dog. Skip costumes and blurry action shots.",
+    "context": "Tip 4 of 4 on the dog page (/make-my-dog-dance-video/): the line under its heading. From the page’s FAQ answer about the best photo (use the live locale answer’s words). ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 115
+  },
+  "cat.tips.1.h": {
+    "en": "One cat.",
+    "context": "Tip 1 of 4 on the cat page (/ai-cat-dance/): a short heading after its number (\"01\"), a noun phrase with a full stop. Two lines at most at 1024 with the number (17 characters a line). ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 24
+  },
+  "cat.tips.1.p": {
+    "en": "Just your cat in the photo, with no other pets or people in it.",
+    "context": "Tip 1 of 4 on the cat page (/ai-cat-dance/): the line under its heading. From the page’s FAQ answer about the best photo (use the live locale answer’s words). ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 90
+  },
+  "cat.tips.2.h": {
+    "en": "Whole body.",
+    "context": "Tip 2 of 4 on the cat page (/ai-cat-dance/): a short heading after its number (\"02\"), a noun phrase with a full stop. The app’s words \"Whole body in view\" (glossary). Two lines at most at 1024 with the number (17 characters a line). ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 24
+  },
+  "cat.tips.2.p": {
+    "en": "Ears to paws in the frame, sitting or standing.",
+    "context": "Tip 2 of 4 on the cat page (/ai-cat-dance/): the line under its heading. From the page’s FAQ answer about the best photo (use the live locale answer’s words). ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 65
+  },
+  "cat.tips.3.h": {
+    "en": "Good light.",
+    "context": "Tip 3 of 4 on the cat page (/ai-cat-dance/): a short heading after its number (\"03\"), a noun phrase with a full stop. The app’s words \"Good lighting, no blur\" (glossary). Two lines at most at 1024 with the number (17 characters a line). ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 24
+  },
+  "cat.tips.3.p": {
+    "en": "Even, bright light, with your cat looking roughly at the camera.",
+    "context": "Tip 3 of 4 on the cat page (/ai-cat-dance/): the line under its heading. From the page’s FAQ answer about the best photo (use the live locale answer’s words). ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 90
+  },
+  "cat.tips.4.h": {
+    "en": "Plain background.",
+    "context": "Tip 4 of 4 on the cat page (/ai-cat-dance/): a short heading after its number (\"04\"), a noun phrase with a full stop. The app’s words \"Plain background\" (glossary). Two lines at most at 1024 with the number (17 characters a line). ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 24
+  },
+  "cat.tips.4.p": {
+    "en": "A plain backdrop keeps the eye on your cat. Skip blurry shots and photos taken from above.",
+    "context": "Tip 4 of 4 on the cat page (/ai-cat-dance/): the line under its heading. From the page’s FAQ answer about the best photo (use the live locale answer’s words). ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 125
+  },
+  "baby.tips.1.h": {
+    "en": "One child.",
+    "context": "Tip 1 of 4 on the baby page (/dancing-baby-video/): a short heading after its number (\"01\"), a noun phrase with a full stop. Two lines at most at 1024 with the number (17 characters a line). ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 24
+  },
+  "baby.tips.1.p": {
+    "en": "Just your baby in the photo: crop out siblings and adults first.",
+    "context": "Tip 1 of 4 on the baby page (/dancing-baby-video/): the line under its heading. From the page’s FAQ answer about the best photo (use the live locale answer’s words). ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 90
+  },
+  "baby.tips.2.h": {
+    "en": "Whole body.",
+    "context": "Tip 2 of 4 on the baby page (/dancing-baby-video/): a short heading after its number (\"02\"), a noun phrase with a full stop. The app’s words \"Whole body in view\" (glossary). Two lines at most at 1024 with the number (17 characters a line). ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 24
+  },
+  "baby.tips.2.p": {
+    "en": "Head to toes in the frame, standing or sitting upright.",
+    "context": "Tip 2 of 4 on the baby page (/dancing-baby-video/): the line under its heading. From the page’s FAQ answer about the best photo (use the live locale answer’s words). ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 75
+  },
+  "baby.tips.3.h": {
+    "en": "Good light.",
+    "context": "Tip 3 of 4 on the baby page (/dancing-baby-video/): a short heading after its number (\"03\"), a noun phrase with a full stop. The app’s words \"Good lighting, no blur\" (glossary). Two lines at most at 1024 with the number (17 characters a line). ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 24
+  },
+  "baby.tips.3.p": {
+    "en": "Even, bright light, with your baby facing the camera.",
+    "context": "Tip 3 of 4 on the baby page (/dancing-baby-video/): the line under its heading. From the page’s FAQ answer about the best photo (use the live locale answer’s words). ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 75
+  },
+  "baby.tips.4.h": {
+    "en": "Plain background.",
+    "context": "Tip 4 of 4 on the baby page (/dancing-baby-video/): a short heading after its number (\"04\"), a noun phrase with a full stop. The app’s words \"Plain background\" (glossary). Two lines at most at 1024 with the number (17 characters a line). ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 24
+  },
+  "baby.tips.4.p": {
+    "en": "A plain backdrop keeps the eye on your baby. Skip blurry and close-up shots.",
+    "context": "Tip 4 of 4 on the baby page (/dancing-baby-video/): the line under its heading. From the page’s FAQ answer about the best photo (use the live locale answer’s words). ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 105
+  },
+  "you.tips.1.h": {
+    "en": "One person.",
+    "context": "Tip 1 of 4 on the photo (people) page (/photo-to-dance-video/): a short heading after its number (\"01\"), a noun phrase with a full stop. Two lines at most at 1024 with the number (17 characters a line). ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 24
+  },
+  "you.tips.1.p": {
+    "en": "Just one person in the photo, with no group around them.",
+    "context": "Tip 1 of 4 on the photo (people) page (/photo-to-dance-video/): the line under its heading. From the page’s FAQ answer about the best photo (use the live locale answer’s words). ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 80
+  },
+  "you.tips.2.h": {
+    "en": "Whole body.",
+    "context": "Tip 2 of 4 on the photo (people) page (/photo-to-dance-video/): a short heading after its number (\"02\"), a noun phrase with a full stop. The app’s words \"Whole body in view\" (glossary). Two lines at most at 1024 with the number (17 characters a line). ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 24
+  },
+  "you.tips.2.p": {
+    "en": "Head to toe in the frame, standing.",
+    "context": "Tip 2 of 4 on the photo (people) page (/photo-to-dance-video/): the line under its heading. From the page’s FAQ answer about the best photo (use the live locale answer’s words). ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 50
+  },
+  "you.tips.3.h": {
+    "en": "Good light.",
+    "context": "Tip 3 of 4 on the photo (people) page (/photo-to-dance-video/): a short heading after its number (\"03\"), a noun phrase with a full stop. The app’s words \"Good lighting, no blur\" (glossary). Two lines at most at 1024 with the number (17 characters a line). ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 24
+  },
+  "you.tips.3.p": {
+    "en": "Even, bright light, with the person facing the camera.",
+    "context": "Tip 3 of 4 on the photo (people) page (/photo-to-dance-video/): the line under its heading. From the page’s FAQ answer about the best photo (use the live locale answer’s words). ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 75
+  },
+  "you.tips.4.h": {
+    "en": "Portrait photo.",
+    "context": "Tip 4 of 4 on the photo (people) page (/photo-to-dance-video/): a short heading after its number (\"04\"), a noun phrase with a full stop. Two lines at most at 1024 with the number (17 characters a line). ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 24
+  },
+  "you.tips.4.p": {
+    "en": "A portrait (vertical) photo frames the dance best. Skip close-ups and screenshots.",
+    "context": "Tip 4 of 4 on the photo (people) page (/photo-to-dance-video/): the line under its heading. From the page’s FAQ answer about the best photo (use the live locale answer’s words). ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 115
+  },
+  "more.h2": {
+    "en": "Who else dances.",
+    "context": "The h2 of the dog, cat, baby and photo pages’ last section, three tiles to the other subject pages (the board’s \"Not a dog?\" made a heading with its noun). In a quarter-width column: two lines at most at 1024 (10 characters a line). ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 20
+  },
+  "dog.more.line": {
+    "en": "Every style has a version for cats, babies and people too, each on its own tab in the app.",
+    "context": "Line under \"Who else dances.\" on the dog page (/make-my-dog-dance-video/); the app’s tabs are DOG, CAT, BABY and ADULT (glossary). Quarter-width column: five lines at 1024 already. ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 115
+  },
+  "cat.more.line": {
+    "en": "Every style has a version for dogs, babies and people too, each on its own tab in the app.",
+    "context": "Line under \"Who else dances.\" on the cat page (/ai-cat-dance/); the app’s tabs are DOG, CAT, BABY and ADULT (glossary). Quarter-width column: five lines at 1024 already. ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 115
+  },
+  "baby.more.line": {
+    "en": "Every style has a version for dogs, cats and people too, each on its own tab in the app.",
+    "context": "Line under \"Who else dances.\" on the baby page (/dancing-baby-video/); the app’s tabs are DOG, CAT, BABY and ADULT (glossary). Quarter-width column: five lines at 1024 already. ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 110
+  },
+  "you.more.line": {
+    "en": "Every style has a version for dogs, cats and babies too, each on its own tab in the app.",
+    "context": "Line under \"Who else dances.\" on the photo (people) page (/photo-to-dance-video/); the app’s tabs are DOG, CAT, BABY and ADULT (glossary). Quarter-width column: five lines at 1024 already. ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 110
+  },
+  "hub.h1": {
+    "en": "AI dance video app for iPhone",
+    "context": "The hub’s h1 (/ai-dance-video-app/): the category and the platform. The live locale hub’s h1 is that market’s phrase (glossary: page names, hub); add the platform the same way. 45 characters and 3 lines at most. ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 45
+  },
+  "hub.lead": {
+    "en": "One photo of your dog, cat, baby or you becomes a 10-second dance video, in 17 styles plus Jingle Bells. Free to download; coin packs from $3.99 (US).",
+    "context": "The hub hero’s lead. Locale pages show the live 82466c6 page’s own local prices and wording (plan 6: de/fr/it 11,99 €, es 11,99 € (España) / MX$239 (México), pt-BR R$ 71,90, ja ¥1,800, ko ₩16,800; first week 2,99 € / MX$69 / R$ 19,90 / ¥500 / ₩4,400; packs from US$3.99, marked as the US price); never convert a price or invent one. A number and its unit or currency take a no-break space. ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 175
+  },
+  "hub.who.h2": {
+    "en": "Who can dance.",
+    "context": "The hub’s four-subject section h2. The live locale hubs have this heading (glossary: Who can dance). ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 30
+  },
+  "hub.who.line": {
+    "en": "A dog, a cat, a baby or a person, from one photo. Each has its own tab in the app and its own page here.",
+    "context": "Line under \"Who can dance.\" on the hub; the four tiles follow (Dogs., Cats., Babies., People.), each to its page. The app’s tabs: DOG, CAT, BABY, ADULT (glossary). ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 135
+  },
+  "hub.choreo.eyebrow_left": {
+    "en": "Choreography",
+    "context": "Left label of the hub’s choreography statement eyebrow; also that section’s aria-label. The statement itself is carried from the live hub (de „Jeder Stil hat eine eigene Choreografie für Menschen, Babys, Hunde und Katzen sowie eigene Musiktracks.“). Mono label face, set in capitals by CSS (write sentence case). An eyebrow label: it never wraps (the hairline between the eyebrow’s two labels shrinks to make room). ja/ko: count each CJK character as 1.6 toward max (in the mono label face a CJK character is about 1.6 Latin characters wide).",
+    "max": 18
+  },
+  "hub.choreo.eyebrow_right": {
+    "en": "4 tabs",
+    "context": "Right label of that eyebrow: the app’s four subject tabs (DOG, CAT, BABY, ADULT). Mono label face, set in capitals by CSS (write sentence case). An eyebrow label: it never wraps (the hairline between the eyebrow’s two labels shrinks to make room). ja/ko: count each CJK character as 1.6 toward max (in the mono label face a CJK character is about 1.6 Latin characters wide).",
+    "max": 12
+  },
+  "faq.h1": {
+    "en": "AI dance app FAQ",
+    "context": "The FAQ page’s h1: the category and the section noun. The live locale FAQ page’s h1 (glossary: FAQ, e.g. de „Häufig gestellte Fragen“) may stand; 45 characters and 3 lines at most. ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 45
+  },
+  "faq.kicker.platform": {
+    "en": "iPhone app (it also runs on iPad)",
+    "context": "Middle phrase of the FAQ page’s hero meta line: \"<App Store name> · iPhone app (it also runs on iPad) · Updated <date>\". The live SEO pass’s iPhone-first wording (glossary: an iPhone app (it also runs on iPad)). The meta line shows on phones too. ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 45
+  },
+  "faq.topic.label": {
+    "en": "FAQ",
+    "context": "First word of each FAQ topic eyebrow (\"FAQ · 01 / 04\", then label.count_of; right label: faq.answers). As nav.faq. Mono label face, set in capitals by CSS (write sentence case). An eyebrow label: it never wraps (the hairline between the eyebrow’s two labels shrinks to make room). ja/ko: count each CJK character as 1.6 toward max (in the mono label face a CJK character is about 1.6 Latin characters wide).",
+    "max": 12
+  },
+  "faq.topic.how": {
+    "en": "How it works.",
+    "context": "FAQ page topic heading 1 of 4 (plan 2.1 T7: the questions grouped under 4 topic h2s). The section noun with a full stop. Two lines at most at 1024. ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 30
+  },
+  "faq.topic.price": {
+    "en": "Price and coins.",
+    "context": "FAQ page topic heading 2 of 4. Coins as the app calls them (glossary). Two lines at most at 1024. ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 30
+  },
+  "faq.topic.photos": {
+    "en": "Photos and privacy.",
+    "context": "FAQ page topic heading 3 of 4. Two lines at most at 1024. ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 30
+  },
+  "faq.topic.devices": {
+    "en": "iPhone, iPad and 8 languages.",
+    "context": "FAQ page topic heading 4 of 4, set very large as a dealt liquid-type statement (2 to 6 words): the devices the app runs on and its 8 languages. Two lines at most at 1440 and 390 (17–19 characters a line). ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 34
+  },
+  "e404.kicker": {
+    "en": "404",
+    "context": "The 404 page’s kicker over its h1 (the status code). GitHub Pages serves the one root /404.html for every missing path, locale paths too, so it is English today; these lines are here for a localized 404 if one is ever served.",
+    "max": 6
+  },
+  "e404.h1": {
+    "en": "Page not found",
+    "context": "The 404 page’s h1. ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 45
+  },
+  "e404.lead": {
+    "en": "This page does not exist or has been moved.",
+    "context": "The 404 page’s lead under the h1 (also its meta description). ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 90
+  },
+  "e404.home_label": {
+    "en": "Home",
+    "context": "Label over the first link in the 404’s pages row (the other rows reuse nav.dogs … nav.styles over the page names). The live locale pages’ word for the home (glossary: Home). Mono label face, set in capitals by CSS (write sentence case). ja/ko: count each CJK character as 1.6 toward max (in the mono label face a CJK character is about 1.6 Latin characters wide).",
+    "max": 14
+  },
+  "e404.home_link": {
+    "en": "Back to home",
+    "context": "The 404’s link to the home page (in the page’s language). ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 30
+  },
+  "a11y.wall_style": {
+    "en": "{style} dance style",
+    "context": "aria-label of each poster on the styles walls (home, hub, subject pages): the tile links to that style’s page. {style} (the style’s English name, style.*) is filled in by the builder and never shows as written. Never shown.",
+    "max": 40
+  },
+  "a11y.wall_jinglebells": {
+    "en": "Jingle Bells, new for the holidays",
+    "context": "aria-label of the Jingle Bells poster on the walls (its chip says \"Jingle Bells\" and \"New\"). Never shown.",
+    "max": 50
+  },
+  "style.jinglebells": {
+    "en": "Jingle Bells",
+    "context": "Style name \"Jingle Bells\": the chip on its posters (top-left), the hero band’s style, the footer’s Dance styles list and the wall tile names. The app shows its style names in English in every language, and the live locale pages keep them (glossary: style names); keep \"Jingle Bells\" as written. A wall chip fits a 123px tile on one line. Jingle Bells is the 2026 holiday style (a Santa hat is added to the photo).",
+    "max": 12
+  },
+  "style.edmshuffle": {
+    "en": "EDM Shuffle",
+    "context": "Style name \"EDM Shuffle\": the chip on its posters (top-left), the hero band’s style, the footer’s Dance styles list and the wall tile names. The app shows its style names in English in every language, and the live locale pages keep them (glossary: style names); keep \"EDM Shuffle\" as written. A wall chip fits a 123px tile on one line.",
+    "max": 12
+  },
+  "style.salsa": {
+    "en": "Salsa",
+    "context": "Style name \"Salsa\": the chip on its posters (top-left), the hero band’s style, the footer’s Dance styles list and the wall tile names. The app shows its style names in English in every language, and the live locale pages keep them (glossary: style names); keep \"Salsa\" as written. A wall chip fits a 123px tile on one line.",
+    "max": 12
+  },
+  "style.tiktok": {
+    "en": "TikTok",
+    "context": "Style name \"TikTok\": the chip on its posters (top-left), the hero band’s style, the footer’s Dance styles list and the wall tile names. The app shows its style names in English in every language, and the live locale pages keep them (glossary: style names); keep \"TikTok\" as written. A wall chip fits a 123px tile on one line.",
+    "max": 12
+  },
+  "style.bollywood": {
+    "en": "Bollywood",
+    "context": "Style name \"Bollywood\": the chip on its posters (top-left), the hero band’s style, the footer’s Dance styles list and the wall tile names. The app shows its style names in English in every language, and the live locale pages keep them (glossary: style names); keep \"Bollywood\" as written. A wall chip fits a 123px tile on one line.",
+    "max": 12
+  },
+  "style.samba": {
+    "en": "Samba",
+    "context": "Style name \"Samba\": the chip on its posters (top-left), the hero band’s style, the footer’s Dance styles list and the wall tile names. The app shows its style names in English in every language, and the live locale pages keep them (glossary: style names); keep \"Samba\" as written. A wall chip fits a 123px tile on one line.",
+    "max": 12
+  },
+  "style.greek": {
+    "en": "Greek",
+    "context": "Style name \"Greek\": the chip on its posters (top-left), the hero band’s style, the footer’s Dance styles list and the wall tile names. The app shows its style names in English in every language, and the live locale pages keep them (glossary: style names); keep \"Greek\" as written. A wall chip fits a 123px tile on one line.",
+    "max": 12
+  },
+  "style.hiphop": {
+    "en": "Hip-hop",
+    "context": "Style name \"Hip-hop\": the chip on its posters (top-left), the hero band’s style, the footer’s Dance styles list and the wall tile names. The app shows its style names in English in every language, and the live locale pages keep them (glossary: style names); keep \"Hip-hop\" as written. A wall chip fits a 123px tile on one line.",
+    "max": 12
+  },
+  "style.ballet": {
+    "en": "Ballet",
+    "context": "Style name \"Ballet\": the chip on its posters (top-left), the hero band’s style, the footer’s Dance styles list and the wall tile names. The app shows its style names in English in every language, and the live locale pages keep them (glossary: style names); keep \"Ballet\" as written. A wall chip fits a 123px tile on one line.",
+    "max": 12
+  },
+  "style.tango": {
+    "en": "Tango",
+    "context": "Style name \"Tango\": the chip on its posters (top-left), the hero band’s style, the footer’s Dance styles list and the wall tile names. The app shows its style names in English in every language, and the live locale pages keep them (glossary: style names); keep \"Tango\" as written. A wall chip fits a 123px tile on one line.",
+    "max": 12
+  },
+  "style.flamenco": {
+    "en": "Flamenco",
+    "context": "Style name \"Flamenco\": the chip on its posters (top-left), the hero band’s style, the footer’s Dance styles list and the wall tile names. The app shows its style names in English in every language, and the live locale pages keep them (glossary: style names); keep \"Flamenco\" as written. A wall chip fits a 123px tile on one line.",
+    "max": 12
+  },
+  "style.reggaeton": {
+    "en": "Reggaeton",
+    "context": "Style name \"Reggaeton\": the chip on its posters (top-left), the hero band’s style, the footer’s Dance styles list and the wall tile names. The app shows its style names in English in every language, and the live locale pages keep them (glossary: style names); keep \"Reggaeton\" as written. A wall chip fits a 123px tile on one line.",
+    "max": 12
+  },
+  "style.swing": {
+    "en": "Swing",
+    "context": "Style name \"Swing\": the chip on its posters (top-left), the hero band’s style, the footer’s Dance styles list and the wall tile names. The app shows its style names in English in every language, and the live locale pages keep them (glossary: style names); keep \"Swing\" as written. A wall chip fits a 123px tile on one line.",
+    "max": 12
+  },
+  "style.bellydance": {
+    "en": "Belly Dance",
+    "context": "Style name \"Belly Dance\": the chip on its posters (top-left), the hero band’s style, the footer’s Dance styles list and the wall tile names. The app shows its style names in English in every language, and the live locale pages keep them (glossary: style names); keep \"Belly Dance\" as written. A wall chip fits a 123px tile on one line.",
+    "max": 12
+  },
+  "style.hula": {
+    "en": "Hula",
+    "context": "Style name \"Hula\": the chip on its posters (top-left), the hero band’s style, the footer’s Dance styles list and the wall tile names. The app shows its style names in English in every language, and the live locale pages keep them (glossary: style names); keep \"Hula\" as written. A wall chip fits a 123px tile on one line.",
+    "max": 12
+  },
+  "style.countryline": {
+    "en": "Country Line",
+    "context": "Style name \"Country Line\": the chip on its posters (top-left), the hero band’s style, the footer’s Dance styles list and the wall tile names. The app shows its style names in English in every language, and the live locale pages keep them (glossary: style names); keep \"Country Line\" as written. A wall chip fits a 123px tile on one line.",
+    "max": 12
+  },
+  "style.kpop": {
+    "en": "K-Pop",
+    "context": "Style name \"K-Pop\": the chip on its posters (top-left), the hero band’s style, the footer’s Dance styles list and the wall tile names. The app shows its style names in English in every language, and the live locale pages keep them (glossary: style names); keep \"K-Pop\" as written. A wall chip fits a 123px tile on one line.",
+    "max": 12
+  },
+  "style.irish": {
+    "en": "Irish",
+    "context": "Style name \"Irish\": the chip on its posters (top-left), the hero band’s style, the footer’s Dance styles list and the wall tile names. The app shows its style names in English in every language, and the live locale pages keep them (glossary: style names); keep \"Irish\" as written. A wall chip fits a 123px tile on one line.",
+    "max": 12
+  },
+  "alt.brand.wordmark": {
+    "en": "Danceify",
+    "context": "Alt text of the Danceify wordmark (header logo and the close’s large wordmark): the brand name, the same in every language. Style names stay English.",
+    "max": 8
+  },
+  "alt.pair.dog_northpole.photo": {
+    "en": "Your photo: an AI-made picture of a golden retriever sitting in the snow by a lit Christmas tree",
+    "context": "Alt text of a picture on the home (hero): describe what the picture shows, in plain words, nothing more. The photo the app was given (\"Your photo\" chip beside it): keep \"Your photo:\" first and say it is an AI-made picture. Style names stay English.",
+    "max": 150
+  },
+  "alt.pair.dog_northpole.dance": {
+    "en": "The dance Danceify made from that photo: the same golden retriever in a Santa hat, up on its hind legs, dancing Jingle Bells in the snow",
+    "context": "Alt text of a picture on the home (hero): describe what the picture shows, in plain words, nothing more. The dance the app made from the photo beside it: keep that link (\"the same …\"). The Santa hat comes from the app’s photo edit (glossary: Santa hat). \"Up on its hind legs\": the live pages’ phrase (glossary: hind legs). Style names stay English.",
+    "max": 210
+  },
+  "alt.poster.dog.kpop_hero": {
+    "en": "A golden retriever up on its hind legs, dancing K-Pop on a neon-lit stage",
+    "context": "Alt text of a picture on the home (dogs): describe what the picture shows, in plain words, nothing more. \"Up on its hind legs\": the live pages’ phrase (glossary: hind legs). Style names stay English.",
+    "max": 110
+  },
+  "alt.poster.dog.tiktok": {
+    "en": "A golden retriever up on its hind legs, dancing TikTok in a white room with neon shapes",
+    "context": "Alt text of a picture on the home, dog page (dogs, styles, faq): describe what the picture shows, in plain words, nothing more. \"Up on its hind legs\": the live pages’ phrase (glossary: hind legs). Style names stay English.",
+    "max": 140
+  },
+  "alt.poster.dog.reggaeton_trio": {
+    "en": "A golden retriever up on its hind legs, dancing Reggaeton on a wet street of coloured houses",
+    "context": "Alt text of a picture on the home (dogs): describe what the picture shows, in plain words, nothing more. \"Up on its hind legs\": the live pages’ phrase (glossary: hind legs). Style names stay English.",
+    "max": 140
+  },
+  "alt.poster.cat.ballet": {
+    "en": "A tabby cat up on its hind legs, dancing Ballet on a theatre stage",
+    "context": "Alt text of a picture on the home (cats): describe what the picture shows, in plain words, nothing more. \"Up on its hind legs\": the live pages’ phrase (glossary: hind legs). Style names stay English.",
+    "max": 100
+  },
+  "alt.poster.cat.greek": {
+    "en": "A tabby cat up on its hind legs, dancing Greek on a seaside terrace at sunset",
+    "context": "Alt text of a picture on the home, hub (cats, dancers): describe what the picture shows, in plain words, nothing more. \"Up on its hind legs\": the live pages’ phrase (glossary: hind legs). Style names stay English.",
+    "max": 120
+  },
+  "alt.poster.cat.hula": {
+    "en": "A tabby cat up on its hind legs, dancing Hula on a beach with palm trees",
+    "context": "Alt text of a picture on the home (cats): describe what the picture shows, in plain words, nothing more. \"Up on its hind legs\": the live pages’ phrase (glossary: hind legs). Style names stay English.",
+    "max": 110
+  },
+  "alt.poster.baby.bollywood": {
+    "en": "A toddler in a yellow kurta dancing Bollywood",
+    "context": "Alt text of a picture on the home, baby page (babies, styles): describe what the picture shows, in plain words, nothing more. Style names stay English.",
+    "max": 70
+  },
+  "alt.poster.baby.jinglebells": {
+    "en": "A toddler in a Santa hat dancing Jingle Bells by a Christmas tree",
+    "context": "Alt text of a picture on the home, baby page (babies, styles): describe what the picture shows, in plain words, nothing more. The Santa hat comes from the app’s photo edit (glossary: Santa hat). Style names stay English.",
+    "max": 100
+  },
+  "alt.poster.baby.ballet": {
+    "en": "A toddler with arms up dancing Ballet on a theatre stage",
+    "context": "Alt text of a picture on the home, baby page (babies, styles): describe what the picture shows, in plain words, nothing more. Style names stay English.",
+    "max": 90
+  },
+  "alt.pair.you.photo": {
+    "en": "Your photo: an AI-made picture of a woman in a green top and black trousers, standing in a bright living room",
+    "context": "Alt text of a picture on the home, photo page, FAQ page (you, hero, photos): describe what the picture shows, in plain words, nothing more. The photo the app was given (\"Your photo\" chip beside it): keep \"Your photo:\" first and say it is an AI-made picture. Style names stay English.",
+    "max": 170
+  },
+  "alt.pair.you.frame_a": {
+    "en": "The dance Danceify made from that photo: the same woman belly dancing with her arms out",
+    "context": "Alt text of a picture on the home, FAQ page (you, photos): describe what the picture shows, in plain words, nothing more. The dance the app made from the photo beside it: keep that link (\"the same …\"). Style names stay English.",
+    "max": 140
+  },
+  "alt.pair.you.frame_b": {
+    "en": "The same dance a moment later: the woman belly dancing with her hands raised",
+    "context": "Alt text of a picture on the home (you): describe what the picture shows, in plain words, nothing more. Style names stay English.",
+    "max": 120
+  },
+  "alt.wall.dog.jinglebells": {
+    "en": "A golden retriever in a Santa hat, up on its hind legs, dancing Jingle Bells",
+    "context": "Alt text of a picture on the home, hub (styles): describe what the picture shows, in plain words, nothing more. The Santa hat comes from the app’s photo edit (glossary: Santa hat). \"Up on its hind legs\": the live pages’ phrase (glossary: hind legs). Style names stay English.",
+    "max": 120
+  },
+  "alt.wall.cat.edmshuffle": {
+    "en": "A tabby cat up on its hind legs, dancing EDM Shuffle",
+    "context": "Alt text of a picture on the home, cat page, hub (styles): describe what the picture shows, in plain words, nothing more. \"Up on its hind legs\": the live pages’ phrase (glossary: hind legs). Style names stay English.",
+    "max": 80
+  },
+  "alt.wall.dog.salsa": {
+    "en": "A golden retriever up on its hind legs, dancing Salsa",
+    "context": "Alt text of a picture on the home, hub (styles): describe what the picture shows, in plain words, nothing more. \"Up on its hind legs\": the live pages’ phrase (glossary: hind legs). Style names stay English.",
+    "max": 80
+  },
+  "alt.wall.cat.tiktok": {
+    "en": "A tabby cat up on its hind legs, dancing TikTok",
+    "context": "Alt text of a picture on the home, cat page, hub (styles, faq): describe what the picture shows, in plain words, nothing more. \"Up on its hind legs\": the live pages’ phrase (glossary: hind legs). Style names stay English.",
+    "max": 80
+  },
+  "alt.wall.dog.bollywood": {
+    "en": "A golden retriever up on its hind legs, dancing Bollywood",
+    "context": "Alt text of a picture on the home, hub (styles): describe what the picture shows, in plain words, nothing more. \"Up on its hind legs\": the live pages’ phrase (glossary: hind legs). Style names stay English.",
+    "max": 90
+  },
+  "alt.wall.cat.samba": {
+    "en": "A tabby cat up on its hind legs, dancing Samba",
+    "context": "Alt text of a picture on the home, cat page, hub (styles): describe what the picture shows, in plain words, nothing more. \"Up on its hind legs\": the live pages’ phrase (glossary: hind legs). Style names stay English.",
+    "max": 70
+  },
+  "alt.wall.dog.greek": {
+    "en": "A golden retriever up on its hind legs, dancing Greek",
+    "context": "Alt text of a picture on the home, hub (styles): describe what the picture shows, in plain words, nothing more. \"Up on its hind legs\": the live pages’ phrase (glossary: hind legs). Style names stay English.",
+    "max": 80
+  },
+  "alt.wall.cat.hiphop": {
+    "en": "A tabby cat up on its hind legs, dancing Hip-hop",
+    "context": "Alt text of a picture on the home, cat page, hub (styles): describe what the picture shows, in plain words, nothing more. \"Up on its hind legs\": the live pages’ phrase (glossary: hind legs). Style names stay English.",
+    "max": 80
+  },
+  "alt.wall.dog.ballet": {
+    "en": "A golden retriever up on its hind legs, dancing Ballet",
+    "context": "Alt text of a picture on the home, hub (styles): describe what the picture shows, in plain words, nothing more. \"Up on its hind legs\": the live pages’ phrase (glossary: hind legs). Style names stay English.",
+    "max": 90
+  },
+  "alt.wall.cat.tango": {
+    "en": "A tabby cat up on its hind legs, dancing Tango",
+    "context": "Alt text of a picture on the home, cat page, hub (styles): describe what the picture shows, in plain words, nothing more. \"Up on its hind legs\": the live pages’ phrase (glossary: hind legs). Style names stay English.",
+    "max": 70
+  },
+  "alt.wall.dog.flamenco": {
+    "en": "A golden retriever up on its hind legs, dancing Flamenco",
+    "context": "Alt text of a picture on the home, hub (styles): describe what the picture shows, in plain words, nothing more. \"Up on its hind legs\": the live pages’ phrase (glossary: hind legs). Style names stay English.",
+    "max": 90
+  },
+  "alt.wall.cat.reggaeton": {
+    "en": "A tabby cat up on its hind legs, dancing Reggaeton",
+    "context": "Alt text of a picture on the home, cat page, hub (styles): describe what the picture shows, in plain words, nothing more. \"Up on its hind legs\": the live pages’ phrase (glossary: hind legs). Style names stay English.",
+    "max": 80
+  },
+  "alt.wall.dog.swing": {
+    "en": "A golden retriever up on its hind legs, dancing Swing",
+    "context": "Alt text of a picture on the home, hub (styles): describe what the picture shows, in plain words, nothing more. \"Up on its hind legs\": the live pages’ phrase (glossary: hind legs). Style names stay English.",
+    "max": 80
+  },
+  "alt.wall.cat.bellydance": {
+    "en": "A tabby cat up on its hind legs, dancing Belly Dance",
+    "context": "Alt text of a picture on the home, cat page, hub (styles): describe what the picture shows, in plain words, nothing more. \"Up on its hind legs\": the live pages’ phrase (glossary: hind legs). Style names stay English.",
+    "max": 80
+  },
+  "alt.wall.dog.hula": {
+    "en": "A golden retriever up on its hind legs, dancing Hula",
+    "context": "Alt text of a picture on the home, hub (styles): describe what the picture shows, in plain words, nothing more. \"Up on its hind legs\": the live pages’ phrase (glossary: hind legs). Style names stay English.",
+    "max": 80
+  },
+  "alt.wall.cat.countryline": {
+    "en": "A tabby cat up on its hind legs, dancing Country Line",
+    "context": "Alt text of a picture on the home, cat page, hub (styles): describe what the picture shows, in plain words, nothing more. \"Up on its hind legs\": the live pages’ phrase (glossary: hind legs). Style names stay English.",
+    "max": 80
+  },
+  "alt.wall.cat.kpop": {
+    "en": "A tabby cat up on its hind legs, dancing K-Pop",
+    "context": "Alt text of a picture on the home, cat page, hub (styles): describe what the picture shows, in plain words, nothing more. \"Up on its hind legs\": the live pages’ phrase (glossary: hind legs). Style names stay English.",
+    "max": 70
+  },
+  "alt.wall.dog.irishdance": {
+    "en": "A golden retriever up on its hind legs, dancing Irish",
+    "context": "Alt text of a picture on the home, hub (styles): describe what the picture shows, in plain words, nothing more. \"Up on its hind legs\": the live pages’ phrase (glossary: hind legs). Style names stay English.",
+    "max": 80
+  },
+  "alt.capture.cat_styles_home": {
+    "en": "Danceify’s style grid with the Cat tab picked: Hip-hop, Ballet, Tango and Flamenco",
+    "context": "Alt text of a picture on the home, hub (how): describe what the picture shows, in plain words, nothing more. Describes the English app screen shown (captures stay English until the 8-language re-shoot, addendum default 6): translate the description; keep the screen’s own words (the tab, the style, the quoted note) as they appear on it. Style names stay English.",
+    "max": 130
+  },
+  "alt.capture.dog_create": {
+    "en": "Danceify’s Create screen: Salsa picked, a photo of a golden retriever added, and the note “Dog detected. Sitting is fine — we stand them up for the dance.”",
+    "context": "Alt text of a picture on the home, dog page, hub (how): describe what the picture shows, in plain words, nothing more. Describes the English app screen shown (captures stay English until the 8-language re-shoot, addendum default 6): translate the description; keep the screen’s own words (the tab, the style, the quoted note) as they appear on it. Style names stay English.",
+    "max": 240
+  },
+  "alt.pair.dog_livingroom.dance_step": {
+    "en": "The dance Danceify made from the photo in step 2: the same golden retriever in a Santa hat, up on its hind legs in the living room",
+    "context": "Alt text of a picture on the home, hub (how): describe what the picture shows, in plain words, nothing more. The dance the app made from the photo beside it: keep that link (\"the same …\"). The Santa hat comes from the app’s photo edit (glossary: Santa hat). \"Up on its hind legs\": the live pages’ phrase (glossary: hind legs). Style names stay English.",
+    "max": 200
+  },
+  "alt.pair.dog_livingroom.photo": {
+    "en": "Your photo: an AI-made picture of a golden retriever standing on four legs in a bright living room",
+    "context": "Alt text of a picture on the dog page (hero): describe what the picture shows, in plain words, nothing more. The photo the app was given (\"Your photo\" chip beside it): keep \"Your photo:\" first and say it is an AI-made picture. Style names stay English.",
+    "max": 150
+  },
+  "alt.pair.dog_livingroom.dance": {
+    "en": "The dance Danceify made from that photo: the same golden retriever in a Santa hat, up on its hind legs, dancing Jingle Bells in the living room",
+    "context": "Alt text of a picture on the dog page (hero): describe what the picture shows, in plain words, nothing more. The dance the app made from the photo beside it: keep that link (\"the same …\"). The Santa hat comes from the app’s photo edit (glossary: Santa hat). \"Up on its hind legs\": the live pages’ phrase (glossary: hind legs). Style names stay English.",
+    "max": 220
+  },
+  "alt.poster.dog.jinglebells": {
+    "en": "A golden retriever in a Santa hat, up on its hind legs, dancing Jingle Bells by a Christmas tree",
+    "context": "Alt text of a picture on the dog page (styles): describe what the picture shows, in plain words, nothing more. The Santa hat comes from the app’s photo edit (glossary: Santa hat). \"Up on its hind legs\": the live pages’ phrase (glossary: hind legs). Style names stay English.",
+    "max": 150
+  },
+  "alt.poster.dog.edmshuffle": {
+    "en": "A golden retriever up on its hind legs, dancing EDM Shuffle on a pink-lit concert stage",
+    "context": "Alt text of a picture on the dog page (styles): describe what the picture shows, in plain words, nothing more. \"Up on its hind legs\": the live pages’ phrase (glossary: hind legs). Style names stay English.",
+    "max": 140
+  },
+  "alt.poster.dog.salsa": {
+    "en": "A golden retriever up on its hind legs, dancing Salsa in a courtyard strung with lights",
+    "context": "Alt text of a picture on the dog page (styles): describe what the picture shows, in plain words, nothing more. \"Up on its hind legs\": the live pages’ phrase (glossary: hind legs). Style names stay English.",
+    "max": 140
+  },
+  "alt.poster.dog.bollywood": {
+    "en": "A golden retriever in a marigold garland, up on its hind legs, dancing Bollywood in front of bright drapes",
+    "context": "Alt text of a picture on the dog page (styles): describe what the picture shows, in plain words, nothing more. \"Up on its hind legs\": the live pages’ phrase (glossary: hind legs). Style names stay English.",
+    "max": 160
+  },
+  "alt.poster.dog.samba": {
+    "en": "A golden retriever up on its hind legs, dancing Samba in a festival street",
+    "context": "Alt text of a picture on the dog page (styles): describe what the picture shows, in plain words, nothing more. \"Up on its hind legs\": the live pages’ phrase (glossary: hind legs). Style names stay English.",
+    "max": 120
+  },
+  "alt.poster.dog.greek": {
+    "en": "A golden retriever up on its hind legs, dancing Greek on a seaside terrace at sunset",
+    "context": "Alt text of a picture on the dog page (styles): describe what the picture shows, in plain words, nothing more. \"Up on its hind legs\": the live pages’ phrase (glossary: hind legs). Style names stay English.",
+    "max": 130
+  },
+  "alt.poster.dog.hiphop": {
+    "en": "A golden retriever up on its hind legs, dancing Hip-hop under a lamp by a graffiti wall",
+    "context": "Alt text of a picture on the dog page, cat page, baby page, photo page (styles, more): describe what the picture shows, in plain words, nothing more. \"Up on its hind legs\": the live pages’ phrase (glossary: hind legs). Style names stay English.",
+    "max": 140
+  },
+  "alt.poster.dog.ballet": {
+    "en": "A golden retriever up on its hind legs, dancing Ballet on a theatre stage",
+    "context": "Alt text of a picture on the dog page (styles): describe what the picture shows, in plain words, nothing more. \"Up on its hind legs\": the live pages’ phrase (glossary: hind legs). Style names stay English.",
+    "max": 110
+  },
+  "alt.poster.dog.tango": {
+    "en": "A golden retriever up on its hind legs, dancing Tango in a dance hall",
+    "context": "Alt text of a picture on the dog page (styles): describe what the picture shows, in plain words, nothing more. \"Up on its hind legs\": the live pages’ phrase (glossary: hind legs). Style names stay English.",
+    "max": 110
+  },
+  "alt.poster.dog.flamenco": {
+    "en": "A golden retriever up on its hind legs, dancing Flamenco in a bright living room",
+    "context": "Alt text of a picture on the dog page (styles): describe what the picture shows, in plain words, nothing more. \"Up on its hind legs\": the live pages’ phrase (glossary: hind legs). Style names stay English.",
+    "max": 120
+  },
+  "alt.poster.dog.reggaeton": {
+    "en": "A golden retriever up on its hind legs, dancing Reggaeton in front of colourful houses",
+    "context": "Alt text of a picture on the dog page (styles): describe what the picture shows, in plain words, nothing more. \"Up on its hind legs\": the live pages’ phrase (glossary: hind legs). Style names stay English.",
+    "max": 130
+  },
+  "alt.poster.dog.swing": {
+    "en": "A golden retriever up on its hind legs, dancing Swing in a ballroom under a chandelier",
+    "context": "Alt text of a picture on the dog page (styles): describe what the picture shows, in plain words, nothing more. \"Up on its hind legs\": the live pages’ phrase (glossary: hind legs). Style names stay English.",
+    "max": 130
+  },
+  "alt.poster.dog.bellydance": {
+    "en": "A golden retriever up on its hind legs, belly dancing in a bright living room",
+    "context": "Alt text of a picture on the dog page (styles): describe what the picture shows, in plain words, nothing more. \"Up on its hind legs\": the live pages’ phrase (glossary: hind legs). Style names stay English.",
+    "max": 120
+  },
+  "alt.poster.dog.hula": {
+    "en": "A golden retriever up on its hind legs, dancing Hula on a beach",
+    "context": "Alt text of a picture on the dog page (styles): describe what the picture shows, in plain words, nothing more. \"Up on its hind legs\": the live pages’ phrase (glossary: hind legs). Style names stay English.",
+    "max": 100
+  },
+  "alt.poster.dog.countryline": {
+    "en": "A golden retriever up on its hind legs, dancing Country Line in a barn",
+    "context": "Alt text of a picture on the dog page (styles): describe what the picture shows, in plain words, nothing more. \"Up on its hind legs\": the live pages’ phrase (glossary: hind legs). Style names stay English.",
+    "max": 110
+  },
+  "alt.poster.dog.kpop": {
+    "en": "A golden retriever up on its hind legs, dancing K-Pop on a neon stage",
+    "context": "Alt text of a picture on the dog page (styles): describe what the picture shows, in plain words, nothing more. \"Up on its hind legs\": the live pages’ phrase (glossary: hind legs). Style names stay English.",
+    "max": 110
+  },
+  "alt.poster.dog.irishdance": {
+    "en": "A golden retriever up on its hind legs, dancing Irish in a hall with a tall window",
+    "context": "Alt text of a picture on the dog page (styles): describe what the picture shows, in plain words, nothing more. \"Up on its hind legs\": the live pages’ phrase (glossary: hind legs). Style names stay English.",
+    "max": 130
+  },
+  "alt.tips.dog": {
+    "en": "An AI-made photo of a golden retriever sitting in the snow by a lit Christmas tree, its whole body in view",
+    "context": "Alt text of a picture on the dog page (tips): describe what the picture shows, in plain words, nothing more. Say it is an AI-made photo, as the English does. Style names stay English.",
+    "max": 160
+  },
+  "alt.capture.dog_styles": {
+    "en": "Danceify’s style grid with the Dog tab picked and 17 styles: Hip-hop and Ballet in view",
+    "context": "Alt text of a picture on the dog page (how): describe what the picture shows, in plain words, nothing more. Describes the English app screen shown (captures stay English until the 8-language re-shoot, addendum default 6): translate the description; keep the screen’s own words (the tab, the style, the quoted note) as they appear on it. Style names stay English.",
+    "max": 140
+  },
+  "alt.preview.dog.ballet": {
+    "en": "A Danceify style preview: a golden retriever up on its hind legs, dancing Ballet on a theatre stage",
+    "context": "Alt text of a picture on the dog page (how): describe what the picture shows, in plain words, nothing more. A style preview from the app’s catalog, never the visitor’s photo: keep \"style preview\". \"Up on its hind legs\": the live pages’ phrase (glossary: hind legs). Style names stay English.",
+    "max": 150
+  },
+  "alt.brand.app_icon": {
+    "en": "Danceify app icon",
+    "context": "Alt text of the app icon in the subject pages’ price listing line (the close’s icon is decorative, alt=\"\"). Style names stay English.",
+    "max": 40
+  },
+  "alt.poster.cat.hiphop": {
+    "en": "A tabby cat up on its hind legs, dancing Hip-hop by a graffiti wall under a lamp",
+    "context": "Alt text of a picture on the dog page, baby page, photo page (more): describe what the picture shows, in plain words, nothing more. \"Up on its hind legs\": the live pages’ phrase (glossary: hind legs). Style names stay English.",
+    "max": 120
+  },
+  "alt.poster.baby.hiphop": {
+    "en": "A toddler in a light blue T-shirt dancing Hip-hop in front of a paint-splattered wall",
+    "context": "Alt text of a picture on the dog page, cat page, baby page, photo page (more, styles): describe what the picture shows, in plain words, nothing more. Style names stay English.",
+    "max": 130
+  },
+  "alt.pair.you.frame_c": {
+    "en": "A woman in a green top and black trousers belly dancing in a bright living room",
+    "context": "Alt text of a picture on the dog page, cat page, baby page, photo page, hub (more, styles, faq, dancers): describe what the picture shows, in plain words, nothing more. Style names stay English.",
+    "max": 120
+  },
+  "alt.pair.cat_northpole.photo": {
+    "en": "Your photo: an AI-made picture of a tabby cat sitting in the snow in front of a lit Christmas tree",
+    "context": "Alt text of a picture on the cat page (hero): describe what the picture shows, in plain words, nothing more. The photo the app was given (\"Your photo\" chip beside it): keep \"Your photo:\" first and say it is an AI-made picture. Style names stay English.",
+    "max": 150
+  },
+  "alt.pair.cat_northpole.dance": {
+    "en": "The dance Danceify made from that photo: the same tabby cat in a Santa hat, up on its hind legs, dancing Jingle Bells in the snow by the Christmas tree",
+    "context": "Alt text of a picture on the cat page (hero): describe what the picture shows, in plain words, nothing more. The dance the app made from the photo beside it: keep that link (\"the same …\"). The Santa hat comes from the app’s photo edit (glossary: Santa hat). \"Up on its hind legs\": the live pages’ phrase (glossary: hind legs). Style names stay English.",
+    "max": 230
+  },
+  "alt.poster.cat.jinglebells": {
+    "en": "A tabby cat in a Santa hat, up on its hind legs, dancing Jingle Bells by a Christmas tree",
+    "context": "Alt text of a picture on the cat page (styles): describe what the picture shows, in plain words, nothing more. The Santa hat comes from the app’s photo edit (glossary: Santa hat). \"Up on its hind legs\": the live pages’ phrase (glossary: hind legs). Style names stay English.",
+    "max": 140
+  },
+  "alt.wall.cat.salsa": {
+    "en": "A tabby cat up on its hind legs, dancing Salsa",
+    "context": "Alt text of a picture on the cat page (styles): describe what the picture shows, in plain words, nothing more. \"Up on its hind legs\": the live pages’ phrase (glossary: hind legs). Style names stay English.",
+    "max": 70
+  },
+  "alt.wall.cat.bollywood": {
+    "en": "A tabby cat up on its hind legs, dancing Bollywood",
+    "context": "Alt text of a picture on the cat page (styles): describe what the picture shows, in plain words, nothing more. \"Up on its hind legs\": the live pages’ phrase (glossary: hind legs). Style names stay English.",
+    "max": 80
+  },
+  "alt.wall.cat.greek": {
+    "en": "A tabby cat up on its hind legs, dancing Greek",
+    "context": "Alt text of a picture on the cat page (styles): describe what the picture shows, in plain words, nothing more. \"Up on its hind legs\": the live pages’ phrase (glossary: hind legs). Style names stay English.",
+    "max": 70
+  },
+  "alt.wall.cat.ballet": {
+    "en": "A tabby cat up on its hind legs, dancing Ballet",
+    "context": "Alt text of a picture on the cat page (styles): describe what the picture shows, in plain words, nothing more. \"Up on its hind legs\": the live pages’ phrase (glossary: hind legs). Style names stay English.",
+    "max": 80
+  },
+  "alt.wall.cat.flamenco": {
+    "en": "A tabby cat up on its hind legs, dancing Flamenco",
+    "context": "Alt text of a picture on the cat page (styles): describe what the picture shows, in plain words, nothing more. \"Up on its hind legs\": the live pages’ phrase (glossary: hind legs). Style names stay English.",
+    "max": 80
+  },
+  "alt.wall.cat.swing": {
+    "en": "A tabby cat up on its hind legs, dancing Swing",
+    "context": "Alt text of a picture on the cat page (styles): describe what the picture shows, in plain words, nothing more. \"Up on its hind legs\": the live pages’ phrase (glossary: hind legs). Style names stay English.",
+    "max": 70
+  },
+  "alt.wall.cat.hula": {
+    "en": "A tabby cat up on its hind legs, dancing Hula",
+    "context": "Alt text of a picture on the cat page (styles): describe what the picture shows, in plain words, nothing more. \"Up on its hind legs\": the live pages’ phrase (glossary: hind legs). Style names stay English.",
+    "max": 70
+  },
+  "alt.wall.cat.irishdance": {
+    "en": "A tabby cat up on its hind legs, dancing Irish",
+    "context": "Alt text of a picture on the cat page (styles): describe what the picture shows, in plain words, nothing more. \"Up on its hind legs\": the live pages’ phrase (glossary: hind legs). Style names stay English.",
+    "max": 70
+  },
+  "alt.pair.cat_livingroom.photo_tips": {
+    "en": "An AI-made photo of an orange tabby cat sitting up on a wooden floor by a sage-green wall, its whole body in view",
+    "context": "Alt text of a picture on the cat page (tips): describe what the picture shows, in plain words, nothing more. Say it is an AI-made photo, as the English does. Style names stay English.",
+    "max": 170
+  },
+  "alt.capture.cat_styles": {
+    "en": "Danceify’s style grid with the Cat tab picked and 17 styles: Hip-hop and Ballet in view",
+    "context": "Alt text of a picture on the cat page (how): describe what the picture shows, in plain words, nothing more. Describes the English app screen shown (captures stay English until the 8-language re-shoot, addendum default 6): translate the description; keep the screen’s own words (the tab, the style, the quoted note) as they appear on it. Style names stay English.",
+    "max": 140
+  },
+  "alt.capture.cat_create": {
+    "en": "Danceify’s Create screen: Salsa picked, a photo of an orange tabby cat added, and the note “Cat detected. Sitting is fine — we stand them up for the dance.”",
+    "context": "Alt text of a picture on the cat page (how): describe what the picture shows, in plain words, nothing more. Describes the English app screen shown (captures stay English until the 8-language re-shoot, addendum default 6): translate the description; keep the screen’s own words (the tab, the style, the quoted note) as they appear on it. Style names stay English.",
+    "max": 240
+  },
+  "alt.preview.cat.hula": {
+    "en": "A Danceify style preview: a tabby cat up on its hind legs, dancing Hula on a beach with palm trees",
+    "context": "Alt text of a picture on the cat page (how): describe what the picture shows, in plain words, nothing more. A style preview from the app’s catalog, never the visitor’s photo: keep \"style preview\". \"Up on its hind legs\": the live pages’ phrase (glossary: hind legs). Style names stay English.",
+    "max": 150
+  },
+  "alt.pair.baby.photo": {
+    "en": "Your photo: an AI-made picture of a toddler in a light blue T-shirt and white shorts, standing in a bright room",
+    "context": "Alt text of a picture on the baby page (hero): describe what the picture shows, in plain words, nothing more. The photo the app was given (\"Your photo\" chip beside it): keep \"Your photo:\" first and say it is an AI-made picture. Style names stay English.",
+    "max": 170
+  },
+  "alt.pair.baby.dance": {
+    "en": "The dance Danceify made from that photo: the same toddler, arms out wide, belly dancing in the same bright room",
+    "context": "Alt text of a picture on the baby page (hero): describe what the picture shows, in plain words, nothing more. The dance the app made from the photo beside it: keep that link (\"the same …\"). Style names stay English.",
+    "max": 170
+  },
+  "alt.poster.baby.edmshuffle": {
+    "en": "A toddler in a light blue T-shirt dancing EDM Shuffle in a bright white studio",
+    "context": "Alt text of a picture on the baby page (styles): describe what the picture shows, in plain words, nothing more. Style names stay English.",
+    "max": 120
+  },
+  "alt.poster.baby.salsa": {
+    "en": "A toddler in a light blue T-shirt dancing Salsa in a courtyard strung with lights",
+    "context": "Alt text of a picture on the baby page, hub (styles, dancers): describe what the picture shows, in plain words, nothing more. Style names stay English.",
+    "max": 130
+  },
+  "alt.poster.baby.tiktok": {
+    "en": "A toddler in a light blue T-shirt dancing TikTok in a white room lit with neon shapes",
+    "context": "Alt text of a picture on the baby page (styles, faq): describe what the picture shows, in plain words, nothing more. Style names stay English.",
+    "max": 130
+  },
+  "alt.poster.baby.samba": {
+    "en": "A toddler in a light blue T-shirt dancing Samba in a street hung with carnival feathers",
+    "context": "Alt text of a picture on the baby page (styles): describe what the picture shows, in plain words, nothing more. Style names stay English.",
+    "max": 140
+  },
+  "alt.poster.baby.greek": {
+    "en": "A toddler in a light blue T-shirt dancing Greek on a terrace by the sea",
+    "context": "Alt text of a picture on the baby page (styles): describe what the picture shows, in plain words, nothing more. Style names stay English.",
+    "max": 110
+  },
+  "alt.poster.baby.tango": {
+    "en": "A toddler in a light blue T-shirt dancing Tango in a dark dance hall",
+    "context": "Alt text of a picture on the baby page (styles): describe what the picture shows, in plain words, nothing more. Style names stay English.",
+    "max": 110
+  },
+  "alt.poster.baby.flamenco": {
+    "en": "A toddler in a light blue T-shirt dancing Flamenco in a white hall with arches",
+    "context": "Alt text of a picture on the baby page (styles): describe what the picture shows, in plain words, nothing more. Style names stay English.",
+    "max": 120
+  },
+  "alt.poster.baby.reggaeton": {
+    "en": "A toddler in a light blue T-shirt dancing Reggaeton in front of brightly painted houses",
+    "context": "Alt text of a picture on the baby page (styles): describe what the picture shows, in plain words, nothing more. Style names stay English.",
+    "max": 140
+  },
+  "alt.poster.baby.swing": {
+    "en": "A toddler in a light blue T-shirt dancing Swing in a ballroom under a chandelier",
+    "context": "Alt text of a picture on the baby page (styles): describe what the picture shows, in plain words, nothing more. Style names stay English.",
+    "max": 120
+  },
+  "alt.poster.baby.bellydance": {
+    "en": "A toddler in a light blue T-shirt belly dancing in a hall with Moorish arches",
+    "context": "Alt text of a picture on the baby page (styles): describe what the picture shows, in plain words, nothing more. Style names stay English.",
+    "max": 120
+  },
+  "alt.poster.baby.hula": {
+    "en": "A toddler in a grey T-shirt dancing Hula on a beach with palm trees",
+    "context": "Alt text of a picture on the baby page (styles): describe what the picture shows, in plain words, nothing more. Style names stay English.",
+    "max": 110
+  },
+  "alt.poster.baby.countryline": {
+    "en": "A toddler in a light blue T-shirt dancing Country Line in a barn strung with lights",
+    "context": "Alt text of a picture on the baby page (styles): describe what the picture shows, in plain words, nothing more. Style names stay English.",
+    "max": 130
+  },
+  "alt.poster.baby.kpop": {
+    "en": "A toddler in a light blue T-shirt dancing K-Pop in a white studio",
+    "context": "Alt text of a picture on the baby page (styles): describe what the picture shows, in plain words, nothing more. Style names stay English.",
+    "max": 100
+  },
+  "alt.poster.baby.irishdance": {
+    "en": "A toddler in a light blue T-shirt doing an Irish step dance in a stone hall with green curtains",
+    "context": "Alt text of a picture on the baby page (styles): describe what the picture shows, in plain words, nothing more. Style names stay English.",
+    "max": 150
+  },
+  "alt.pair.baby.photo_tips": {
+    "en": "An AI-made photo of a toddler in a light blue T-shirt and white shorts, standing in a bright room, the whole body in view",
+    "context": "Alt text of a picture on the baby page (tips): describe what the picture shows, in plain words, nothing more. Say it is an AI-made photo, as the English does. Style names stay English.",
+    "max": 190
+  },
+  "alt.capture.baby_styles": {
+    "en": "Danceify’s style grid with the Baby tab picked and 17 styles: Hip-hop and Ballet in view",
+    "context": "Alt text of a picture on the baby page, photo page (how): describe what the picture shows, in plain words, nothing more. Describes the English app screen shown (captures stay English until the 8-language re-shoot, addendum default 6): translate the description; keep the screen’s own words (the tab, the style, the quoted note) as they appear on it. Style names stay English.",
+    "max": 140
+  },
+  "alt.capture.baby_create": {
+    "en": "Danceify’s Create screen: Salsa picked, a photo of a toddler added, and the note “Person detected. Whole body in view. Ready to dance.”",
+    "context": "Alt text of a picture on the baby page, photo page (how): describe what the picture shows, in plain words, nothing more. Describes the English app screen shown (captures stay English until the 8-language re-shoot, addendum default 6): translate the description; keep the screen’s own words (the tab, the style, the quoted note) as they appear on it. Style names stay English.",
+    "max": 210
+  },
+  "alt.preview.baby.jinglebells": {
+    "en": "A Danceify style preview: a toddler in a Santa hat dancing Jingle Bells by a Christmas tree",
+    "context": "Alt text of a picture on the baby page (how): describe what the picture shows, in plain words, nothing more. A style preview from the app’s catalog, never the visitor’s photo: keep \"style preview\". The Santa hat comes from the app’s photo edit (glossary: Santa hat). Style names stay English.",
+    "max": 140
+  },
+  "alt.pair.you.dance": {
+    "en": "The dance Danceify made from that photo: the same woman, belly dancing in the same bright living room",
+    "context": "Alt text of a picture on the photo page (hero): describe what the picture shows, in plain words, nothing more. The dance the app made from the photo beside it: keep that link (\"the same …\"). Style names stay English.",
+    "max": 160
+  },
+  "alt.dancer.edmshuffle": {
+    "en": "A young man in a black hoodie and cargo trousers dancing EDM Shuffle on a stage under crossing light beams",
+    "context": "Alt text of a picture on the photo page (styles): describe what the picture shows, in plain words, nothing more. Style names stay English.",
+    "max": 160
+  },
+  "alt.dancer.salsa": {
+    "en": "A woman in a red wrap dress dancing Salsa in a sunlit whitewashed street",
+    "context": "Alt text of a picture on the photo page (styles): describe what the picture shows, in plain words, nothing more. Style names stay English.",
+    "max": 110
+  },
+  "alt.dancer.tiktok": {
+    "en": "A woman in a black sports top and leggings dancing TikTok in a bedroom lit pink",
+    "context": "Alt text of a picture on the photo page (styles): describe what the picture shows, in plain words, nothing more. Style names stay English.",
+    "max": 120
+  },
+  "alt.dancer.bollywood": {
+    "en": "A woman in a blue and gold lehenga dancing Bollywood in a courtyard hung with marigolds and lights",
+    "context": "Alt text of a picture on the photo page (styles): describe what the picture shows, in plain words, nothing more. Style names stay English.",
+    "max": 150
+  },
+  "alt.dancer.samba": {
+    "en": "A woman in a carnival costume dancing Samba in front of a samba troupe",
+    "context": "Alt text of a picture on the photo page (styles): describe what the picture shows, in plain words, nothing more. Style names stay English.",
+    "max": 110
+  },
+  "alt.dancer.greek": {
+    "en": "A woman in a white embroidered dress dancing Greek on a whitewashed taverna terrace",
+    "context": "Alt text of a picture on the photo page (styles): describe what the picture shows, in plain words, nothing more. Style names stay English.",
+    "max": 130
+  },
+  "alt.dancer.kpop": {
+    "en": "A young woman in a white T-shirt and black skirt dancing K-Pop on a lit stage",
+    "context": "Alt text of a picture on the photo page (styles): describe what the picture shows, in plain words, nothing more. Style names stay English.",
+    "max": 120
+  },
+  "alt.dancer.irishdance": {
+    "en": "A young woman with red hair in a green embroidered jacket doing an Irish step dance in an empty studio",
+    "context": "Alt text of a picture on the photo page (styles): describe what the picture shows, in plain words, nothing more. Style names stay English.",
+    "max": 160
+  },
+  "alt.pair.you.photo_tips": {
+    "en": "An AI-made photo of a woman in a green top and black trousers, standing in a bright living room, her whole body in view",
+    "context": "Alt text of a picture on the photo page (tips): describe what the picture shows, in plain words, nothing more. Say it is an AI-made photo, as the English does. Style names stay English.",
+    "max": 180
+  },
+  "alt.preview.adult.edmshuffle": {
+    "en": "A Danceify style preview: a young man in a black hoodie and cargo trousers dancing EDM Shuffle on a stage under crossing light beams",
+    "context": "Alt text of a picture on the photo page (how): describe what the picture shows, in plain words, nothing more. A style preview from the app’s catalog, never the visitor’s photo: keep \"style preview\". Style names stay English.",
+    "max": 200
+  },
+  "alt.pair.cat_livingroom.photo": {
+    "en": "Your photo: an AI-made picture of an orange tabby cat sitting up on a wooden floor by a sage-green wall",
+    "context": "Alt text of a picture on the hub (hero): describe what the picture shows, in plain words, nothing more. The photo the app was given (\"Your photo\" chip beside it): keep \"Your photo:\" first and say it is an AI-made picture. Style names stay English.",
+    "max": 160
+  },
+  "alt.pair.cat_livingroom.dance": {
+    "en": "The dance Danceify made from that photo: the same cat in a Santa hat, up on its hind legs with its front paws raised, dancing Jingle Bells",
+    "context": "Alt text of a picture on the hub (hero): describe what the picture shows, in plain words, nothing more. The dance the app made from the photo beside it: keep that link (\"the same …\"). The Santa hat comes from the app’s photo edit (glossary: Santa hat). \"Up on its hind legs\": the live pages’ phrase (glossary: hind legs). Style names stay English.",
+    "max": 210
+  },
+  "alt.poster.dog.countryline_hub": {
+    "en": "A golden retriever up on its hind legs, dancing Country Line in a barn strung with lights",
+    "context": "Alt text of a picture on the hub (dancers): describe what the picture shows, in plain words, nothing more. \"Up on its hind legs\": the live pages’ phrase (glossary: hind legs). Style names stay English.",
+    "max": 140
+  },
+  "alt.pair.cat_northpole.photo_faq": {
+    "en": "Your photo: an AI-made picture of a tabby cat sitting in the snow in front of a Christmas tree and snowy cabins",
+    "context": "Alt text of a picture on the FAQ page (hero): describe what the picture shows, in plain words, nothing more. The photo the app was given (\"Your photo\" chip beside it): keep \"Your photo:\" first and say it is an AI-made picture. Style names stay English.",
+    "max": 170
+  },
+  "alt.pair.cat_northpole.dance_faq": {
+    "en": "The dance Danceify made from that photo: the same cat in a Santa hat, up on its hind legs with its front paws out, dancing Jingle Bells in the snow",
+    "context": "Alt text of a picture on the FAQ page (hero): describe what the picture shows, in plain words, nothing more. The dance the app made from the photo beside it: keep that link (\"the same …\"). The Santa hat comes from the app’s photo edit (glossary: Santa hat). \"Up on its hind legs\": the live pages’ phrase (glossary: hind legs). Style names stay English.",
+    "max": 230
+  },
+  "alt.capture.cat_create_faq": {
+    "en": "Danceify’s Create screen: Salsa picked, a photo of a tabby cat added, and the note “Cat detected. Sitting is fine — we stand them up for the dance.”",
+    "context": "Alt text of a picture on the FAQ page (how-it-works): describe what the picture shows, in plain words, nothing more. Describes the English app screen shown (captures stay English until the 8-language re-shoot, addendum default 6): translate the description; keep the screen’s own words (the tab, the style, the quoted note) as they appear on it. Style names stay English.",
+    "max": 230
+  },
+  "og.home": {
+    "en": "Danceify, iPhone app: a golden retriever in a Santa hat dancing on its hind legs in the snow",
+    "context": "og:image:alt of the share card (media/og/home.jpg, the home): the 1200x630 card shows the wordmark, \"iPhone app\" and the dancer; it is language-neutral, so only this alt is written in the page’s language (plan 4.5). Starts with the brand and \"iPhone app\". No layout limit; keep it close to the English length. ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 140
+  },
+  "og.dog": {
+    "en": "Danceify, iPhone app: a golden retriever in a Santa hat dancing on its hind legs in a living room",
+    "context": "og:image:alt of the share card (media/og/dog.jpg, the dog page): the 1200x630 card shows the wordmark, \"iPhone app\" and the dancer; it is language-neutral, so only this alt is written in the page’s language (plan 4.5). Starts with the brand and \"iPhone app\". No layout limit; keep it close to the English length. ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 150
+  },
+  "og.cat": {
+    "en": "Danceify, iPhone app: a tabby cat in a Santa hat dancing on its hind legs in the snow",
+    "context": "og:image:alt of the share card (media/og/cat.jpg, the cat page): the 1200x630 card shows the wordmark, \"iPhone app\" and the dancer; it is language-neutral, so only this alt is written in the page’s language (plan 4.5). Starts with the brand and \"iPhone app\". No layout limit; keep it close to the English length. ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 130
+  },
+  "og.baby": {
+    "en": "Danceify, iPhone app: a toddler in a light blue T-shirt dancing with arms out wide in a bright room",
+    "context": "og:image:alt of the share card (media/og/baby.jpg, the baby page): the 1200x630 card shows the wordmark, \"iPhone app\" and the dancer; it is language-neutral, so only this alt is written in the page’s language (plan 4.5). Starts with the brand and \"iPhone app\". No layout limit; keep it close to the English length. ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 150
+  },
+  "og.you": {
+    "en": "Danceify, iPhone app: a woman in a green top and black trousers dancing in a bright living room",
+    "context": "og:image:alt of the share card (media/og/you.jpg, the photo page): the 1200x630 card shows the wordmark, \"iPhone app\" and the dancer; it is language-neutral, so only this alt is written in the page’s language (plan 4.5). Starts with the brand and \"iPhone app\". No layout limit; keep it close to the English length. ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 150
+  },
+  "og.hub": {
+    "en": "Danceify, iPhone app: an orange tabby cat in a Santa hat dancing on its hind legs in a living room",
+    "context": "og:image:alt of the share card (media/og/hub.jpg, the hub): the 1200x630 card shows the wordmark, \"iPhone app\" and the dancer; it is language-neutral, so only this alt is written in the page’s language (plan 4.5). Starts with the brand and \"iPhone app\". No layout limit; keep it close to the English length. ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 150
+  },
+  "og.default": {
+    "en": "Danceify, iPhone app: a dog and a cat in Santa hats dancing on their hind legs in the snow, a toddler and a woman dancing",
+    "context": "og:image:alt of the share card (media/og/default.jpg, the FAQ page and the default card): the 1200x630 card shows the wordmark, \"iPhone app\" and the dancer; it is language-neutral, so only this alt is written in the page’s language (plan 4.5). Starts with the brand and \"iPhone app\". No layout limit; keep it close to the English length. ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide).",
+    "max": 190
+  }
+}
