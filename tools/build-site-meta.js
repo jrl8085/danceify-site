@@ -149,8 +149,8 @@ const APP_STORE_URL = 'https://apps.apple.com/app/id6760788471';
 //                the tool still tells the launch's clips from older ones once they are on main.
 // While they are null, a clip not yet on origin/main gets no uploadDate (none is guessed from a page's date);
 // --check counts those clips, and --check --strict (the run before launch) fails on them.
-const LAUNCH_DATE = null;
-const LAUNCH_BASE = null;
+const LAUNCH_DATE = "2026-11-30";
+const LAUNCH_BASE = "82466c6b76aa15d36100bdef50ef7ae620c17e3d";
 // A date, or a time with its UTC offset, as Google asks for VideoObject.uploadDate.
 const ISO_WHEN = /^\d{4}-\d{2}-\d{2}(?:T\d{2}:\d{2}(?::\d{2})?(?:Z|[+-]\d{2}:\d{2}))?$/;
 // The default share card (og:image of a page that names none, and the app node's image): the 1200x630 JPEG that

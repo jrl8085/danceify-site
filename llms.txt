@@ -18,7 +18,7 @@ Facts current as of November 29, 2026.
 - Account: no account, sign-up or email; purchases go through the person's Apple Account.
 - Languages: English, Japanese, Spanish, Portuguese (Brazil), Korean, German, French and Italian; the app follows the iPhone's language.
 - Holiday style (2026 holidays): Jingle Bells. The app adds a red Santa hat to the photo of the dog, cat, baby or person, then animates a Jingle Bells dance (two sleigh-bell tracks). Page: https://danceifyapp.com/jingle-bells-dog-cat-dance/
-- Rating: 5.0 from 12 ratings on the App Store (US), as of November 26, 2026.
+- Rating: 5.0 from 12 ratings on the App Store (US), as of November 30, 2026.
 
 The pages listed under "Pages in other languages" describe the app in its other languages; the app's screens are in those languages too when the iPhone is set to them.
 
