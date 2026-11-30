@@ -2653,6 +2653,29 @@ main > section.section.doc:not(.hero) > .wrap { height: auto; }
    1440 (the check's stress line opens with "Wochenendöffnungszeiten" and took four on the dog, FAQ and hub pages); the
    pages' own h1s take one or two */
 @media (min-width: 1024px) { :lang(de) .hero--split h1 { font-size: calc(var(--ly-h1) * 0.9); } }
+/* the price band's figures stand as large as the headline, never larger (section 5, heading-scale), so in German they
+   take the same tenth off where they are set at the h1's size */
+@media (min-width: 1024px) and (min-height: 860px) { :lang(de) .price__figure { font-size: calc(var(--ly-h1) * 0.9); } }
+
+/* ---- the close's QR from 1280 (section 5): it follows the Download button one gutter on, and each language's button is
+   its own width, so the QR (or its caption) stood 5 to 23px off the footer's column lines under it (consistency off-grid:
+   de 292 against 297px at 1440, ja's caption 524.7 against 514.7, fr, it, ko and pt-BR likewise). The button takes whole
+   columns, so the QR opens on a column line: three in every language (the QR on column 4), two in German from 1440 (its
+   short button, the QR on column 3, the guides column's line) */
+@media (min-width: 1280px) and (hover: hover) {
+  :is(:lang(de), :lang(es), :lang(fr), :lang(it), :lang(ja), :lang(ko), :lang(pt-BR)) .close-act__go { align-self: stretch; }
+  :is(:lang(de), :lang(es), :lang(fr), :lang(it), :lang(ja), :lang(ko), :lang(pt-BR)) .close-act__go > .btn { min-width: calc((100% - 11 * var(--gutter)) / 4 + 2 * var(--gutter)); }
+}
+@media (min-width: 1440px) and (hover: hover) {
+  :lang(de) .close-act__go > .btn { min-width: calc((100% - 11 * var(--gutter)) / 6 + var(--gutter)); }
+}
+
+/* ---- the home FAQ's facts line on a phone (section 5): the "All facts" link, marked as English in the page's words,
+   runs over half the column (230 to 239px of 342 in de, es, fr and it), so it takes the column's whole line, on the
+   container's two lines (consistency container-edges, SR-6) */
+@media (max-width: 639px) {
+  :is(:lang(de), :lang(es), :lang(fr), :lang(it)) #faq .facts-line a { display: block; }
+}
 
 /* ---- the photo tips on a phone (section 8, .g2m: the words on the first screen, the photo on the second): the longer
    German, French, Italian, Japanese and Portuguese tips, and the Spanish cat page's, ran 5 to 66px past the first screen
