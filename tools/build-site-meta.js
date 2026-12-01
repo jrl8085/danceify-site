@@ -825,13 +825,18 @@ function applyHreflang(page, group, homeGroup) {
 const ICON_LINES = [
   '<link rel="icon" href="/favicon.ico" sizes="32x32">',
   '<link rel="icon" href="/favicon.svg" type="image/svg+xml">',
+  '<link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="16x16">',
+  '<link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">',
+  '<link rel="icon" href="/favicon-48x48.png" type="image/png" sizes="48x48">',
   '<link rel="icon" href="/favicon-96x96.png" type="image/png" sizes="96x96">',
+  '<link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">',
+  '<link rel="icon" href="/icon-512.png" type="image/png" sizes="512x512">',
   '<link rel="apple-touch-icon" href="/apple-touch-icon.png">',
   '<link rel="manifest" href="/site.webmanifest">',
   '<meta name="theme-color" content="#0A0A0C">',
   '<meta name="color-scheme" content="dark">',
 ];
-const ICON_FILES = ['favicon.ico', 'favicon.svg', 'favicon-96x96.png', 'apple-touch-icon.png', 'site.webmanifest', 'icon-192.png', 'icon-512.png'];
+const ICON_FILES = ['favicon.ico', 'favicon.svg', 'favicon-16x16.png', 'favicon-32x32.png', 'favicon-48x48.png', 'favicon-96x96.png', 'apple-touch-icon.png', 'site.webmanifest', 'icon-192.png', 'icon-512.png'];
 
 function iconBlock() {
   return ['<!-- icons:start -->', ...ICON_LINES, '<!-- icons:end -->'].join('\n');
