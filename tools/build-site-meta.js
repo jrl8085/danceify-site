@@ -237,7 +237,7 @@ function appNode(dateModified) {
     image: OG_IMAGE,
     publisher: { '@id': `${SITE}/#org` },
     description:
-      'An iPhone app (it also runs on iPad) that makes your dog, cat, baby or you dance: one photo becomes a 10-second dance video in 17 dance styles, plus Premium themed templates and, for the 2026 holidays, a Jingle Bells dance with a Santa hat added. Free to download; no account, sign-up or email.',
+      'An AI dance video maker and generator app for iPhone (it also runs on iPad) that makes your dog, cat, pet, baby or any photo of you dance: one photo becomes a 10-second dance video in 17 dance styles, plus Premium themed templates and, for the 2026 holidays, a Jingle Bells dance with a Santa hat added. Free to download; no account, sign-up or email.',
     inLanguage: ['en', 'ja', 'es', 'pt-BR', 'ko', 'de', 'fr', 'it'],
     offers: [
       {
