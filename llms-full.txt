@@ -2572,21 +2572,21 @@ Think about mood and audience: festive and celebratory — try Samba or Bollywoo
 # Ballet AI dance video generator for iPhone | Danceify
 
 URL: https://danceifyapp.com/dance-styles/ballet.html
-Updated: 2026-12-05
+Updated: 2026-12-14
 
-Create AI ballet dance videos from any photo. Graceful arabesques, pliés, and classical movement. Download Danceify free on the App Store.
+A 10-second ballet video from one photo of your dog, cat, baby or you, with Danceify for iPhone: rounded arms, pliés and a low arabesque. Free to download.
 
 ## Ballet AI dance video
 
-One photo of your dog becomes a 10-second ballet video, up on its hind legs with pointed feet and lifted posture. Free to download; coin packs from $3.99 (US).
+One photo of your dog, cat, baby or you becomes a 10-second ballet video: rounded arms, knee bends and a low arabesque, held at the end. Free to download; coin packs from $3.99 (US).
 
 Download for iPhone
 
 5.0 ★ App Store (US) · 12 ratings · as of Nov 30, 2026
 
-### Works with any subject.
+### A dog, a cat, a baby or you.
 
-Danceify's ballet style works with adults, babies, dogs, and cats. Upload a photo of your baby and watch them perform graceful ballet poses. The AI adapts the choreography to each subject type while preserving their identity — face, clothing, fur color, breed — everything stays true to the original photo.
+The previews on this page are the app's own Ballet previews: a golden retriever, a tabby cat and a toddler, each on a theatre stage. Your video is made from your own photo and keeps its setting: the app changes the pose, not the place, and the dancer keeps the face, the clothes or the fur of the photo.
 
 Danceify: AI Dog & Cat Dance, an iPhone app (no Android version), turns one photo of a person, a baby, a dog or a cat into a 10-second Ballet dance video. It is free to download; videos use coins: one-time coin packs from $3.99 (US), or Creation Weekly at $11.99 a week (US).
 
@@ -2600,38 +2600,38 @@ AI cat dance
 
 Dancing baby video
 
-### About Ballet
+### What Ballet looks like
 
-Ballet is the foundational discipline of Western theatrical dance, with roots stretching back to the Italian Renaissance courts of the fifteenth century. What began as elaborate court entertainments — performances staged for royalty featuring poetry, music, and movement — was formalized into a codified technique during the reign of France's Louis XIV. The Sun King established the Académie Royale de Danse in 1661, creating the institutional framework that transformed ballet from courtly amusement into a professional art form with a standardized vocabulary that persists to this day.
+Danceify's Ballet is written as a slow, graceful 10 seconds. The arms sweep through rounded shapes from low to overhead, the port de bras. The knees bend and straighten in a plié. Then comes a low arabesque: a balance on one leg with the other lifted behind, just off the floor. The routine ends in a held balance. The feet stay flat throughout, with no pointe work and no leaps.
 
-Every ballet movement has a French name, and every student learns the same foundational positions. The five positions of the feet. The plié — a controlled bend of the knees. The tendu — a sliding extension of the foot along the floor. The arabesque — balancing on one leg while the other extends behind the body. These building blocks combine into phrases of movement that prioritize line, turnout, and the illusion of effortlessness.
+A dog or a cat dances it up on the hind legs with the spine pulled tall. The front paws make the rounded arm shapes, the hind legs do the pliés, and one hind paw lifts just off the floor for the arabesque. The last beat is a balance on both hind paws, front paws rounded overhead. Dogs and cats get the same routine.
 
-What makes ballet visually distinctive is its pursuit of vertical space. Dancers work against gravity: rising onto pointe (the tips of specially reinforced shoes), executing grand jetés that seem to suspend them in midair, and holding extensions at heights that demand extraordinary flexibility and strength. The upper body — the épaulement — coordinates head, shoulders, and arms into positions that frame the movement and give it emotional direction.
+A person gets the fuller version, on flat feet: port de bras, pliés, tendus (a foot sliding out along the floor), low arabesques and held poses with flowing arms. A baby or toddler gets a gentler one, with small knee bends, heels down, a low arabesque with the back foot slid out, and rounded arms. The baby keeps the same small proportions in every frame.
 
-Danceify's AI ballet mode captures the elongated lines, controlled port de bras (arm movements), and the smooth, continuous quality that distinguishes ballet from sharper dance forms. Generated videos show your subject moving with the lifted posture, pointed feet, and flowing transitions characteristic of classical technique. The AI emphasizes the grace and poise that make ballet one of the most visually striking dance forms ever developed, whether your subject is a person, a baby, or even a pet standing on its hind legs.
+The music. Ballet comes with two tracks. You pick TRACK 1, TRACK 2 or NO MUSIC in the MUSIC row before you tap CREATE, and you can change the track on the player afterwards. A Ballet video is a Regular video: 250 coins in app version 5.38 and later.
 
 ### How to create a Ballet dance video
 
-- #### 01 Download Danceify Get Danceify free from the App Store. Available on iPhone and iPad.
-- #### 02 Select Ballet Pick Ballet from the dance style picker. The AI loads choreography tuned for classical movement.
-- #### 03 Upload any photo Choose a photo of a person, pet, or baby. The AI preserves their face, clothing, and identity.
-- #### 04 Watch it generate Pick a track and tap CREATE. Your AI ballet dance video renders in a few minutes. Save it and share it anywhere.
+- #### 01 Pick the tab, then Ballet On Home, tap DOG, CAT, BABY or ADULT, then Ballet in the style grid.
+- #### 02 Use a whole-body photo Ballet shows the legs: the knee bends and the lifted foot need the whole body in the frame.
+- #### 03 Choose a track Ballet has two. Pick TRACK 1, TRACK 2 or NO MUSIC in the MUSIC row.
+- #### 04 Tap CREATE The video is ready in a few minutes. The step-by-step guide covers every step.
 
 ### Questions.
 
 All questions
 
-Can AI generate a ballet dance video from a photo?
+Can AI make a ballet dance video from a photo?
 
-Yes — Danceify can turn any photo into a ballet dance video in a few minutes. The AI applies classical movement — arabesques, port de bras, controlled turns — to your subject while preserving their face and appearance from the original photo. See our guide to making an AI dance video for tips on getting the best results.
+Yes. Danceify, an iPhone app, turns one photo of a person, a baby, a dog or a cat into a 10-second Ballet video: tap the tab for who is in the photo, pick Ballet, add the photo and a track, and tap CREATE. The step-by-step guide has each step.
 
-Do I need any dance experience to make an AI ballet video?
+Does the dancer go up on pointe, or leap?
 
-None at all. Danceify handles the choreography entirely — you just select Ballet from the style picker and upload a photo. The AI generates the movement, so whether you've never taken a class or danced for years, anyone can create a beautiful ballet video for fun, birthday cards, or social media.
+No. Danceify's Ballet keeps the feet flat: no pointe work and no leaps. It is made of rounded arm shapes, knee bends and a low arabesque with one foot lifted just off the floor, and it ends in a held balance. That holds for people, babies, dogs and cats.
 
-What makes AI ballet videos look realistic?
+Which photo works best for Ballet?
 
-Danceify's ballet style is built around classical movement characteristics: elongated arm lines, pointed feet, upright posture, and smooth continuous transitions. The result emphasizes the grace and lifted quality that make ballet visually distinctive. For more elegant, disciplined styles, also explore Flamenco and Irish Dance.
+One person or one pet, the whole body in the frame, facing the camera in good light. Ballet shows the legs, so a photo cut off at the knees dances poorly. For another upright, proud style, see Flamenco; for fast footwork, Irish Dance.
 
 ### More dance styles.
 
