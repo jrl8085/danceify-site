@@ -13,7 +13,7 @@
  *                          the sitemap, llms.txt, feed.xml and the hreflang groups of other
  *                          pages). Use it while someone else is editing those directories;
  *                          the final run should go without it.
- *   --schema | --hreflang | --icons | --rating | --sitemap | --llms | --feed
+ *   --schema | --hreflang | --icons | --rating | --googlebot | --sitemap | --llms | --feed
  *                          run only the named step(s) instead of all of them.
  *   --check --strict       hold every page to the new templates' rules (below), not only the
  *                          pages already built on them: the run before launch (it also fails a
@@ -59,9 +59,17 @@
  *             (tools/rating.mjs) in the page's language: "5.0 ★ App Store (US) · 12 ratings · as of
  *             Nov 27, 2026", with &nbsp; inside each phrase and before each '·', so it breaks only
  *             after a '·'. Text only, never AggregateRating.
+ *   googlebot The pages hidden from Google only (GOOGLE_HIDDEN_PAGES: the five comparison pages,
+ *             Dec 14, 2026) carry <meta name="googlebot" content="noindex"> right after their
+ *             robots meta, which still says index, follow: Bing, the AI assistants' crawlers and
+ *             visitors read the page as before. No other page carries a googlebot meta, and a
+ *             hidden page is left out of sitemap.xml.
  *   schema    Rewrites the Organization (#org) and MobileApplication (#app) nodes of each
  *             page's JSON-LD @graph from the single definition below (marked with
- *             <!-- schema:org --> above the script), sets name/description (from <title> and the
+ *             <!-- schema:org --> above the script; the app node carries no date: a date on
+ *             every page that moved with every publish was removed Dec 14, 2026), removes a
+ *             FAQPage block from every page that is not the FAQ page (faq.html and its
+ *             translations: FAQ markup belongs to the FAQ page alone), sets name/description (from <title> and the
  *             meta description), inLanguage, dateModified and, from the picture marked
  *             <img data-primary>, primaryImageOfPage on the page's WebPage node, and on
  *             dance-style pages adds the @graph, BreadcrumbList, og:image and a VideoObject
@@ -86,22 +94,23 @@
  *             Pages that have og:title but no og:image get the site's card
  *             (media/og/default.jpg once it exists, else og-image.png).
  *             index.html and blog/index.html get the RSS <link>.
- *   sitemap   sitemap.xml: every HTML page except 404.html, with xhtml:link hreflang entries
- *             and <lastmod> = the page's date: the latest of its "Updated <Month D, YYYY>" and
- *             "Facts current as of <Month D, YYYY>" lines and the date of the last commit that
- *             changed what the page says (today while the working copy differs from HEAD that
- *             way). What this tool generates (hreflang, language lists, the icon block, rating
- *             lines, dates) and site-wide <head> plumbing (icons, the manifest, preconnects,
- *             preloads, stylesheets, module scripts, robots) do not count, so a rebuild never
- *             moves a date. A page that shows such a date line is dated by the text a reader
- *             sees, so a new <title>, meta description, link target or JSON-LD alone never dates
- *             it past its line. On a branch that is not yet part of origin/main (the rebuild),
- *             the history read is origin/main's: a page is dated as the live site dates the
- *             same file, unless it shows a later date line itself, so none of the branch's own
- *             commits moves a date. Without git history: the page's JSON-LD date.
- *             Commit on the day you build, or build again after the commit (on main): the dates
- *             of pages edited before the commit become the commit's date. No <priority>.
- *             --check warns when a page's text changed after its visible date line.
+ *   sitemap   sitemap.xml: every HTML page except 404.html and the pages hidden from Google, with
+ *             xhtml:link hreflang entries and <lastmod> = the page's date.
+ *             THE DATE RULE (Dec 14, 2026): a page's date changes only when the words a reader
+ *             sees on it change. The date is the latest of: its "Updated <Month D, YYYY>" and
+ *             "Facts current as of <Month D, YYYY>" lines; the date of the last commit that
+ *             changed the words in its <body> (today while the working copy differs from HEAD
+ *             that way); and the date it was last published with (the WebPage dateModified of
+ *             the same file at HEAD), so a date never moves back. Markup is not words: a new
+ *             <title>, meta description, link target, picture, attribute, comment or JSON-LD
+ *             block moves no date, and neither does what this tool generates (hreflang, language
+ *             lists, the icon block, rating lines, the schema nodes). On a branch that is not
+ *             yet part of origin/main, the history read is origin/main's: a page is dated as the
+ *             live site dates the same file, unless it shows a later date line itself, so none
+ *             of the branch's own commits moves a date. Without git history: the page's JSON-LD
+ *             date. Commit on the day you build, or build again after the commit (on main): the
+ *             dates of pages edited before the commit become the commit's date. No <priority>.
+ *             --check warns when a page's words changed after its visible date line.
  *   llms      llms.txt: regenerates the "Pages in other languages" and "Guides" sections
  *             (between [//]: # (generated:start ...) / (generated:end) lines) and writes
  *             llms-full.txt with the plain text of the English pages (an element marked
@@ -119,7 +128,10 @@
  * site URL is the site's in any spelling a browser takes for it (//danceifyapp.com/x as https, http://, the host in
  * any letter case, www.), and the App Store's host likewise; the same file rules for the generated
  * files' URLs, site.css's url()s, the web manifest's icons, logo.png and the icon files, and the
- * sitemap's coverage. On a page on the new system (every page with --strict) also: robots
+ * sitemap's coverage (every page but 404.html and the pages hidden from Google, and none of
+ * those); a FAQPage block on the FAQ page and its translations and on no other page; the googlebot
+ * meta on the pages hidden from Google and on no other. On a page on the new system (every page
+ * with --strict) also: robots
  * max-image-preview:large (noindex on 404.html), no HowTo, every FAQPage question visible in
  * <main>, a data-event naming "appstore" on every App Store link, og:image width, height and alt,
  * nothing between </header> and <main>, no lang-switch, a footer language row, no rating line written by hand and
@@ -221,7 +233,10 @@ const WEBSITE = {
   publisher: { '@id': `${SITE}/#org` },
 };
 
-function appNode(dateModified) {
+// The node carries no dateModified. Until Dec 14, 2026 it carried the newest English page's date, so an edit to one
+// page re-dated the structured data of every page (95 pages on Dec 5, 13 and 14). A page has one date, its own: the
+// WebPage node's, which follows the page's words (pageDate).
+function appNode() {
   return {
     '@type': 'MobileApplication',
     '@id': `${SITE}/#app`,
@@ -286,8 +301,55 @@ function appNode(dateModified) {
           '$11.99 a week in the US with 4,000 coins a week. No free trial; eligible new subscribers may get the first week for $2.99 (US) with 1,200 coins, then $11.99 a week.',
       },
     ],
-    dateModified,
   };
+}
+
+// ---------------------------------------------------------------------------
+// Pages hidden from Google only (the googlebot step)
+// ---------------------------------------------------------------------------
+// The five comparison pages (the two "best apps" guides and the three "alternative" pages, each of which picks
+// Danceify): hidden from Google from Dec 14, 2026, after Google's December 2026 spam update. Each carries
+// <meta name="googlebot" content="noindex"> right after its robots meta, which still says index, follow, so Bing, the
+// AI assistants' crawlers and visitors read it as before; it is left out of sitemap.xml, and stays in llms.txt,
+// llms-full.txt, the feed and every link. To show a page to Google again, take it off this list and build.
+const GOOGLE_HIDDEN_PAGES = new Set([
+  'blog/best-ai-dance-generators.html',
+  'blog/best-pet-dance-apps.html',
+  'dancing-dogs-alternative/index.html',
+  'viggle-alternative/index.html',
+  'wigglepet-alternative/index.html',
+]);
+const GOOGLEBOT_TAG = '<meta name="googlebot" content="noindex">';
+function hiddenFromGoogle(rel) {
+  return GOOGLE_HIDDEN_PAGES.has(rel);
+}
+
+// The googlebot meta of a page: ours right after the robots meta on a hidden page, none on any other.
+function applyGooglebot(html, rel) {
+  const headEnd = html.indexOf('</head>');
+  if (headEnd < 0) return html;
+  let head = html.slice(0, headEnd).replace(/^[ \t]*<meta name="googlebot" content="[^"]*">[ \t]*\r?\n/gm, '');
+  if (hiddenFromGoogle(rel)) head = head.replace(/^([ \t]*)(<meta name="robots" content="[^"]*">[ \t]*\r?\n)/m, (m, indent, line) => `${indent}${line}${indent}${GOOGLEBOT_TAG}\n`);
+  return head + html.slice(headEnd);
+}
+
+// FAQ markup belongs to the FAQ page alone: faq.html and its translations (Dec 14, 2026; it was on 88 of 95 pages).
+// Every other page keeps the questions a reader sees and loses the FAQPage block (the schema step removes it).
+function isFaqPage(rel) {
+  return localeOf(rel).key === 'faq.html';
+}
+function stripFaqMarkup(html) {
+  for (const b of ldBlocks(html).reverse()) {
+    if (!b.json || Array.isArray(b.json['@graph']) || ![].concat(b.json['@type'] || []).includes('FAQPage')) continue;
+    // the block with the indentation before it and the line break after it
+    let start = b.start;
+    while (start > 0 && (html[start - 1] === ' ' || html[start - 1] === '\t')) start--;
+    let end = b.end;
+    if (html[end] === '\r') end++;
+    if (html[end] === '\n') end++;
+    html = html.slice(0, start) + html.slice(end);
+  }
+  return html;
 }
 
 // ---------------------------------------------------------------------------
@@ -553,45 +615,28 @@ function ldBlocks(html) {
   return out;
 }
 
-// What a page says, for dating it: its HTML without what this tool generates or re-dates on every build (the hreflang
-// block, the language lists, the icon block, the rating lines, the auto-added og/twitter image tags, the RSS link),
-// without site-wide <head> plumbing (icons, the manifest, preconnects, preloads, stylesheets, module scripts, robots),
-// without the JSON-LD date fields and without the "Updated …" / "Facts current as of …" dates themselves, so a rebuild
-// or a date-line edit alone never counts as an edit while a real change to the text, the title, the description or the
-// structured data does. readerOnly: only the <body> text a reader sees (no JSON-LD, no markup), which dates a page that
-// shows a date line and drives the visible-date warning.
-function contentFingerprint(html, readerOnly) {
-  let h = html;
-  if (readerOnly) {
-    h = (h.match(/<body[^>]*>([\s\S]*)<\/body>/i) || [null, h])[1];
-    h = h.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, '');
-  }
-  h = h
+// The words a reader sees on a page, for dating it: the text of its <body>, with no markup (tags, attributes, link
+// targets, pictures, comments), no script or style and no JSON-LD, and without what this tool writes into the body on
+// every build (the language lists and the rating lines) and the "Updated …" / "Facts current as of …" dates themselves.
+// So a rebuild, a date-line edit, a new <title> or meta description, a changed link target or picture, or new
+// structured data never counts as a change to the page, and a change to its words always does. (Until Dec 14, 2026 a
+// page with no date line was dated by its whole HTML, so a change to its structured data alone re-dated it.)
+function contentFingerprint(html) {
+  return (html.match(/<body[^>]*>([\s\S]*)<\/body>/i) || [null, html])[1]
+    .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, '')
     .replace(/\b(?:[Uu]pdated|[Ff]acts current as of) (?:January|February|March|April|May|June|July|August|September|October|November|December) \d{1,2}, \d{4}/g, '')
-    .replace(/"(?:dateModified|uploadDate)":\s*"[^"]*",?/g, '')
-    .replace(/<!-- schema:org -->/g, '')
-    .replace(/<!-- hreflang:start -->[\s\S]*?<!-- hreflang:end -->/g, '')
-    .replace(/<link rel="alternate" hreflang="[^"]*" href="[^"]*">/g, '')
-    .replace(/<meta property="og:locale:alternate" content="[^"]*">/g, '')
-    .replace(/<meta http-equiv="content-language" content="[^"]*">/g, '')
+    // What the hreflang and rating steps write into the body: the language lists and the rating lines.
     .replace(/<!-- lang-switch:start -->[\s\S]*?<!-- lang-switch:end -->/g, '')
     .replace(/<nav class="lang-switch"[\s\S]*?<\/nav>/g, '')
     .replace(/<!-- footer-langs:start(?: home)? -->[\s\S]*?<!-- footer-langs:end -->/g, '')
     .replace(/<div class="links footer-langs">[\s\S]*?<\/div>/g, '')
-    .replace(/<link rel="alternate" type="application\/rss\+xml"[^>]*>/g, '')
-    .replace(/<meta (?:property="og:(?:image(?::width|:height|:alt)?|site_name)"|name="twitter:image") content="[^"]*">/g, '')
-    // The icon block (icons step) and the rating lines (rating step, from tools/rating.json): generated here.
-    .replace(/<!-- icons:start -->[\s\S]*?<!-- icons:end -->/g, '')
     .replace(RATING_EL, (m, open, tag, inner, close) => open + close)
-    // Site-wide <head> plumbing that says nothing about the page: icons, the manifest, preconnects, preloads (fonts,
-    // the hero poster, the dealt moments' modules), stylesheets (their ?v= stamps), the kit's module scripts, theme
-    // colours, robots.
-    .replace(/<link rel="(?:icon|apple-touch-icon|manifest|preconnect|preload|modulepreload|stylesheet)"[^>]*>/g, '')
-    .replace(/<script type="module" src="[^"]*"><\/script>/g, '')
-    .replace(/<meta name="(?:robots|theme-color|color-scheme)" content="[^"]*">/g, '');
-  // For the reader: the words only, not the markup (a changed link target or poster is not new text).
-  if (readerOnly) h = h.replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, ' ').replace(/<[^>]+>/g, ' ');
-  return h.replace(/\s+/g, ' ').trim();
+    // The words only: no comment, script, style or tag.
+    .replace(/<!--[\s\S]*?-->/g, ' ')
+    .replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
 }
 
 function localToday() {
@@ -614,29 +659,29 @@ function lastContentCommit(ref, rel, fingerprint) {
   return null;
 }
 
-// The date of the last commit that changed the page's fingerprint; today when the working copy differs from HEAD that
-// way (or the page is new); null when there is no git history. On a branch (dateBase()), the last commit in origin/main's
-// history that changed it there: the branch's own edits never count, and html (the branch's copy) is not read.
+// The date the page's words last changed: the last commit that changed its fingerprint; today when the working copy
+// differs from HEAD that way (or the page is new); null when there is no git history. On a branch (dateBase()), the last
+// commit in origin/main's history that changed it there: the branch's own edits never count, and html (the branch's
+// copy) is not read.
 const contentDateCache = new Map();
-function contentDate(rel, html, readerOnly) {
-  const fingerprint = (h) => contentFingerprint(h, readerOnly);
+function contentDate(rel, html) {
   const base = dateBase();
   if (base) {
-    const key = `${base}\0${readerOnly ? 'reader' : 'page'}\0${rel}`;
-    if (!contentDateCache.has(key)) contentDateCache.set(key, lastContentCommit(base, rel, fingerprint));
+    const key = `${base}\0${rel}`;
+    if (!contentDateCache.has(key)) contentDateCache.set(key, lastContentCommit(base, rel, contentFingerprint));
     return contentDateCache.get(key);
   }
-  const fp = fingerprint(html);
-  const cacheKey = `${readerOnly ? 'reader' : 'page'}\0${rel}\0${fp}`;
+  const fp = contentFingerprint(html);
+  const cacheKey = `${rel}\0${fp}`;
   if (contentDateCache.has(cacheKey)) return contentDateCache.get(cacheKey);
   let date = null;
-  const head = gitRun(['show', `HEAD:${rel}`]);
-  if (head.status !== 0) {
+  const head = headFile(rel);
+  if (head === null) {
     if (gitRun(['rev-parse', '--is-inside-work-tree']).status === 0) date = localToday();
-  } else if (fingerprint(head.stdout) !== fp) {
+  } else if (contentFingerprint(head) !== fp) {
     date = localToday();
   } else {
-    date = lastContentCommit('HEAD', rel, fingerprint); // the commit that added the page, or the last one that changed what it says
+    date = lastContentCommit('HEAD', rel, contentFingerprint); // the commit that added the page, or the last one that changed its words
   }
   contentDateCache.set(cacheKey, date);
   return date;
@@ -665,30 +710,19 @@ function baseFile(rel) {
   return baseFileCache.get(rel);
 }
 
-function pageDate(rel, html) {
-  // The later of the page's visible date lines and the last commit that changed what it says. Not the page's JSON-LD
-  // dateModified: this tool writes that field from this very date, so reading it back first froze lastmod at the date of
-  // the first build. A page with a visible date line counts only what a reader sees, so a new title, meta description,
-  // link target or JSON-LD alone does not date it past the line it shows (the legal pages and guides keep their
-  // "Updated" date).
-  const dates = visibleDates(html);
-  const live = baseFile(rel);
-  if (live !== null) {
-    // On a branch: the date live main gives the same file (its own lines and its last change there), or a later line
-    // this page shows.
-    const liveDates = visibleDates(live);
-    const c = contentDate(rel, live, liveDates.length > 0);
-    const all = [...dates, ...liveDates, ...(c ? [c] : [])].sort();
-    if (all.length) return all.pop();
-  } else if (dateBase()) {
-    // On a branch, a page live main does not have: only its own lines date it (the fallbacks below otherwise).
-    if (dates.length) return dates.pop();
-  } else {
-    const c = contentDate(rel, html, dates.length > 0);
-    if (c) dates.push(c);
-    if (dates.length) return dates.sort().pop();
+// The same file at HEAD, or null (a page that is not committed yet, or no git history).
+const headFileCache = new Map();
+function headFile(rel) {
+  if (!headFileCache.has(rel)) {
+    const r = gitRun(['show', `HEAD:${rel}`]);
+    headFileCache.set(rel, r.status === 0 ? r.stdout : null);
   }
-  // No git history (a copy of the files): the page's own JSON-LD date, else the file's time.
+  return headFileCache.get(rel);
+}
+
+// A page's own JSON-LD date: its WebPage node's dateModified; with anyNode, else the first other node's (never the app
+// node's, which builds before Dec 14, 2026 wrote on every page). null without one.
+function ldDate(html, anyNode) {
   let other = null;
   for (const b of ldBlocks(html)) {
     if (!b.json) continue;
@@ -700,8 +734,40 @@ function pageDate(rel, html) {
       if (n['@id'] !== `${SITE}/#app` && !other) other = d;
     }
   }
-  if (other) return other;
-  return gitDate(rel);
+  return anyNode ? other : null;
+}
+
+// The date the page was last published with: the WebPage dateModified of the same file on the history that dates the
+// pages (HEAD; origin/main on a branch), which the build wrote from the page's date at that time. null for a page that
+// history does not have.
+function publishedDate(rel) {
+  const file = dateBase() ? baseFile(rel) : headFile(rel);
+  return file === null ? null : ldDate(file, false);
+}
+
+function pageDate(rel, html) {
+  // THE DATE RULE: a page's date changes only when the words a reader sees on it change. It is the latest of the page's
+  // visible date lines, the last commit that changed its words (contentDate) and the date it was last published with
+  // (publishedDate), so markup alone (a new title, meta description, link target, picture or JSON-LD block, or anything
+  // this tool generates) never moves it, and it never moves back. Not the working copy's own JSON-LD dateModified: this
+  // tool writes that field from this very date.
+  const dates = visibleDates(html);
+  const published = publishedDate(rel);
+  if (published) dates.push(published);
+  const live = baseFile(rel);
+  if (live !== null) {
+    // On a branch: the date live main gives the same file (its own lines and its last change there), or a later line
+    // this page shows.
+    const c = contentDate(rel, live);
+    dates.push(...visibleDates(live), ...(c ? [c] : []));
+  } else if (!dateBase()) {
+    const c = contentDate(rel, html);
+    if (c) dates.push(c);
+  }
+  // (On a branch, a page live main does not have: only its own lines date it, the fallbacks below otherwise.)
+  if (dates.length) return dates.sort().pop();
+  // No git history (a copy of the files): the page's own JSON-LD date, else the file's time.
+  return ldDate(html, true) || gitDate(rel);
 }
 
 function datePublished(rel, html) {
@@ -1359,6 +1425,8 @@ function serializeLd(obj) {
 
 function applySchema(page, ctx) {
   let html = page.html;
+  // FAQ markup stays on the FAQ page alone: every other page loses its FAQPage block (its questions stay on the page).
+  if (!isFaqPage(page.rel)) html = stripFaqMarkup(html);
   const lang = normalizeLang(page.lang);
   const styleName = ctx.styleNames.get(page.url);
   const stylePage = isStylePage(page.rel);
@@ -1466,8 +1534,8 @@ function applySchema(page, ctx) {
     const siteIdx = graph.findIndex((n) => n['@id'] === `${SITE}/#website`);
     if (siteIdx >= 0) graph[siteIdx] = WEBSITE;
     const appIdx = graph.findIndex((n) => n['@id'] === `${SITE}/#app`);
-    if (appIdx >= 0) graph[appIdx] = appNode(ctx.appDate);
-    else graph.splice(orgIdx + 1, 0, appNode(ctx.appDate));
+    if (appIdx >= 0) graph[appIdx] = appNode();
+    else graph.splice(orgIdx + 1, 0, appNode());
     const wp = pageNodeOf(graph);
     if (wp) {
       // The page's own <title> and meta description, so they cannot drift from the page.
@@ -1488,7 +1556,7 @@ function applySchema(page, ctx) {
     const graph = [
       ORG,
       WEBSITE,
-      appNode(ctx.appDate),
+      appNode(),
       {
         '@type': 'WebPage',
         '@id': `${page.url}#webpage`,
@@ -1558,7 +1626,7 @@ function sortForSitemap(a, b) {
 
 function buildSitemap(pages, groups) {
   const out = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"', '        xmlns:xhtml="http://www.w3.org/1999/xhtml">'];
-  for (const p of [...pages].filter((p) => p.rel !== '404.html').sort(sortForSitemap)) {
+  for (const p of [...pages].filter((p) => p.rel !== '404.html' && !hiddenFromGoogle(p.rel)).sort(sortForSitemap)) {
     out.push('  <url>');
     out.push(`    <loc>${p.url}</loc>`);
     out.push(`    <lastmod>${p.date}</lastmod>`);
@@ -1900,7 +1968,8 @@ function compareBase(pages, ref) {
     }
     const before = ldTypes(r.stdout);
     const after = ldTypes(p.html);
-    const missing = [...before].filter((t) => t !== 'HowTo' && !after.has(t));
+    // (HowTo went with the rebuild; a FAQPage block stays on the FAQ page and its translations alone)
+    const missing = [...before].filter((t) => t !== 'HowTo' && !(t === 'FAQPage' && !isFaqPage(p.rel)) && !after.has(t));
     const added = [...after].filter((t) => !before.has(t));
     if (missing.length) problems.push(`${p.rel}: JSON-LD @type ${missing.join(', ')} is on ${ref} but not on this page`);
     if (added.length) notes.push(`${p.rel}: adds @type ${added.join(', ')}`);
@@ -1957,8 +2026,20 @@ function check(pages, groups, exclude, opts = {}) {
     // a page whose words changed after the "Updated"/"Facts current as of" date it shows (on a branch: changed on
     // origin/main after it, so the line the branch carries is older than live's)
     const shown = visibleDates(p.html).pop();
-    const edited = shown ? contentDate(p.rel, p.html, true) : null;
+    const edited = shown ? contentDate(p.rel, p.html) : null;
     if (edited && edited > shown) staleDates.push(`${p.rel} (text changed ${edited}, page says ${shown})`);
+    // FAQ markup: on the FAQ page and its translations, and on no other page (the schema step removes it there)
+    const faqMarked = ldTypes(p.html).has('FAQPage');
+    if (isFaqPage(p.rel) && !faqMarked) problems.push(`${p.rel}: the FAQ page has no FAQPage block`);
+    if (!isFaqPage(p.rel) && faqMarked) problems.push(`${p.rel}: a FAQPage block on a page that is not the FAQ page (FAQ markup belongs to faq.html and its translations); run the build`);
+    // hidden from Google only: the googlebot meta right after the robots meta on the pages of GOOGLE_HIDDEN_PAGES, a
+    // robots meta that still lets every other engine index them, and no googlebot meta on any other page
+    const gb = [...p.html.matchAll(/<meta\b[^>]*\bname\s*=\s*["']?googlebot\b[^>]*>/gi)].map((x) => x[0]);
+    if (hiddenFromGoogle(p.rel)) {
+      if (gb.length !== 1 || gb[0] !== GOOGLEBOT_TAG) problems.push(`${p.rel}: a page hidden from Google carries ${GOOGLEBOT_TAG} once (it has ${gb.length ? gb.join(' ') : 'none'}); run the build`);
+      else if (!new RegExp(`<meta name="robots" content="[^"]*">[ \\t]*\\r?\\n[ \\t]*${GOOGLEBOT_TAG}`).test(p.html)) problems.push(`${p.rel}: ${GOOGLEBOT_TAG} is not right after the robots meta; run the build`);
+      if (/\bnoindex\b/i.test(attr(p.html, /<meta name="robots" content="([^"]*)"/))) problems.push(`${p.rel}: hidden from Google only, yet its robots meta says noindex, which hides it from every search engine`);
+    } else if (gb.length) problems.push(`${p.rel}: a googlebot meta (${gb.join(' ')}) on a page that is not hidden from Google (GOOGLE_HIDDEN_PAGES); run the build`);
     // the icon block, on every page (404.html too)
     const ib = p.html.match(/<!-- icons:start -->[\s\S]*?<!-- icons:end -->/);
     if (!ib) problems.push(`${p.rel}: no icon block (<!-- icons:start --> … <!-- icons:end -->); run the build`);
@@ -2135,11 +2216,7 @@ function check(pages, groups, exclude, opts = {}) {
       if (!b.json || !Array.isArray(b.json['@graph'])) continue;
       for (const n of b.json['@graph']) {
         if (n['@id'] === `${SITE}/#org` && !deepEqual(n, ORG)) drift.push(p.rel);
-        if (n['@id'] === `${SITE}/#app`) {
-          const { dateModified, ...rest } = n;
-          const { dateModified: d2, ...want } = appNode('');
-          if (!deepEqual(rest, want)) drift.push(p.rel);
-        }
+        if (n['@id'] === `${SITE}/#app` && !deepEqual(n, appNode())) drift.push(p.rel);
       }
     }
   }
@@ -2193,7 +2270,11 @@ function check(pages, groups, exclude, opts = {}) {
   if (exists('sitemap.xml')) {
     const sm = read('sitemap.xml');
     for (const p of pages) {
-      if (p.rel !== '404.html' && !sm.includes(`<loc>${p.url}</loc>`)) problems.push(`sitemap.xml: ${p.url} is missing`);
+      if (p.rel === '404.html') continue;
+      const listed = sm.includes(`<loc>${p.url}</loc>`);
+      if (hiddenFromGoogle(p.rel)) {
+        if (listed) problems.push(`sitemap.xml: ${p.url} is hidden from Google and is not listed; run the build`);
+      } else if (!listed) problems.push(`sitemap.xml: ${p.url} is missing`);
     }
     if (/<priority>/.test(sm)) problems.push('sitemap.xml: a <priority> line (the build no longer writes them)');
   }
@@ -2239,7 +2320,7 @@ function main(argv) {
   const flags = new Set(argv.filter((a) => a.startsWith('--')).map((a) => a.split('=')[0]));
   const excludeArg = argv.find((a) => a.startsWith('--exclude='));
   const exclude = new Set(excludeArg ? excludeArg.slice('--exclude='.length).split(',').filter(Boolean) : []);
-  const stepFlags = ['--schema', '--hreflang', '--icons', '--rating', '--sitemap', '--llms', '--feed'];
+  const stepFlags = ['--schema', '--hreflang', '--icons', '--rating', '--googlebot', '--sitemap', '--llms', '--feed'];
   const only = stepFlags.filter((f) => flags.has(f));
   const run = (f) => only.length === 0 || only.includes(f);
 
@@ -2252,16 +2333,13 @@ function main(argv) {
   }
 
   const changed = [];
-  if (run('--schema') || run('--hreflang') || run('--icons') || run('--rating')) {
-    // A pass can change what a page says (new schema from the one definition), which moves the page's date (on main),
-    // which the next pass writes into its dateModified: repeat until nothing changes.
+  if (run('--schema') || run('--hreflang') || run('--icons') || run('--rating') || run('--googlebot')) {
+    // A pass rewrites markup only, which moves no page's date (the date rule); the passes repeat until nothing changes
+    // all the same, so a step that reads what another wrote settles.
     for (let pass = 1; pass <= 3; pass++) {
       const ctx = {
         styleNames: styleNames(),
         titles: new Map(pages.map((p) => [p.url, p.title])),
-        // The app node's dateModified: the newest English page. 404.html carries no date line, so its date is its last
-        // commit, which moves with every change to the site's chrome: it never dates the app.
-        appDate: pages.filter((p) => p.locale === 'en' && p.rel !== '404.html').reduce((d, p) => (p.date > d ? p.date : d), '2026-01-01'),
       };
       let wrote = false;
       for (const p of pages) {
@@ -2281,6 +2359,7 @@ function main(argv) {
           if (editable && run('--hreflang')) html = applyHreflang({ ...p, html }, groups.get(p.key) || { [p.locale]: p }, groups.get('index.html'));
           if (editable && run('--icons')) html = applyIcons(html);
           if (editable && run('--rating')) html = applyRating(html, p.locale);
+          if (editable && run('--googlebot')) html = applyGooglebot(html, p.rel);
           if (!editable && rssOnly && run('--schema') && !/type="application\/rss\+xml"/.test(html)) {
             html = html.replace(/^([ \t]*<link rel="canonical" href="[^"]*">[ \t]*\r?\n)/m, (m) => m + `<link rel="alternate" type="application/rss+xml" title="Danceify guides" href="${SITE}/feed.xml">\n`);
           }
@@ -2310,4 +2389,4 @@ function main(argv) {
 
 // Run as a command; required as a module (the rebuild's port scripts), it only lends its generators.
 if (require.main === module) main(process.argv.slice(2));
-module.exports = { listHtml, loadPage, buildGroups, applyFooterLangs, footerLangs, applyIcons, iconBlock, isSystemPage, htmlToText };
+module.exports = { listHtml, loadPage, buildGroups, applyFooterLangs, footerLangs, applyIcons, iconBlock, isSystemPage, htmlToText, contentFingerprint, stripFaqMarkup, isFaqPage, applyGooglebot, hiddenFromGoogle, appNode, GOOGLE_HIDDEN_PAGES, GOOGLEBOT_TAG };
