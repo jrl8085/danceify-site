@@ -55,7 +55,7 @@
 <link rel="stylesheet" href="/assets/system.css">
 <link rel="stylesheet" href="/assets/motion/motion.css">
 <link rel="stylesheet" href="/assets/layout/layout.css">
-<link rel="stylesheet" href="/assets/site.css?v=20261128">
+<link rel="stylesheet" href="/assets/site.css?v=20261214">
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
 <link rel="modulepreload" href="/assets/moments/moments.js"><link rel="modulepreload" href="/assets/moments/lib.js"><link rel="modulepreload" href="/assets/moments/liquid-type/moment.js"><link rel="modulepreload" href="/assets/moments/word-highlight/moment.js">
@@ -231,7 +231,7 @@
       "about": {
         "@id": "https://danceifyapp.com/#app"
       },
-      "dateModified": "2026-12-05",
+      "dateModified": "2026-12-14",
       "primaryImageOfPage": {
         "@type": "ImageObject",
         "url": "https://danceifyapp.com/media/pairs/cat-livingroom/dance-poster-540.jpg",
@@ -304,10 +304,10 @@
     <a class="skip-link" href="#top">Pular para o conteúdo</a>
     <a class="nav__logo" href="/pt-br/"><img src="/media/brand/wordmark.svg" alt="Danceify" width="94" height="28"></a>
     <nav class="nav__links" aria-label="Principal">
-      <div class="nav__item"><a class="nav__link" href="/pt-br/make-my-dog-dance-video/">Cachorros</a></div>
-      <div class="nav__item"><a class="nav__link" href="/pt-br/ai-cat-dance/">Gatos</a></div>
-      <div class="nav__item"><a class="nav__link" href="/pt-br/dancing-baby-video/">Bebês</a></div>
-      <div class="nav__item"><a class="nav__link" href="/pt-br/photo-to-dance-video/">Pessoas</a></div>
+      <div class="nav__item"><a class="nav__link" href="/pt-br/ai-dance-video-app/#dog">Cachorros</a></div>
+      <div class="nav__item"><a class="nav__link" href="/pt-br/ai-dance-video-app/#cat">Gatos</a></div>
+      <div class="nav__item"><a class="nav__link" href="/pt-br/ai-dance-video-app/#baby">Bebês</a></div>
+      <div class="nav__item"><a class="nav__link" href="/pt-br/ai-dance-video-app/#people">Pessoas</a></div>
       <div class="nav__item"><a class="nav__link" href="/dance-styles/" hreflang="en">Estilos</a></div>
       <div class="nav__item"><a class="nav__link" href="/pt-br/faq.html">Perguntas</a></div>
     </nav>
@@ -361,15 +361,15 @@
       <div class="group">
         <div class="who4__head">
           <h2 id="dancers-h">Quem pode dançar.</h2>
-          <p class="who4__line">Um cachorro, um gato, um bebê ou uma pessoa, a partir de uma foto. Cada um tem aba própria no app e página própria aqui.</p>
+          <p class="who4__line">Um cachorro, um gato, um bebê ou uma pessoa, a partir de uma foto. Cada um tem aba própria no app e dicas de foto logo abaixo.</p>
         </div>
         <div class="who4__row who4__row--a">
-          <a class="tile who4__card" href="/pt-br/make-my-dog-dance-video/" data-event="ptbr_hub_who_dog_click">
+          <a class="tile who4__card" href="#dog" data-event="ptbr_hub_who_dog_click">
             <span class="tile__media who4__pic"><img src="/media/posters/dog/countryline-360.jpg" srcset="/media/posters/dog/countryline-240.jpg 240w, /media/posters/dog/countryline-360.jpg 360w, /media/posters/dog/countryline-480.jpg 480w" sizes="(max-width: 639px) 165px, (max-width: 1023px) 360px, 302px" width="480" height="854" alt="Um golden retriever de pé nas patas traseiras, dançando Country Line em um celeiro com cordões de luzes" loading="lazy" decoding="async"><span class="chip" data-llms="skip">Country Line</span></span>
             <h3>Cachorros.</h3>
             <span class="more__go t-label">Vídeo do meu cachorro dançando</span>
           </a>
-          <a class="tile who4__card" href="/pt-br/ai-cat-dance/" data-event="ptbr_hub_who_cat_click">
+          <a class="tile who4__card" href="#cat" data-event="ptbr_hub_who_cat_click">
             <span class="tile__media who4__pic"><img src="/media/posters/cat/greek-360.jpg" srcset="/media/posters/cat/greek-240.jpg 240w, /media/posters/cat/greek-360.jpg 360w, /media/posters/cat/greek-480.jpg 480w" sizes="(max-width: 639px) 165px, (max-width: 1023px) 360px, 302px" width="480" height="854" alt="Um gato rajado de pé nas patas traseiras, dançando Greek em um terraço à beira-mar ao pôr do sol" loading="lazy" decoding="async"><span class="chip" data-llms="skip">Greek</span></span>
             <h3>Gatos.</h3>
             <span class="more__go t-label">Gato dançando com IA</span>
@@ -378,17 +378,133 @@
       </div>
       <div class="group">
         <div class="who4__row who4__row--b">
-          <a class="tile who4__card" href="/pt-br/dancing-baby-video/" data-event="ptbr_hub_who_baby_click">
+          <a class="tile who4__card" href="#baby" data-event="ptbr_hub_who_baby_click">
             <span class="tile__media who4__pic"><img src="/media/posters/baby/salsa-360.jpg" srcset="/media/posters/baby/salsa-240.jpg 240w, /media/posters/baby/salsa-360.jpg 360w, /media/posters/baby/salsa-480.jpg 480w" sizes="(max-width: 639px) 165px, (max-width: 1023px) 360px, 302px" width="480" height="854" alt="Uma criança pequena de camiseta azul-clara dançando Salsa em um pátio com cordões de luzes" loading="lazy" decoding="async"><span class="chip" data-llms="skip">Salsa</span></span>
             <h3>Bebês.</h3>
             <span class="more__go t-label">Vídeo de bebê dançando</span>
           </a>
-          <a class="tile who4__card" href="/pt-br/photo-to-dance-video/" data-event="ptbr_hub_who_you_click">
+          <a class="tile who4__card" href="#people" data-event="ptbr_hub_who_you_click">
             <span class="tile__media who4__pic"><img src="/media/pairs/you/dance-poster-360.jpg" srcset="/media/pairs/you/dance-poster-360.jpg 360w, /media/pairs/you/dance-poster-540.jpg 540w" sizes="(max-width: 639px) 165px, (max-width: 1023px) 360px, 302px" width="540" height="946" alt="Uma mulher de blusa verde e calça preta fazendo dança do ventre em uma sala de estar clara" loading="lazy" decoding="async"><span class="chip" data-llms="skip">Belly Dance</span></span>
             <h3>Pessoas.</h3>
             <span class="more__go t-label">Foto que vira vídeo de dança</span>
           </a>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section statement" id="dog" aria-labelledby="dog-h">
+    <div class="wrap">
+      <h2 id="dog-h" class="mo-lt__type">Cachorro sentado também dança.</h2>
+      <p class="statement__line">Seu cachorro pode estar sentado ou em pé na foto: o app o coloca de pé nas patas traseiras para a dança.</p>
+    </div>
+  </section>
+
+  <section class="section chapter tips g2m" id="dog-tips" aria-labelledby="dog-tips-h">
+    <div class="wrap grid chapter__grid">
+      <div class="chapter__text span-6">
+        <div class="eyebrow" data-llms="skip"><span class="t-label">Dicas de foto</span><span class="rule-line" aria-hidden="true"></span><span class="t-label">01 – 04</span></div>
+        <h2 id="dog-tips-h">Uma boa foto.</h2>
+        <p class="chapter__line">É só disso que o app precisa. Uma foto nítida, de frente e de corpo inteiro dá o cachorro mais convincente.</p>
+        <ol class="tips__list">
+          <li class="tip"><h3><span class="tip__num t-label">01</span> Um cachorro.</h3><p>Só o seu cachorro na foto, sem outros pets nem pessoas.</p></li>
+          <li class="tip"><h3><span class="tip__num t-label">02</span> Corpo inteiro.</h3><p>Da cabeça às patas no enquadramento, sentado ou em pé.</p></li>
+          <li class="tip"><h3><span class="tip__num t-label">03</span> Boa luz.</h3><p>Luz uniforme e clara, com seu cachorro olhando mais ou menos para a câmera.</p></li>
+          <li class="tip"><h3><span class="tip__num t-label">04</span> Fundo liso.</h3><p>Um fundo liso mantém a atenção no seu cachorro. Evite fantasias e fotos tremidas em movimento.</p></li>
+        </ol>
+        <div class="btn-row chapter__act">
+          <a class="btn btn--primary" href="https://apps.apple.com/app/id6760788471?ppid=e469aafb-fad4-4900-8a77-be2cad3612e7" data-event="ptbr_hub_dog_appstore_click">Baixar para iPhone<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+        </div>
+      </div>
+      <div class="chapter__media tips__media span-6 start-7">
+        <img class="tips__photo" src="/media/tips/dog-540.jpg" srcset="/media/tips/dog-360.jpg 360w, /media/tips/dog-540.jpg 540w" sizes="(max-width: 639px) 342px, (max-width: 1023px) 350px, 404px" width="540" height="946" alt="Uma foto criada com IA que mostra um golden retriever sentado na neve ao lado de uma árvore de Natal iluminada, com o corpo inteiro aparecendo" loading="lazy" decoding="async">
+      </div>
+    </div>
+  </section>
+
+  <section class="section statement" id="cat" aria-labelledby="cat-h">
+    <div class="wrap">
+      <h2 id="cat-h" class="mo-lt__type">Gato sentado também dança.</h2>
+      <p class="statement__line">Seu gato pode estar sentado ou em pé na foto: o app o coloca de pé nas patas traseiras para a dança.</p>
+    </div>
+  </section>
+
+  <section class="section chapter tips g2m" id="cat-tips" aria-labelledby="cat-tips-h">
+    <div class="wrap grid chapter__grid">
+      <div class="chapter__text span-6">
+        <div class="eyebrow" data-llms="skip"><span class="t-label">Dicas de foto</span><span class="rule-line" aria-hidden="true"></span><span class="t-label">01 – 04</span></div>
+        <h2 id="cat-tips-h">Uma boa foto.</h2>
+        <p class="chapter__line">É só disso que o app precisa. Uma foto nítida do gato de frente para a câmera, não enrolado dormindo, dá o resultado mais convincente.</p>
+        <ol class="tips__list">
+          <li class="tip"><h3><span class="tip__num t-label">01</span> Um gato.</h3><p>Só o seu gato na foto, sem outros pets nem pessoas.</p></li>
+          <li class="tip"><h3><span class="tip__num t-label">02</span> Corpo inteiro.</h3><p>Das orelhas às patas no enquadramento, sentado ou em pé.</p></li>
+          <li class="tip"><h3><span class="tip__num t-label">03</span> Boa luz.</h3><p>Luz uniforme e clara, com seu gato olhando mais ou menos para a câmera.</p></li>
+          <li class="tip"><h3><span class="tip__num t-label">04</span> Fundo liso.</h3><p>Um fundo liso mantém a atenção no seu gato. Evite fotos tremidas e fotos tiradas de cima.</p></li>
+        </ol>
+        <div class="btn-row chapter__act">
+          <a class="btn btn--primary" href="https://apps.apple.com/app/id6760788471?ppid=66df02bb-1e19-46f8-94c3-ccd75db0a0ba" data-event="ptbr_hub_cat_appstore_click">Baixar para iPhone<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+        </div>
+      </div>
+      <div class="chapter__media tips__media span-6 start-7">
+        <img class="tips__photo" src="/media/pairs/cat-livingroom/photo-540.jpg" srcset="/media/pairs/cat-livingroom/photo-360.jpg 360w, /media/pairs/cat-livingroom/photo-540.jpg 540w" sizes="(max-width: 639px) 342px, (max-width: 1023px) 350px, 404px" width="540" height="946" alt="Uma foto criada com IA que mostra um gato laranja rajado sentado em um piso de madeira, junto a uma parede verde-sálvia, com o corpo inteiro aparecendo" loading="lazy" decoding="async">
+      </div>
+    </div>
+  </section>
+
+  <section class="section statement" id="baby" aria-labelledby="baby-h">
+    <div class="wrap">
+      <h2 id="baby-h" class="mo-lt__type">Seu bebê continua bebê.</h2>
+      <p class="statement__line">O modo bebê trava a idade e as proporções: o mesmo tamanho pequeno, rosto, cabelo e roupa em todos os quadros.</p>
+    </div>
+  </section>
+
+  <section class="section chapter tips g2m" id="baby-tips" aria-labelledby="baby-tips-h">
+    <div class="wrap grid chapter__grid">
+      <div class="chapter__text span-6">
+        <div class="eyebrow" data-llms="skip"><span class="t-label">Dicas de foto</span><span class="rule-line" aria-hidden="true"></span><span class="t-label">01 – 04</span></div>
+        <h2 id="baby-tips-h">Uma boa foto.</h2>
+        <p class="chapter__line">É só disso que o app precisa. Fotos dormindo, deitado ou em close não dançam bem.</p>
+        <ol class="tips__list">
+          <li class="tip"><h3><span class="tip__num t-label">01</span> Uma criança.</h3><p>Só o seu bebê na foto: recorte irmãos e adultos antes.</p></li>
+          <li class="tip"><h3><span class="tip__num t-label">02</span> Corpo inteiro.</h3><p>Da cabeça aos pés no enquadramento, em pé ou sentado ereto.</p></li>
+          <li class="tip"><h3><span class="tip__num t-label">03</span> Boa luz.</h3><p>Luz uniforme e clara, com seu bebê de frente para a câmera.</p></li>
+          <li class="tip"><h3><span class="tip__num t-label">04</span> Fundo liso.</h3><p>Um fundo liso mantém a atenção no seu bebê. Evite fotos tremidas e em close.</p></li>
+        </ol>
+        <div class="btn-row chapter__act">
+          <a class="btn btn--primary" href="https://apps.apple.com/app/id6760788471?ppid=62c33d7c-42c2-4469-a736-dd0a20d62853" data-event="ptbr_hub_baby_appstore_click">Baixar para iPhone<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+        </div>
+      </div>
+      <div class="chapter__media tips__media span-6 start-7">
+        <img class="tips__photo" src="/media/pairs/baby/photo-540.jpg" srcset="/media/pairs/baby/photo-360.jpg 360w, /media/pairs/baby/photo-540.jpg 540w" sizes="(max-width: 639px) 342px, (max-width: 1023px) 350px, 404px" width="540" height="946" alt="Uma foto criada com IA que mostra uma criança pequena de camiseta azul-clara e short branco, em pé em um ambiente claro, com o corpo inteiro aparecendo" loading="lazy" decoding="async">
+      </div>
+    </div>
+  </section>
+
+  <section class="section statement" id="people" aria-labelledby="people-h">
+    <div class="wrap">
+      <h2 id="people-h" class="mo-lt__type">A dança mantém seu rosto.</h2>
+      <p class="statement__line">A IA anima a pessoa da sua foto com o próprio rosto, cabelo, tom de pele e roupa travados em todos os quadros.</p>
+    </div>
+  </section>
+
+  <section class="section chapter tips g2m" id="people-tips" aria-labelledby="people-tips-h">
+    <div class="wrap grid chapter__grid">
+      <div class="chapter__text span-6">
+        <div class="eyebrow" data-llms="skip"><span class="t-label">Dicas de foto</span><span class="rule-line" aria-hidden="true"></span><span class="t-label">01 – 04</span></div>
+        <h2 id="people-tips-h">Uma boa foto.</h2>
+        <p class="chapter__line">É só disso que o app precisa. Poses sentadas, closes, fotos em grupo e capturas de tela dão uma dança ruim ou nenhuma.</p>
+        <ol class="tips__list">
+          <li class="tip"><h3><span class="tip__num t-label">01</span> Uma pessoa.</h3><p>Só uma pessoa na foto, sem grupo em volta.</p></li>
+          <li class="tip"><h3><span class="tip__num t-label">02</span> Corpo inteiro.</h3><p>Da cabeça aos pés no enquadramento, em pé.</p></li>
+          <li class="tip"><h3><span class="tip__num t-label">03</span> Boa luz.</h3><p>Luz uniforme e clara, com a pessoa de frente para a câmera.</p></li>
+          <li class="tip"><h3><span class="tip__num t-label">04</span> Foto vertical.</h3><p>Uma foto vertical (retrato) enquadra melhor a dança. Evite closes e capturas de tela.</p></li>
+        </ol>
+        <div class="btn-row chapter__act">
+          <a class="btn btn--primary" href="https://apps.apple.com/app/id6760788471" data-event="ptbr_hub_people_appstore_click">Baixar para iPhone<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+        </div>
+      </div>
+      <div class="chapter__media tips__media span-6 start-7">
+        <img class="tips__photo" src="/media/pairs/you/photo-540.jpg" srcset="/media/pairs/you/photo-360.jpg 360w, /media/pairs/you/photo-540.jpg 540w" sizes="(max-width: 639px) 342px, (max-width: 1023px) 350px, 404px" width="540" height="946" alt="Uma foto criada com IA que mostra uma mulher de blusa verde e calça preta, em pé em uma sala de estar clara, com o corpo inteiro aparecendo" loading="lazy" decoding="async">
       </div>
     </div>
   </section>
@@ -596,10 +712,10 @@
         <div class="footer__col span-2">
           <h3>Quem dança</h3>
           <ul>
-            <li><a href="/pt-br/make-my-dog-dance-video/">Cachorro dançando</a></li>
-            <li><a href="/pt-br/ai-cat-dance/">Gato dançando com IA</a></li>
-            <li><a href="/pt-br/dancing-baby-video/">Vídeo de bebê dançando</a></li>
-            <li><a href="/pt-br/photo-to-dance-video/">Foto que vira vídeo de dança</a></li>
+            <li><a href="/pt-br/ai-dance-video-app/#dog">Cachorro dançando</a></li>
+            <li><a href="/pt-br/ai-dance-video-app/#cat">Gato dançando com IA</a></li>
+            <li><a href="/pt-br/ai-dance-video-app/#baby">Vídeo de bebê dançando</a></li>
+            <li><a href="/pt-br/ai-dance-video-app/#people">Foto que vira vídeo de dança</a></li>
           </ul>
         </div>
         <div class="footer__col footer__col--guides span-2">

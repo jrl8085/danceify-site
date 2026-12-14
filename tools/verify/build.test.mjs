@@ -75,15 +75,21 @@ ${dateLine ? `<p class="date">${dateLine}</p>` : ''}
 const PAGES = [
   { rel: 'index.html', title: 'Home', words: 'One photo becomes a dance video.' },
   { rel: 'de/index.html', lang: 'de', title: 'Start', words: 'Aus einem Foto wird ein Tanzvideo.' },
-  { rel: 'ai-cat-dance/index.html', title: 'Cat dance', words: 'Make your cat dance.', faq: true },
+  { rel: 'jingle-bells-dog-cat-dance/index.html', title: 'Jingle Bells', words: 'A Santa hat on your dog.', faq: true },
   { rel: 'faq.html', title: 'FAQ', words: 'Questions and answers.', faq: true, dateLine: 'Updated January 20, 2026' },
   { rel: 'de/faq.html', lang: 'de', title: 'Fragen', words: 'Fragen und Antworten.', faq: true },
   { rel: 'viggle-alternative/index.html', title: 'Viggle alternative', words: 'Our pick is Danceify.', faq: true },
   { rel: 'fr/index.html', lang: 'fr', title: 'Accueil', words: 'Une photo devient une vidéo de danse.' },
   { rel: 'about/index.html', title: 'Facts', words: 'The facts about the app.' },
+  { rel: 'ai-dance-video-app/index.html', title: 'The app', words: 'Dogs, cats, babies and people.' },
+  { rel: 'de/ai-dance-video-app/index.html', lang: 'de', title: 'Die App', words: 'Hunde, Katzen, Babys und Menschen.' },
+  { rel: 'ja/ai-dance-video-app/index.html', lang: 'ja', title: 'アプリ', words: '犬・猫・赤ちゃん・人。' },
+  { rel: 'pt-br/ai-dance-video-app/index.html', lang: 'pt-BR', title: 'O app', words: 'Cachorros, gatos, bebês e pessoas.' },
+  { rel: 'fr/ai-dance-video-app/index.html', lang: 'fr', title: "L'app", words: 'Chiens, chats, bébés et personnes.' },
+  { rel: 'fr/ai-cat-dance/index.html', lang: 'fr', title: 'Chat qui danse', words: 'Faites danser votre chat.' },
 ];
 // What Google is not shown: a comparison page, and every page in a hidden language (French here).
-const HIDDEN = ['viggle-alternative/index.html', 'fr/index.html'];
+const HIDDEN = ['viggle-alternative/index.html', 'fr/index.html', 'fr/ai-dance-video-app/index.html', 'fr/ai-cat-dance/index.html'];
 
 function localToday() {
   const d = new Date();
@@ -111,7 +117,7 @@ function makeSite() {
     write(rel, before.replace(from, to));
   };
   const build = () => {
-    const r = spawnSync(process.execPath, ['tools/build-site-meta.js', '--schema', '--hreflang', '--icons', '--googlebot', '--sitemap'], { cwd: root, encoding: 'utf8' });
+    const r = spawnSync(process.execPath, ['tools/build-site-meta.js', '--schema', '--hreflang', '--icons', '--googlebot', '--redirects', '--sitemap'], { cwd: root, encoding: 'utf8' });
     assert.equal(r.status, 0, r.stderr || r.stdout);
     return Number((r.stdout.match(/(\d+) file\(s\) written/) || [])[1]);
   };
@@ -161,9 +167,9 @@ test('the date rule, FAQ markup and the pages hidden from Google, on a small sit
     const marked = (rel) => s.blocks(rel).some((b) => b['@type'] === 'FAQPage');
     assert.equal(marked('faq.html'), true);
     assert.equal(marked('de/faq.html'), true);
-    assert.equal(marked('ai-cat-dance/index.html'), false);
+    assert.equal(marked('jingle-bells-dog-cat-dance/index.html'), false);
     assert.equal(marked('viggle-alternative/index.html'), false);
-    assert.ok(s.read('ai-cat-dance/index.html').includes('<h2>Is it free?</h2>'));
+    assert.ok(s.read('jingle-bells-dog-cat-dance/index.html').includes('<h2>Is it free?</h2>'));
   });
 
   await t.test('a page hidden from Google: the googlebot meta after its robots meta, no place in the sitemap', () => {
@@ -199,6 +205,30 @@ test('the date rule, FAQ markup and the pages hidden from Google, on a small sit
     assert.ok(/<a href="\/fr\/" hreflang="fr" lang="fr">Français<\/a>/.test(home), 'the footer language row still links the French page');
   });
 
+  await t.test('a merged page: its old address forwards at once, in English and the kept languages; a hidden language keeps its page', () => {
+    const old = s.read('ai-cat-dance/index.html');
+    assert.ok(old.includes(`<meta http-equiv="refresh" content="0; url=${SITE}/ai-dance-video-app/#cat">`), 'an instant refresh to the chapter');
+    assert.ok(old.includes(`<link rel="canonical" href="${SITE}/ai-dance-video-app/">`), 'its canonical is the page that took its content');
+    assert.equal(/name="robots"|noindex/.test(old), false, 'no noindex beside the canonical');
+    assert.ok(old.includes(`<a href="${SITE}/ai-dance-video-app/#cat">The app</a>`), 'a plain link for anything that follows neither');
+    assert.ok(s.read('de/ai-cat-dance/index.html').includes(`content="0; url=${SITE}/de/ai-dance-video-app/#cat"`));
+    assert.ok(s.read('ja/make-my-dog-dance-video/index.html').includes(`content="0; url=${SITE}/ja/ai-dance-video-app/#dog"`));
+    assert.ok(s.read('pt-br/photo-to-dance-video/index.html').includes(`content="0; url=${SITE}/pt-br/ai-dance-video-app/#people"`));
+    assert.equal(tool.redirectRels().length, 16);
+    // an old address is no page: not in the sitemap, no structured data written into it
+    for (const rel of tool.redirectRels()) {
+      assert.equal(s.lastmod(rel), null, `${rel} is not in the sitemap`);
+      assert.equal(/application\/ld\+json/.test(s.read(rel)), false, `${rel} carries no structured data`);
+    }
+    // French is hidden from Google and keeps its own cat page; its footer row links the app page's chapter in the
+    // languages that merged
+    const fr = s.read('fr/ai-cat-dance/index.html');
+    assert.ok(fr.includes('<h1>Chat qui danse</h1>'), 'the French cat page is still a page');
+    assert.equal(tool.redirectOf('fr/ai-cat-dance/index.html'), null);
+    assert.ok(fr.includes('<a href="/ai-dance-video-app/#cat" hreflang="en" lang="en">English</a>'));
+    assert.ok(fr.includes('<a href="/de/ai-dance-video-app/#cat" hreflang="de" lang="de">Deutsch</a>'));
+  });
+
   await t.test('the note about the other developer’s app: in the structured data of the facts page only', () => {
     const app = (rel) => s.node(rel, (n) => n['@id'] === `${SITE}/#app`);
     assert.ok('disambiguatingDescription' in app('about/index.html'));
@@ -213,25 +243,27 @@ test('the date rule, FAQ markup and the pages hidden from Google, on a small sit
     }
   });
 
-  await t.test('a hidden page whose googlebot meta is taken out by hand gets it back from the build', () => {
+  await t.test('a hidden page whose googlebot meta is taken out by hand, and a forwarding page changed by hand, come back from the build', () => {
     s.edit('fr/index.html', `${tool.GOOGLEBOT_TAG}\n`, '');
-    assert.equal(s.build(), 1);
+    s.write('ai-cat-dance/index.html', page({ rel: 'ai-cat-dance/index.html', title: 'Cat dance', words: 'Make your cat dance.' }));
+    assert.equal(s.build(), 2);
+    assert.ok(s.read('ai-cat-dance/index.html').includes(`content="0; url=${SITE}/ai-dance-video-app/#cat"`));
     assert.ok(s.read('fr/index.html').includes(`${ROBOTS}\n${tool.GOOGLEBOT_TAG}\n`));
   });
 
   s.commit('the first build', '2026-01-11T12:00:00+0000');
 
   await t.test('markup alone moves no date: title, description, structured data, a link target, a picture, a comment', () => {
-    const rel = 'ai-cat-dance/index.html';
-    s.edit(rel, '<title>Cat dance</title>', '<title>AI cat dance video maker</title>');
-    s.edit(rel, 'content="About Cat dance."', 'content="Make a cat dance from one photo."');
+    const rel = 'jingle-bells-dog-cat-dance/index.html';
+    s.edit(rel, '<title>Jingle Bells</title>', '<title>Jingle Bells dog and cat dance</title>');
+    s.edit(rel, 'content="About Jingle Bells."', 'content="A Santa hat and a dance from one photo."');
     s.edit(rel, '<a id="link" href="/faq.html"><img src="/media/a.jpg" alt="A dog dancing"></a>', '<!-- a new picture -->\n<a id="link" href="/"><img src="/media/b.jpg" alt="A cat dancing"></a>');
     s.edit(rel, '"@type": "Organization",', '"@type": "Organization", "slogan": "One photo, it dances",');
     assert.ok(s.build() > 0);
     assert.equal(s.lastmod(rel), '2026-01-10');
     assert.equal(s.webPageDate(rel), '2026-01-10');
     // the WebPage node took the new title, so the build did rewrite the page's structured data
-    assert.equal(s.node(rel, (n) => String(n['@id'] || '').endsWith('#webpage')).name, 'AI cat dance video maker');
+    assert.equal(s.node(rel, (n) => String(n['@id'] || '').endsWith('#webpage')).name, 'Jingle Bells dog and cat dance');
     for (const other of listed) if (other !== rel) assert.equal(s.lastmod(other), other === 'faq.html' ? '2026-01-20' : '2026-01-10', other);
   });
 
@@ -241,7 +273,7 @@ test('the date rule, FAQ markup and the pages hidden from Google, on a small sit
     assert.equal(s.lastmod('index.html'), localToday());
     assert.equal(s.webPageDate('index.html'), localToday());
     assert.equal(s.lastmod('de/index.html'), '2026-01-10');
-    assert.equal(s.lastmod('ai-cat-dance/index.html'), '2026-01-10');
+    assert.equal(s.lastmod('jingle-bells-dog-cat-dance/index.html'), '2026-01-10');
   });
 
   await t.test('a date never moves back: after a commit dated earlier, the page keeps the date it was published with', () => {

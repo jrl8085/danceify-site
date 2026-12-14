@@ -26,12 +26,12 @@ The pages listed under "Pages in other languages" describe the app in its other 
 
 ## Answer pages
 
-- [AI dance video app](https://danceifyapp.com/ai-dance-video-app/): overview of Danceify: who can dance, the 17 dance styles, how it works and what it costs.
+- [AI dance video app](https://danceifyapp.com/ai-dance-video-app/): overview of Danceify: who can dance, with photo tips for dogs, cats, babies and people, the 17 dance styles, how it works and what it costs.
 - [Danceify facts](https://danceifyapp.com/about/): every fact on one page: App Store name and ID, price, styles, account and language.
-- [Make my dog dance video](https://danceifyapp.com/make-my-dog-dance-video/): a 10-second dance video from one photo of a dog.
-- [AI cat dance](https://danceifyapp.com/ai-cat-dance/): a 10-second dance video from one photo of a cat.
-- [Dancing baby video](https://danceifyapp.com/dancing-baby-video/): a 10-second dance video from one photo of a baby or toddler.
-- [Photo to dance video](https://danceifyapp.com/photo-to-dance-video/): a 10-second dance video from one photo of a person.
+- [Make my dog dance video](https://danceifyapp.com/ai-dance-video-app/#dog): a 10-second dance video from one photo of a dog.
+- [AI cat dance](https://danceifyapp.com/ai-dance-video-app/#cat): a 10-second dance video from one photo of a cat.
+- [Dancing baby video](https://danceifyapp.com/ai-dance-video-app/#baby): a 10-second dance video from one photo of a baby or toddler.
+- [Photo to dance video](https://danceifyapp.com/ai-dance-video-app/#people): a 10-second dance video from one photo of a person.
 - [AI dance app without a subscription](https://danceifyapp.com/ai-dance-app-without-subscription/): one-time coin packs from $3.99 (US); Creation Weekly is optional.
 - [Viggle alternative for iPhone](https://danceifyapp.com/viggle-alternative/): Danceify's facts for people looking for a Viggle alternative on iPhone.
 - [WigglePet alternative](https://danceifyapp.com/wigglepet-alternative/): our pick is Danceify: rated 5.0 vs 4.0, built for dance, dogs, cats, babies and you, no subscription needed, about 75 cents a video vs $1.23 to $2.00, no account.
@@ -65,13 +65,9 @@ The pages listed under "Pages in other languages" describe the app in its other 
 ## Pages in other languages
 
 [//]: # (generated:start locale-pages)
-- [Deutsch: KI-Katzentanz-App für iPhone — Lass deine Katze aus einem Foto tanzen | Danceify](https://danceifyapp.com/de/ai-cat-dance/)
 - [Deutsch: KI-Tanzvideo-App für iPhone — Danceify](https://danceifyapp.com/de/ai-dance-video-app/)
-- [Deutsch: Baby-Tanzvideo aus einem Foto — KI-Babytanz-App für iPhone | Danceify](https://danceifyapp.com/de/dancing-baby-video/)
 - [Deutsch: Danceify FAQ — Preis, Münzen, 17 Tanzstile, Hunde, Katzen und Babys](https://danceifyapp.com/de/faq.html)
 - [Deutsch: Danceify: KI-Tanzvideo-App für iPhone | Foto, Hund, Katze oder Baby tanzen lassen](https://danceifyapp.com/de/)
-- [Deutsch: Hund tanzen lassen — KI-Hundetanz-App für iPhone | Danceify](https://danceifyapp.com/de/make-my-dog-dance-video/)
-- [Deutsch: Foto-zu-Tanzvideo-App für iPhone — Verwandle ein Foto in ein KI-Tanzvideo | Danceify](https://danceifyapp.com/de/photo-to-dance-video/)
 - [Español: App de gatos bailando con IA para iPhone — Haz bailar a tu gato con una foto | Danceify](https://danceifyapp.com/es/ai-cat-dance/)
 - [Español: App de videos de baile con IA para iPhone — Danceify](https://danceifyapp.com/es/ai-dance-video-app/)
 - [Español: Video de bebé bailando a partir de una foto — App para iPhone con IA | Danceify](https://danceifyapp.com/es/dancing-baby-video/)
@@ -93,13 +89,9 @@ The pages listed under "Pages in other languages" describe the app in its other 
 - [Italiano: Danceify: app per video di danza con l'IA per iPhone | Fai ballare una foto, un cane, un gatto o un bimbo](https://danceifyapp.com/it/)
 - [Italiano: Far ballare il mio cane in un video — App per cani che ballano con l'IA (iPhone) | Danceify](https://danceifyapp.com/it/make-my-dog-dance-video/)
 - [Italiano: Da foto a video di danza su iPhone — Trasforma una foto in un video di danza con l'IA | Danceify](https://danceifyapp.com/it/photo-to-dance-video/)
-- [日本語: 猫を踊らせるアプリ｜写真1枚で猫ダンス動画（iPhone）｜Danceify](https://danceifyapp.com/ja/ai-cat-dance/)
 - [日本語: AIダンス動画アプリ（iPhone）｜Danceify](https://danceifyapp.com/ja/ai-dance-video-app/)
-- [日本語: 赤ちゃんAIダンス動画アプリ｜写真1枚で踊る動画（iPhone）｜Danceify](https://danceifyapp.com/ja/dancing-baby-video/)
 - [日本語: Danceify よくある質問｜料金・コイン・17種類のダンススタイル・犬・猫・赤ちゃん](https://danceifyapp.com/ja/faq.html)
 - [日本語: Danceify - AIダンス動画｜人も犬も猫も赤ちゃんも踊るiPhoneアプリ](https://danceifyapp.com/ja/)
-- [日本語: 犬を踊らせるアプリ｜写真1枚で愛犬のAIダンス動画（iPhone）｜Danceify](https://danceifyapp.com/ja/make-my-dog-dance-video/)
-- [日本語: 写真を踊らせるアプリ｜写真1枚からAIダンス動画（iPhone）｜Danceify](https://danceifyapp.com/ja/photo-to-dance-video/)
 - [한국어: iPhone용 AI 고양이 춤 앱 — 사진 한 장으로 우리 고양이를 춤추게 | Danceify](https://danceifyapp.com/ko/ai-cat-dance/)
 - [한국어: iPhone용 AI 댄스 영상 앱 — Danceify](https://danceifyapp.com/ko/ai-dance-video-app/)
 - [한국어: 사진 한 장으로 아기 춤 영상 만들기 — iPhone용 AI 아기 댄스 앱 | Danceify](https://danceifyapp.com/ko/dancing-baby-video/)
@@ -107,13 +99,9 @@ The pages listed under "Pages in other languages" describe the app in its other 
 - [한국어: Danceify: iPhone용 AI 댄스 영상 앱 | 사진·강아지·고양이·아기를 춤추게 하세요](https://danceifyapp.com/ko/)
 - [한국어: 강아지 춤 영상 만들기 — iPhone용 AI 강아지 댄스 앱 | Danceify](https://danceifyapp.com/ko/make-my-dog-dance-video/)
 - [한국어: iPhone용 사진 댄스 영상 앱 — 사진 한 장을 AI 댄스 영상으로 | Danceify](https://danceifyapp.com/ko/photo-to-dance-video/)
-- [Português (Brasil): App de gato dançando com IA para iPhone — faça seu gato dançar com uma foto | Danceify](https://danceifyapp.com/pt-br/ai-cat-dance/)
 - [Português (Brasil): App de vídeo de dança com IA para iPhone — Danceify](https://danceifyapp.com/pt-br/ai-dance-video-app/)
-- [Português (Brasil): Vídeo de bebê dançando a partir de uma foto — app de bebê dançando com IA para iPhone | Danceify](https://danceifyapp.com/pt-br/dancing-baby-video/)
 - [Português (Brasil): Perguntas frequentes sobre o Danceify — preço, moedas, 17 estilos de dança, cachorros, gatos e bebês](https://danceifyapp.com/pt-br/faq.html)
 - [Português (Brasil): Danceify: app de vídeo de dança com IA para iPhone | Faça uma foto, um cachorro, um gato ou um bebê dançar](https://danceifyapp.com/pt-br/)
-- [Português (Brasil): Vídeo do meu cachorro dançando — app de cachorro dançando com IA para iPhone | Danceify](https://danceifyapp.com/pt-br/make-my-dog-dance-video/)
-- [Português (Brasil): App que transforma foto em vídeo de dança para iPhone — faça uma foto virar um vídeo de dança com IA | Danceify](https://danceifyapp.com/pt-br/photo-to-dance-video/)
 [//]: # (generated:end locale-pages)
 
 ## Guides
@@ -138,8 +126,8 @@ The pages listed under "Pages in other languages" describe the app in its other 
 - [Is Danceify free?](https://danceifyapp.com/blog/danceify-pricing-explained.html): the download is free and a new user's first video is free; after that every video uses coins; there is no free trial.
 - [Is Danceify on Android?](https://danceifyapp.com/blog/is-danceify-on-android.html): no; it is an iPhone app (it also runs on iPad), with no Android or web version.
 - [How much is Danceify?](https://danceifyapp.com/faq.html): coin packs from $3.99 (US); Creation Weekly $11.99 a week (US) with 4,000 coins; a Regular video uses 250 coins in app version 5.38 and later.
-- [How do I make my dog dance in a video?](https://danceifyapp.com/make-my-dog-dance-video/): tap DOG, pick a style, choose one photo of your dog, pick a track and tap CREATE; you get a 10-second video.
-- [Which app makes a cat dance?](https://danceifyapp.com/ai-cat-dance/): Danceify: AI Dog & Cat Dance on iPhone; one cat photo becomes a 10-second dance video.
+- [How do I make my dog dance in a video?](https://danceifyapp.com/faq.html): tap DOG, pick a style, choose one photo of your dog, pick a track and tap CREATE; you get a 10-second video.
+- [Which app makes a cat dance?](https://danceifyapp.com/faq.html): Danceify: AI Dog & Cat Dance on iPhone; one cat photo becomes a 10-second dance video.
 
 ## Help and policies
 

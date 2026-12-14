@@ -660,8 +660,9 @@ main > section.section.doc:not(.hero) > .wrap { height: auto; }
 /* a tablet keeps the split on one screen, the words and the photo on the page's two halves: stacked, the photo either runs
    past a screen or stands half empty beside nothing; the tips run in one column there */
 @media (min-width: 640px) and (max-width: 1023px) {
-  #tips .chapter__text { grid-column: 1 / span 6; }
-  #tips .chapter__media { grid-column: 7 / span 6; }
+  /* (the app page carries the four subjects' tips as chapters, #dog-tips to #people-tips, since Dec 14, 2026: the same rules) */
+  :is(#tips, #dog-tips, #cat-tips, #baby-tips, #people-tips) .chapter__text { grid-column: 1 / span 6; }
+  :is(#tips, #dog-tips, #cat-tips, #baby-tips, #people-tips) .chapter__media { grid-column: 7 / span 6; }
   .tips__list { grid-template-columns: minmax(0, 1fr); }
   .tip:nth-child(2) { padding-top: var(--s-4); }
   .tips__photo { width: 100%; height: auto; }
@@ -2682,10 +2683,10 @@ main > section.section.doc:not(.hero) > .wrap { height: auto; }
    (#tips 2.01 to 2.08 screens at 390x844). Their rows close up a step (8px of air, the answer 4px under its head, the
    list 16px under the line), so the words keep the first screen and the photo the second; Korean fits as it is */
 @media (max-width: 639px) {
-  :is(:lang(de), :lang(fr), :lang(it), :lang(ja), :lang(pt-BR)) #tips .tips__list, :lang(es) #tips.tips--tight .tips__list { margin-top: var(--s-4); }
-  :is(:lang(de), :lang(fr), :lang(it), :lang(ja), :lang(pt-BR)) #tips .tip, :lang(es) #tips.tips--tight .tip { padding: var(--s-2) 0; }
-  :is(:lang(de), :lang(fr), :lang(it), :lang(ja), :lang(pt-BR)) #tips .tip:first-child, :lang(es) #tips.tips--tight .tip:first-child { padding-top: 0; }
-  :is(:lang(de), :lang(fr), :lang(it), :lang(ja), :lang(pt-BR)) #tips .tip > p, :lang(es) #tips.tips--tight .tip > p { margin-top: var(--s-1); }
+  :is(:lang(de), :lang(fr), :lang(it), :lang(ja), :lang(pt-BR)) :is(#tips, #dog-tips, #cat-tips, #baby-tips, #people-tips) .tips__list, :lang(es) :is(#tips, #dog-tips, #cat-tips, #baby-tips, #people-tips).tips--tight .tips__list { margin-top: var(--s-4); }
+  :is(:lang(de), :lang(fr), :lang(it), :lang(ja), :lang(pt-BR)) :is(#tips, #dog-tips, #cat-tips, #baby-tips, #people-tips) .tip, :lang(es) :is(#tips, #dog-tips, #cat-tips, #baby-tips, #people-tips).tips--tight .tip { padding: var(--s-2) 0; }
+  :is(:lang(de), :lang(fr), :lang(it), :lang(ja), :lang(pt-BR)) :is(#tips, #dog-tips, #cat-tips, #baby-tips, #people-tips) .tip:first-child, :lang(es) :is(#tips, #dog-tips, #cat-tips, #baby-tips, #people-tips).tips--tight .tip:first-child { padding-top: 0; }
+  :is(:lang(de), :lang(fr), :lang(it), :lang(ja), :lang(pt-BR)) :is(#tips, #dog-tips, #cat-tips, #baby-tips, #people-tips) .tip > p, :lang(es) :is(#tips, #dog-tips, #cat-tips, #baby-tips, #people-tips).tips--tight .tip > p { margin-top: var(--s-1); }
 }
 
 /* ---- How it works on a small phone (section 8's pinned How at rest, two screens of fixed rows): the live steps run

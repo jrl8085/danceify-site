@@ -458,128 +458,6 @@ For any other questions, bugs, or feedback: danceify.app@gmail.com
 
 ---
 
-# AI cat dance app for iPhone: make your cat dance | Danceify
-
-URL: https://danceifyapp.com/ai-cat-dance/
-Updated: 2026-12-14
-
-Make your cat dance from one photo: Danceify, an iPhone app, turns it into a 10-second dance video in 17 styles. Free to download, no account. Dogs too.
-
-New · Jingle Bells: a Santa hat on your cat
-
-## AI cat dance
-
-One photo of your cat becomes a 10-second dance video: your cat up on its hind legs, in the style you choose, with music. Free to download; coin packs from $3.99 (US). There is no free trial, and there is no Android version.
-
-Download for iPhone
-
-5.0 ★ App Store (US) · 12 ratings · as of Nov 30, 2026
-
-### Pick your cat’s dance.
-
-Every style has a cat version, with choreography written for a cat’s body, tail and whiskers. Each poster opens its style’s page.
-
-All dance styles
-
-### Sitting cats dance too.
-
-Your cat can sit or stand in the photo: the app stands it up on its hind legs for the dance.
-
-### One good photo.
-
-That’s all the app needs. A clear photo of the cat facing the camera, not curled up asleep, gives the most convincing result.
-
-- #### 01 One cat. Just your cat in the photo, with no other pets or people in it.
-- #### 02 Whole body. Ears to paws in the frame, sitting or standing.
-- #### 03 Good light. Even, bright light, with your cat looking roughly at the camera.
-- #### 04 Plain background. A plain backdrop keeps the eye on your cat. Skip blurry shots and photos taken from above.
-
-### Photo in. Dance out.
-
-- 01 · In the app #### Choose Cat and a dance style Tap the Cat tab and pick one of 17 dance styles. The choreography is written for a cat’s body, tail and whiskers.
-- 02 · In the app #### Pick a photo of your cat One cat, facing the camera, whole body visible, good light. The app stands your cat up on its hind legs.
-- 03 · The result #### Get the video Pick a track and tap Create. In a few minutes the 10-second video is in your Library, ready to save and share.
-
-Download for iPhone
-Free to download · No account
-
-### Prices. Free to download.
-
-Videos use coins (◆). A Regular video uses 250 ◆. No account: purchases go through your Apple Account.
-
-Danceify: AI Dog & Cat Dance
-On the App Store · iPhone and iPad
-
-Coin packs · one-time
-
-From $3.99
-
-Buy a pack when you want videos. No subscription needed. Pack coins do not expire.
-
-Creation Weekly · subscription
-
-$11.99 a week
-
-Refills to 4,000 ◆ every week. Eligible new subscribers may get the first week for $2.99 with 1,200 ◆, then $11.99 a week.
-
-No free trial · The App Store shows each country’s price
-
-Pricing explained
-
-### Questions.
-
-All questions
-
-Which app makes a cat dance from a photo?
-
-Danceify: AI Dog & Cat Dance, an iPhone app (it also runs on iPad) on the App Store (App Store ID 6760788471). Pick one photo of your cat and one of 17 dance styles, and it makes a 10-second video of your cat dancing that you can save and share. It is free to download and needs no account; videos use coins.
-
-Will it look like my cat?
-
-The AI keeps the fur colour and pattern, face, ears, eyes and whiskers from your photo, and animates that cat on two legs in a photoreal style. A clear photo of the cat facing the camera, not curled up asleep, gives the most convincing result.
-
-What photo of my cat works best?
-
-One cat per photo, looking roughly at the camera, whole body visible, in even light. Avoid blurry shots, photos taken from above, and photos with several pets or people. A portrait (vertical) photo frames the dance best.
-
-How long does an AI cat dance video take?
-
-A few minutes. The video is made on Danceify's servers; the app shows an estimate while it renders (typically two to five minutes for the 17 dance styles, four to ten for Premium themed templates), and the finished video appears in your Library in the app. If a video fails to render, the coins it used are returned automatically.
-
-Does Danceify work for dogs too?
-
-Yes. There is a DOG tab with dog choreography for the same 17 styles; see make my dog dance video. Babies and people have their own modes as well.
-
-Can my cat do a TikTok dance?
-
-Yes. TikTok is one of the 17 dance styles: choose TikTok, pick a photo of your cat, and save the 10-second video to post.
-
-Is it free, and do I need an account?
-
-Danceify is free to download, and a new user's first video is free: one Regular video, with no payment and no sign-up. After that, every video uses coins (◆). There is no free trial. There is no account, sign-up or email; purchases go through your Apple Account. One-time coin packs start at $3.99 (US), and Creation Weekly is $11.99 a week in the US with 4,000 coins a week; eligible new subscribers may get the first week for $2.99 (US) with 1,200 coins. A Regular video uses 250 coins in app version 5.38 and later (150 coins in earlier versions). The App Store shows the price for your country.
-
-Can I share the cat video on TikTok or Instagram?
-
-Yes. Each video is about 10 seconds long, comes with a music track, and saves to your camera roll, so you can post it to TikTok, Instagram Reels or Stories, or send it in iMessage or WhatsApp. A portrait photo gives the best social-ready framing.
-
-### Who else dances.
-
-Every style has a version for dogs, babies and people too, each on its own tab in the app.
-
-#### Dogs.
-
-Dog dance video
-
-#### Babies.
-
-Dancing baby video
-
-#### People.
-
-Photo to dance video
-
----
-
 # AI dance video app without a subscription: coin packs | Danceify
 
 URL: https://danceifyapp.com/ai-dance-app-without-subscription/
@@ -673,7 +551,7 @@ Yes. It makes a dance video from one photo of a person, a baby, a dog or a cat.
 # AI dance video app for iPhone: dog, cat, baby or you | Danceify
 
 URL: https://danceifyapp.com/ai-dance-video-app/
-Updated: 2026-11-30
+Updated: 2026-12-14
 
 Danceify: AI Dog & Cat Dance is an iPhone app: one photo of a person, baby, dog or cat becomes a dance video of about 10 seconds. 17 styles, Premium templates.
 
@@ -689,7 +567,7 @@ Download for iPhone
 
 ### Who can dance.
 
-A dog, a cat, a baby or a person, from one photo. Each has its own tab in the app and its own page here.
+A dog, a cat, a baby or a person, from one photo. Each has its own tab in the app and its own photo tips below.
 
 #### Dogs.
 
@@ -706,6 +584,66 @@ Dancing baby video
 #### People.
 
 Photo to dance video
+
+### Sitting dogs dance too.
+
+Your dog can sit or stand in the photo: the app stands it up on its hind legs for the dance.
+
+### One good photo.
+
+That’s all the app needs. A clear, front-facing, full-body shot gives the most convincing dog.
+
+- #### 01 One dog. Just your dog in the photo, with no other pets or people in it.
+- #### 02 Whole body. Head to paws in the frame, sitting or standing.
+- #### 03 Good light. Even, bright light, with your dog looking roughly at the camera.
+- #### 04 Plain background. A plain backdrop keeps the eye on your dog. Skip costumes and blurry action shots.
+
+Download for iPhone
+
+### Sitting cats dance too.
+
+Your cat can sit or stand in the photo: the app stands it up on its hind legs for the dance.
+
+### One good photo.
+
+That’s all the app needs. A clear photo of the cat facing the camera, not curled up asleep, gives the most convincing result.
+
+- #### 01 One cat. Just your cat in the photo, with no other pets or people in it.
+- #### 02 Whole body. Ears to paws in the frame, sitting or standing.
+- #### 03 Good light. Even, bright light, with your cat looking roughly at the camera.
+- #### 04 Plain background. A plain backdrop keeps the eye on your cat. Skip blurry shots and photos taken from above.
+
+Download for iPhone
+
+### Your baby stays a baby.
+
+Baby mode locks the age and proportions: the same small size, face, hair and outfit in every frame.
+
+### One good photo.
+
+That’s all the app needs. Sleeping, lying-down and close-up photos do not dance well.
+
+- #### 01 One child. Just your baby in the photo: crop out siblings and adults first.
+- #### 02 Whole body. Head to toes in the frame, standing or sitting upright.
+- #### 03 Good light. Even, bright light, with your baby facing the camera.
+- #### 04 Plain background. A plain backdrop keeps the eye on your baby. Skip blurry and close-up shots.
+
+Download for iPhone
+
+### The dance keeps your face.
+
+The AI animates the person in your photo with their own face, hair, skin tone and clothing locked in every frame.
+
+### One good photo.
+
+That’s all the app needs. Seated poses, close-ups, group shots and screenshots give poor or no dance.
+
+- #### 01 One person. Just one person in the photo, with no group around them.
+- #### 02 Whole body. Head to toe in the frame, standing.
+- #### 03 Good light. Even, bright light, with the person facing the camera.
+- #### 04 Portrait photo. A portrait (vertical) photo frames the dance best. Skip close-ups and screenshots.
+
+Download for iPhone
 
 Each style has choreography written separately for people, babies, dogs and cats, and its own music tracks.
 
@@ -847,7 +785,7 @@ AI cat dance
 
 ### Babies and you too.
 
-The custom holiday dance also works for a photo of your baby or of you. Each has its own page here.
+The custom holiday dance also works for a photo of your baby or of you. Each has its own photo tips on the app page.
 
 #### Babies.
 
@@ -925,124 +863,6 @@ Jingle Bells is a holiday style: the app adds a red Santa hat and keeps your pho
 Is there a holiday event on the App Store?
 
 Yes. Christmas Dog & Cat Dance, Danceify’s holiday event on the App Store, runs from December 14, 2026 to January 4, 2027.
-
----
-
-# Dancing baby video from a photo: AI baby dance app | Danceify
-
-URL: https://danceifyapp.com/dancing-baby-video/
-Updated: 2026-12-14
-
-Make a dancing baby video from one photo: Danceify, an iPhone app, turns it into a 10-second dance video in 17 styles. Free to download, no account.
-
-New · Jingle Bells: a Santa hat on your baby
-
-## Dancing baby video
-
-One photo of your baby or toddler becomes a 10-second dance video: the same face, hair and outfit, in the style you pick. Free to download; coin packs from $3.99 (US). There is no free trial, and there is no Android version.
-
-Download for iPhone
-
-5.0 ★ App Store (US) · 12 ratings · as of Nov 30, 2026
-
-### Pick your baby’s dance.
-
-Every style has a baby version, and baby mode keeps baby proportions and age. Each poster opens its style’s page.
-
-All dance styles
-
-### Your baby stays a baby.
-
-Baby mode locks the age and proportions: the same small size, face, hair and outfit in every frame.
-
-### One good photo.
-
-That’s all the app needs. Sleeping, lying-down and close-up photos do not dance well.
-
-- #### 01 One child. Just your baby in the photo: crop out siblings and adults first.
-- #### 02 Whole body. Head to toes in the frame, standing or sitting upright.
-- #### 03 Good light. Even, bright light, with your baby facing the camera.
-- #### 04 Plain background. A plain backdrop keeps the eye on your baby. Skip blurry and close-up shots.
-
-### Photo in. Dance out.
-
-- 01 · In the app #### Choose Baby and a dance style Tap the Baby tab and pick one of 17 dance styles. Baby mode keeps baby proportions and age.
-- 02 · In the app #### Pick a photo of your baby One child, standing or sitting upright, facing the camera, whole body in frame.
-- 03 · The result #### Get the video Pick a track and tap Create. In a few minutes the 10-second video is in your Library, ready to save and share.
-
-Download for iPhone
-Free to download · No account
-
-### Prices. Free to download.
-
-Videos use coins (◆). A Regular video uses 250 ◆. No account: purchases go through your Apple Account.
-
-Danceify: AI Dog & Cat Dance
-On the App Store · iPhone and iPad
-
-Coin packs · one-time
-
-From $3.99
-
-Buy a pack when you want videos. No subscription needed. Pack coins do not expire.
-
-Creation Weekly · subscription
-
-$11.99 a week
-
-Refills to 4,000 ◆ every week. Eligible new subscribers may get the first week for $2.99 with 1,200 ◆, then $11.99 a week.
-
-No free trial · The App Store shows each country’s price
-
-Pricing explained
-
-### Questions.
-
-All questions
-
-Which app makes a dancing baby video from a photo?
-
-Danceify: AI Dog & Cat Dance, an iPhone app (it also runs on iPad) on the App Store (App Store ID 6760788471). Pick one photo of your baby or toddler and one of 17 dance styles, and it makes a 10-second video of them dancing that you can save and share. It is free to download and needs no account or email; videos use coins.
-
-Does the baby stay a baby in the video?
-
-Yes. Baby mode locks the age and proportions, so the child stays the same small size with the same face, hair and outfit in every frame. The dance moves are written for a baby's body.
-
-What photo works best for a baby dance video?
-
-One child per photo, standing or sitting upright and facing the camera, with the whole body visible in good light. Crop out siblings and adults first; sleeping, lying-down and close-up photos do not dance well.
-
-How long does it take?
-
-A few minutes. The video is made on Danceify's servers; the app shows an estimate while it renders (typically two to five minutes for the 17 dance styles, four to ten for Premium themed templates), and the finished video appears in your Library in the app. If a video fails to render, the coins it used are returned automatically.
-
-Is my baby's photo kept private?
-
-The photo is uploaded only to make the video and is deleted from Danceify's storage within hours; there is no account, so no email or name is attached to it. The details are in the privacy policy.
-
-Is it free, and do I need an account?
-
-Danceify is free to download, and a new user's first video is free: one Regular video, with no payment and no sign-up. After that, every video uses coins (◆). There is no free trial. There is no account, sign-up or email; purchases go through your Apple Account. One-time coin packs start at $3.99 (US), and Creation Weekly is $11.99 a week in the US with 4,000 coins a week; eligible new subscribers may get the first week for $2.99 (US) with 1,200 coins. A Regular video uses 250 coins in app version 5.38 and later (150 coins in earlier versions). The App Store shows the price for your country.
-
-Can I share the video with family?
-
-Yes. Each video is about 10 seconds long, comes with a music track, and saves to your camera roll, so you can post it to TikTok, Instagram Reels or Stories, or send it in iMessage or WhatsApp. A portrait photo gives the best social-ready framing.
-
-### Who else dances.
-
-Every style has a version for dogs, cats and people too, each on its own tab in the app.
-
-#### Dogs.
-
-Dog dance video
-
-#### Cats.
-
-AI cat dance
-
-#### People.
-
-Photo to dance video
 
 ---
 
@@ -1158,7 +978,7 @@ AI cat dance
 
 ### Babies and people too.
 
-Make one of your baby’s first Christmas, or one of you. Each has its own tab in the app and its own page here.
+Make one of your baby’s first Christmas, or one of you. Each has its own tab in the app and its own photo tips on the app page.
 
 #### Babies.
 
@@ -1252,254 +1072,6 @@ Yes. The video is about 10 seconds long with a sleigh-bell music track and saves
 How long is Jingle Bells available?
 
 Jingle Bells is Danceify's holiday style for the 2026 season. The 17 other dance styles are available all year.
-
----
-
-# Make your dog dance: AI dog dance app for iPhone | Danceify
-
-URL: https://danceifyapp.com/make-my-dog-dance-video/
-Updated: 2026-12-14
-
-Make your dog dance from one photo: Danceify, an iPhone app, turns it into a 10-second dance video in 17 styles. Free to download, no account. Cats too.
-
-New · Jingle Bells: a Santa hat on your dog
-
-## Make your dog dance
-
-One photo of your dog becomes a 10-second dance video: your dog up on its hind legs, in the style you pick. Free to download; coin packs from $3.99 (US). There is no free trial, and there is no Android version.
-
-Download for iPhone
-
-5.0 ★ App Store (US) · 12 ratings · as of Nov 30, 2026
-
-### Pick your dog’s dance.
-
-Every style has a dog version, with choreography written for a dog’s body. Each poster opens its style’s page.
-
-All dance styles
-
-### Sitting dogs dance too.
-
-Your dog can sit or stand in the photo: the app stands it up on its hind legs for the dance.
-
-### One good photo.
-
-That’s all the app needs. A clear, front-facing, full-body shot gives the most convincing dog.
-
-- #### 01 One dog. Just your dog in the photo, with no other pets or people in it.
-- #### 02 Whole body. Head to paws in the frame, sitting or standing.
-- #### 03 Good light. Even, bright light, with your dog looking roughly at the camera.
-- #### 04 Plain background. A plain backdrop keeps the eye on your dog. Skip costumes and blurry action shots.
-
-### Photo in. Dance out.
-
-- 01 · In the app #### Choose Dog and a dance style Tap the Dog tab and pick one of 17 dance styles. Each has choreography written for a dog’s body.
-- 02 · In the app #### Pick a photo of your dog One dog, whole body in frame, good light. Sitting is fine: the app stands your dog up.
-- 03 · The result #### Get the video Pick a track and tap Create. In a few minutes the 10-second video is in your Library, ready to save and share.
-
-Download for iPhone
-Free to download · No account
-
-### Prices. Free to download.
-
-Videos use coins (◆). A Regular video uses 250 ◆. No account: purchases go through your Apple Account.
-
-Danceify: AI Dog & Cat Dance
-On the App Store · iPhone and iPad
-
-Coin packs · one-time
-
-From $3.99
-
-Buy a pack when you want videos. No subscription needed. Pack coins do not expire.
-
-Creation Weekly · subscription
-
-$11.99 a week
-
-Refills to 4,000 ◆ every week. Eligible new subscribers may get the first week for $2.99 with 1,200 ◆, then $11.99 a week.
-
-No free trial · The App Store shows each country’s price
-
-Pricing explained
-
-### Questions.
-
-All questions
-
-How do I make my dog dance in a video?
-
-Use Danceify: AI Dog & Cat Dance on an iPhone (it also runs on iPad; there is no Android version). Tap DOG on Home, pick one of the 17 dance styles (or Jingle Bells for the holidays), choose one photo of your dog facing the camera with its whole body in frame, pick a track and tap CREATE. The app stands your dog up on its hind legs and makes a 10-second dance video in a few minutes; save it to your camera roll and share it. A Regular video uses 250 coins in app version 5.38 and later.
-
-Which app can make my dog dance from a photo?
-
-Danceify: AI Dog & Cat Dance, an iPhone app (it also runs on iPad) on the App Store (App Store ID 6760788471). Pick one photo of your dog and one of 17 dance styles, and it makes a 10-second video of your dog dancing that you can save and share. It is free to download and needs no account; videos use coins.
-
-Will the video actually look like my dog?
-
-The AI keeps the breed, coat colour, markings, ears and face from your photo and animates that dog standing upright on two legs, photoreal rather than cartoon. Results vary with the photo: a clear, front-facing, full-body shot gives the most convincing dog.
-
-What photo of my dog works best?
-
-One dog per photo, looking roughly at the camera, with the whole body visible and even light. Skip blurry action shots, costumes and photos with several pets or people in them. A portrait (vertical) photo frames the dance best.
-
-How long does a dog dance video take?
-
-A few minutes. The video is made on Danceify's servers; the app shows an estimate while it renders (typically two to five minutes for the 17 dance styles, four to ten for Premium themed templates), and the finished video appears in your Library in the app. If a video fails to render, the coins it used are returned automatically.
-
-Does it work for cats as well as dogs?
-
-Yes. Danceify has a separate CAT tab with its own choreography, and the same 17 styles. See AI cat dance. It also animates babies and people.
-
-Can I make my dog do a TikTok dance?
-
-Yes. TikTok is one of the 17 dance styles: choose TikTok, pick a photo of your dog, and save the 10-second video to post. Cats can do it too.
-
-Is it free, and do I need an account?
-
-Danceify is free to download, and a new user's first video is free: one Regular video, with no payment and no sign-up. After that, every video uses coins (◆). There is no free trial. There is no account, sign-up or email; purchases go through your Apple Account. One-time coin packs start at $3.99 (US), and Creation Weekly is $11.99 a week in the US with 4,000 coins a week; eligible new subscribers may get the first week for $2.99 (US) with 1,200 coins. A Regular video uses 250 coins in app version 5.38 and later (150 coins in earlier versions). The App Store shows the price for your country.
-
-Can I post my dog's dance video on TikTok or Instagram?
-
-Yes. Each video is about 10 seconds long, comes with a music track, and saves to your camera roll, so you can post it to TikTok, Instagram Reels or Stories, or send it in iMessage or WhatsApp. A portrait photo gives the best social-ready framing.
-
-### Who else dances.
-
-Every style has a version for cats, babies and people too, each on its own tab in the app.
-
-#### Cats.
-
-AI cat dance
-
-#### Babies.
-
-Dancing baby video
-
-#### People.
-
-Photo to dance video
-
----
-
-# Photo to dance video: AI dance app for iPhone | Danceify
-
-URL: https://danceifyapp.com/photo-to-dance-video/
-Updated: 2026-12-14
-
-Turn a photo into a dance video: Danceify, an iPhone app, makes a 10-second dance video of a person, baby, dog or cat in 17 styles. No account needed.
-
-New · Jingle Bells: a Santa hat on you
-
-## Photo to dance video
-
-One photo becomes a 10-second dance video: the person in it, with the same face, clothes and body, in the style you pick. Free to download; coin packs from $3.99 (US). There is no free trial, and there is no Android version.
-
-Download for iPhone
-
-5.0 ★ App Store (US) · 12 ratings · as of Nov 30, 2026
-
-### Pick your dance.
-
-Each style has its own choreography and music tracks; you pick the track. Each picture opens its style’s page.
-
-All dance styles
-
-### The dance keeps your face.
-
-The AI animates the person in your photo with their own face, hair, skin tone and clothing locked in every frame.
-
-### One good photo.
-
-That’s all the app needs. Seated poses, close-ups, group shots and screenshots give poor or no dance.
-
-- #### 01 One person. Just one person in the photo, with no group around them.
-- #### 02 Whole body. Head to toe in the frame, standing.
-- #### 03 Good light. Even, bright light, with the person facing the camera.
-- #### 04 Portrait photo. A portrait (vertical) photo frames the dance best. Skip close-ups and screenshots.
-
-### Photo in. Dance out.
-
-- 01 · In the app #### Choose who is dancing and a dance style Pick Adult (or Baby, Dog, Cat) and one of 17 dance styles. Each style has its own choreography and music.
-- 02 · In the app #### Pick a photo One person, standing, facing the camera, whole body head to toe in frame.
-- 03 · The result #### Get the video Pick a track and tap Create. In a few minutes the 10-second video is in your Library, ready to save and share.
-
-Download for iPhone
-Free to download · No account
-
-### Prices. Free to download.
-
-Videos use coins (◆). A Regular video uses 250 ◆. No account: purchases go through your Apple Account.
-
-Danceify: AI Dog & Cat Dance
-On the App Store · iPhone and iPad
-
-Coin packs · one-time
-
-From $3.99
-
-Buy a pack when you want videos. No subscription needed. Pack coins do not expire.
-
-Creation Weekly · subscription
-
-$11.99 a week
-
-Refills to 4,000 ◆ every week. Eligible new subscribers may get the first week for $2.99 with 1,200 ◆, then $11.99 a week.
-
-No free trial · The App Store shows each country’s price
-
-Pricing explained
-
-### Questions.
-
-All questions
-
-What app turns a photo into a dance video?
-
-Danceify: AI Dog & Cat Dance, an iPhone app (it also runs on iPad) on the App Store (App Store ID 6760788471). Pick one photo of a person, a baby, a dog or a cat and one of 17 dance styles, and it makes a 10-second dance video that you can save and share. It is free to download and needs no account; videos use coins.
-
-How do I make a picture dance on iPhone?
-
-Download Danceify from the App Store, choose a dance style, pick one photo of a person, a baby, a dog or a cat, and save the 10-second video.
-
-What photo works best?
-
-A standing, whole-body photo of one person facing the camera, in good light. Seated poses, close-ups, group shots and screenshots give poor or no dance. A portrait (vertical) photo frames the dance best.
-
-Does it keep my face, or is it a face swap?
-
-It keeps you. The AI animates the person in your photo with their own face, hair, skin tone and clothing locked in every frame; it does not paste your face onto another dancer. Results vary with the photo.
-
-How long does it take?
-
-A few minutes. The video is made on Danceify's servers; the app shows an estimate while it renders (typically two to five minutes for the 17 dance styles, four to ten for Premium themed templates), and the finished video appears in your Library in the app. If a video fails to render, the coins it used are returned automatically.
-
-Is it free, and do I need an account?
-
-Danceify is free to download, and a new user's first video is free: one Regular video, with no payment and no sign-up. After that, every video uses coins (◆). There is no free trial. There is no account, sign-up or email; purchases go through your Apple Account. One-time coin packs start at $3.99 (US), and Creation Weekly is $11.99 a week in the US with 4,000 coins a week; eligible new subscribers may get the first week for $2.99 (US) with 1,200 coins. A Regular video uses 250 coins in app version 5.38 and later (150 coins in earlier versions). The App Store shows the price for your country.
-
-Is there an Android or web version?
-
-Danceify is an iPhone app (it also runs on iPad) on the App Store. There is no Android or web version. Download it from the App Store.
-
-Can I use it for TikTok or Instagram?
-
-Yes. Each video is about 10 seconds long, comes with a music track, and saves to your camera roll, so you can post it to TikTok, Instagram Reels or Stories, or send it in iMessage or WhatsApp. A portrait photo gives the best social-ready framing.
-
-### Who else dances.
-
-Every style has a version for dogs, cats and babies too, each on its own tab in the app.
-
-#### Dogs.
-
-Dog dance video
-
-#### Cats.
-
-AI cat dance
-
-#### Babies.
-
-Dancing baby video
 
 ---
 
@@ -4653,13 +4225,9 @@ All dance styles
 
 # Pages in other languages
 
-- Deutsch: KI-Katzentanz-App für iPhone — Lass deine Katze aus einem Foto tanzen | Danceify — https://danceifyapp.com/de/ai-cat-dance/
 - Deutsch: KI-Tanzvideo-App für iPhone — Danceify — https://danceifyapp.com/de/ai-dance-video-app/
-- Deutsch: Baby-Tanzvideo aus einem Foto — KI-Babytanz-App für iPhone | Danceify — https://danceifyapp.com/de/dancing-baby-video/
 - Deutsch: Danceify FAQ — Preis, Münzen, 17 Tanzstile, Hunde, Katzen und Babys — https://danceifyapp.com/de/faq.html
 - Deutsch: Danceify: KI-Tanzvideo-App für iPhone | Foto, Hund, Katze oder Baby tanzen lassen — https://danceifyapp.com/de/
-- Deutsch: Hund tanzen lassen — KI-Hundetanz-App für iPhone | Danceify — https://danceifyapp.com/de/make-my-dog-dance-video/
-- Deutsch: Foto-zu-Tanzvideo-App für iPhone — Verwandle ein Foto in ein KI-Tanzvideo | Danceify — https://danceifyapp.com/de/photo-to-dance-video/
 - Español: App de gatos bailando con IA para iPhone — Haz bailar a tu gato con una foto | Danceify — https://danceifyapp.com/es/ai-cat-dance/
 - Español: App de videos de baile con IA para iPhone — Danceify — https://danceifyapp.com/es/ai-dance-video-app/
 - Español: Video de bebé bailando a partir de una foto — App para iPhone con IA | Danceify — https://danceifyapp.com/es/dancing-baby-video/
@@ -4681,13 +4249,9 @@ All dance styles
 - Italiano: Danceify: app per video di danza con l'IA per iPhone | Fai ballare una foto, un cane, un gatto o un bimbo — https://danceifyapp.com/it/
 - Italiano: Far ballare il mio cane in un video — App per cani che ballano con l'IA (iPhone) | Danceify — https://danceifyapp.com/it/make-my-dog-dance-video/
 - Italiano: Da foto a video di danza su iPhone — Trasforma una foto in un video di danza con l'IA | Danceify — https://danceifyapp.com/it/photo-to-dance-video/
-- 日本語: 猫を踊らせるアプリ｜写真1枚で猫ダンス動画（iPhone）｜Danceify — https://danceifyapp.com/ja/ai-cat-dance/
 - 日本語: AIダンス動画アプリ（iPhone）｜Danceify — https://danceifyapp.com/ja/ai-dance-video-app/
-- 日本語: 赤ちゃんAIダンス動画アプリ｜写真1枚で踊る動画（iPhone）｜Danceify — https://danceifyapp.com/ja/dancing-baby-video/
 - 日本語: Danceify よくある質問｜料金・コイン・17種類のダンススタイル・犬・猫・赤ちゃん — https://danceifyapp.com/ja/faq.html
 - 日本語: Danceify - AIダンス動画｜人も犬も猫も赤ちゃんも踊るiPhoneアプリ — https://danceifyapp.com/ja/
-- 日本語: 犬を踊らせるアプリ｜写真1枚で愛犬のAIダンス動画（iPhone）｜Danceify — https://danceifyapp.com/ja/make-my-dog-dance-video/
-- 日本語: 写真を踊らせるアプリ｜写真1枚からAIダンス動画（iPhone）｜Danceify — https://danceifyapp.com/ja/photo-to-dance-video/
 - 한국어: iPhone용 AI 고양이 춤 앱 — 사진 한 장으로 우리 고양이를 춤추게 | Danceify — https://danceifyapp.com/ko/ai-cat-dance/
 - 한국어: iPhone용 AI 댄스 영상 앱 — Danceify — https://danceifyapp.com/ko/ai-dance-video-app/
 - 한국어: 사진 한 장으로 아기 춤 영상 만들기 — iPhone용 AI 아기 댄스 앱 | Danceify — https://danceifyapp.com/ko/dancing-baby-video/
@@ -4695,10 +4259,6 @@ All dance styles
 - 한국어: Danceify: iPhone용 AI 댄스 영상 앱 | 사진·강아지·고양이·아기를 춤추게 하세요 — https://danceifyapp.com/ko/
 - 한국어: 강아지 춤 영상 만들기 — iPhone용 AI 강아지 댄스 앱 | Danceify — https://danceifyapp.com/ko/make-my-dog-dance-video/
 - 한국어: iPhone용 사진 댄스 영상 앱 — 사진 한 장을 AI 댄스 영상으로 | Danceify — https://danceifyapp.com/ko/photo-to-dance-video/
-- Português (Brasil): App de gato dançando com IA para iPhone — faça seu gato dançar com uma foto | Danceify — https://danceifyapp.com/pt-br/ai-cat-dance/
 - Português (Brasil): App de vídeo de dança com IA para iPhone — Danceify — https://danceifyapp.com/pt-br/ai-dance-video-app/
-- Português (Brasil): Vídeo de bebê dançando a partir de uma foto — app de bebê dançando com IA para iPhone | Danceify — https://danceifyapp.com/pt-br/dancing-baby-video/
 - Português (Brasil): Perguntas frequentes sobre o Danceify — preço, moedas, 17 estilos de dança, cachorros, gatos e bebês — https://danceifyapp.com/pt-br/faq.html
 - Português (Brasil): Danceify: app de vídeo de dança com IA para iPhone | Faça uma foto, um cachorro, um gato ou um bebê dançar — https://danceifyapp.com/pt-br/
-- Português (Brasil): Vídeo do meu cachorro dançando — app de cachorro dançando com IA para iPhone | Danceify — https://danceifyapp.com/pt-br/make-my-dog-dance-video/
-- Português (Brasil): App que transforma foto em vídeo de dança para iPhone — faça uma foto virar um vídeo de dança com IA | Danceify — https://danceifyapp.com/pt-br/photo-to-dance-video/

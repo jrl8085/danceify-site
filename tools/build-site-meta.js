@@ -13,7 +13,7 @@
  *                          the sitemap, llms.txt, feed.xml and the hreflang groups of other
  *                          pages). Use it while someone else is editing those directories;
  *                          the final run should go without it.
- *   --schema | --hreflang | --icons | --rating | --googlebot | --sitemap | --llms | --feed
+ *   --schema | --hreflang | --icons | --rating | --googlebot | --redirects | --sitemap | --llms | --feed
  *                          run only the named step(s) instead of all of them.
  *   --check --strict       hold every page to the new templates' rules (below), not only the
  *                          pages already built on them: the run before launch (it also fails a
@@ -68,6 +68,14 @@
  *             meta, which still says index, follow: Bing, the AI assistants' crawlers and
  *             visitors read the page as before. No other page carries a googlebot meta, and a
  *             hidden page is left out of sitemap.xml and of every hreflang set.
+ *   redirects The pages merged into another (REDIRECTS: the dog, cat, baby and photo pages, merged
+ *             into the app page on Dec 14, 2026, in English and the translations Google is
+ *             shown). GitHub Pages cannot answer with an HTTP 301, so the build writes at each old
+ *             address a page that forwards at once: an instant meta refresh (Google reads it as a
+ *             permanent redirect), a canonical link to the target and a plain link. Such a file is
+ *             not a page of the site: no other step reads it, the sitemap does not list it, and
+ *             --check fails a link to it. A language hidden from Google keeps its own pages; its
+ *             footer language rows link the merged page's chapter in the other languages.
  *   schema    Rewrites the Organization (#org) and MobileApplication (#app) nodes of each
  *             page's JSON-LD @graph from the single definition below (marked with
  *             <!-- schema:org --> above the script; the app node carries no date: a date on
@@ -344,6 +352,70 @@ function hiddenFromGoogle(rel) {
   return GOOGLE_HIDDEN_PAGES.has(rel) || GOOGLE_HIDDEN_LOCALES.has(localeOf(rel).locale);
 }
 
+// ---------------------------------------------------------------------------
+// Merged pages: the old address forwards to the page that took its content (the redirects step)
+// ---------------------------------------------------------------------------
+// The dog, cat, baby and photo pages said nearly the same thing (48 to 67% of one's text was on another), so on
+// Dec 14, 2026 they were merged into the app page, each as a chapter of it (#dog, #cat, #baby, #people), in English and
+// in the translations Google is shown. GitHub Pages serves files only and cannot answer with an HTTP 301, so the build
+// writes at each old address a page that forwards at once: an instant meta refresh, which Google reads as a permanent
+// redirect, a canonical link to the target, and a plain link for anything that follows neither. A language hidden from
+// Google (GOOGLE_HIDDEN_LOCALES) keeps its own four pages.
+const REDIRECTS = {
+  'make-my-dog-dance-video/index.html': { to: 'ai-dance-video-app/index.html', hash: 'dog' },
+  'ai-cat-dance/index.html': { to: 'ai-dance-video-app/index.html', hash: 'cat' },
+  'dancing-baby-video/index.html': { to: 'ai-dance-video-app/index.html', hash: 'baby' },
+  'photo-to-dance-video/index.html': { to: 'ai-dance-video-app/index.html', hash: 'people' },
+};
+// Where a file forwards to, { rel: the target page's file, hash }, or null for a file that is a page.
+function redirectOf(rel) {
+  const { locale, key } = localeOf(rel);
+  const r = Object.prototype.hasOwnProperty.call(REDIRECTS, key) ? REDIRECTS[key] : null;
+  if (!r || GOOGLE_HIDDEN_LOCALES.has(locale)) return null;
+  return { rel: (locale === 'en' ? '' : `${locale}/`) + r.to, hash: r.hash };
+}
+// Every old address: each REDIRECTS path in English and in each translation Google is shown.
+function redirectRels() {
+  const out = [];
+  for (const loc of ['en', ...LOCALE_DIRS]) {
+    if (GOOGLE_HIDDEN_LOCALES.has(loc)) continue;
+    for (const key of Object.keys(REDIRECTS)) out.push((loc === 'en' ? '' : `${loc}/`) + key);
+  }
+  return out;
+}
+// The forwarding page of an old address; target is the loaded page it forwards to (its title names the link).
+function redirectHtml(rel, target) {
+  const to = `${target.url}#${redirectOf(rel).hash}`;
+  return [
+    '<!DOCTYPE html>',
+    `<html lang="${target.lang}">`,
+    '<head>',
+    '<meta charset="utf-8">',
+    `<title>${escapeXml(target.title)}</title>`,
+    `<link rel="canonical" href="${target.url}">`,
+    `<meta http-equiv="refresh" content="0; url=${to}">`,
+    '<meta name="viewport" content="width=device-width, initial-scale=1">',
+    '</head>',
+    '<body>',
+    `<p><a href="${to}">${escapeXml(target.title)}</a></p>`,
+    '</body>',
+    '</html>',
+    '',
+  ].join('\n');
+}
+// A page group for a footer language row. Where the page of a language was merged into another page, the row links
+// that page's chapter (/ai-dance-video-app/#cat beside the French cat page), so no language is missing from the row.
+function withMerged(groups, key) {
+  const group = { ...(groups.get(key) || {}) };
+  const r = Object.prototype.hasOwnProperty.call(REDIRECTS, key) ? REDIRECTS[key] : null;
+  if (!r) return group;
+  for (const loc of LOCALE_ORDER) {
+    const t = (groups.get(r.to) || {})[loc];
+    if (!group[loc] && t && !GOOGLE_HIDDEN_LOCALES.has(loc)) group[loc] = { ...t, urlPath: `${t.urlPath}#${r.hash}` };
+  }
+  return group;
+}
+
 // The googlebot meta of a page: ours right after the robots meta on a hidden page, none on any other.
 function applyGooglebot(html, rel) {
   const headEnd = html.indexOf('</head>');
@@ -388,7 +460,8 @@ function listHtml() {
       if (ent.isDirectory()) {
         if (!skipDir(ent.name)) walk(path.join(dir, ent.name));
       } else if (ent.name.endsWith('.html')) {
-        out.push(path.relative(ROOT, path.join(dir, ent.name)).split(path.sep).join('/'));
+        const rel = path.relative(ROOT, path.join(dir, ent.name)).split(path.sep).join('/');
+        if (!redirectOf(rel)) out.push(rel); // a merged page's old address is a forwarding file, not a page
       }
     }
   })(ROOT);
@@ -2124,6 +2197,8 @@ function check(pages, groups, exclude, opts = {}) {
         linkCount++;
         const no = served(target);
         if (no) problems.push(`${p.rel}: link to ${raw} ${no}`);
+        const moved = redirectOf(target.slice(1));
+        if (moved) problems.push(`${p.rel}: link to ${raw}, a page merged into /${moved.rel.replace(/(^|\/)index\.html$/, '$1')}#${moved.hash}: link that address`);
       }
     }
     // a VideoObject names its file's own URL: no #fragment (a film starts on its poster's frame by data-start, never
@@ -2288,6 +2363,8 @@ function check(pages, groups, exclude, opts = {}) {
       const target = resolveInternal('index.html', raw);
       const no = target && served(target);
       if (no) problems.push(`${f}: ${raw} ${no}`);
+      const moved = target && redirectOf(target.slice(1));
+      if (moved) problems.push(`${f}: ${raw} is a page merged into /${moved.rel.replace(/(^|\/)index\.html$/, '$1')}#${moved.hash}: name that address`);
     }
   }
   // The one stylesheet's own files (the fonts): each url() is a file the site serves, letter case included.
@@ -2313,6 +2390,13 @@ function check(pages, groups, exclude, opts = {}) {
       const no = target && served(target);
       if (no) problems.push(`site.webmanifest: icon ${i.src} ${no}`);
     }
+  }
+  // Merged pages: at each old address the forwarding page as the build writes it, to a page Google is shown.
+  for (const rel of redirectRels()) {
+    const target = pages.find((p) => p.rel === redirectOf(rel).rel);
+    if (!target) problems.push(`${rel} forwards to ${redirectOf(rel).rel}, which is not a page`);
+    else if (hiddenFromGoogle(target.rel)) problems.push(`${rel} forwards to ${target.rel}, a page hidden from Google`);
+    else if (!exists(rel) || read(rel) !== redirectHtml(rel, target)) problems.push(`${rel}: not the forwarding page the build writes (to ${target.url}#${redirectOf(rel).hash}); run the build`);
   }
   // Sitemap covers every page.
   if (exists('sitemap.xml')) {
@@ -2368,7 +2452,7 @@ function main(argv) {
   const flags = new Set(argv.filter((a) => a.startsWith('--')).map((a) => a.split('=')[0]));
   const excludeArg = argv.find((a) => a.startsWith('--exclude='));
   const exclude = new Set(excludeArg ? excludeArg.slice('--exclude='.length).split(',').filter(Boolean) : []);
-  const stepFlags = ['--schema', '--hreflang', '--icons', '--rating', '--googlebot', '--sitemap', '--llms', '--feed'];
+  const stepFlags = ['--schema', '--hreflang', '--icons', '--rating', '--googlebot', '--redirects', '--sitemap', '--llms', '--feed'];
   const only = stepFlags.filter((f) => flags.has(f));
   const run = (f) => only.length === 0 || only.includes(f);
 
@@ -2404,7 +2488,7 @@ function main(argv) {
           const rssOnly = p.rel === 'blog/index.html'; // the RSS link is wanted even when blog/ is excluded
           if (!editable && !rssOnly) continue;
           if (editable && run('--schema')) html = applySchema({ ...p, html }, ctx);
-          if (editable && run('--hreflang')) html = applyHreflang({ ...p, html }, groups.get(p.key) || { [p.locale]: p }, groups.get('index.html'));
+          if (editable && run('--hreflang')) html = applyHreflang({ ...p, html }, groups.has(p.key) ? withMerged(groups, p.key) : { [p.locale]: p }, groups.get('index.html'));
           if (editable && run('--icons')) html = applyIcons(html);
           if (editable && run('--rating')) html = applyRating(html, p.locale);
           if (editable && run('--googlebot')) html = applyGooglebot(html, p.rel);
@@ -2423,6 +2507,16 @@ function main(argv) {
       if (!wrote) break;
     }
   }
+  if (run('--redirects')) {
+    // The forwarding page at each merged page's old address, written from its target as it now stands.
+    const byRel = new Map(pages.map((p) => [p.rel, p]));
+    for (const rel of redirectRels()) {
+      const target = byRel.get(redirectOf(rel).rel);
+      if (!target) throw new Error(`redirects: ${rel} forwards to ${redirectOf(rel).rel}, which is not a page`);
+      fs.mkdirSync(path.dirname(path.join(ROOT, rel)), { recursive: true });
+      if (writeIfChanged(rel, redirectHtml(rel, target))) changed.push(rel);
+    }
+  }
   if (run('--sitemap') && writeIfChanged('sitemap.xml', buildSitemap(pages, groups))) changed.push('sitemap.xml');
   if (run('--llms')) {
     const llms = buildLlms(pages);
@@ -2437,4 +2531,4 @@ function main(argv) {
 
 // Run as a command; required as a module (the rebuild's port scripts), it only lends its generators.
 if (require.main === module) main(process.argv.slice(2));
-module.exports = { listHtml, loadPage, buildGroups, applyFooterLangs, footerLangs, applyIcons, iconBlock, isSystemPage, htmlToText, contentFingerprint, stripFaqMarkup, isFaqPage, applyGooglebot, hiddenFromGoogle, appNode, GOOGLE_HIDDEN_PAGES, GOOGLE_HIDDEN_LOCALES, GOOGLEBOT_TAG };
+module.exports = { listHtml, loadPage, buildGroups, applyFooterLangs, footerLangs, applyIcons, iconBlock, isSystemPage, htmlToText, contentFingerprint, stripFaqMarkup, isFaqPage, applyGooglebot, hiddenFromGoogle, appNode, GOOGLE_HIDDEN_PAGES, GOOGLE_HIDDEN_LOCALES, GOOGLEBOT_TAG, REDIRECTS, redirectOf, redirectRels };
