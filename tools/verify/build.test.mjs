@@ -87,6 +87,10 @@ const PAGES = [
   { rel: 'pt-br/ai-dance-video-app/index.html', lang: 'pt-BR', title: 'O app', words: 'Cachorros, gatos, bebês e pessoas.' },
   { rel: 'fr/ai-dance-video-app/index.html', lang: 'fr', title: "L'app", words: 'Chiens, chats, bébés et personnes.' },
   { rel: 'fr/ai-cat-dance/index.html', lang: 'fr', title: 'Chat qui danse', words: 'Faites danser votre chat.' },
+  // the three guides that took an English-only page each (no translation has a guide), with the chapter a forward names
+  { rel: 'blog/danceify-pricing-explained.html', title: 'Pricing', words: 'What it costs. <span id="no-subscription">Without a subscription.</span>' },
+  { rel: 'blog/how-to-make-ai-dance-video.html', title: 'How to', words: 'The steps. <span id="baby">Babies and toddlers.</span>' },
+  { rel: 'blog/ai-pet-dance-video.html', title: 'Pets', words: 'Dogs and cats. <span id="tips">Photo tips.</span>' },
 ];
 // What Google is not shown: a comparison page, and every page in a hidden language (French here).
 const HIDDEN = ['viggle-alternative/index.html', 'fr/index.html', 'fr/ai-dance-video-app/index.html', 'fr/ai-cat-dance/index.html'];
@@ -214,7 +218,21 @@ test('the date rule, FAQ markup and the pages hidden from Google, on a small sit
     assert.ok(s.read('de/ai-cat-dance/index.html').includes(`content="0; url=${SITE}/de/ai-dance-video-app/#cat"`));
     assert.ok(s.read('ja/make-my-dog-dance-video/index.html').includes(`content="0; url=${SITE}/ja/ai-dance-video-app/#dog"`));
     assert.ok(s.read('pt-br/photo-to-dance-video/index.html').includes(`content="0; url=${SITE}/pt-br/ai-dance-video-app/#people"`));
-    assert.equal(tool.redirectRels().length, 16);
+    // an English-only page (no translation has it) forwards in English alone; one without a chapter, to the page's top
+    assert.ok(s.read('blog/make-dog-dance-video.html').includes(`content="0; url=${SITE}/blog/ai-pet-dance-video.html#tips"`));
+    assert.ok(s.read('blog/make-baby-dance-video.html').includes(`content="0; url=${SITE}/blog/how-to-make-ai-dance-video.html#baby"`));
+    assert.ok(s.read('ai-dance-app-without-subscription/index.html').includes(`content="0; url=${SITE}/blog/danceify-pricing-explained.html#no-subscription"`));
+    const plain = s.read('blog/ai-dance-video-from-photo-free.html');
+    assert.ok(plain.includes(`<meta http-equiv="refresh" content="0; url=${SITE}/blog/how-to-make-ai-dance-video.html">`), 'no chapter: the address alone');
+    assert.ok(plain.includes(`<a href="${SITE}/blog/how-to-make-ai-dance-video.html">How to</a>`));
+    assert.equal(/#/.test(plain.replace(/&#\d+;/g, '')), false, 'a forward without a chapter carries no # at all');
+    assert.equal(tool.redirectOf('de/blog/make-dog-dance-video.html'), null, 'German has no guides, so no old address');
+    assert.equal(fs.existsSync(path.join(s.root, 'de/blog/make-dog-dance-video.html')), false);
+    assert.equal(fs.existsSync(path.join(s.root, 'de/ai-dance-app-without-subscription/index.html')), false);
+    assert.deepEqual(tool.redirectOf('blog/ai-dance-video-from-photo-free.html'), { rel: 'blog/how-to-make-ai-dance-video.html', hash: '' });
+    // 4 pages in 4 languages (English and the three Google is shown), and 4 English-only pages
+    assert.equal(tool.redirectRels().length, 20);
+    assert.equal(tool.redirectRels().filter((rel) => /^(de|ja|pt-br)\//.test(rel)).length, 12);
     // an old address is no page: not in the sitemap, no structured data written into it
     for (const rel of tool.redirectRels()) {
       assert.equal(s.lastmod(rel), null, `${rel} is not in the sitemap`);

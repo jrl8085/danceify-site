@@ -578,6 +578,9 @@ main > section.section.doc:not(.hero) > .wrap { height: auto; }
 .doc__part + .doc__part { margin-top: var(--s-10); }
 @media (max-width: 1023px) { .doc__part + .doc__part { margin-top: var(--s-9); } }
 @media (max-width: 639px) { .doc__part + .doc__part { margin-top: var(--s-8); } }
+/* a link to a part of a guide (/blog/x.html#baby, and an old address that forwards to one) lands with the part's
+   heading and its number below the fixed nav, not behind it */
+.doc__part[id] { scroll-margin-top: calc(var(--nav) + var(--s-7)); }
 .doc__body { max-width: 62ch; }
 /* stacked (under 1024) the column runs the container, so ruled rows (lists, the FAQ) end on its right line (SR-6);
    paragraphs keep the 62-character measure */

@@ -28,7 +28,7 @@ This file holds the full text of the English pages on danceifyapp.com. The short
 
 ---
 
-# Best AI Dance Video Creator for Dogs, Cats & You | Danceify
+# AI Dance Video Creator for Dogs, Cats & You | Danceify
 
 URL: https://danceifyapp.com/
 Updated: 2026-12-14
@@ -455,96 +455,6 @@ Yes. In the app, Settings → Delete Account removes your account, your coin his
 ### Contact
 
 For any other questions, bugs, or feedback: danceify.app@gmail.com
-
----
-
-# AI dance video app without a subscription: coin packs | Danceify
-
-URL: https://danceifyapp.com/ai-dance-app-without-subscription/
-Updated: 2026-12-14
-
-No subscription needed: Danceify, an iPhone app, sells one-time coin packs from $3.99 (US). No account or email. Make a person, baby, dog or cat dance.
-
-Updated December 14, 2026 · Written by the Danceify team
-
-## AI dance video app without a subscription
-
-Danceify: AI Dog & Cat Dance is an iPhone app (it also runs on iPad) on the App Store that you can use without a subscription: videos use coins, and one-time coin packs start at $3.99 (US).
-
-Download for iPhone
-
-5.0 ★ App Store (US) · 12 ratings · as of Nov 30, 2026
-
-### What you can make
-
-It turns one photo of a person, a baby, a dog or a cat into a 10-second dance video.
-
-17 dance styles plus Premium themed templates
-
-#### Dogs.
-
-Make my dog dance video
-
-#### Cats.
-
-AI cat dance
-
-#### Babies.
-
-Dancing baby video
-
-#### People.
-
-Photo to dance video
-
-### Price and account.
-
-It is free to download, with no account, sign-up or email; purchases go through your Apple Account. There is no Android or web version.
-
-- One-time coin packs: from $3.99 (US); no subscription
-- Creation Weekly (optional): $11.99 a week in the US, 4,000 coins a week; a subscription; no free trial; eligible new subscribers may get the first week for $2.99 (US) with 1,200 coins
-- No account, no sign-up: There is no account, sign-up or email. Purchases go through your Apple Account.
-
-The App Store shows the price for your country before you buy.
-
-How to cancel a subscription or restore purchases
-
-### How it works.
-
-- #### 01 Download Danceify It is free to download from the App Store, with no account.
-- #### 02 Pick a style and a photo One of the 17 dance styles, then one photo of a person, a baby, a dog or a cat. Pick a track and tap CREATE.
-- #### 03 Save and share You get a 10-second dance video to save to your phone and share.
-
-### Questions.
-
-Danceify: AI Dog & Cat Dance
-App Store ID 6760788471 · iPhone and iPad
-
-All questions
-
-Which AI dance app works without a subscription on iPhone?
-
-Danceify: AI Dog & Cat Dance: videos use coins, and one-time coin packs start at $3.99 (US), so you do not need a subscription. Creation Weekly is optional.
-
-Can I use Danceify without starting a subscription?
-
-Yes. Buy a one-time coin pack; Creation Weekly is optional.
-
-How many coins does Creation Weekly give?
-
-4,000 coins a week, for $11.99 a week in the US. There is no free trial. From November 10, 2026, eligible new subscribers may get the first week for $2.99 (US) with 1,200 coins, then $11.99 a week (one introductory offer per Apple Account). The App Store shows the terms before you confirm.
-
-Is Danceify free?
-
-Danceify is free to download, and a new user's first video is free: one Regular video, with no payment and no sign-up. After that, every video uses coins (◆). There is no free trial.
-
-Do I need an account?
-
-No. There is no account, sign-up or email; purchases go through your Apple Account.
-
-Does it work for dogs and cats?
-
-Yes. It makes a dance video from one photo of a person, a baby, a dog or a cat.
 
 ---
 
@@ -1559,7 +1469,7 @@ Pick one photo and the app puts a red Santa hat on your dog, cat, baby or you, t
 URL: https://danceifyapp.com/blog/danceify-pricing-explained.html
 Updated: 2026-12-14
 
-Free download and a free first video for new users; then videos use coins. US: packs from $3.99; Creation Weekly $11.99 a week, $2.99 first week if eligible.
+Free download and a free first video for new users; then videos use coins. US: one-time packs from $3.99, no subscription needed; Creation Weekly $11.99 a week.
 
 Prices and coins · Published November 10, 2026 · Updated December 14, 2026 · 6 min read
 
@@ -1627,7 +1537,13 @@ One-time coin packs start at $3.99 (US). A coin pack is not a subscription: you 
 
 The App Store shows the price for your country. We do not list the local prices of coin packs here, because they vary by country; open the app and the App Store shows your price before you buy.
 
-If you specifically want to avoid a subscription, see AI dance video app without a subscription.
+### Can I use Danceify without a subscription?
+
+Yes. Danceify: AI Dog & Cat Dance is an iPhone app (it also runs on iPad) that you can use without a subscription: videos use coins, and one-time coin packs start at $3.99 (US). You pay once, and nothing renews.
+
+Creation Weekly is optional. When the app offers it, you can start it, which you confirm with your Apple Account, or tap Not now to go into the app. The one-time coin packs are in the coin store, which you can open at any time from your coin balance on Home.
+
+Either way there is no account, sign-up or email: purchases go through your Apple Account.
 
 ### What is Creation Weekly?
 
@@ -1723,11 +1639,10 @@ Coins you buy and coins from paid periods do not expire, unless Apple refunds th
 
 ### Related pages
 
-- AI dance video app without a subscription
 - Danceify FAQ
 - Support: cancel, restore purchases, refunds
 - Is Danceify on Android?
-- How to Make an AI Dance Video in 2026
+- How to make an AI dance video from a photo
 - All 17 dance styles
 
 If anything here disagrees with what the App Store shows you, the App Store is right: it shows the price for your country and the terms before you confirm.
@@ -2007,146 +1922,16 @@ Save the 10-second video to your camera roll and upload it in TikTok.
 
 ---
 
-# How to Make an AI Dance Video From a Photo: Free Download | Danceify
-
-URL: https://danceifyapp.com/blog/ai-dance-video-from-photo-free.html
-Updated: 2026-12-14
-
-Make an AI dance video from one photo with Danceify, an iPhone app: free to download, no account, coin packs from $3.99 (US). Steps, photo tips, prices.
-
-AI Dance Videos From Photos · Updated December 14, 2026 · 5 min read
-
-## How to make an AI dance video from a photo
-
-Danceify: AI Dog & Cat Dance, an iPhone app, turns one photo of a person, a baby, a dog or a cat into a 10-second dance video.
-
-Download for iPhone
-
-5.0 ★ App Store (US) · 12 ratings · as of Nov 30, 2026
-
-Danceify is free to download, and a new user's first video is free: one Regular video, with no payment and no sign-up. After that, every video uses coins (◆). There is no free trial. There is no account, sign-up or email. One-time coin packs start at $3.99 (US), and Creation Weekly is $11.99 a week in the US with 4,000 coins a week; eligible new subscribers may get the first week for $2.99 (US) with 1,200 coins. A Regular video uses 250 coins in app version 5.38 and later (150 coins in earlier versions). The App Store shows the price for your country.
-
-- More on photo to dance video
-
-### What it costs
-
-Videos use coins (◆): one-time coin packs start at $3.99 (US), and Creation Weekly is $11.99 a week in the US with 4,000 coins a week; eligible new subscribers may get the first week for $2.99 (US) with 1,200 coins. A Regular video uses 250 coins in app version 5.38 and later (150 coins in earlier versions). The App Store shows the price for your country.
-
-You subscribe, if you choose to, with your Apple Account; there is no account to create.
-
-To cancel a subscription or restore purchases, see Support.
-
-### Step-by-Step: Make an AI Dance Video From a Photo
-
-#### 01 Download Danceify From the App Store
-
-Go to the Apple App Store and download Danceify. It is a free download.
-
-#### 02 Open the App
-
-Launch Danceify. A brief onboarding screen explains how the app works. You will not be asked to create an account or verify an email address. If you are new, you then choose who is dancing, pick a dance and add one photo, and the app makes your first video free. After that, you can start Creation Weekly, which you confirm with your Apple Account. One-time coin packs are in the coin store, which you can open at any time from your coin balance on Home. Neither is required to continue: tap Not now to go into the app.
-
-#### 03 Tap the Tab for Who Is Dancing
-
-On Home, tap the tab for who is in your photo: DOG, CAT, BABY or ADULT. The AI uses this to apply the right body mechanics and proportions — a person and a dog require fundamentally different movement physics, so this selection matters for output quality.
-
-#### 04 Pick a Dance Style
-
-Choose from 17 styles including EDM Shuffle, Salsa, Hip-Hop, K-Pop, TikTok Viral, Ballet, Bollywood, Samba, Tango, Flamenco, Reggaeton, Swing, Belly Dance, Hula, Greek Dance, Country Line, and Irish Dance. Each style produces a completely different video from the same photo, so if you enjoy the first one, there are more to explore.
-
-#### 05 Upload Your Photo and Pick a Track
-
-Select a photo from your camera roll. For the best result, use a clear, well-lit image where the subject is front-facing and takes up a good portion of the frame. One subject per photo. Avoid heavy filters, extreme angles, or images with busy backgrounds. The clearer and simpler the photo, the better the AI output. Then pick a track in the MUSIC row.
-
-#### 06 Tap CREATE
-
-Tap CREATE. The result is a short, vertical video of your subject performing the dance you selected.
-
-#### 07 Save and Share
-
-Your video comes with the track you picked before tapping CREATE; you can change it on the player. Save it to your camera roll. It is ready to post directly to TikTok, Instagram Reels, or wherever you want to share it.
-
-### Photo Tips That Make a Difference
-
-Every video after a new user's free first one uses coins, so it is worth taking a moment to pick the right photo before you generate. The single biggest factor in video quality is the source image.
-
-- Lighting: Daylight or well-lit indoor photos produce significantly better results than dark or backlit images. The AI needs to clearly see the subject's face and body.
-- Angle: Front-facing or close to front-facing works best. Profiles and extreme overhead angles reduce output quality.
-- Framing: Keep the whole body in view; whole-body photos dance best. Leave a little space around the subject.
-- Filters: Skip the heavy filters. Use the original, unedited photo from your camera roll for the cleanest AI output.
-- Focus: Make sure the subject is in focus. Blurry photos produce blurry-looking dance videos.
-
-### How Danceify compares
-
-#### No Account Required
-
-Danceify never asks for an account, sign-up or email; purchases go through your Apple Account.
-
-#### Subject-Aware AI
-
-Pick who is dancing: a person, a baby, a dog or a cat.
-
-#### 17 Dance Styles
-
-Pick any of the 17 dance styles, or a Premium themed template.
-
-### Try It Now
-
-Choose a dance style, pick a good photo and make your video.
-
-Free to download. Videos use coins: one-time coin packs from $3.99 (US), or Creation Weekly at $11.99 a week (US) with 4,000 coins a week (eligible new subscribers may get the first week for $2.99 with 1,200 coins). A Regular video uses 250 coins in app version 5.38 and later (150 coins in earlier versions).
-
-### Questions people ask
-
-Is Danceify free?
-
-Danceify is free to download, and a new user's first video is free: one Regular video, with no payment and no sign-up. After that, every video uses coins (◆). There is no free trial. There is no account, sign-up or email. One-time coin packs start at $3.99 (US), and Creation Weekly is $11.99 a week in the US with 4,000 coins a week; eligible new subscribers may get the first week for $2.99 (US) with 1,200 coins. A Regular video uses 250 coins in app version 5.38 and later (150 coins in earlier versions). The App Store shows the price for your country.
-
-Can I make an AI dance video without a subscription?
-
-Yes. Buy a one-time coin pack, from $3.99 (US). Creation Weekly is optional.
-
-Does Danceify have a free trial?
-
-No. There has been no free trial since November 7, 2026. From November 10, 2026, eligible new Creation Weekly subscribers get the first week for $2.99 (US) with 1,200 coins, then $11.99 a week. One introductory offer per Apple Account.
-
-Do I need an account to use Danceify?
-
-No. There is no account, sign-up or email. Purchases go through your Apple Account.
-
-How many coins does one video use?
-
-A Regular video (one of the 17 dance styles) uses 250 coins in app version 5.38 and later, and 150 coins in earlier versions. A Premium themed template uses 600 coins.
-
-### Related Articles
-
-- How to Make an AI Dance Video in 2026 — Full Step-by-Step Guide
-- How to Make Your Dog Dance With AI — Pet Dance Videos
-- Make Your Baby Dance With AI — Adorable Baby Dance Videos
-- Best AI Dance Video Generators in 2026
-- Photo to dance video
-- Make my dog dance video
-- AI cat dance
-- Dancing baby video
-- Danceify facts: price, styles, App Store ID
-- AI dance app without a subscription
-
-### Photo in. Dance out.
-
-Choose a dance style, pick a good photo and make your video.
-
----
-
-# How to Make an AI Dance Video in 2026 | Danceify
+# How to Make an AI Dance Video From a Photo | Danceify
 
 URL: https://danceifyapp.com/blog/how-to-make-ai-dance-video.html
 Updated: 2026-12-14
 
-How to turn one photo into an AI dance video with Danceify, an iPhone app: pick a person, baby, dog or cat and one of 17 dance styles. Step-by-step guide.
+How to make an AI dance video from one photo with Danceify, an iPhone app: the steps, photo tips, a chapter for babies and what it costs. Free to download.
 
-Step-by-step guide · Published September 15, 2026 · Updated December 14, 2026 · 5 min read
+Step-by-step guide · Published September 15, 2026 · Updated December 14, 2026 · 7 min read
 
-## How to make an AI dance video in 2026
+## How to make an AI dance video from a photo
 
 Danceify: AI Dog & Cat Dance, an iPhone app, turns one photo of a person, a baby, a dog or a cat into a 10-second dance video in any of 17 dance styles. Free to download; no account.
 
@@ -2154,90 +1939,89 @@ Download for iPhone
 
 5.0 ★ App Store (US) · 12 ratings · as of Nov 30, 2026
 
-See photo to dance video, make my dog dance, AI cat dance and dancing baby video.
+This guide goes from one photo to a finished dance video in Danceify, an iPhone app that also runs on iPad: the steps, what a good photo looks like, a chapter for babies and toddlers, and what it costs. For a dog or a cat the steps are the same, and the pet guide has the photo tips.
 
-Making someone dance in a video used to require actual dancing — or at least some serious video editing skills. Not anymore. AI dance video generators can now take a single photo and produce a realistic video of that person (or pet) performing choreographed dance moves. The results are surprisingly convincing, and the whole process takes a few minutes.
+See also photo to dance video, make my dog dance, AI cat dance and dancing baby video.
 
-This guide walks you through the complete process using Danceify, an iPhone app built specifically for AI dance video generation. It supports people, babies, dogs, and cats across 17 dance styles. It is free to download, no sign-up required.
-
-### The 8-Step Process
+### The steps
 
 #### 01 Download Danceify from the App Store
 
-Head to the Apple App Store and search for "Danceify" or tap the link above. The app is free to download, and you do not need to create an account. Any purchases go through your Apple Account.
+Search the App Store for "Danceify" or use the button above. The download is free, and you do not create an account or give an email address. Any purchases go through your Apple Account.
 
-#### 02 Open the App
+#### 02 Open the app
 
-There is no email sign-up and no account; purchases go through your Apple Account. A new user's first video is free: one Regular video, with no payment. After that, videos use coins (◆): one-time coin packs start at $3.99 (US), and Creation Weekly is $11.99 a week in the US with 4,000 coins a week; eligible new subscribers may get the first week for $2.99 (US) with 1,200 coins. A Regular video uses 250 coins in app version 5.38 and later (150 coins in earlier versions). The App Store shows the price for your country.
+A brief onboarding screen explains how the app works. If you are new, you then choose who is dancing, pick a dance and add one photo, and the app makes your first video free: one Regular video, with no payment. After that, videos use coins (◆). You can start Creation Weekly, which you confirm with your Apple Account, or buy a one-time coin pack in the coin store, which you can open at any time from your coin balance on Home. Neither is required to continue: tap Not now to go into the app.
 
-#### 03 Choose Your Subject Type
+#### 03 Tap the tab for who is dancing
 
-On Home, tap the tab for who is in the photo: DOG, CAT, BABY or ADULT. This is not just a label — the AI uses this information to apply the correct body mechanics, proportions, and movement style. A dog doing salsa requires fundamentally different physics than a person doing salsa.
+On Home, tap the tab for who is in your photo: DOG, CAT, BABY or ADULT. The tab is more than a label: each style has its dance written separately for people, babies, dogs and cats, so the tab that matches your photo gives the right dance.
 
-#### 04 Pick a Dance Style
+#### 04 Pick a dance style
 
-This is the fun part. Choose from 17 dance styles, each with distinct choreography:
+There are 17 styles, and each makes a different video from the same photo: EDM Shuffle, Salsa, TikTok, Bollywood, Samba, Greek, Hip-hop, Ballet, Tango, Flamenco, Reggaeton, Swing, Belly Dance, Hula, Country Line, K-Pop and Irish. Each one shows a preview in the app, and the styles page shows them all.
 
-- EDM Shuffle — Fast footwork to electronic dance music
-- Salsa — Latin footwork with hip movement and rhythmic flair
-- Hip-Hop — Street-style grooves, pops, and isolations
-- K-Pop — Sharp, synchronized Korean pop choreography
-- TikTok Viral — Trending social media dance moves
-- Ballet — Classical grace with arabesques and turns
+#### 05 Add one photo and pick a track
 
-Plus Bollywood, Samba, Greek Dance, Tango, Flamenco, Reggaeton, Swing, Belly Dance, Hula, Country Line, and Irish Dance. Every style works with every subject type.
+Choose one photo from your camera roll: one person or one pet, the whole body in view, facing the camera, in good light. Then pick a track in the MUSIC row.
 
-#### 05 Upload a Clear Photo and Pick a Track
+#### 06 Tap CREATE
 
-Select a photo from your camera roll. The AI works best with clear, well-lit images where the subject is front-facing and takes up a good portion of the frame. One subject per photo — crop out anyone else if needed. Avoid heavy filters, sunglasses, or extreme angles. Then pick a track in the MUSIC row.
+Tap CREATE. The 10-second video renders on Danceify's servers in a few minutes and lands in your Library. It keeps the face, hair and clothing of the person in the photo, or the fur and markings of the pet.
 
-#### 06 Wait for AI Generation
+#### 07 Save and share
 
-After you tap CREATE, the AI gets to work. The AI preserves your subject's face, features, and identity throughout the dance.
+Your video comes with the track you picked before tapping CREATE; you can change it on the player. Save the video to your camera roll: it is a vertical video, ready for TikTok, Instagram Reels and Stories, or to send in a message.
 
-#### 07 Change the Music if You Like
+### What photo works best
 
-Your video comes with the track you picked before tapping CREATE; you can change it on the player. The app includes a selection of tracks suited to each genre. The music syncs with the choreography to create a polished final product.
+#### Good light
 
-#### 08 Save and Share to Social Media
+Daylight is best; indoors, face a window. Avoid dark or backlit photos and hard shadows across the face: the app needs to see the face and the body clearly.
 
-Save the finished video to your camera roll with one tap. Videos are rendered in a vertical format optimized for TikTok, Instagram Reels, and Stories. Share directly from your phone to any platform — or send it in a text message to make someone's day.
+#### Facing the camera
 
-### Tips for the Best Results
+Front-facing photos work best, and a slight angle is fine. Side profiles and overhead shots give a poorer dance.
 
-#### Pro Tip: Lighting
+#### The whole body
 
-Natural daylight produces the best results. If shooting indoors, face a window or use even, diffused lighting. Avoid harsh shadows across the face — the AI needs to clearly map facial features to preserve identity in the video.
+Whole-body photos dance best, and the app warns you when only part of a person's body is showing. Leave a little space around the subject rather than cropping tight.
 
-#### Pro Tip: Photo Angle
+#### One subject
 
-Front-facing photos work best. Slight angles (up to about 30 degrees) are fine, but extreme side profiles or overhead shots can confuse the AI. The closer to a straight-on shot, the better the dance output will look.
+One person or one pet per photo. In a group photo, crop to the one who should dance.
 
-#### Pro Tip: Subject Framing
+#### The original photo
 
-The subject should fill a good portion of the frame, with the whole body in view: whole-body photos dance best, and the app warns you when only part of a person's body is showing. Leave a bit of space around the subject rather than cropping too tight.
+Use the original from your camera roll, in focus and unfiltered. Heavy filters, screenshots of screenshots, sunglasses and masks all hide detail the app needs to keep the dancer looking like the photo.
 
-#### Pro Tip: Pet Photos
+### Babies and toddlers
 
-For dogs and cats, use a photo where the pet is looking toward the camera. Clear shots of their face and body give the AI enough detail to preserve breed-specific features like fur markings, ear shape, and coloring. The AI will render them standing on their hind legs with choreography designed for their body type.
+A video of your own baby dancing Salsa or K-Pop is the kind of thing grandparents watch eight times in a row. The steps are the ones above, with the BABY tab; these are the points that differ.
 
-### Common Mistakes to Avoid
+#### The BABY tab
 
-- Group photos — The AI expects one subject per image. Crop to a single person or pet.
-- Sunglasses or masks — Anything that covers the face makes identity preservation harder.
-- Very low resolution — Avoid screenshots of screenshots or heavily compressed images. Use the original photo from your camera roll.
-- Dark or backlit photos — If you can barely see the subject's face, the AI will struggle too.
-- Heavy filters — Beauty filters and heavy edits can distort facial geometry. Use the original, unfiltered photo.
+Tap BABY on Home. The dance is then the one written for a baby or toddler, and baby mode locks the age and proportions: the same small size, face, hair and outfit in every frame.
 
-### What Does It Cost?
+#### The photo
 
-Videos use coins (◆): one-time coin packs start at $3.99 (US), and Creation Weekly is $11.99 a week in the US with 4,000 coins a week; eligible new subscribers may get the first week for $2.99 (US) with 1,200 coins. A Regular video uses 250 coins in app version 5.38 and later (150 coins in earlier versions). The App Store shows the price for your country.
+Just your baby, head to toes in the frame, standing or sitting upright, facing the camera in bright, even light. Crop out siblings and adults first. Sleeping, lying-down and close-up photos do not dance well, and a recent photo gives the most recognizable video.
 
-To cancel a subscription or restore purchases, see Support.
+#### Styles to start with
 
-### Ready to Try It?
+All 17 styles work with the BABY tab. Hip-hop, TikTok, Bollywood, Salsa and K-Pop are good first picks.
 
-The fastest way to understand AI dance videos is to make one yourself. Download Danceify and see how your photo — or your dog's photo — looks dancing: a new user's first video is free, and after that you can start with Creation Weekly or a coin pack from $3.99.
+#### Whose photo
+
+Upload a photo of a child only if you are the child's parent or legal guardian. Danceify's privacy policy says an uploaded photo is kept only while the video is being made and is deleted from its storage when the video is finished, fails or is cancelled, normally within minutes; photos are not used to train AI models.
+
+### What it costs
+
+Danceify is free to download, and a new user's first video is free: one Regular video, with no payment and no sign-up. After that, every video uses coins (◆). A Regular video uses 250 coins in app version 5.38 and later (150 coins in earlier versions).
+
+One-time coin packs start at $3.99 (US), and Creation Weekly is $11.99 a week in the US with 4,000 coins a week; eligible new subscribers may get the first week for $2.99 (US) with 1,200 coins. You do not need a subscription, and there is no free trial. The App Store shows the price for your country.
+
+The pricing guide explains every price; to cancel a subscription or restore purchases, see Support.
 
 Danceify is available on iOS. Creation Weekly: $11.99/week (US), no free trial; eligible new subscribers may get the first week for $2.99. Cancel anytime.
 
@@ -2251,6 +2035,10 @@ Is Danceify free?
 
 Danceify is free to download, and a new user's first video is free: one Regular video, with no payment and no sign-up. After that, every video uses coins (◆). There is no free trial. There is no account, sign-up or email. One-time coin packs start at $3.99 (US), and Creation Weekly is $11.99 a week in the US with 4,000 coins a week; eligible new subscribers may get the first week for $2.99 (US) with 1,200 coins. A Regular video uses 250 coins in app version 5.38 and later (150 coins in earlier versions). The App Store shows the price for your country.
 
+Can I make an AI dance video without a subscription?
+
+Yes. Buy a one-time coin pack, from $3.99 (US). Creation Weekly is optional.
+
 What photo works best for an AI dance video?
 
 One person or pet, whole body visible, good light, facing the camera, no sunglasses and no heavy filters. Use the original photo from your camera roll, not a screenshot.
@@ -2259,313 +2047,43 @@ How long is the video?
 
 About 10 seconds, in vertical format, ready for TikTok, Instagram Reels and Stories without cropping.
 
-Does Danceify work on Android?
-
-No. Danceify: AI Dog & Cat Dance is an iPhone app (it also runs on iPad) on the Apple App Store (ID 6760788471). There is no Android version and no web version. The finished video is a normal video file, so you can send it to anyone.
-
-### Dance Styles to Try
-
-Not sure which style to pick? Styles to try: Salsa, K-Pop, Hip-Hop, TikTok Viral, Bollywood, and Ballet. Browse all 17 dance styles.
-
-### Related Articles
-
-- How to Make an AI Dance Video From a Photo (2026): Free Download, Coin Packs From $3.99
-- How to Make Your Dog Dance With AI
-- Make Your Baby Dance With AI
-- 5 Best AI Dance Video Generators in 2026
-- How to Make Your Dog or Cat Dance With AI
-
-On an iPhone or iPad, download Danceify: AI Dog & Cat Dance, tap DOG, CAT, BABY or ADULT on Home, pick one of the 17 dance styles, choose one photo and a track, and tap CREATE.
-
----
-
-# Baby Dance Video Tips: Best Photos and Styles | Danceify
-
-URL: https://danceifyapp.com/blog/make-baby-dance-video.html
-Updated: 2026-11-30
-
-Photo tips and dance styles for a dancing baby video with Danceify, an iPhone app that turns one baby photo into a 10-second dance video in 17 styles.
-
-Baby Dance Videos · Updated November 10, 2026 · 5 min read
-
-## Baby dance video tips: best photos and styles
-
-Danceify, an iPhone app, turns one photo of your baby or toddler into a 10-second dance video, with no account or email; see dancing baby video. It also works for dogs and cats.
-
-Download for iPhone
-
-5.0 ★ App Store (US) · 12 ratings · as of Nov 30, 2026
-
-Babies are already guaranteed content. But a video of your specific baby performing choreographed dance moves — full Salsa, K-Pop, or Hip-Hop — is something else entirely. It is the kind of thing grandparents watch eight times in a row and share to every family group chat they are in.
-
-Danceify is the iOS app that turns any photo into a dance video, babies included. The app has a dedicated baby mode that uses baby-specific body proportions and movement mechanics so the output actually looks like a baby dancing — not a small adult. It is free to download and no sign-up is needed.
-
-### How to Make a Baby Dance Video — Step by Step
-
-#### 01 Download Danceify
-
-Download Danceify from the App Store. The app is free to install and no account is required. Videos use coins (◆): one-time coin packs start at $3.99 (US), and Creation Weekly is $11.99 a week in the US with 4,000 coins a week; eligible new subscribers may get the first week for $2.99 (US) with 1,200 coins. A Regular video uses 250 coins in app version 5.38 and later (150 coins in earlier versions). The App Store shows the price for your country.
-
-#### 02 Tap the BABY Tab
-
-On Home, tap the BABY tab (the tabs are DOG, CAT, BABY and ADULT). The baby mode applies proportions and movement physics specific to infant body shapes — shorter limbs, larger head-to-body ratio, rounder features. This is what makes the result look like a baby performing the dance rather than a distorted adult.
-
-#### 03 Choose a Dance Style
-
-Pick from 17 dance styles, including EDM Shuffle. Each produces a completely different video from the same photo. For baby-specific recommendations, see the section below. If you are not sure, try Hip-Hop or TikTok Viral.
-
-#### 04 Upload a Photo and Pick a Track
-
-Select a photo of your baby from your camera roll. For the best results, use a photo with your baby's whole body in view, sitting or standing, facing forward or close to forward, and clearly lit. The AI preserves your baby's specific facial features — their eye color, face shape, and any distinctive features — so a high-quality source photo produces a much more recognizable result. Then pick a track in the MUSIC row.
-
-#### 05 Tap CREATE
-
-Tap CREATE. The AI maintains your baby's appearance and identity throughout the video — it is recognizably your baby, doing the dance.
-
-#### 06 Save and Share
-
-Your video comes with the track you picked before tapping CREATE; you can change it on the player. The tracks are matched to each dance style. Save the finished video to your camera roll — it will be a vertical format optimized for TikTok, Instagram Reels, and Stories. Share directly from your phone or send it to family via text.
-
-### Photo Tips for Baby Dance Videos
-
-Babies are not always cooperative subjects for photography, but even a decent candid shot can produce a great dance video. Here is what to aim for and what to avoid:
-
-#### Tip: Bright, Even Lighting
-
-Natural light near a window is ideal. Avoid dim rooms, harsh overhead lighting, or flash photos with strong shadows. The AI needs a clear view of your baby's facial features — good lighting is the single biggest factor in getting a recognizable result.
-
-#### Tip: Face Toward Camera
-
-A photo where your baby is looking toward the camera (or close to it) works much better than one where they are looking away. You do not need perfect eye contact — even a slight angle is fine — but a clear view of their face lets the AI preserve their identity accurately.
-
-#### Tip: Show the Whole Body
-
-Use a photo with your baby's whole body in view, sitting or standing. The dance animation is applied across the whole body, so close-ups do not dance well, and the app warns you when only part of the body is in view.
-
-#### Tip: Simple Backgrounds Work Best
-
-A photo with a clean or simple background helps the AI focus on the subject. Busy backgrounds (lots of clutter, other people moving) are not disqualifying, but they can occasionally distract the processing. A baby sitting on a white blanket or standing in front of a plain wall will consistently produce clean results.
-
-#### Tip: Use Recent, In-Focus Photos
-
-Babies change quickly. A photo that accurately represents what your baby looks like right now will produce the most recognizable video. Avoid old, low-resolution photos or screenshots. Use the original from your camera roll, not a filtered version or a screenshot of a screenshot.
-
-#### Tip: One Baby Per Photo
-
-The AI works with one subject per image. If the photo has twins, or your baby is with an older sibling, crop the image so only the baby you want to animate is in the frame. Multiple subjects in the same photo can confuse the subject detection.
-
-### Best Dance Styles for Baby Videos
-
-All 17 dance styles work with the baby subject mode, and they all produce entertaining results. That said, here are a few to start with:
-
-- Hip-Hop — The groove-forward choreography is loose and expressive, which translates naturally to baby proportions.
-- TikTok Viral — Built specifically for social media virality. Baby dance videos performing trending moves are a proven format on TikTok and Reels.
-- Bollywood — The expressive, gesture-rich choreography looks unexpectedly wonderful on babies. The colorful energy of Bollywood dance adapts really well to the baby body type.
-- Salsa — The rhythmic, hip-forward movement in Salsa produces memorable results. Baby Salsa is the kind of video that gets forwarded to people who were not even expecting a video.
-- K-Pop — Sharp, synchronized choreography. The contrast between precise K-Pop moves and baby proportions creates a result that is both technically impressive and deeply funny.
-
-If you are sharing to a broader family audience — grandparents, aunts and uncles, extended family group chats — Bollywood and Salsa are good starting points. If you are posting to social media for a younger audience, TikTok Viral and Hip-Hop are the better starting points.
-
-### Ideas for Sharing Baby Dance Videos
-
-Baby dance videos perform extremely well on social media and in personal sharing contexts alike. A few ways people use them:
-
-- Family group chats: Save to camera roll, send via iMessage or WhatsApp. Grandparents reliably react well to these.
-- Birth announcements and milestone celebrations: A dance video of a newborn or a baby hitting a milestone (first birthday, first steps) makes for a memorable shareable moment.
-- Social media accounts: If you run an account for your baby or family, AI dance videos are a consistent source of high-engagement content with minimal effort.
-- Personalized gifts: Create a dance video using a baby photo and share it as part of a birthday or holiday message to family members who might not otherwise know about the app.
-
-### What Does It Cost?
-
-Videos use coins (◆): one-time coin packs start at $3.99 (US), and Creation Weekly is $11.99 a week in the US with 4,000 coins a week; eligible new subscribers may get the first week for $2.99 (US) with 1,200 coins. A Regular video uses 250 coins in app version 5.38 and later (150 coins in earlier versions). The App Store shows the price for your country.
-
-### Make Your First Baby Dance Video
-
-Download Danceify, tap the BABY tab, pick a dance style, choose a good photo, and see what the AI produces. Creation Weekly or a coin pack from $3.99 gets you started, it takes a few minutes start to finish, and the result is genuinely something worth sending to your family.
-
-Danceify is available on iOS. Creation Weekly: $11.99/week (US), no free trial; eligible new subscribers may get the first week for $2.99. Cancel anytime.
-
-### Questions people ask
-
 Can AI make my baby dance from a photo?
 
 Yes. Danceify, an iPhone app, turns one photo of a baby into a 10-second dance video. Tap BABY on Home, pick a style, choose the photo and a track, and tap CREATE.
-
-What baby photo works best?
-
-One baby per photo, face toward the camera, whole body visible, bright even light, a simple background, and a recent in-focus photo from your camera roll.
-
-Which dance styles work best for babies?
-
-Hip-hop, TikTok Viral, Bollywood, Salsa and K-Pop are good starting points. All 17 styles work with the BABY tab.
 
 Is it safe to upload a photo of my baby?
 
 Danceify's privacy policy says an uploaded photo is kept only while the video is being made and is deleted from its storage when the video is finished, fails or is cancelled, normally within minutes; photos are not used to train AI models. Upload a photo of a child only if you are the child's parent or legal guardian.
 
-How much does a baby dance video cost?
+Do I need an account to use Danceify?
 
-Danceify is free to download, with no account, sign-up or email. Videos use coins: one-time coin packs start at $3.99 (US), and Creation Weekly is $11.99 a week in the US with 4,000 coins a week. There is no free trial; eligible new subscribers may get the first week for $2.99 (US) with 1,200 coins. A Regular video uses 250 coins in app version 5.38 and later (150 coins in earlier versions). The App Store shows the price for your country.
+No. There is no account, sign-up or email. Purchases go through your Apple Account.
 
-### Related Articles
+Does Danceify work on Android?
 
-- Dancing baby video — the short answer, with the app's real baby previews
-- How to Make an AI Dance Video in 2026 — Full Step-by-Step Guide
-- How to Make Your Dog Dance With AI — Pet Dance Videos
-- How to Make an AI Dance Video From a Photo (2026): Free Download, Coin Packs From $3.99
-- AI Pet Dance Video Guide — Dogs and Cats
+No. Danceify: AI Dog & Cat Dance is an iPhone app (it also runs on iPad) on the Apple App Store (ID 6760788471). There is no Android version and no web version. The finished video is a normal video file, so you can send it to anyone.
 
-### Photo in. Dance out.
+### Related guides
 
-Tap BABY on Home, pick a style, choose the photo and a track, and tap CREATE.
+- AI pet dance videos: how dogs and cats dance
+- Danceify pricing explained
+- How to make a TikTok dance video from a photo
+- Christmas dance video from a photo
+- Is Danceify on Android?
+- 5 Best AI Dance Video Generators in 2026
 
----
-
-# Dog Dance Video Tips: Best Photos and Styles | Danceify
-
-URL: https://danceifyapp.com/blog/make-dog-dance-video.html
-Updated: 2026-11-30
-
-Photo tips and dance styles for making your dog dance with Danceify, an iPhone app that turns one dog photo into a 10-second dance video in 17 styles.
-
-AI Pet Dance Videos · Updated November 10, 2026 · 5 min read
-
-## Dog dance video tips: best photos and styles
-
-Danceify, an iPhone app, turns one photo of your dog into a 10-second dance video; see make my dog dance video. It works for cats too: AI cat dance. This guide is about getting the best result.
-
-Download for iPhone
-
-5.0 ★ App Store (US) · 12 ratings · as of Nov 30, 2026
-
-If you have ever watched your dog do literally anything and thought "this needs to be a dance video," you are in the right place. AI dance video generators can now take a single photo of your dog and produce a video of them performing real choreography — standing upright, moving to the beat, looking unmistakably like your actual dog. The results are the kind of content people immediately screenshot and send to their group chats.
-
-This guide covers how to use Danceify — an iOS app with a dedicated dog mode — to create AI pet dance videos in a few minutes. It is free to download and no account is required. If you have been searching for a "make my dog dance app," this is it.
-
-### How to Make a Dog Dance Video — Step by Step
-
-#### 01 Download Danceify
-
-Download Danceify from the App Store. It is free to install and no account is required. Videos use coins (◆): one-time coin packs start at $3.99 (US), and Creation Weekly is $11.99 a week in the US with 4,000 coins a week; eligible new subscribers may get the first week for $2.99 (US) with 1,200 coins. A Regular video uses 250 coins in app version 5.38 and later (150 coins in earlier versions). The App Store shows the price for your country.
-
-#### 02 Tap the DOG Tab
-
-On Home, tap the DOG tab (the tabs are DOG, CAT, BABY and ADULT). This is not just a label — it tells the AI to apply dog-specific body proportions, movement physics, and limb placement. The result is a video where your dog moves in a way that actually looks right for their body type rather than a warped human approximation.
-
-#### 03 Choose a Dance Style
-
-Pick from 17 dance styles, including EDM Shuffle. The AI will choreograph your dog performing that style with movements adapted to their body type. See the section below for a few styles to start with. Every style produces a unique video, so if you love your first result, it is worth trying a different style on the same photo.
-
-#### 04 Upload a Photo of Your Dog and Pick a Track
-
-Pick a photo from your camera roll. The best dog photos for AI dance videos are clear, well-lit, and show your dog looking roughly toward the camera. Front-facing or slight angle shots work best. Aim for a photo where your dog's whole body is visible. One dog per photo — if your pup shares the frame with other pets or people, crop them out first. Then pick a track in the MUSIC row.
-
-#### 05 Tap CREATE and Wait
-
-Tap CREATE and let the AI do its thing. The AI preserves your dog's specific appearance: their coloring, markings, ear shape, and fur texture all come through in the final video.
-
-#### 06 Save and Share
-
-Your video comes with the track you picked before tapping CREATE; you can change it on the player. Save it to your camera roll. Videos are formatted for vertical social media — they are ready to post directly to TikTok, Instagram Reels, or wherever you want to share them.
-
-### Tips for Getting the Best Dog Photos
-
-The photo you choose has a big impact on the final video quality. A great photo means the AI has accurate information about your dog's appearance and can produce a more convincing result. Here is what to look for:
-
-#### Tip: Go for Natural Lighting
-
-Outdoor photos in daylight are ideal. If you are shooting indoors, position your dog near a window. Soft, even light lets the AI clearly read your dog's features — fur color, facial markings, and eye placement all come through better without harsh shadows or yellow indoor light casting a tint.
-
-#### Tip: Get the Face in Frame
-
-The AI needs a clear view of your dog's face to preserve their identity in the video. A photo where your dog is looking at the camera (or close to it) gives the best result. Avoid photos where their face is turned away, buried in a blanket, or partially cut off by the edge of the frame.
-
-#### Tip: Show the Whole Body
-
-Use a photo that shows your dog's whole body, sitting or standing; the app stands them up for the dance. Full-body photos tend to produce the most natural-looking movement because the AI has the complete shape of your dog to reference when generating the dance.
-
-#### Tip: Skip the Blurry Action Shots
-
-That mid-run photo of your dog is adorable, but motion blur makes it harder for the AI to reconstruct a clean representation of your dog's appearance. Use a still, in-focus photo. Most camera apps have a portrait mode that works well for this.
-
-#### Tip: Avoid Costumes and Accessories
-
-Photos where your dog is wearing a Halloween costume, glasses, or a complicated harness can confuse the AI about your dog's actual body shape. A plain photo of your dog as they normally look will produce better results than one with a lot of added props.
-
-### Which Dance Styles Work Best for Dogs
-
-All 17 dance styles are available for dog videos, and they all produce entertaining results — here are a few to start with:
-
-- Hip-Hop — The loose, groove-based movements translate really well to dog body mechanics. The result tends to look both convincing and hilarious in equal measure.
-- Salsa — Hip-swinging Latin footwork on a dog. The rhythm-forward choreography gives the AI a lot to work with.
-- TikTok Viral — Built for social media sharing.
-- K-Pop — The sharp, synchronized choreography looks unexpectedly good on dogs. The contrast between the precise moves and the dog subject is part of what makes it funny.
-- Samba — High energy and rhythmically dense.
-
-Want a TikTok dance? Pick TikTok.
-
-The best way to find your favorite is to try a few — each style generates a completely different video from the same photo.
-
-### Why Dog Dance Videos Do So Well on Social Media
-
-There is a reason AI pet dance videos rack up views. Dogs have enormous built-in appeal on social media, and the novelty of watching your specific dog performing choreographed dance moves creates the kind of "I have to show this to someone" moment that drives sharing. The videos are short, surprising, and deeply personal — it is not just any dog dancing, it is your dog.
-
-Videos generated with the TikTok Viral style are formatted and paced for short-form social content. If you want to build an audience for your dog's social account (yes, that is a real thing), AI dance videos are an easy way to produce regular, high-quality content without needing any filming or editing skills.
-
-### What It Costs
-
-Videos use coins (◆): one-time coin packs start at $3.99 (US), and Creation Weekly is $11.99 a week in the US with 4,000 coins a week; eligible new subscribers may get the first week for $2.99 (US) with 1,200 coins. A Regular video uses 250 coins in app version 5.38 and later (150 coins in earlier versions). The App Store shows the price for your country.
-
-### Ready to See Your Dog Dance?
-
-Download Danceify, grab a good photo of your dog, and use Creation Weekly or a coin pack from $3.99 to see what AI pet dance videos actually look like. The whole process takes a few minutes.
-
-Danceify is available on iOS. Creation Weekly: $11.99/week (US), no free trial; eligible new subscribers may get the first week for $2.99. Cancel anytime.
-
-### Questions people ask
-
-Can I make my dog dance with AI?
-
-Yes. Danceify, an iPhone app, turns one photo of your dog into a 10-second dance video. Tap DOG on Home, pick one of 17 styles, choose the photo and a track, and tap CREATE.
-
-Which dog photo works best?
-
-One dog per photo, looking toward the camera, whole body visible (sitting or standing), in natural light, without costumes or motion blur.
-
-Which dance styles are best for dogs?
-
-Hip-hop, Salsa, TikTok Viral, K-Pop and Samba are good starting points. All 17 styles work with dogs.
-
-Does it work for cats too?
-
-Yes. Tap CAT on Home instead of DOG. The same 17 styles are available.
-
-How much does a dog dance video cost?
-
-Danceify is free to download, with no account, sign-up or email. Videos use coins: one-time coin packs start at $3.99 (US), and Creation Weekly is $11.99 a week in the US with 4,000 coins a week. There is no free trial; eligible new subscribers may get the first week for $2.99 (US) with 1,200 coins. A Regular video uses 250 coins in app version 5.38 and later (150 coins in earlier versions). The App Store shows the price for your country.
-
-### Related Articles
-
-- Make my dog dance video — the short answer, with the app's real dog previews
-- How to Make an AI Dance Video in 2026 — Full Step-by-Step Guide
-- How to Make an AI Dance Video From a Photo (2026): Free Download, Coin Packs From $3.99
-- Make Your Baby Dance With AI — Adorable Baby Dance Videos
-- AI Pet Dance Video Guide — Dogs and Cats
-
-### Photo in. Dance out.
-
-Tap DOG on Home, pick one of 17 styles, choose the photo and a track, and tap CREATE.
+On an iPhone or iPad, download Danceify: AI Dog & Cat Dance, tap DOG, CAT, BABY or ADULT on Home, pick one of the 17 dance styles, choose one photo and a track, and tap CREATE.
 
 ---
 
 # AI Pet Dance Videos: How Dogs and Cats Dance | Danceify
 
 URL: https://danceifyapp.com/blog/ai-pet-dance-video.html
-Updated: 2026-11-30
+Updated: 2026-12-14
 
 How Danceify, an iPhone app, makes a dog or cat dance from one photo: photo tips, the 17 dance styles and ideas for sharing. Free to download, no account.
 
-Danceify Pet Guide · Updated November 10, 2026 · 5 min read
+Danceify Pet Guide · Updated December 14, 2026 · 6 min read
 
 ## AI pet dance videos: how dogs and cats dance
 
@@ -2575,98 +2093,109 @@ Download for iPhone
 
 5.0 ★ App Store (US) · 12 ratings · as of Nov 30, 2026
 
-Your dog does not know how to salsa. Your cat has never attempted the Irish jig. But with AI, both of them can — and the results are surprisingly convincing. Danceify's pet dance feature takes a single photo of your dog or cat and generates a video of them performing choreographed dance moves, standing upright on their hind legs, while preserving their actual breed, fur, markings, and identity.
+Your dog does not know how to salsa, and your cat has never tried an Irish jig. Danceify takes one photo of a dog or a cat and makes a 10-second video of that pet dancing, up on its hind legs, with its own fur, markings and face.
 
-This guide covers everything you need to know about making AI pet dance videos: how the technology works, what photos produce the best results, which dance styles look great on pets, and creative ways to use the videos once they are made.
+This guide covers how pet dancing works, the steps, the photo to use, which styles to start with and what people do with the videos. The app is free to download, with no account.
 
-### How Pet Dancing Works
+### How pet dancing works
 
-When you pick a dance style and upload a photo of a dog or cat, the AI does several things at once:
+- Up on the hind legs. Your pet can sit or stand in the photo: the app stands it up on its hind legs for the dance.
+- Still your pet. The video keeps the breed, the fur color, the markings, the ears and the face of the pet in the photo.
+- A dance written for a pet. Each style has its dance written for a dog or a cat on two legs, with the front paws doing the arm work.
+- A tab for each. Dogs and cats have their own tabs on Home. Tap the one that matches your photo: the wrong tab gives a poor result.
 
-- Identity extraction — The AI analyzes your pet's breed, fur color, markings, ear shape, face structure, and overall appearance. These features are preserved throughout the dance video so the output genuinely looks like your pet.
-- Bipedal rendering — Dogs and cats are rendered standing upright on their hind legs. This is not a simple cutout pasted onto a human body. The AI generates a natural-looking bipedal version of your pet with proportions that match their actual build.
-- Species-specific choreography — The dance moves are adapted for animal body mechanics. A dog doing hip-hop moves differently than a human doing hip-hop. The choreography accounts for paw structure, tail movement, and body proportions specific to dogs and cats.
-- Style application — All 17 dance styles work with pet subjects. The AI adjusts the intensity and movement range to look natural on a four-legged animal rendered in a standing pose.
+The result is a 10-second vertical video of your pet dancing.
 
-The end result is a 10-second video of your pet dancing with fluid, natural-looking movement that maintains their visual identity throughout.
+### The steps for a dog or a cat
 
-### Best Practices for Pet Photos
+Five steps, on an iPhone or iPad. The step-by-step guide goes through each one in full.
 
-The quality of your pet dance video depends heavily on the source photo. Here is what works best:
+#### 01 Tap DOG or CAT
 
-#### Face the Camera
+On Home, tap the tab for your pet (the tabs are DOG, CAT, BABY and ADULT).
 
-Use a photo where your pet is looking toward the camera. The AI needs a clear view of their face to preserve identity in the video. Head-on shots work best — side profiles give the AI less to work with and can produce less recognizable results.
+#### 02 Pick a dance style
 
-#### Good Lighting, Clear Detail
+One of the 17 dance styles, or, for the 2026 holidays, Jingle Bells, which adds a Santa hat.
 
-Well-lit photos with visible fur texture and markings produce the best identity preservation. Natural outdoor light is ideal. Avoid dark indoor shots where your pet is backlit or in shadow — the AI needs to see color and detail to reproduce it accurately.
+#### 03 Add one photo and pick a track
 
-#### One Pet Per Photo
+Choose one photo of your pet from your camera roll, then pick a track in the MUSIC row.
 
-Upload a photo with only one dog or one cat. If you have multiple pets and want them both to dance, make separate videos for each. Group pet photos confuse the AI about which subject to animate.
+#### 04 Tap CREATE
 
-#### Show the Full Animal
+The 10-second video is ready in a few minutes. It comes with the track you picked; you can change it on the player.
 
-Show your pet's whole body, sitting or standing: it gives the AI your pet's build for the bipedal rendering, and the app stands them up for the dance.
+#### 05 Save and share
 
-#### Avoid Costumes and Accessories
+Save the video to your camera roll. It is a vertical video, ready for TikTok, Instagram Reels and Stories.
 
-Hats, sweaters, bandanas, and other accessories can confuse the identity preservation. The AI might incorporate the clothing into the dancing version in unexpected ways. For the cleanest results, use a photo of your pet without outfits.
+### Photo tips for dogs and cats
 
-### All 17 Styles Work With Pets
+The photo decides most of the result. A clear, front-facing, full-body shot gives the most convincing dancer.
 
-Every dance style in Danceify is compatible with dog and cat subjects. Some styles tend to produce particularly entertaining results:
+#### Face the camera
 
-- Salsa — The hip movement translates hilariously well to a standing dog. The footwork looks surprisingly natural with paws.
-- Hip-Hop — Grooves and isolations work great on both dogs and cats. The attitude comes through even in animal form.
-- K-Pop — The sharp, precise choreography creates an uncanny sense of your pet actually performing a routine.
-- Ballet — Graceful movements on a cat are oddly fitting. Cats already have that kind of poise.
-- TikTok Viral — Trending moves performed by your pet are instant social media gold.
-- Country Line — A dog in a line dance formation is pure comedy.
-- Bollywood — The expressive, high-energy moves give dogs and cats a dramatic flair that is genuinely entertaining.
-- Irish Dance — The rapid footwork on tiny paws is absurd and delightful in equal measure.
+Use a photo where your pet is looking toward the camera, so the face is clear. A face turned away, buried in a blanket or cut off by the edge of the frame gives the app less to keep.
 
-The remaining styles — EDM Shuffle, Samba, Greek Dance, Tango, Flamenco, Reggaeton, Swing, Belly Dance, and Hula — all produce quality results. Experiment to find which style matches your pet's personality best.
+#### Good light
 
-### Fun Ways to Use Pet Dance Videos
+Outdoor daylight is ideal; indoors, a spot near a window. Soft, even light shows the fur color and the markings. Avoid dark or backlit shots.
 
-#### Birthday and Holiday Cards
+#### The whole body
 
-Send a video of your dog doing the salsa as a birthday greeting. It beats a static card every time. Works for holidays, anniversaries, get-well messages, or any occasion where you want to make someone smile. The personal touch of using your actual pet — their actual face, their actual fur — makes it genuinely special rather than generic.
+Show your pet's whole body, head to paws, sitting or standing. The app stands it up for the dance.
 
-#### Social Media Content
+#### One pet per photo
 
-Pet dance videos are built for sharing. The vertical format is optimized for TikTok, Instagram Reels, and Stories. Dancing pet content consistently performs well on social platforms because it is inherently shareable — people tag friends, send it in group chats, and save it for later. A golden retriever doing K-Pop is hard to scroll past.
+One dog or one cat. For two pets, make two videos. If people or other pets share the frame, crop them out first.
 
-#### Personalized Gifts
+#### A still, sharp photo
 
-Screen-record a pet dance video and include it in a digital photo frame gift. Or compile a few different styles into a montage. For pet lovers, receiving a video of their own dog or cat performing a choreographed dance routine is a gift that lands every time — especially for people who are hard to shop for.
+Skip the mid-run action shot: motion blur hides the detail the app needs. A still, in-focus photo works better.
 
-#### Pet Memorial Content
+#### No costumes
 
-For pets that have passed, a dance video created from a favorite photo can be a meaningful tribute. The identity preservation means it genuinely looks like them — their markings, their face, their build. It is a way to see them full of life and movement one more time.
+Hats, sweaters, bandanas and big harnesses can turn up on the dancing pet in ways you did not expect. A plain photo of your pet as it normally looks gives the cleanest result. For a Santa hat, pick Jingle Bells, which adds one.
 
-#### Family Group Chat Chaos
+### Styles to start with
 
-Drop a video of grandma's cat doing reggaeton into the family group chat and watch the responses roll in. Pet dance videos are the easiest way to win any group text.
+All 17 styles work with dogs and cats, and each makes a different video from the same photo, so a second style on the same photo is worth a try.
 
-### Dogs vs. Cats: How the AI Handles Them Differently
+- Hip-hop: loose, groove-based moves. A good first pick for a dog.
+- Salsa: hip movement and quick footwork, on two paws.
+- K-Pop: sharp, exact moves; the contrast with a pet is what makes it funny.
+- TikTok: made for sharing.
+- Ballet: slow and graceful. It suits a cat.
+- Country Line: a dog in a line dance.
+- Bollywood: big, expressive moves.
+- Irish: fast footwork on small paws.
 
-While both species are rendered standing on their hind legs, the AI treats dogs and cats differently in several ways:
+The others are EDM Shuffle, Samba, Greek, Tango, Flamenco, Reggaeton, Swing, Belly Dance and Hula. All 17 styles are on one page.
 
-- Body proportions — Dogs tend to have longer limbs relative to torso, while cats have a more compact build. The AI adjusts the bipedal rendering to match each species.
-- Movement quality — Cat choreography tends to be slightly more fluid and precise, reflecting feline movement patterns. Dog choreography often has more energy and bounce.
-- Tail physics — Dog tails wag and move with the rhythm. Cat tails have more independent, swishing motion. The AI handles tail physics separately for each species.
-- Paw rendering — Dog paws and cat paws have different structures, and the AI preserves these differences in the dance movements, especially during footwork-heavy styles.
+### What people do with the videos
 
-Tap the tab that matches your photo, DOG or CAT. The AI uses this to apply the right body mechanics, and the wrong tab will produce poor results.
+#### Birthday and holiday cards
 
-### Get Started
+Send a video of your dog doing the salsa as a birthday greeting, or a holiday one. It is your own pet, with its own face and fur, which a ready-made card cannot offer.
 
-Download Danceify, tap the DOG or CAT tab, pick a style, upload a clear photo, and tap CREATE. Videos use coins (◆): one-time coin packs start at $3.99 (US), and Creation Weekly is $11.99 a week in the US with 4,000 coins a week; eligible new subscribers may get the first week for $2.99 (US) with 1,200 coins. A Regular video uses 250 coins in app version 5.38 and later (150 coins in earlier versions). The App Store shows the price for your country. No account is needed. Try salsa first. Trust us.
+#### Social posts
 
-Free to download. Videos use coins: one-time coin packs from $3.99 (US), or Creation Weekly at $11.99 a week (US) with 4,000 coins a week (eligible new subscribers may get the first week for $2.99 with 1,200 coins). A Regular video uses 250 coins in app version 5.38 and later (150 coins in earlier versions).
+The videos are vertical, so they fit TikTok, Instagram Reels and Stories as they are, and they are easy to pass around a family group chat.
+
+#### Gifts
+
+For someone who loves their pet, make a video from a photo of that pet and send it to them.
+
+#### In memory
+
+Some people make a video from a favorite photo of a pet that has died, to see it moving once more.
+
+### What it costs
+
+Danceify is free to download, with no account, sign-up or email. Videos use coins (◆): one-time coin packs start at $3.99 (US), and Creation Weekly is $11.99 a week in the US with 4,000 coins a week; eligible new subscribers may get the first week for $2.99 (US) with 1,200 coins. A Regular video uses 250 coins in app version 5.38 and later (150 coins in earlier versions). The App Store shows the price for your country.
+
+The pricing guide explains every price.
 
 ### Questions people ask
 
@@ -2690,21 +2219,15 @@ How much does a pet dance video cost?
 
 Danceify is free to download, with no account, sign-up or email. Videos use coins: one-time coin packs start at $3.99 (US), and Creation Weekly is $11.99 a week in the US with 4,000 coins a week. There is no free trial; eligible new subscribers may get the first week for $2.99 (US) with 1,200 coins. A Regular video uses 250 coins in app version 5.38 and later (150 coins in earlier versions). The App Store shows the price for your country.
 
-### Best Dance Styles for Pets
-
-Dogs and cats look great doing Salsa, K-Pop, Hula, and Swing. For something dramatic, try Flamenco or Greek Dance. Browse all 17 styles.
-
-### Related Articles
+### Related guides
 
 - Make my dog dance video — the short answer, with real dog previews
 - AI cat dance — the short answer, with real cat previews
-- How to Make Your Dog Dance With AI
-- How to Make an AI Dance Video — Step-by-Step Guide
-- How to Make an AI Dance Video From a Photo (2026): Free Download, Coin Packs From $3.99
-- Make Your Baby Dance With AI
-- 5 Best AI Dance Video Generators in 2026
+- How to make an AI dance video from a photo
+- Danceify pricing explained
 - TikTok dance for dogs and cats
-- AI dance app without a subscription
+- Christmas dance video from a photo
+- 5 Best AI Dance Video Generators in 2026
 
 ### Photo in. Dance out.
 
@@ -2871,8 +2394,6 @@ Want to see AI dance in action? Start with Salsa, Reggaeton, or Tango. For pets,
 ### Related Articles
 
 - How to Make an AI Dance Video — Step-by-Step Guide
-- How to Make an AI Dance Video From a Photo (2026): Free Download, Coin Packs From $3.99
-- How to Make Your Dog Dance With AI
 - Make Your Baby Dance With AI
 - How to Make Your Dog or Cat Dance With AI
 - Viggle alternative for iPhone

@@ -70,7 +70,9 @@
  *             hidden page is left out of sitemap.xml and of every hreflang set.
  *   redirects The pages merged into another (REDIRECTS: the dog, cat, baby and photo pages, merged
  *             into the app page on Dec 14, 2026, in English and the translations Google is
- *             shown). GitHub Pages cannot answer with an HTTP 301, so the build writes at each old
+ *             shown; and four English-only pages merged the same day, the no-subscription page
+ *             into the pricing guide and three how-to guides into the two that stay). GitHub
+ *             Pages cannot answer with an HTTP 301, so the build writes at each old
  *             address a page that forwards at once: an instant meta refresh (Google reads it as a
  *             permanent redirect), a canonical link to the target and a plain link. Such a file is
  *             not a page of the site: no other step reads it, the sitemap does not list it, and
@@ -361,31 +363,44 @@ function hiddenFromGoogle(rel) {
 // writes at each old address a page that forwards at once: an instant meta refresh, which Google reads as a permanent
 // redirect, a canonical link to the target, and a plain link for anything that follows neither. A language hidden from
 // Google (GOOGLE_HIDDEN_LOCALES) keeps its own four pages.
+//
+// Later the same day four English pages followed, each into a page that already said most of it: the page about using
+// the app without a subscription into the pricing guide (41% of its text was on the facts page), and three of the five
+// how-to guides into the two that stay, one general and one for pets. No translation has these pages, so each entry
+// is marked englishOnly: its old address exists in English alone. An entry without a hash forwards to the page's top.
 const REDIRECTS = {
   'make-my-dog-dance-video/index.html': { to: 'ai-dance-video-app/index.html', hash: 'dog' },
   'ai-cat-dance/index.html': { to: 'ai-dance-video-app/index.html', hash: 'cat' },
   'dancing-baby-video/index.html': { to: 'ai-dance-video-app/index.html', hash: 'baby' },
   'photo-to-dance-video/index.html': { to: 'ai-dance-video-app/index.html', hash: 'people' },
+  'ai-dance-app-without-subscription/index.html': { to: 'blog/danceify-pricing-explained.html', hash: 'no-subscription', englishOnly: true },
+  'blog/ai-dance-video-from-photo-free.html': { to: 'blog/how-to-make-ai-dance-video.html', englishOnly: true },
+  'blog/make-baby-dance-video.html': { to: 'blog/how-to-make-ai-dance-video.html', hash: 'baby', englishOnly: true },
+  'blog/make-dog-dance-video.html': { to: 'blog/ai-pet-dance-video.html', hash: 'tips', englishOnly: true },
 };
-// Where a file forwards to, { rel: the target page's file, hash }, or null for a file that is a page.
+// Whether a REDIRECTS entry has an old address in a language: never in one hidden from Google (it keeps its pages),
+// and an English-only entry in English alone.
+const redirectIn = (r, locale) => !GOOGLE_HIDDEN_LOCALES.has(locale) && (!r.englishOnly || locale === 'en');
+// An address with its chapter, where the entry names one.
+const withHash = (address, hash) => (hash ? `${address}#${hash}` : address);
+// Where a file forwards to, { rel: the target page's file, hash (or none) }, or null for a file that is a page.
 function redirectOf(rel) {
   const { locale, key } = localeOf(rel);
   const r = Object.prototype.hasOwnProperty.call(REDIRECTS, key) ? REDIRECTS[key] : null;
-  if (!r || GOOGLE_HIDDEN_LOCALES.has(locale)) return null;
-  return { rel: (locale === 'en' ? '' : `${locale}/`) + r.to, hash: r.hash };
+  if (!r || !redirectIn(r, locale)) return null;
+  return { rel: (locale === 'en' ? '' : `${locale}/`) + r.to, hash: r.hash || '' };
 }
-// Every old address: each REDIRECTS path in English and in each translation Google is shown.
+// Every old address: each REDIRECTS path in English and, unless it is English-only, in each translation Google is shown.
 function redirectRels() {
   const out = [];
   for (const loc of ['en', ...LOCALE_DIRS]) {
-    if (GOOGLE_HIDDEN_LOCALES.has(loc)) continue;
-    for (const key of Object.keys(REDIRECTS)) out.push((loc === 'en' ? '' : `${loc}/`) + key);
+    for (const key of Object.keys(REDIRECTS)) if (redirectIn(REDIRECTS[key], loc)) out.push((loc === 'en' ? '' : `${loc}/`) + key);
   }
   return out;
 }
 // The forwarding page of an old address; target is the loaded page it forwards to (its title names the link).
 function redirectHtml(rel, target) {
-  const to = `${target.url}#${redirectOf(rel).hash}`;
+  const to = withHash(target.url, redirectOf(rel).hash);
   return [
     '<!DOCTYPE html>',
     `<html lang="${target.lang}">`,
@@ -411,7 +426,7 @@ function withMerged(groups, key) {
   if (!r) return group;
   for (const loc of LOCALE_ORDER) {
     const t = (groups.get(r.to) || {})[loc];
-    if (!group[loc] && t && !GOOGLE_HIDDEN_LOCALES.has(loc)) group[loc] = { ...t, urlPath: `${t.urlPath}#${r.hash}` };
+    if (!group[loc] && t && redirectIn(r, loc)) group[loc] = { ...t, urlPath: withHash(t.urlPath, r.hash) };
   }
   return group;
 }
@@ -2198,7 +2213,7 @@ function check(pages, groups, exclude, opts = {}) {
         const no = served(target);
         if (no) problems.push(`${p.rel}: link to ${raw} ${no}`);
         const moved = redirectOf(target.slice(1));
-        if (moved) problems.push(`${p.rel}: link to ${raw}, a page merged into /${moved.rel.replace(/(^|\/)index\.html$/, '$1')}#${moved.hash}: link that address`);
+        if (moved) problems.push(`${p.rel}: link to ${raw}, a page merged into ${withHash('/' + moved.rel.replace(/(^|\/)index\.html$/, '$1'), moved.hash)}: link that address`);
       }
     }
     // a VideoObject names its file's own URL: no #fragment (a film starts on its poster's frame by data-start, never
@@ -2364,7 +2379,7 @@ function check(pages, groups, exclude, opts = {}) {
       const no = target && served(target);
       if (no) problems.push(`${f}: ${raw} ${no}`);
       const moved = target && redirectOf(target.slice(1));
-      if (moved) problems.push(`${f}: ${raw} is a page merged into /${moved.rel.replace(/(^|\/)index\.html$/, '$1')}#${moved.hash}: name that address`);
+      if (moved) problems.push(`${f}: ${raw} is a page merged into ${withHash('/' + moved.rel.replace(/(^|\/)index\.html$/, '$1'), moved.hash)}: name that address`);
     }
   }
   // The one stylesheet's own files (the fonts): each url() is a file the site serves, letter case included.
@@ -2396,7 +2411,10 @@ function check(pages, groups, exclude, opts = {}) {
     const target = pages.find((p) => p.rel === redirectOf(rel).rel);
     if (!target) problems.push(`${rel} forwards to ${redirectOf(rel).rel}, which is not a page`);
     else if (hiddenFromGoogle(target.rel)) problems.push(`${rel} forwards to ${target.rel}, a page hidden from Google`);
-    else if (!exists(rel) || read(rel) !== redirectHtml(rel, target)) problems.push(`${rel}: not the forwarding page the build writes (to ${target.url}#${redirectOf(rel).hash}); run the build`);
+    else if (!exists(rel) || read(rel) !== redirectHtml(rel, target)) problems.push(`${rel}: not the forwarding page the build writes (to ${withHash(target.url, redirectOf(rel).hash)}); run the build`);
+    // the chapter it names is on the target page (without it the visitor would land at the page's top, unannounced)
+    const chapter = redirectOf(rel).hash;
+    if (target && chapter && !new RegExp(`\\sid="${chapter}"`).test(target.html)) problems.push(`${rel} forwards to ${target.rel}#${chapter}, and that page has no id="${chapter}"`);
   }
   // Sitemap covers every page.
   if (exists('sitemap.xml')) {

@@ -632,7 +632,7 @@
     "ja": "犬のダンス動画のコツ",
     "ko": "강아지 춤 영상 팁",
     "pt-br": "Dicas: cachorro dançando",
-    "context": "Footer link (Guides column, the home’s and subject pages’ form) to the English guide /blog/make-dog-dance-video.html. Guides are English: mark per lang.english_marker. One line at 1024 (28 characters). ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide). Locale values (all 7) are the bare name: the builder appends lang.english_marker (see its context).",
+    "context": "Footer link (Guides column, the home’s and subject pages’ form) to the English pet guide's photo tips, /blog/ai-pet-dance-video.html#tips (the dog guide was merged into it on Dec 14, 2026). Guides are English: mark per lang.english_marker. One line at 1024 (28 characters). ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide). Locale values (all 7) are the bare name: the builder appends lang.english_marker (see its context).",
     "max": 28
   },
   "page.guide.pet": {
@@ -716,7 +716,7 @@
     "ja": "サブスクなしで使う",
     "ko": "구독 없이 이용하기",
     "pt-br": "Sem assinatura",
-    "context": "Footer link (Guides column, the form most pages carry) to the English page /ai-dance-app-without-subscription/. As page.guide.dog_tips. ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide). Locale values (all 7) are the bare name: the builder appends lang.english_marker (see its context).",
+    "context": "Footer link (Guides column, the form most pages carry) to the English pricing guide's part on it, /blog/danceify-pricing-explained.html#no-subscription (the page was merged into the guide on Dec 14, 2026). As page.guide.dog_tips. ja/ko: count each CJK character as 2 toward max (in the text faces a CJK character is about 2 Latin characters wide). Locale values (all 7) are the bare name: the builder appends lang.english_marker (see its context).",
     "max": 28
   },
   "page.viggle.name": {
