@@ -37,9 +37,12 @@
  *
  * Steps (all idempotent: running twice changes nothing the second time):
  *   hreflang  For every page group (an English page and its translations at the same path
- *             under de/ fr/ it/ es/ pt-br/ ko/ ja/) with 2+ members, writes the full set of
+ *             under de/ fr/ it/ es/ pt-br/ ko/ ja/) with 2+ members, writes the set of
  *             <link rel="alternate" hreflang> tags (+ x-default = the English page, + the
- *             og:locale:alternate tags) between <!-- hreflang:start --> / <!-- hreflang:end -->
+ *             og:locale:alternate tags) of the members Google is shown (English, German,
+ *             Japanese and Portuguese; a page hidden from Google names no alternate and is
+ *             named by none, and keeps only its content-language meta) between
+ *             <!-- hreflang:start --> / <!-- hreflang:end -->
  *             right after the canonical link (the block starts with a content-language meta,
  *             which Bing reads as a language signal), and fills the footer language row between
  *             <!-- footer-langs:start --> (or "footer-langs:start home", the home page's group,
@@ -59,11 +62,12 @@
  *             (tools/rating.mjs) in the page's language: "5.0 ★ App Store (US) · 12 ratings · as of
  *             Nov 27, 2026", with &nbsp; inside each phrase and before each '·', so it breaks only
  *             after a '·'. Text only, never AggregateRating.
- *   googlebot The pages hidden from Google only (GOOGLE_HIDDEN_PAGES: the five comparison pages,
- *             Dec 14, 2026) carry <meta name="googlebot" content="noindex"> right after their
- *             robots meta, which still says index, follow: Bing, the AI assistants' crawlers and
+ *   googlebot The pages hidden from Google only (GOOGLE_HIDDEN_PAGES: the five comparison pages;
+ *             GOOGLE_HIDDEN_LOCALES: every page in Spanish, French, Italian and Korean; Dec 14,
+ *             2026) carry <meta name="googlebot" content="noindex"> right after their robots
+ *             meta, which still says index, follow: Bing, the AI assistants' crawlers and
  *             visitors read the page as before. No other page carries a googlebot meta, and a
- *             hidden page is left out of sitemap.xml.
+ *             hidden page is left out of sitemap.xml and of every hreflang set.
  *   schema    Rewrites the Organization (#org) and MobileApplication (#app) nodes of each
  *             page's JSON-LD @graph from the single definition below (marked with
  *             <!-- schema:org --> above the script; the app node carries no date: a date on
@@ -130,7 +134,9 @@
  * files' URLs, site.css's url()s, the web manifest's icons, logo.png and the icon files, and the
  * sitemap's coverage (every page but 404.html and the pages hidden from Google, and none of
  * those); a FAQPage block on the FAQ page and its translations and on no other page; the googlebot
- * meta on the pages hidden from Google and on no other. On a page on the new system (every page
+ * meta on the pages hidden from Google and on no other; exactly one canonical link, to the page
+ * itself (none on 404.html); the hreflang sets (none on a hidden page; elsewhere the page itself,
+ * only pages Google is shown, x-default the English one, and every page named naming it back). On a page on the new system (every page
  * with --strict) also: robots
  * max-image-preview:large (noindex on 404.html), no HowTo, every FAQPage question visible in
  * <main>, a data-event naming "appstore" on every App Store link, og:image width, height and alt,
@@ -236,7 +242,7 @@ const WEBSITE = {
 // The node carries no dateModified. Until Dec 14, 2026 it carried the newest English page's date, so an edit to one
 // page re-dated the structured data of every page (95 pages on Dec 5, 13 and 14). A page has one date, its own: the
 // WebPage node's, which follows the page's words (pageDate).
-function appNode() {
+function appNode(rel) {
   return {
     '@type': 'MobileApplication',
     '@id': `${SITE}/#app`,
@@ -263,9 +269,14 @@ function appNode() {
     publisher: { '@id': `${SITE}/#org` },
     author: DEVELOPER,
     creator: DEVELOPER,
-    // danceify.app is another developer's site and app, not this one (Dec 5, 2026).
-    disambiguatingDescription:
-      'Danceify: AI Dog & Cat Dance, App Store ID 6760788471, made by developer Jason Loomis, with the website danceifyapp.com. It is not the app promoted at danceify.app, which is a different developer\'s app.',
+    // danceify.app is another developer's site and app, not this one (Dec 5, 2026). The note is in the structured data
+    // of the facts page alone, where the page says the same to its readers (it was on every page until Dec 14, 2026).
+    ...(rel === 'about/index.html'
+      ? {
+          disambiguatingDescription:
+            'Danceify: AI Dog & Cat Dance, App Store ID 6760788471, made by developer Jason Loomis, with the website danceifyapp.com. It is not the app promoted at danceify.app, which is a different developer\'s app.',
+        }
+      : {}),
     description:
       'An AI dance video maker and generator app for iPhone (it also runs on iPad) that makes your dog, cat, pet, baby or any photo of you dance: one photo becomes a 10-second dance video in 17 dance styles, plus Premium themed templates and, for the 2026 holidays, a Jingle Bells dance with a Santa hat added and a custom holiday dance where you pick the hat or costume, the scene, the song and the dance. Free to download; no account, sign-up or email.',
     inLanguage: ['en', 'ja', 'es', 'pt-BR', 'ko', 'de', 'fr', 'it'],
@@ -319,9 +330,18 @@ const GOOGLE_HIDDEN_PAGES = new Set([
   'viggle-alternative/index.html',
   'wigglepet-alternative/index.html',
 ]);
+// The translations Google is shown (fix 3, Dec 14, 2026). The site has seven pages in seven more languages, and
+// Google's spam policy names translated pages made at scale. So Google sees the languages of the three countries that
+// bring the app the most installs after the United States (Apple's daily sales reports, first-time downloads, Oct 14
+// to Dec 12, 2026: Brazil 254, Japan 167, Germany 110; the next single country is France with 61): Portuguese
+// (Brazil), Japanese and German. Every page in a language listed here is hidden from Google exactly as the comparison
+// pages are (the googlebot meta, no place in sitemap.xml) and takes no part in any hreflang set. It stays on the site,
+// in the footer language rows and in llms.txt, for visitors, Bing and the AI assistants. To show a language to Google
+// again, take it off this list and build.
+const GOOGLE_HIDDEN_LOCALES = new Set(['es', 'fr', 'it', 'ko']);
 const GOOGLEBOT_TAG = '<meta name="googlebot" content="noindex">';
 function hiddenFromGoogle(rel) {
-  return GOOGLE_HIDDEN_PAGES.has(rel);
+  return GOOGLE_HIDDEN_PAGES.has(rel) || GOOGLE_HIDDEN_LOCALES.has(localeOf(rel).locale);
 }
 
 // The googlebot meta of a page: ours right after the robots meta on a hidden page, none on any other.
@@ -806,15 +826,23 @@ function buildGroups(pages) {
 // ---------------------------------------------------------------------------
 // Step: hreflang + language switcher
 // ---------------------------------------------------------------------------
+// The members of a page group that Google is shown, in LOCALE_ORDER.
+function shownLocales(group) {
+  return LOCALE_ORDER.filter((loc) => group[loc] && !hiddenFromGoogle(group[loc].rel));
+}
+
 function hreflangBlock(group, page) {
   // Bing reads the content-language meta as a language signal (it calls hreflang a weak one).
   const lines = ['<!-- hreflang:start -->', `<meta http-equiv="content-language" content="${LOCALES[page.locale].hreflang}">`];
-  for (const loc of LOCALE_ORDER) {
-    if (group[loc]) lines.push(`<link rel="alternate" hreflang="${LOCALES[loc].hreflang}" href="${group[loc].url}">`);
-  }
-  if (group.en) lines.push(`<link rel="alternate" hreflang="x-default" href="${group.en.url}">`);
-  for (const loc of LOCALE_ORDER) {
-    if (group[loc] && loc !== page.locale) lines.push(`<meta property="og:locale:alternate" content="${LOCALES[loc].og}">`);
+  // The set holds only the pages Google is shown. A page hidden from Google names no alternate and is named by none
+  // (an hreflang link to a page Google may not index is a broken set); it keeps its content-language meta.
+  const shown = hiddenFromGoogle(page.rel) ? [] : shownLocales(group);
+  if (shown.length >= 2) {
+    for (const loc of shown) lines.push(`<link rel="alternate" hreflang="${LOCALES[loc].hreflang}" href="${group[loc].url}">`);
+    if (shown.includes('en')) lines.push(`<link rel="alternate" hreflang="x-default" href="${group.en.url}">`);
+    for (const loc of shown) {
+      if (loc !== page.locale) lines.push(`<meta property="og:locale:alternate" content="${LOCALES[loc].og}">`);
+    }
   }
   lines.push('<!-- hreflang:end -->');
   return lines.join('\n');
@@ -1534,8 +1562,8 @@ function applySchema(page, ctx) {
     const siteIdx = graph.findIndex((n) => n['@id'] === `${SITE}/#website`);
     if (siteIdx >= 0) graph[siteIdx] = WEBSITE;
     const appIdx = graph.findIndex((n) => n['@id'] === `${SITE}/#app`);
-    if (appIdx >= 0) graph[appIdx] = appNode();
-    else graph.splice(orgIdx + 1, 0, appNode());
+    if (appIdx >= 0) graph[appIdx] = appNode(page.rel);
+    else graph.splice(orgIdx + 1, 0, appNode(page.rel));
     const wp = pageNodeOf(graph);
     if (wp) {
       // The page's own <title> and meta description, so they cannot drift from the page.
@@ -1556,7 +1584,7 @@ function applySchema(page, ctx) {
     const graph = [
       ORG,
       WEBSITE,
-      appNode(),
+      appNode(page.rel),
       {
         '@type': 'WebPage',
         '@id': `${page.url}#webpage`,
@@ -1631,11 +1659,10 @@ function buildSitemap(pages, groups) {
     out.push(`    <loc>${p.url}</loc>`);
     out.push(`    <lastmod>${p.date}</lastmod>`);
     const group = groups.get(p.key) || {};
-    if (Object.keys(group).length >= 2) {
-      for (const loc of LOCALE_ORDER) {
-        if (group[loc]) out.push(`    <xhtml:link rel="alternate" hreflang="${LOCALES[loc].hreflang}" href="${group[loc].url}"/>`);
-      }
-      if (group.en) out.push(`    <xhtml:link rel="alternate" hreflang="x-default" href="${group.en.url}"/>`);
+    const shown = shownLocales(group);
+    if (shown.length >= 2) {
+      for (const loc of shown) out.push(`    <xhtml:link rel="alternate" hreflang="${LOCALES[loc].hreflang}" href="${group[loc].url}"/>`);
+      if (shown.includes('en')) out.push(`    <xhtml:link rel="alternate" hreflang="x-default" href="${group.en.url}"/>`);
     }
     out.push('  </url>');
   }
@@ -1995,6 +2022,7 @@ function check(pages, groups, exclude, opts = {}) {
   const undatedClips = []; // VideoObjects with no uploadDate: clips the launch brings, while LAUNCH_DATE is unset
   // a file exists only as written, letter case included (GitHub Pages is case-sensitive, this disk is not)
   const exists = (p) => existsExact(p);
+  const byUrl = new Map(pages.map((p) => [p.url, p]));
   // a file the site names is served only when it is there letter for letter, git tracks it and no segment of its path
   // is a dot-folder, shots or node_modules (refProblem): the reason it is not, or null
   const served = (p) => refProblem(p);
@@ -2046,6 +2074,9 @@ function check(pages, groups, exclude, opts = {}) {
     else if (ib[0] !== iconBlock()) problems.push(`${p.rel}: the icon block differs from the tool's; run the build`);
     // the Smart App Banner, on every page
     if (!/<meta name="apple-itunes-app" content="app-id=6760788471">/.test(p.html)) problems.push(`${p.rel}: no <meta name="apple-itunes-app" content="app-id=6760788471"> (the Smart App Banner)`);
+    // exactly one canonical link, to the page itself (in any spelling of the tag); none on the error page
+    const canonicals = [...p.html.matchAll(/<link\b[^>]*\brel\s*=\s*["']?canonical\b[^>]*>/gi)];
+    if (p.rel === '404.html' ? canonicals.length : canonicals.length !== 1) problems.push(`${p.rel}: ${canonicals.length} canonical link(s); ${p.rel === '404.html' ? 'the error page has none' : 'a page has exactly one, to itself'}`);
     if (p.rel !== '404.html') {
       if (!p.canonical) problems.push(`${p.rel}: no canonical link`);
       else if (p.canonical !== p.url) problems.push(`${p.rel}: canonical is ${p.canonical}, expected ${p.url}`);
@@ -2060,6 +2091,23 @@ function check(pages, groups, exclude, opts = {}) {
       const target = resolveInternal(p.rel, m[2]);
       const no = target ? served(target) : 'does not resolve to a page';
       if (no) problems.push(`${p.rel}: hreflang ${m[1]} points to ${m[2]}, which ${no}`);
+    }
+    // the hreflang set: none on a page hidden from Google; on any other page of a group Google is shown in 2+
+    // languages, the page itself, only pages Google is shown, x-default the English one, each naming this page back
+    const alts = [...p.html.matchAll(/<link rel="alternate" hreflang="([^"]*)" href="([^"]*)">/g)].map((x) => ({ lang: x[1], href: x[2] }));
+    const shownSet = p.rel === '404.html' ? [] : shownLocales(groups.get(p.key) || {});
+    if (hiddenFromGoogle(p.rel)) {
+      if (alts.length) problems.push(`${p.rel}: hidden from Google, yet it carries ${alts.length} hreflang link(s); run the build`);
+    } else if (shownSet.length >= 2 && !alts.length) problems.push(`${p.rel}: no hreflang set, though Google is shown this page in ${shownSet.length} languages; run the build`);
+    else if (alts.length) {
+      if (!alts.some((a) => a.href === p.url && a.lang === LOCALES[p.locale].hreflang)) problems.push(`${p.rel}: its hreflang set does not name the page itself as ${LOCALES[p.locale].hreflang}`);
+      for (const a of alts) {
+        const t = byUrl.get(a.href);
+        if (!t) continue; // (a link to no page is named above)
+        if (hiddenFromGoogle(t.rel)) problems.push(`${p.rel}: hreflang ${a.lang} points to ${a.href}, a page hidden from Google; run the build`);
+        else if (a.lang === 'x-default' ? t.locale !== 'en' : LOCALES[t.locale].hreflang !== a.lang) problems.push(`${p.rel}: hreflang ${a.lang} points to ${a.href}, a page in ${LOCALES[t.locale].hreflang}`);
+        else if (!t.html.includes(`<link rel="alternate" hreflang="${LOCALES[p.locale].hreflang}" href="${p.url}">`)) problems.push(`${p.rel}: ${a.href} does not name this page back in its hreflang set`);
+      }
     }
     // internal links, sources, posters, srcset and imagesrcset entries (data-src and the like too), url() in a style
     // attribute or block, and site URLs anywhere in the file (JSON-LD included), the site's address in any spelling
@@ -2216,7 +2264,7 @@ function check(pages, groups, exclude, opts = {}) {
       if (!b.json || !Array.isArray(b.json['@graph'])) continue;
       for (const n of b.json['@graph']) {
         if (n['@id'] === `${SITE}/#org` && !deepEqual(n, ORG)) drift.push(p.rel);
-        if (n['@id'] === `${SITE}/#app` && !deepEqual(n, appNode())) drift.push(p.rel);
+        if (n['@id'] === `${SITE}/#app` && !deepEqual(n, appNode(p.rel))) drift.push(p.rel);
       }
     }
   }
@@ -2389,4 +2437,4 @@ function main(argv) {
 
 // Run as a command; required as a module (the rebuild's port scripts), it only lends its generators.
 if (require.main === module) main(process.argv.slice(2));
-module.exports = { listHtml, loadPage, buildGroups, applyFooterLangs, footerLangs, applyIcons, iconBlock, isSystemPage, htmlToText, contentFingerprint, stripFaqMarkup, isFaqPage, applyGooglebot, hiddenFromGoogle, appNode, GOOGLE_HIDDEN_PAGES, GOOGLEBOT_TAG };
+module.exports = { listHtml, loadPage, buildGroups, applyFooterLangs, footerLangs, applyIcons, iconBlock, isSystemPage, htmlToText, contentFingerprint, stripFaqMarkup, isFaqPage, applyGooglebot, hiddenFromGoogle, appNode, GOOGLE_HIDDEN_PAGES, GOOGLE_HIDDEN_LOCALES, GOOGLEBOT_TAG };

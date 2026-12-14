@@ -79,7 +79,11 @@ const PAGES = [
   { rel: 'faq.html', title: 'FAQ', words: 'Questions and answers.', faq: true, dateLine: 'Updated January 20, 2026' },
   { rel: 'de/faq.html', lang: 'de', title: 'Fragen', words: 'Fragen und Antworten.', faq: true },
   { rel: 'viggle-alternative/index.html', title: 'Viggle alternative', words: 'Our pick is Danceify.', faq: true },
+  { rel: 'fr/index.html', lang: 'fr', title: 'Accueil', words: 'Une photo devient une vidéo de danse.' },
+  { rel: 'about/index.html', title: 'Facts', words: 'The facts about the app.' },
 ];
+// What Google is not shown: a comparison page, and every page in a hidden language (French here).
+const HIDDEN = ['viggle-alternative/index.html', 'fr/index.html'];
 
 function localToday() {
   const d = new Date();
@@ -134,7 +138,7 @@ test('the date rule, FAQ markup and the pages hidden from Google, on a small sit
   const s = makeSite();
   t.after(s.cleanup);
   const everyPage = PAGES.map((p) => p.rel);
-  const listed = everyPage.filter((rel) => rel !== 'viggle-alternative/index.html');
+  const listed = everyPage.filter((rel) => !HIDDEN.includes(rel));
 
   // The pages as written by hand, committed on January 10; then the first build.
   s.commit('the pages', '2026-01-10T12:00:00+0000');
@@ -166,13 +170,54 @@ test('the date rule, FAQ markup and the pages hidden from Google, on a small sit
     const hidden = s.read('viggle-alternative/index.html');
     assert.ok(hidden.includes(`${ROBOTS}\n${tool.GOOGLEBOT_TAG}\n`), 'the googlebot meta follows the robots meta, which still says index');
     assert.equal(s.lastmod('viggle-alternative/index.html'), null);
+    assert.deepEqual([...tool.GOOGLE_HIDDEN_LOCALES].sort(), ['es', 'fr', 'it', 'ko']);
     for (const rel of listed) {
       assert.equal(/name="googlebot"/.test(s.read(rel)), false, `${rel} has no googlebot meta`);
       assert.ok(s.lastmod(rel), `${rel} is in the sitemap`);
     }
   });
 
-  await t.test('a second build writes nothing', () => assert.equal(s.build(), 0));
+  await t.test('a language hidden from Google: the googlebot meta, no place in the sitemap or in any hreflang set, still linked', () => {
+    const fr = s.read('fr/index.html');
+    assert.ok(fr.includes(`${ROBOTS}\n${tool.GOOGLEBOT_TAG}\n`), 'the French page carries the googlebot meta after a robots meta that says index');
+    assert.equal(s.lastmod('fr/index.html'), null);
+    assert.equal(/<link rel="alternate" hreflang=/.test(fr), false, 'a hidden page names no alternate');
+    assert.ok(fr.includes('<meta http-equiv="content-language" content="fr">'), 'it keeps its content-language meta');
+    assert.ok(fr.includes(`<link rel="canonical" href="${SITE}/fr/">`), 'its canonical is itself');
+    // the home page's set: English, German and x-default; never French
+    const home = s.read('index.html');
+    const set = [...home.matchAll(/<link rel="alternate" hreflang="([^"]*)" href="([^"]*)">/g)].map((m) => `${m[1]} ${m[2]}`);
+    assert.deepEqual(set, [`en ${SITE}/`, `de ${SITE}/de/`, `x-default ${SITE}/`]);
+    // the German page: its own canonical, the same set, never a canonical to the English page
+    const de = s.read('de/index.html');
+    assert.ok(de.includes(`<link rel="canonical" href="${SITE}/de/">`));
+    assert.deepEqual([...de.matchAll(/<link rel="alternate" hreflang="([^"]*)" href="([^"]*)">/g)].map((m) => `${m[1]} ${m[2]}`), set);
+    // the sitemap names the same set for the home page
+    const entry = s.read('sitemap.xml').match(new RegExp(`<loc>${SITE}/</loc>[\\s\\S]*?</url>`))[0];
+    assert.deepEqual([...entry.matchAll(/hreflang="([^"]*)"/g)].map((m) => m[1]), ['en', 'de', 'x-default']);
+    // and the French page is still one click away: the footer's language row links it
+    assert.ok(/<a href="\/fr\/" hreflang="fr" lang="fr">Français<\/a>/.test(home), 'the footer language row still links the French page');
+  });
+
+  await t.test('the note about the other developer’s app: in the structured data of the facts page only', () => {
+    const app = (rel) => s.node(rel, (n) => n['@id'] === `${SITE}/#app`);
+    assert.ok('disambiguatingDescription' in app('about/index.html'));
+    for (const rel of everyPage) if (rel !== 'about/index.html') assert.equal('disambiguatingDescription' in app(rel), false, rel);
+  });
+
+  await t.test('a second build writes nothing, so a rerun puts no hidden page back and moves no date', () => {
+    assert.equal(s.build(), 0);
+    for (const rel of HIDDEN) {
+      assert.equal(s.lastmod(rel), null, `${rel} stays out of the sitemap`);
+      assert.ok(s.read(rel).includes(tool.GOOGLEBOT_TAG), `${rel} keeps the googlebot meta`);
+    }
+  });
+
+  await t.test('a hidden page whose googlebot meta is taken out by hand gets it back from the build', () => {
+    s.edit('fr/index.html', `${tool.GOOGLEBOT_TAG}\n`, '');
+    assert.equal(s.build(), 1);
+    assert.ok(s.read('fr/index.html').includes(`${ROBOTS}\n${tool.GOOGLEBOT_TAG}\n`));
+  });
 
   s.commit('the first build', '2026-01-11T12:00:00+0000');
 
