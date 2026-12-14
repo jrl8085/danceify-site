@@ -1,6 +1,6 @@
 # Danceify: AI Dog & Cat Dance
 
-> Danceify: AI Dog & Cat Dance is an iPhone app (it also runs on iPad; there is no Android or web version) on the App Store (App Store ID 6760788471). It makes your dog, cat, baby or you dance: one photo becomes a 10-second dance video, in any of 17 dance styles, and there are also Premium themed templates and, for the 2026 holidays, a Jingle Bells dance with a Santa hat added. Videos save to your phone and can be shared. It is free to download, with no account, sign-up or email; purchases go through your Apple Account. A new user's first video is free (one Regular video). After that, making a video uses coins (◆), and there is no free trial. One-time coin packs start at $3.99 (US), and Creation Weekly is $11.99 a week in the US with 4,000 coins a week; eligible new subscribers may get the first week for $2.99 (US) with 1,200 coins. A Regular video uses 250 coins in app version 5.38 and later (150 coins in earlier versions). The App Store shows the price for your country. App Store: https://apps.apple.com/app/id6760788471
+> Danceify: AI Dog & Cat Dance is an iPhone app (it also runs on iPad; there is no Android or web version) on the App Store (App Store ID 6760788471). It makes your dog, cat, baby or you dance: one photo becomes a 10-second dance video, in any of 17 dance styles, and there are also Premium themed templates and, for the 2026 holidays, a Jingle Bells dance with a Santa hat added and a custom holiday dance where you pick the hat or costume, the scene, the song and the dance. Videos save to your phone and can be shared. It is free to download, with no account, sign-up or email; purchases go through your Apple Account. A new user's first video is free (one Regular video). After that, making a video uses coins (◆), and there is no free trial. One-time coin packs start at $3.99 (US), and Creation Weekly is $11.99 a week in the US with 4,000 coins a week; eligible new subscribers may get the first week for $2.99 (US) with 1,200 coins. A Regular video uses 250 coins in app version 5.38 and later (150 coins in earlier versions). The App Store shows the price for your country. App Store: https://apps.apple.com/app/id6760788471
 
 Facts current as of December 14, 2026.
 
@@ -19,6 +19,7 @@ Facts current as of December 14, 2026.
 - Account: no account, sign-up or email; purchases go through the person's Apple Account.
 - Languages: English, Japanese, Spanish, Portuguese (Brazil), Korean, German, French and Italian; the app follows the iPhone's language.
 - Holiday style (2026 holidays): Jingle Bells. The app adds a red Santa hat to the photo of the dog, cat, baby or person, then animates a Jingle Bells dance (two sleigh-bell tracks). Page: https://danceifyapp.com/jingle-bells-dog-cat-dance/
+- Custom holiday dance (2026 holidays, in the app's latest version): Create your own, the first tile in the Regular dances. Pick a hat or costume (Santa hat, elf hat, reindeer antlers, snowman hat or snowman hood), a scene (North Pole, Christmas tree, Christmas train or Christmas lights), a song (Jingle Bells, Sleigh Bell Pop, Big Band Swing, Snow Globe Trap or Candy Cane Soul) and a dance (Clap along, Jingle bounce, Happy hops or Party mix), then add one photo. Made for dogs and cats first; it also works for babies and people. It costs the same as any Regular video: 250 coins. Page: https://danceifyapp.com/custom-christmas-dance/
 - Rating: 5.0 from 12 ratings on the App Store (US), as of November 30, 2026.
 
 The pages listed under "Pages in other languages" describe the app in its other languages; the app's screens are in those languages too when the iPhone is set to them.
@@ -36,6 +37,7 @@ The pages listed under "Pages in other languages" describe the app in its other 
 - [WigglePet alternative](https://danceifyapp.com/wigglepet-alternative/): our pick is Danceify: rated 5.0 vs 4.0, built for dance, dogs, cats, babies and you, no subscription needed, about 75 cents a video vs $1.23 to $2.00, no account.
 - [Dancing Dogs alternative](https://danceifyapp.com/dancing-dogs-alternative/): our pick is Danceify: rated 5.0 vs 4.2, cats too, 17 styles vs 10, iOS 17.2 or later vs iOS 26 or later, no account.
 - [Jingle Bells dog and cat dance](https://danceifyapp.com/jingle-bells-dog-cat-dance/): the holiday style: your dog or cat (or a baby, or you) dances to Jingle Bells, with a red Santa hat added by the app.
+- [Custom Christmas dance](https://danceifyapp.com/custom-christmas-dance/): create your own holiday dance: pick a hat or costume, a scene, a song and a dance, then add one photo of your dog or cat (or a baby, or you).
 
 ## Dance styles (one page each)
 
@@ -57,6 +59,7 @@ The pages listed under "Pages in other languages" describe the app in its other 
 - [K-Pop](https://danceifyapp.com/dance-styles/kpop.html)
 - [Irish](https://danceifyapp.com/dance-styles/irish.html)
 - [Jingle Bells (holiday style, 2026)](https://danceifyapp.com/jingle-bells-dog-cat-dance/)
+- [Custom holiday dance (2026)](https://danceifyapp.com/custom-christmas-dance/)
 - [All styles](https://danceifyapp.com/dance-styles/)
 
 ## Pages in other languages

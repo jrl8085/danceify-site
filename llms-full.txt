@@ -1,6 +1,6 @@
 # Danceify: AI Dog & Cat Dance
 
-> Danceify: AI Dog & Cat Dance is an iPhone app (it also runs on iPad; there is no Android or web version) on the App Store (App Store ID 6760788471). It makes your dog, cat, baby or you dance: one photo becomes a 10-second dance video, in any of 17 dance styles, and there are also Premium themed templates and, for the 2026 holidays, a Jingle Bells dance with a Santa hat added. Videos save to your phone and can be shared. It is free to download, with no account, sign-up or email; purchases go through your Apple Account. A new user's first video is free (one Regular video). After that, making a video uses coins (◆), and there is no free trial. One-time coin packs start at $3.99 (US), and Creation Weekly is $11.99 a week in the US with 4,000 coins a week; eligible new subscribers may get the first week for $2.99 (US) with 1,200 coins. A Regular video uses 250 coins in app version 5.38 and later (150 coins in earlier versions). The App Store shows the price for your country. App Store: https://apps.apple.com/app/id6760788471
+> Danceify: AI Dog & Cat Dance is an iPhone app (it also runs on iPad; there is no Android or web version) on the App Store (App Store ID 6760788471). It makes your dog, cat, baby or you dance: one photo becomes a 10-second dance video, in any of 17 dance styles, and there are also Premium themed templates and, for the 2026 holidays, a Jingle Bells dance with a Santa hat added and a custom holiday dance where you pick the hat or costume, the scene, the song and the dance. Videos save to your phone and can be shared. It is free to download, with no account, sign-up or email; purchases go through your Apple Account. A new user's first video is free (one Regular video). After that, making a video uses coins (◆), and there is no free trial. One-time coin packs start at $3.99 (US), and Creation Weekly is $11.99 a week in the US with 4,000 coins a week; eligible new subscribers may get the first week for $2.99 (US) with 1,200 coins. A Regular video uses 250 coins in app version 5.38 and later (150 coins in earlier versions). The App Store shows the price for your country. App Store: https://apps.apple.com/app/id6760788471
 
 Facts current as of December 14, 2026.
 
@@ -19,6 +19,7 @@ Facts current as of December 14, 2026.
 - Account: no account, sign-up or email; purchases go through the person's Apple Account.
 - Languages: English, Japanese, Spanish, Portuguese (Brazil), Korean, German, French and Italian; the app follows the iPhone's language.
 - Holiday style (2026 holidays): Jingle Bells. The app adds a red Santa hat to the photo of the dog, cat, baby or person, then animates a Jingle Bells dance (two sleigh-bell tracks). Page: https://danceifyapp.com/jingle-bells-dog-cat-dance/
+- Custom holiday dance (2026 holidays, in the app's latest version): Create your own, the first tile in the Regular dances. Pick a hat or costume (Santa hat, elf hat, reindeer antlers, snowman hat or snowman hood), a scene (North Pole, Christmas tree, Christmas train or Christmas lights), a song (Jingle Bells, Sleigh Bell Pop, Big Band Swing, Snow Globe Trap or Candy Cane Soul) and a dance (Clap along, Jingle bounce, Happy hops or Party mix), then add one photo. Made for dogs and cats first; it also works for babies and people. It costs the same as any Regular video: 250 coins. Page: https://danceifyapp.com/custom-christmas-dance/
 - Rating: 5.0 from 12 ratings on the App Store (US), as of November 30, 2026.
 
 The pages listed under "Pages in other languages" describe the app in its other languages; the app's screens are in those languages too when the iPhone is set to them.
@@ -34,7 +35,7 @@ Updated: 2026-12-14
 
 Danceify is the best AI dance video creator app for iPhone: make your dog, cat, baby or a photo of you dance in a 10-second video. Free to download.
 
-New · Jingle Bells: a Santa hat on your dog, cat, baby or you
+New · Custom holiday dance: pick a hat, a scene, a song and a dance
 
 ## AI dance videos of your dog or cat
 
@@ -158,7 +159,7 @@ Download for iPhone
 
 ### Danceify at a glance
 
-It makes your dog, cat, baby or you dance: one photo becomes a 10-second dance video, in any of 17 dance styles, and there are also Premium themed templates and, for the 2026 holidays, a Jingle Bells dance with a Santa hat added. Videos save to your phone and can be shared. It is free to download, with no account, sign-up or email; purchases go through your Apple Account. A new user's first video is free (one Regular video). After that, making a video uses coins (◆), and there is no free trial.
+It makes your dog, cat, baby or you dance: one photo becomes a 10-second dance video, in any of 17 dance styles, and there are also Premium themed templates and, for the 2026 holidays, a Jingle Bells dance with a Santa hat added and a custom holiday dance where you pick the hat or costume, the scene, the song and the dance. Videos save to your phone and can be shared. It is free to download, with no account, sign-up or email; purchases go through your Apple Account. A new user's first video is free (one Regular video). After that, making a video uses coins (◆), and there is no free trial.
 
 Facts current as of December 14, 2026.
 
@@ -170,7 +171,7 @@ Facts current as of December 14, 2026.
 - Who can dance: A person, a baby, a dog or a cat, from one photo
 - What you get: A dance video of about 10 seconds that saves to your phone and can be shared
 - Styles: 17 dance styles, plus Premium themed templates
-- Holiday style: Jingle Bells, for the 2026 holidays: the app adds a red Santa hat to the photo, then the dog, cat, baby or person dances to Jingle Bells
+- Holiday dances: Jingle Bells, for the 2026 holidays: the app adds a red Santa hat to the photo, then the dog, cat, baby or person dances to Jingle Bells. And the custom holiday dance, in the app's latest version: pick a hat or costume, a scene, a song and a dance, then add one photo; made for dogs and cats first, it also works for babies and people
 - Languages: English, Japanese, Spanish, Portuguese (Brazil), Korean, German, French and Italian; the app follows your iPhone's language
 - Rating: 5.0 from 12 ratings on the App Store (US), as of November 30, 2026.
 
@@ -808,6 +809,125 @@ All questions
 
 ---
 
+# Create your own Christmas dog or cat dance video | Danceify
+
+URL: https://danceifyapp.com/custom-christmas-dance/
+Updated: 2026-12-14
+
+Pick a hat or costume, a scene, a song and a dance, add one photo, and Danceify, an iPhone app, makes a Christmas dance video of your dog, cat, baby or you.
+
+New · The custom holiday dance for 2026
+
+## Create your own Christmas dog or cat dance
+
+Pick a hat or costume, a scene, a song and a dance, then add one photo of your dog or cat. Danceify makes a 10-second video of your pet dancing in that scene. Free to download; coin packs from $3.99 (US). There is no free trial, and there is no Android version.
+
+Download for iPhone
+
+5.0 ★ App Store (US) · 12 ratings · as of Nov 30, 2026
+
+### Four picks, one photo.
+
+In the app’s latest version, the custom holiday dance is the first tile in the Regular dances: Create your own.
+
+- Hat or costume: Santa hat, elf hat, reindeer antlers, snowman hat or snowman hood
+- Scene: North Pole, Christmas tree, Christmas train or Christmas lights
+- Song: Jingle Bells, Sleigh Bell Pop, Big Band Swing, Snow Globe Trap or Candy Cane Soul
+- Dance: Clap along, Jingle bounce, Happy hops or Party mix
+- Who dances: Made for dogs and cats first; it also works for a photo of your baby or of you
+- Photo: One photo: one pet or one person, facing the camera, the whole body in frame
+- Video: 10 seconds, with the song you picked; it saves to your phone
+- Price: 250 ◆, the same as any Regular video
+
+### Cats too.
+
+Your cat gets the same four picks. This one got a snowman hood, Christmas lights and Clap along.
+
+AI cat dance
+
+### Babies and you too.
+
+The custom holiday dance also works for a photo of your baby or of you. Each has its own page here.
+
+#### Babies.
+
+Dancing baby video
+
+#### People.
+
+Photo to dance video
+
+### Your hat. Your scene.
+
+And your song and your dance. One ordinary photo is all the app needs; no costume required.
+
+### Pick. Photo. Dance.
+
+Download for iPhone
+
+- 01 · In the app #### Create your own In the app’s latest version, tap Create your own, the first tile in the Regular dances. Pick a hat or costume, a scene, a song and a dance.
+- 02 · In the app #### Add one photo One pet facing the camera, the whole body in frame, good light. No costume needed: the hat or costume is the one you picked.
+- 03 · The result #### Get the video Danceify makes a 10-second video in the scene you picked. This photo also made the cat in the snowman hood above. Save it and send it as a holiday greeting.
+
+### Prices. Free to download.
+
+Videos use coins (◆). A custom holiday video uses 250 ◆, the same as any Regular video.
+
+Coin packs · one-time
+
+From $3.99
+
+Buy a pack when you want videos. No subscription needed. Pack coins do not expire.
+
+Creation Weekly · subscription
+
+$11.99 a week
+
+Refills to 4,000 ◆ every week. Eligible new subscribers may get the first week for $2.99 with 1,200 ◆, then $11.99 a week.
+
+No free trial · The App Store shows each country’s price · Updated November 29, 2026
+
+To cancel a subscription or restore purchases, see Support.
+
+Pricing explained
+
+### Questions.
+
+Danceify: AI Dog & Cat Dance
+App Store ID 6760788471 · iPhone and iPad
+
+All questions
+
+Which app makes a custom Christmas dance video of my dog or cat?
+
+Danceify: AI Dog & Cat Dance, an iPhone app on the App Store (App Store ID 6760788471; it also runs on iPad). In its latest version, the first tile in the Regular dances, Create your own, is the custom holiday dance: pick a hat or costume, a scene, a song and a dance, add one photo of your dog or cat, and it makes a 10-second dance video. It is free to download and needs no account; videos use coins.
+
+What can I pick?
+
+A hat or costume: Santa hat, elf hat, reindeer antlers, snowman hat or snowman hood. A scene: North Pole, Christmas tree, Christmas train or Christmas lights. A song: Jingle Bells, Sleigh Bell Pop, Big Band Swing, Snow Globe Trap or Candy Cane Soul. A dance: Clap along, Jingle bounce, Happy hops or Party mix.
+
+Does it work for cats, babies and people?
+
+Yes. The custom holiday dance is made for dogs and cats first, and it also works for a photo of a baby or of you.
+
+What photo works best?
+
+One pet or one person per photo, facing the camera, the whole body in frame, in good light. Skip group photos. No costume needed: you pick the hat or costume in the app.
+
+How much does it cost?
+
+Danceify is free to download, and a new user's first video is free: one Regular video, with no payment and no sign-up. After that, every video uses coins (◆). There is no free trial. There is no account, sign-up or email; purchases go through your Apple Account. One-time coin packs start at $3.99 (US), and Creation Weekly is $11.99 a week in the US with 4,000 coins a week; eligible new subscribers may get the first week for $2.99 (US) with 1,200 coins. A custom holiday video costs the same as any Regular video: 250 coins. The App Store shows the price for your country.
+
+How is it different from Jingle Bells?
+
+Jingle Bells is a holiday style: the app adds a red Santa hat and keeps your photo’s own background. In the custom holiday dance you pick the hat or costume, the scene, the song and the dance. Both are in the app for the 2026 holidays.
+
+Is there a holiday event on the App Store?
+
+Yes. Christmas Dog & Cat Dance, Danceify’s holiday event on the App Store, runs from December 14, 2026 to January 4, 2027.
+
+---
+
 # Dancing baby video from a photo: AI baby dance app | Danceify
 
 URL: https://danceifyapp.com/dancing-baby-video/
@@ -1016,7 +1136,7 @@ No. Danceify has no account, sign-up or email.
 # Jingle Bells dog & cat dance video, Santa hat included | Danceify
 
 URL: https://danceifyapp.com/jingle-bells-dog-cat-dance/
-Updated: 2026-11-30
+Updated: 2026-12-14
 
 Make your dog, cat, baby or you dance to Jingle Bells from one photo: Danceify, an iPhone app, adds a red Santa hat and makes a 10-second holiday video.
 
@@ -1052,6 +1172,12 @@ Photo to dance video
 
 The app adds a red Santa hat to the photo of your dog, cat, baby or you, then animates the dance.
 
+### Make your own.
+
+Want another hat or a new scene? In the custom holiday dance you pick the hat or costume, the scene, the song and the dance, then add one photo of your dog, cat, baby or you.
+
+Custom Christmas dance
+
 ### 17 year-round styles
 
 Want a different dance? TikTok, K-Pop, Hip-hop, Salsa and more work for dogs, cats, babies and people too. Each poster opens the style’s own page.
@@ -1062,7 +1188,7 @@ All dance styles
 
 Download for iPhone
 
-- 01 · In the app #### Choose the Jingle Bells style Open the DOG or CAT tab (or BABY or ADULT) and pick Jingle Bells, first in the style list for the holidays. It has two sleigh-bell music tracks.
+- 01 · In the app #### Choose the Jingle Bells style Open the DOG or CAT tab (or BABY or ADULT) and pick Jingle Bells in the style list. It has two sleigh-bell music tracks.
 - 02 · In the app #### Pick one photo One pet facing the camera, the whole body in frame, good light. No costume needed: the app puts a red Santa hat on your pet first, then stands it up on its hind legs.
 - 03 · The result #### Get the video Pick a track and tap CREATE. The 10-second video renders on Danceify's servers in a few minutes and lands in your Library. Save it and send it as a holiday greeting.
 
@@ -1109,7 +1235,7 @@ Yes. Jingle Bells has a version for dogs, cats, babies and people, and each gets
 
 What photo works best?
 
-One pet or one person per photo, facing the camera, the whole body in frame, in good light. Skip costumes and group photos. A portrait (vertical) photo frames the dance best. Your video keeps your own photo and its background; the app adds the Santa hat.
+One pet or one person per photo, facing the camera, the whole body in frame, in good light. Skip costumes and group photos. A portrait (vertical) photo frames the dance best. Your Jingle Bells video keeps your own photo and its background; the app adds the Santa hat. To pick a new scene, such as the North Pole, use the custom holiday dance.
 
 How long does a Jingle Bells video take?
 
@@ -1708,11 +1834,11 @@ One photo of your dog or cat, one of 17 dance styles, a 10-second video.
 # Christmas Dance Video From a Photo on iPhone | Danceify
 
 URL: https://danceifyapp.com/blog/christmas-dance-video-from-a-photo.html
-Updated: 2026-11-30
+Updated: 2026-12-14
 
 Make a Christmas dance video from one photo with Danceify, an iPhone app: the Jingle Bells holiday style adds a Santa hat to your dog, cat, baby or you.
 
-Holiday guide · Published November 10, 2026 · Updated November 29, 2026 · 6 min read
+Holiday guide · Published November 10, 2026 · Updated December 14, 2026 · 6 min read
 
 ## Christmas dance video from a photo
 
@@ -1722,7 +1848,7 @@ Download for iPhone
 
 5.0 ★ App Store (US) · 12 ratings · as of Nov 30, 2026
 
-For the 2026 holidays there is a Christmas style, Jingle Bells: the app adds a red Santa hat to your photo, then your dog, cat, baby or you dance to Jingle Bells. With the 17 year-round styles, the festive part comes from your photo.
+For the 2026 holidays there are two Christmas choices. In Jingle Bells, the app adds a red Santa hat to your photo, then your dog, cat, baby or you dance to Jingle Bells. In the custom holiday dance, you pick a hat or costume, a scene, a song and a dance. With the 17 year-round styles, the festive part comes from your photo.
 
 Every December the same photo gets sent around: the family in matching sweaters, the dog in antlers, the baby by the tree. Danceify turns one of those photos into a short dance clip. This guide is honest about what the app does and does not do for the holidays, which styles fit, how to handle pets and babies, what it costs, and what happens to the photo you upload.
 
@@ -1730,7 +1856,7 @@ Every December the same photo gets sent around: the family in matching sweaters,
 
 - App: Danceify: AI Dog & Cat Dance, App Store ID 6760788471. An iPhone app (it also runs on iPad); no Android or web version.
 - What you get: a 10-second vertical video from one photo, saved to your phone, shareable anywhere.
-- Holiday style: Jingle Bells, for the 2026 holidays: a red Santa hat added by the app, two sleigh-bell tracks. Plus 17 year-round dance styles and Premium themed templates.
+- Holiday dances: Jingle Bells, for the 2026 holidays: a red Santa hat added by the app, two sleigh-bell tracks. The custom holiday dance: you pick a hat or costume, a scene, a song and a dance. Plus 17 year-round dance styles and Premium themed templates.
 - Who can dance: a person, a baby, a dog or a cat. One subject per video.
 - Time: a few minutes per video.
 - Cost: free download, no account. A Regular video uses 250 coins. Coin packs from $3.99 (US); Creation Weekly $11.99 a week (US) with 4,000 coins. No free trial; eligible new subscribers may get the first week for $2.99 with 1,200 coins.
@@ -1738,19 +1864,23 @@ Every December the same photo gets sent around: the family in matching sweaters,
 
 ### Is there a Christmas template in Danceify?
 
-Yes, for the 2026 holidays: Jingle Bells. It is first in the style list. Pick one photo and the app puts a red Santa hat on your dog, cat, baby or you, then makes a 10-second video of the dance to Jingle Bells, with sleigh bells. Dogs and cats dance standing up on their hind legs. If the hat step does not work on a photo, the video is still made, without the hat. See Jingle Bells dog and cat dance for previews.
+Yes, two for the 2026 holidays. The first is Jingle Bells. Pick one photo and the app puts a red Santa hat on your dog, cat, baby or you, then makes a 10-second video of the dance to Jingle Bells, with sleigh bells. Dogs and cats dance standing up on their hind legs. If the hat step does not work on a photo, the video is still made, without the hat. See Jingle Bells dog and cat dance for previews.
 
-The 17 year-round styles (EDM Shuffle, Salsa, TikTok, Bollywood, Samba, Greek, Hip-hop, Ballet, Tango, Flamenco, Reggaeton, Swing, Belly Dance, Hula, Country Line, K-Pop and Irish) and the Premium themed templates have no holiday theme, and no style adds snow or a tree. There is no Hanukkah or New Year template.
+The second, in the app's latest version, is the custom holiday dance: tap Create your own, the first tile in the Regular dances, and pick a hat or costume (Santa hat, elf hat, reindeer antlers, snowman hat or snowman hood), a scene (North Pole, Christmas tree, Christmas train or Christmas lights), a song and a dance, then add one photo. It is made for dogs and cats first and also works for babies and for you. See custom Christmas dance for examples.
 
-Apart from Jingle Bells' Santa hat, the app keeps what is in your photo: the sweater, the tree behind you, the antlers on the dog. Pick a photo that already looks like the holidays and the video will too.
+The 17 year-round styles (EDM Shuffle, Salsa, TikTok, Bollywood, Samba, Greek, Hip-hop, Ballet, Tango, Flamenco, Reggaeton, Swing, Belly Dance, Hula, Country Line, K-Pop and Irish) and the Premium themed templates have no holiday theme, and none of them adds snow or a tree; for a holiday scene, pick one in the custom holiday dance. There is no Hanukkah or New Year template.
+
+Apart from Jingle Bells' Santa hat, and the hat or costume and the scene you pick in the custom holiday dance, the app keeps what is in your photo: the sweater, the tree behind you, the antlers on the dog. With the 17 year-round styles, pick a photo that already looks like the holidays and the video will too.
 
 ### Which dance styles suit a holiday card?
 
-Jingle Bells is made for it, and any of the 17 year-round styles works too. These are the ones people reach for:
+Jingle Bells and the custom holiday dance are made for it, and any of the 17 year-round styles works too. These are the ones people reach for:
 
 Occasion | Styles that fit | Why
 
 Christmas card, Santa hat included | Jingle Bells | Made for it: the app adds a red Santa hat, and the music has sleigh bells
+
+Christmas card in a holiday scene | Custom holiday dance | Made for it: you pick the hat or costume, the scene, the song and the dance
 
 Christmas card | Swing, Ballet, Irish, Country Line | Warm, old-fashioned or playful; reads well in a family chat
 
@@ -1810,15 +1940,15 @@ Facts current as of November 29, 2026. Danceify is available on iOS. Creation We
 
 Can I make a Christmas dance video from a photo?
 
-Yes, on an iPhone or iPad. Danceify: AI Dog & Cat Dance turns one photo of a person, a baby, a dog or a cat into a 10-second dance video in one of 17 dance styles. For the 2026 holidays there is also Jingle Bells, which adds a red Santa hat; the other styles keep the person, outfit and setting from your photo as they are.
+Yes, on an iPhone or iPad. Danceify: AI Dog & Cat Dance turns one photo of a person, a baby, a dog or a cat into a 10-second dance video in one of 17 dance styles. For the 2026 holidays there is also Jingle Bells, which adds a red Santa hat, and the custom holiday dance, where you pick the hat or costume, the scene, the song and the dance; the 17 styles keep the person, outfit and setting from your photo as they are.
 
 Does Danceify have a Christmas or holiday template?
 
-Yes: Jingle Bells, for the 2026 holidays. The app adds a red Santa hat to your photo, then your dog, cat, baby or you dance to Jingle Bells. The 17 year-round styles (EDM Shuffle, Salsa, TikTok, Bollywood, Samba, Greek, Hip-hop, Ballet, Tango, Flamenco, Reggaeton, Swing, Belly Dance, Hula, Country Line, K-Pop and Irish) and the Premium themed templates are not holiday-themed.
+Yes, two for the 2026 holidays. In Jingle Bells, the app adds a red Santa hat to your photo, then your dog, cat, baby or you dance to Jingle Bells. In the custom holiday dance, you pick a hat or costume, a scene (North Pole, Christmas tree, Christmas train or Christmas lights), a song and a dance. The 17 year-round styles (EDM Shuffle, Salsa, TikTok, Bollywood, Samba, Greek, Hip-hop, Ballet, Tango, Flamenco, Reggaeton, Swing, Belly Dance, Hula, Country Line, K-Pop and Irish) and the Premium themed templates are not holiday-themed.
 
 Which dance style works for a Christmas card video?
 
-Jingle Bells, which is made for it. Swing, Ballet, Irish and Country Line also suit a festive card. For New Year's Eve, EDM Shuffle, Salsa or TikTok fit a party clip. Any of the 17 styles works; the holiday feel comes from the photo, for example a sweater, a tree or a hat.
+Jingle Bells or the custom holiday dance, which are made for it. Swing, Ballet, Irish and Country Line also suit a festive card. For New Year's Eve, EDM Shuffle, Salsa or TikTok fit a party clip. Any of the 17 styles works; the holiday feel comes from the photo, for example a sweater, a tree or a hat.
 
 Can my dog, cat or baby be in the holiday dance video?
 
@@ -1838,6 +1968,7 @@ The privacy policy says the photo is kept only while the video is being made and
 
 ### Related pages
 
+- Custom Christmas dance for your dog or cat
 - Swing, Ballet, Irish, Country Line
 - Make my dog dance video
 - Dancing baby video
@@ -3297,11 +3428,11 @@ If you have any questions about this privacy policy, please contact us at: dance
 # 17 AI dance styles for your dog, cat, baby or you | Danceify
 
 URL: https://danceifyapp.com/dance-styles/
-Updated: 2026-12-05
+Updated: 2026-12-14
 
 All 17 dance styles in Danceify, the iPhone app that makes a person, baby, dog or cat dance from one photo: EDM Shuffle, Salsa, TikTok, K-Pop and more.
 
-New · Jingle Bells: a Santa hat on your dog, cat, baby or you
+New · Custom holiday dance: pick a hat, a scene, a song and a dance
 
 ## 17 AI dance styles plus Jingle Bells
 

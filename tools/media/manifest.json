@@ -1092,6 +1092,235 @@
      }
     }
    }
+  },
+  "dog-elf-northpole": {
+   "subject": "dog",
+   "scene": "North Pole, custom holiday dance: elf hat, Happy hops",
+   "posterFrame": 72,
+   "posterTime": 3.021,
+   "posterFrom": "frame 72 of the shipped dance-540.mp4 (dance-poster-540) and dance-360.mp4 (dance-poster-360), BT.709 decode, Apple video tone (gamma 1.961 shown as sRGB)",
+   "dance540": {
+    "codec": "h264",
+    "profile": "High",
+    "pix_fmt": "yuv420p",
+    "w": 540,
+    "h": 946,
+    "fps": 24.0,
+    "frames": 241,
+    "duration": 10.042,
+    "src": "/media/pairs/dog-elf-northpole/dance-540.mp4",
+    "bytes": 777655,
+    "crf": 29,
+    "from": "media-src/custom-dance/dog_elf_northpole_after.mp4"
+   },
+   "dance360": {
+    "codec": "h264",
+    "profile": "High",
+    "pix_fmt": "yuv420p",
+    "w": 360,
+    "h": 630,
+    "fps": 24.0,
+    "frames": 241,
+    "duration": 10.042,
+    "src": "/media/pairs/dog-elf-northpole/dance-360.mp4",
+    "bytes": 413172,
+    "crf": 30,
+    "from": "media-src/custom-dance/dog_elf_northpole_after.mp4"
+   },
+   "photoFrom": "the app's input photo (custom-dance/dog_input.jpg, 864x1184), cut at the sides to 676x1184 (the clips' 540:946, centred, as the app's own 9:16 upload copy is): custom-dance/dog_before.png",
+   "retouch": "a soft blur over the dog's sheath in every frame it shows (v2 scripts/v2/retouch_dog_nofur.py, SAT 0.5, BRIGHT -0.02, per-frame ellipses tracked and hand-checked: custom-dance/dog_elf_northpole_after.shapes.json; custom-dance/retouch.json)",
+   "photo540": {
+    "src": "/media/pairs/dog-elf-northpole/photo-540.jpg",
+    "w": 540,
+    "h": 946,
+    "bytes": {
+     "jpg": 70286,
+     "webp": 38366,
+     "avif": 30754
+    }
+   },
+   "poster540": {
+    "src": "/media/pairs/dog-elf-northpole/dance-poster-540.jpg",
+    "w": 540,
+    "h": 946,
+    "bytes": {
+     "jpg": 39402,
+     "webp": 17712,
+     "avif": 14763
+    }
+   },
+   "photo360": {
+    "src": "/media/pairs/dog-elf-northpole/photo-360.jpg",
+    "w": 360,
+    "h": 630,
+    "bytes": {
+     "jpg": 34638,
+     "webp": 20340,
+     "avif": 15453
+    }
+   },
+   "poster360": {
+    "src": "/media/pairs/dog-elf-northpole/dance-poster-360.jpg",
+    "w": 360,
+    "h": 630,
+    "bytes": {
+     "jpg": 22559,
+     "webp": 11058,
+     "avif": 9157
+    }
+   }
+  },
+  "cat-mask-lights": {
+   "subject": "cat",
+   "scene": "Christmas lights, custom holiday dance: snowman hood, Clap along",
+   "posterFrame": 228,
+   "posterTime": 9.521,
+   "posterFrom": "frame 228 of the shipped dance-540.mp4 (dance-poster-540) and dance-360.mp4 (dance-poster-360), BT.709 decode, Apple video tone (gamma 1.961 shown as sRGB)",
+   "dance540": {
+    "codec": "h264",
+    "profile": "High",
+    "pix_fmt": "yuv420p",
+    "w": 540,
+    "h": 946,
+    "fps": 24.0,
+    "frames": 241,
+    "duration": 10.042,
+    "src": "/media/pairs/cat-mask-lights/dance-540.mp4",
+    "bytes": 638892,
+    "crf": 29,
+    "from": "media-src/custom-dance/cat_mask_lights_after.mp4"
+   },
+   "dance360": {
+    "codec": "h264",
+    "profile": "High",
+    "pix_fmt": "yuv420p",
+    "w": 360,
+    "h": 630,
+    "fps": 24.0,
+    "frames": 241,
+    "duration": 10.042,
+    "src": "/media/pairs/cat-mask-lights/dance-360.mp4",
+    "bytes": 339296,
+    "crf": 30,
+    "from": "media-src/custom-dance/cat_mask_lights_after.mp4"
+   },
+   "photoFrom": "the app's input photo (custom-dance/cat_input.jpg, 864x1184), cut at the sides to 676x1184 (the clips' 540:946, centred, as the app's own 9:16 upload copy is): custom-dance/cat_before.png",
+   "photo540": {
+    "src": "/media/pairs/cat-mask-lights/photo-540.jpg",
+    "w": 540,
+    "h": 946,
+    "bytes": {
+     "jpg": 66150,
+     "webp": 37286,
+     "avif": 30757
+    }
+   },
+   "poster540": {
+    "src": "/media/pairs/cat-mask-lights/dance-poster-540.jpg",
+    "w": 540,
+    "h": 946,
+    "bytes": {
+     "jpg": 48109,
+     "webp": 22408,
+     "avif": 18565
+    }
+   },
+   "photo360": {
+    "src": "/media/pairs/cat-mask-lights/photo-360.jpg",
+    "w": 360,
+    "h": 630,
+    "bytes": {
+     "jpg": 32332,
+     "webp": 19800,
+     "avif": 15666
+    }
+   },
+   "poster360": {
+    "src": "/media/pairs/cat-mask-lights/dance-poster-360.jpg",
+    "w": 360,
+    "h": 630,
+    "bytes": {
+     "jpg": 26883,
+     "webp": 13946,
+     "avif": 11372
+    }
+   }
+  },
+  "cat-antlers-train": {
+   "subject": "cat",
+   "scene": "Christmas train, custom holiday dance: reindeer antlers, Happy hops",
+   "posterFrame": 108,
+   "posterTime": 4.521,
+   "posterFrom": "frame 108 of the shipped dance-540.mp4 (dance-poster-540) and dance-360.mp4 (dance-poster-360), BT.709 decode, Apple video tone (gamma 1.961 shown as sRGB)",
+   "dance540": {
+    "codec": "h264",
+    "profile": "High",
+    "pix_fmt": "yuv420p",
+    "w": 540,
+    "h": 946,
+    "fps": 24.0,
+    "frames": 241,
+    "duration": 10.042,
+    "src": "/media/pairs/cat-antlers-train/dance-540.mp4",
+    "bytes": 906049,
+    "crf": 29,
+    "from": "media-src/custom-dance/cat_antlers_train_after.mp4"
+   },
+   "dance360": {
+    "codec": "h264",
+    "profile": "High",
+    "pix_fmt": "yuv420p",
+    "w": 360,
+    "h": 630,
+    "fps": 24.0,
+    "frames": 241,
+    "duration": 10.042,
+    "src": "/media/pairs/cat-antlers-train/dance-360.mp4",
+    "bytes": 473728,
+    "crf": 30,
+    "from": "media-src/custom-dance/cat_antlers_train_after.mp4"
+   },
+   "photoFrom": "the app's input photo (custom-dance/cat_input.jpg, 864x1184), cut at the sides to 676x1184 (the clips' 540:946, centred, as the app's own 9:16 upload copy is): custom-dance/cat_before.png",
+   "photo540": {
+    "src": "/media/pairs/cat-antlers-train/photo-540.jpg",
+    "w": 540,
+    "h": 946,
+    "bytes": {
+     "jpg": 66150,
+     "webp": 37286,
+     "avif": 30757
+    }
+   },
+   "poster540": {
+    "src": "/media/pairs/cat-antlers-train/dance-poster-540.jpg",
+    "w": 540,
+    "h": 946,
+    "bytes": {
+     "jpg": 64632,
+     "webp": 33712,
+     "avif": 25904
+    }
+   },
+   "photo360": {
+    "src": "/media/pairs/cat-antlers-train/photo-360.jpg",
+    "w": 360,
+    "h": 630,
+    "bytes": {
+     "jpg": 32332,
+     "webp": 19800,
+     "avif": 15666
+    }
+   },
+   "poster360": {
+    "src": "/media/pairs/cat-antlers-train/dance-poster-360.jpg",
+    "w": 360,
+    "h": 630,
+    "bytes": {
+     "jpg": 34817,
+     "webp": 20302,
+     "avif": 15019
+    }
+   }
   }
  },
  "styles": {
@@ -4858,6 +5087,116 @@
    }
   }
  },
+ "stills": {
+  "cat-elf-tree": {
+   "subject": "cat",
+   "picks": "elf hat, Christmas tree, Jingle bounce",
+   "frame": 108,
+   "from": "media-src/custom-dance/cat_elf_tree_after.mp4",
+   "tone": "Apple video tone (gamma 1.961 shown as sRGB)",
+   "540": {
+    "src": "/media/stills/cat-elf-tree-540.jpg",
+    "w": 540,
+    "h": 946,
+    "bytes": {
+     "jpg": 56512,
+     "webp": 27358,
+     "avif": 21179
+    }
+   },
+   "360": {
+    "src": "/media/stills/cat-elf-tree-360.jpg",
+    "w": 360,
+    "h": 630,
+    "bytes": {
+     "jpg": 31606,
+     "webp": 18108,
+     "avif": 13055
+    }
+   }
+  },
+  "baby-elf-northpole": {
+   "subject": "baby",
+   "picks": "elf hat, North Pole, Clap along",
+   "frame": 222,
+   "from": "media-src/custom-dance/baby_elf_northpole_after.mp4",
+   "tone": "Apple video tone (gamma 1.961 shown as sRGB)",
+   "540": {
+    "src": "/media/stills/baby-elf-northpole-540.jpg",
+    "w": 540,
+    "h": 946,
+    "bytes": {
+     "jpg": 38258,
+     "webp": 17568,
+     "avif": 13621
+    }
+   },
+   "360": {
+    "src": "/media/stills/baby-elf-northpole-360.jpg",
+    "w": 360,
+    "h": 630,
+    "bytes": {
+     "jpg": 21673,
+     "webp": 11356,
+     "avif": 8582
+    }
+   }
+  },
+  "you-antlers-tree": {
+   "subject": "adult",
+   "picks": "green-top woman: reindeer antlers, Christmas tree, Happy hops",
+   "frame": 204,
+   "from": "media-src/custom-dance/you_antlers_tree_after.mp4",
+   "tone": "Apple video tone (gamma 1.961 shown as sRGB)",
+   "540": {
+    "src": "/media/stills/you-antlers-tree-540.jpg",
+    "w": 540,
+    "h": 946,
+    "bytes": {
+     "jpg": 54103,
+     "webp": 26086,
+     "avif": 21658
+    }
+   },
+   "360": {
+    "src": "/media/stills/you-antlers-tree-360.jpg",
+    "w": 360,
+    "h": 630,
+    "bytes": {
+     "jpg": 31109,
+     "webp": 17122,
+     "avif": 13337
+    }
+   }
+  },
+  "you-tophat-lights": {
+   "subject": "adult",
+   "picks": "green-top woman: snowman hat, Christmas lights, Jingle bounce",
+   "frame": 192,
+   "from": "media-src/custom-dance/you_tophat_lights_after.mp4",
+   "tone": "Apple video tone (gamma 1.961 shown as sRGB)",
+   "540": {
+    "src": "/media/stills/you-tophat-lights-540.jpg",
+    "w": 540,
+    "h": 946,
+    "bytes": {
+     "jpg": 52381,
+     "webp": 23352,
+     "avif": 19516
+    }
+   },
+   "360": {
+    "src": "/media/stills/you-tophat-lights-360.jpg",
+    "w": 360,
+    "h": 630,
+    "bytes": {
+     "jpg": 29686,
+     "webp": 15450,
+     "avif": 12151
+    }
+   }
+  }
+ },
  "og": {
   "baby": {
    "src": "/media/og/baby.jpg",
@@ -4866,6 +5205,10 @@
   "cat": {
    "src": "/media/og/cat.jpg",
    "bytes": 52367
+  },
+  "custom-christmas-dance": {
+   "src": "/media/og/custom-christmas-dance.jpg",
+   "bytes": 75775
   },
   "default": {
    "src": "/media/og/default.jpg",

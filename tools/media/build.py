@@ -13,6 +13,8 @@ Writes (stable names, never content-hashed; see manifest.json for sizes and post
   media/pairs/<pair>/dance-{540,360}.mp4      the clip the app made from it (+ dance-poster-{540,360}: that shipped
                                               film's own poster frame, in Apple's video tone; see shipped_frame)
   media/pairs/you/frame-{a,b,c}-{480,360}     three Belly Dance frames of the green-top pair
+  media/stills/<name>-{540,360}               the custom holiday page's pictures (CUSTOM_STILLS): one frame of a video the app
+                                              made, cut from that source clip in the poster tone (no film of it here)
   media/styles/<id>/dog-dance-{540,360}.mp4   the retouched dog hero loop (only the 6 styles whose retouch passed)
   media/styles/<id>/cat-dance-{540,360}.mp4   the cat hero loop (the 9 dog-led styles; it leads on the 3 cat-led ones;
                                               and the 8 dancer-led styles, where it moves beside the dog's still under
@@ -60,6 +62,30 @@ PAIRS = {
     "cat-livingroom": ("pairs/g2/cat_before.jpg", "pairs/g2/cat_after.mp4", 152, "cat", "living room, Jingle Bells"),
     "baby":           ("pairs/g2/baby_before.jpg", "pairs/g2/baby_after.mp4", 24, "baby", "Belly Dance (pre-5.30 prompt)"),
     "you":            ("pairs/g2/adult_before.jpg", "pairs/g2/adult_after.mp4", 87, "adult", "green-top woman, Belly Dance"),
+    # the custom holiday dance page (/custom-christmas-dance/): the app's input photo of each pet (an AI-made picture),
+    # cut at the sides to the clips' 540:946 as the app's own 9:16 upload copy is (PAIR_NOTES), and the whole 10-second
+    # video the app's custom holiday pipeline made from it. Both cat pairs come from the same photo (other picks).
+    "dog-elf-northpole": ("custom-dance/dog_before.png", "custom-dance/dog_elf_northpole_after.mp4", 72, "dog", "North Pole, custom holiday dance: elf hat, Happy hops"),
+    "cat-mask-lights":   ("custom-dance/cat_before.png", "custom-dance/cat_mask_lights_after.mp4", 228, "cat", "Christmas lights, custom holiday dance: snowman hood, Clap along"),
+    "cat-antlers-train": ("custom-dance/cat_before.png", "custom-dance/cat_antlers_train_after.mp4", 108, "cat", "Christmas train, custom holiday dance: reindeer antlers, Happy hops"),
+}
+_CUSTOM_PHOTO = ("the app's input photo (custom-dance/{0}_input.jpg, 864x1184), cut at the sides to 676x1184 (the clips' "
+                 "540:946, centred, as the app's own 9:16 upload copy is): custom-dance/{0}_before.png")
+PAIR_NOTES = {
+    "dog-elf-northpole": {"photoFrom": _CUSTOM_PHOTO.format("dog"),
+                          "retouch": "a soft blur over the dog's sheath in every frame it shows (v2 scripts/v2/retouch_dog_nofur.py, "
+                                     "SAT 0.5, BRIGHT -0.02, per-frame ellipses tracked and hand-checked: "
+                                     "custom-dance/dog_elf_northpole_after.shapes.json; custom-dance/retouch.json)"},
+    "cat-mask-lights": {"photoFrom": _CUSTOM_PHOTO.format("cat")},
+    "cat-antlers-train": {"photoFrom": _CUSTOM_PHOTO.format("cat")},
+}
+# the custom holiday dance page's pictures with no film of their own on the site: one frame of a video the app made
+# (the hat or costume, the scene and the dance picked), cut from that source clip in the poster tone, at the pairs' sizes
+CUSTOM_STILLS = {
+    "cat-elf-tree":       ("custom-dance/cat_elf_tree_after.mp4", 108, "cat", "elf hat, Christmas tree, Jingle bounce"),
+    "baby-elf-northpole": ("custom-dance/baby_elf_northpole_after.mp4", 222, "baby", "elf hat, North Pole, Clap along"),
+    "you-antlers-tree":   ("custom-dance/you_antlers_tree_after.mp4", 204, "adult", "green-top woman: reindeer antlers, Christmas tree, Happy hops"),
+    "you-tophat-lights":  ("custom-dance/you_tophat_lights_after.mp4", 192, "adult", "green-top woman: snowman hat, Christmas lights, Jingle bounce"),
 }
 YOU_FRAMES = {"a": "adult2/adult2_belly_4.2.jpg", "b": "adult2/adult2_belly_5.0.jpg", "c": "adult2/adult2_belly_6.7.jpg"}
 TILES = [("cat", "ballet"), ("baby", "jinglebells")]
@@ -88,7 +114,8 @@ manifest = {"note": "Made by tools/media/build.py. Paths are site paths. posterF
                           "Verdicts: phase3/retouch-settings.json 'stills' in the durable media folder.",
             "wallSizeOnly": [],
             "catalogRev": json.load(open(os.path.join(CAT, "catalog.json")))["rev"],
-            "dancers": {}, "pairs": {}, "styles": {}, "posters": {"dog": {}, "cat": {}, "baby": {}}, "heroPosters": {}, "tiles": {}, "captures": {}, "tips": {}}
+            "dancers": {}, "pairs": {}, "styles": {}, "posters": {"dog": {}, "cat": {}, "baby": {}}, "heroPosters": {}, "tiles": {}, "captures": {}, "tips": {},
+            "stills": {}}
 
 
 def src(p):
@@ -313,6 +340,7 @@ for name, e in manifest["pairs"].items():
     e.pop("_dance")
     if name == "dog-northpole":
         e["photoFrom"] = "the app's input photo (dogfix/np_dog_before.jpg) with the sheath's tip blurred: phase4/tips/np_dog_before_clean.jpg (G1)"
+    e.update(PAIR_NOTES.get(name, {}))
     for k in ("540", "360"):
         v = e["dance" + k]
         e["photo" + k] = still(ph, os.path.join(base, f"photo-{k}"), v["w"], v["h"])
@@ -324,6 +352,17 @@ for name, e in manifest["pairs"].items():
         for key, p in YOU_FRAMES.items():
             im = Image.open(src(p)).convert("RGB")
             e["frames"][key] = {str(w): still(im, os.path.join(base, f"frame-{key}-{w}"), w) for w in (480, 360)}
+
+# the custom holiday page's stills (CUSTOM_STILLS): the frame from the source clip, decoded as the shipped films are
+# (BT.709, limited range) and drawn in the poster tone, so they sit beside the pairs' posters in the same light
+for name, (clip, n, subject, picks) in CUSTOM_STILLS.items():
+    p = src(clip)
+    info = probe(p)
+    im = shipped_frame(p, n, info["w"], info["h"])
+    base = os.path.join(OUT, "media", "stills", name)
+    manifest["stills"][name] = {"subject": subject, "picks": picks, "frame": n, "from": source_label(p),
+                                "tone": "Apple video tone (gamma 1.961 shown as sRGB)" if A.poster_tone == "apple" else "plain",
+                                **{k: still(im, f"{base}-{k}", w, h) for k, (w, h) in (("540", (540, 946)), ("360", (360, 630)))}}
 
 # the style pages' dog and cat loops: poster frame 0; 720 and 540 before the 540 film (the 720 is that frame enlarged,
 # as a 2x screen shows the 540 film), 360 before the 360 film (phones)

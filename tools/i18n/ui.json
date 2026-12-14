@@ -275,6 +275,18 @@
     "context": "Hero notice on the photo (people) page, after \"New · \". As kicker.jinglebells.all. Mono label face, set in capitals by CSS (write sentence case). ja/ko: count each CJK character as 1.6 toward max (in the mono label face a CJK character is about 1.6 Latin characters wide).",
     "max": 69
   },
+  "kicker.customdance.all": {
+    "en": "Custom holiday dance: pick a hat, a scene, a song and a dance",
+    "de": "Eigener Weihnachtstanz: Mütze, Kulisse, Song und Tanz wählen",
+    "es": "Tu propio baile navideño: gorro, escenario, canción y baile",
+    "fr": "Danse de Noël sur mesure : bonnet, décor, chanson et danse",
+    "it": "Ballo di Natale su misura: cappello, scena, canzone e danza",
+    "ja": "自分だけのクリスマスダンス：帽子・背景・曲・ダンスを選べる",
+    "ko": "나만의 크리스마스 댄스: 모자, 배경, 노래, 춤을 골라요",
+    "pt-br": "Sua dança de Natal: escolha gorro, cenário, música e dança",
+    "context": "Hero notice on the English home and styles index and on the seven locale homes, after \"New · \", in place of kicker.jinglebells.all there (Jingle Bells keeps its wall poster and footer link): the custom holiday dance, the app's first Regular tile (Create your own, labelled Custom holiday dance): the person picks a hat or costume, a scene, a song and a dance, then adds one photo. A link to the English page /custom-christmas-dance/ (hreflang=\"en\" on the locale homes). Song names stay in Latin letters if one is ever named. Hidden on phones; two lines at most at 1024 (39 characters a line), \"New · \" included. Removed in January. Mono label face, set in capitals by CSS (write sentence case). ja/ko: count each CJK character as 1.6 toward max (in the mono label face a CJK character is about 1.6 Latin characters wide). Not yet reviewed by a native speaker (Dec 13, 2026).",
+    "max": 69
+  },
   "pair.chip_photo": {
     "en": "Your photo",
     "de": "Dein Foto",

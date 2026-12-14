@@ -267,7 +267,7 @@ function appNode() {
     disambiguatingDescription:
       'Danceify: AI Dog & Cat Dance, App Store ID 6760788471, made by developer Jason Loomis, with the website danceifyapp.com. It is not the app promoted at danceify.app, which is a different developer\'s app.',
     description:
-      'An AI dance video maker and generator app for iPhone (it also runs on iPad) that makes your dog, cat, pet, baby or any photo of you dance: one photo becomes a 10-second dance video in 17 dance styles, plus Premium themed templates and, for the 2026 holidays, a Jingle Bells dance with a Santa hat added. Free to download; no account, sign-up or email.',
+      'An AI dance video maker and generator app for iPhone (it also runs on iPad) that makes your dog, cat, pet, baby or any photo of you dance: one photo becomes a 10-second dance video in 17 dance styles, plus Premium themed templates and, for the 2026 holidays, a Jingle Bells dance with a Santa hat added and a custom holiday dance where you pick the hat or costume, the scene, the song and the dance. Free to download; no account, sign-up or email.',
     inLanguage: ['en', 'ja', 'es', 'pt-BR', 'ko', 'de', 'fr', 'it'],
     offers: [
       {
