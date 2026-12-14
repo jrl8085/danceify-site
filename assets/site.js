@@ -228,3 +228,7 @@ try {
 } catch (e) {
   console.warn('site.js: tables', e);
 }
+
+// Visit counts without cookies and the App Store links' campaign parameters live in their own module (visits.js),
+// loaded from here so that every page that runs this script has them, and a failure there never touches a film.
+import('./visits.js').catch((e) => console.warn('site.js: visits', e));
