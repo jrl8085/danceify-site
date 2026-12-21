@@ -87,4 +87,3 @@ User-agent: Bytespider
 Allow: /
 
 Sitemap: https://danceifyapp.com/sitemap.xml
-Sitemap: https://danceifyapp.com/feed.xml

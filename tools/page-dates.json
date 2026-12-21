@@ -1,0 +1,789 @@
+{
+  "pages": {
+    "about/index.html": {
+      "published": "2026-10-27",
+      "modified": "2026-12-20",
+      "managed": false,
+      "fp": "ef188f7e85bbac24d03bbae55ca105511db02c6090bc0b62b7336a6e0adf7f77",
+      "publishedAt": "2026-10-28T00:54:20Z",
+      "evidence": {
+        "published": "first live in Pages build 12ed551 (finished 2026-10-28T00:54:20Z)"
+      }
+    },
+    "ai-dance-video-app/index.html": {
+      "published": "2026-10-26",
+      "modified": "2026-12-14",
+      "managed": true,
+      "fp": "88b53743cbaed4e88ce199666523a74ffff695b3ca09e59e19f6b9af0e9fff31",
+      "publishedAt": "2026-10-26T23:10:29Z",
+      "modifiedAt": "2026-12-14T17:33:49Z",
+      "evidence": {
+        "published": "first live in Pages build 50d0837 (finished 2026-10-26T23:10:29Z)",
+        "modified": "7010590 The dog, cat, baby and photo pages merged into the app page; the kept translati; live in Pages build 7010590 (finished 2026-12-14T17:33:49Z)"
+      }
+    },
+    "blog/ai-pet-dance-video.html": {
+      "published": "2026-09-01",
+      "modified": "2026-12-14",
+      "managed": false,
+      "fp": "63c27792a426861bdabf977343bca7ab7737c85ffba60bfdf8536c3eda762d3f",
+      "publishedAt": "2026-09-01T14:55:56Z",
+      "evidence": {
+        "published": "first live in Pages build 9638d6c (finished 2026-09-01T14:55:56Z)"
+      }
+    },
+    "blog/best-ai-dance-generators.html": {
+      "published": "2026-09-01",
+      "modified": "2026-12-20",
+      "managed": false,
+      "fp": "54fce65610d4046f464471a0c1213f4fb0aedfe212982f74ea22cc26caadfea2",
+      "publishedAt": "2026-09-01T14:55:56Z",
+      "evidence": {
+        "published": "first live in Pages build 9638d6c (finished 2026-09-01T14:55:56Z)"
+      }
+    },
+    "blog/best-pet-dance-apps.html": {
+      "published": "2026-12-05",
+      "modified": "2026-12-05",
+      "managed": false,
+      "fp": "8aba67e810e2c26d74e0bcdda184a07d3f5fe74c0f55d3df380e63020491b84e",
+      "publishedAt": "2026-12-05T21:42:58Z",
+      "evidence": {
+        "published": "first live in Pages build 21eed39 (finished 2026-12-05T21:42:58Z)"
+      }
+    },
+    "blog/christmas-dance-video-from-a-photo.html": {
+      "published": "2026-11-10",
+      "modified": "2026-12-14",
+      "managed": false,
+      "fp": "baa9bb79ce65b0ecfd4de77805c81dd58c507c0ee2a62f6d457c529d6c83cdea",
+      "publishedAt": "2026-11-10T20:05:06Z",
+      "evidence": {
+        "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)"
+      }
+    },
+    "blog/danceify-pricing-explained.html": {
+      "published": "2026-11-10",
+      "modified": "2026-12-20",
+      "managed": false,
+      "fp": "4e8da7ac03a022c284ea2f21f1bc595cf38e5cca0e9d7381541dcd83fcfd021a",
+      "publishedAt": "2026-11-10T20:05:06Z",
+      "evidence": {
+        "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)"
+      }
+    },
+    "blog/how-to-make-ai-dance-video.html": {
+      "published": "2026-09-01",
+      "modified": "2026-12-20",
+      "managed": true,
+      "fp": "178d057d89584461098ff5fd2e4dc2d27487e09a7607c512a16c6a96e3f4c539",
+      "publishedAt": "2026-09-01T14:55:56Z",
+      "modifiedAt": "2026-12-20T18:17:47Z",
+      "evidence": {
+        "published": "first live in Pages build 9638d6c (finished 2026-09-01T14:55:56Z)",
+        "modified": "1138eef The free first video is off in the app: the pages, the FAQ, llms.txt and the th; live in Pages build 1138eef (finished 2026-12-20T18:17:47Z)"
+      }
+    },
+    "blog/index.html": {
+      "published": "2026-09-01",
+      "modified": "2026-12-14",
+      "managed": true,
+      "fp": "ff1c2e6ff625d87d31d7fc9d01f28d86403d4683bf1da5b1749e9497d4655dd4",
+      "publishedAt": "2026-09-01T18:33:45Z",
+      "modifiedAt": "2026-12-14T19:04:14Z",
+      "evidence": {
+        "published": "first live in Pages build 3d50371 (finished 2026-09-01T18:33:45Z)",
+        "modified": "940c71f Three how-to guides and the no-subscription page merged into the guides that st; live in Pages build 940c71f (finished 2026-12-14T19:04:14Z); card date corrections on Dec 21 are dates, not words (the cards now carry <time data-date> markers), so the page keeps this date"
+      }
+    },
+    "blog/is-danceify-on-android.html": {
+      "published": "2026-11-10",
+      "modified": "2026-11-30",
+      "managed": true,
+      "fp": "0bb5f7b442e87dc3413211f11980648b467134299393db3ca594fbfd42c74ecd",
+      "publishedAt": "2026-11-10T20:05:06Z",
+      "modifiedAt": "2026-11-30T22:24:21Z",
+      "evidence": {
+        "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)",
+        "modified": "e5f3e76 The live SEO pass on the FAQ page, the ten guides, the blog index and support. ; live in Pages build 1d82764 (finished 2026-11-30T22:24:21Z)"
+      }
+    },
+    "blog/tiktok-dance-video-from-a-photo.html": {
+      "published": "2026-11-10",
+      "modified": "2026-12-20",
+      "managed": false,
+      "fp": "df2f10e20a45bca71134a1f14b36c91081f309cd9fcca2b0ef241435dd0e2532",
+      "publishedAt": "2026-11-10T20:05:06Z",
+      "evidence": {
+        "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)"
+      }
+    },
+    "custom-christmas-dance/index.html": {
+      "published": "2026-12-14",
+      "modified": "2026-12-20",
+      "managed": false,
+      "fp": "fba8bf2e75e2744c9efc4b2127fef967a34643bf2b2f1029ba6a2d79b855cdc6",
+      "publishedAt": "2026-12-14T17:02:29Z",
+      "evidence": {
+        "published": "first live in Pages build 53fda87 (finished 2026-12-14T17:02:29Z)"
+      }
+    },
+    "dance-styles/ballet.html": {
+      "published": "2026-09-01",
+      "modified": "2026-12-14",
+      "managed": false,
+      "fp": "2379c8222461d9bf56d035cfa6a4224dbad65b3396c604d3f2c72f62fd33b0a1",
+      "publishedAt": "2026-09-01T14:55:56Z",
+      "evidence": {
+        "published": "first live in Pages build 9638d6c (finished 2026-09-01T14:55:56Z)"
+      }
+    },
+    "dance-styles/belly-dance.html": {
+      "published": "2026-09-01",
+      "modified": "2026-12-05",
+      "managed": false,
+      "fp": "497cfb15e77558e95428c40e80ca5a0bf2b38ed8915d1edc3558ba38ba18cb46",
+      "publishedAt": "2026-09-01T14:55:56Z",
+      "evidence": {
+        "published": "first live in Pages build 9638d6c (finished 2026-09-01T14:55:56Z)"
+      }
+    },
+    "dance-styles/bollywood.html": {
+      "published": "2026-09-01",
+      "modified": "2026-12-14",
+      "managed": false,
+      "fp": "ec4c46e25a896ff11e746ead79a3034ac6d8b3247b5be7f8528aeba1cd81ec8d",
+      "publishedAt": "2026-09-01T14:55:56Z",
+      "evidence": {
+        "published": "first live in Pages build 9638d6c (finished 2026-09-01T14:55:56Z)"
+      }
+    },
+    "dance-styles/country.html": {
+      "published": "2026-09-01",
+      "modified": "2026-12-05",
+      "managed": false,
+      "fp": "a838c2f87307d7a013e00de1d6fa5d746b8a4c4e29ba515804f40e1df6750a55",
+      "publishedAt": "2026-09-01T14:55:56Z",
+      "evidence": {
+        "published": "first live in Pages build 9638d6c (finished 2026-09-01T14:55:56Z)"
+      }
+    },
+    "dance-styles/edm-shuffle.html": {
+      "published": "2026-10-27",
+      "modified": "2026-12-20",
+      "managed": false,
+      "fp": "a0eaac74f041489bc4a2a01677e8678b1aca5419bd9437936ebb7c882638721d",
+      "publishedAt": "2026-10-28T00:54:20Z",
+      "evidence": {
+        "published": "first live in Pages build 12ed551 (finished 2026-10-28T00:54:20Z)"
+      }
+    },
+    "dance-styles/flamenco.html": {
+      "published": "2026-09-01",
+      "modified": "2026-12-05",
+      "managed": false,
+      "fp": "53366effd78f8116488db3aff83ec70b935ee477f639b7ca72ff1eda9a1a7952",
+      "publishedAt": "2026-09-01T14:55:56Z",
+      "evidence": {
+        "published": "first live in Pages build 9638d6c (finished 2026-09-01T14:55:56Z)"
+      }
+    },
+    "dance-styles/greek.html": {
+      "published": "2026-09-01",
+      "modified": "2026-12-05",
+      "managed": false,
+      "fp": "4e8c0bd5ea67eae9c1dd69071d247f212106feccc5d00b76e190e68bf77a0649",
+      "publishedAt": "2026-09-01T14:55:56Z",
+      "evidence": {
+        "published": "first live in Pages build 9638d6c (finished 2026-09-01T14:55:56Z)"
+      }
+    },
+    "dance-styles/hip-hop.html": {
+      "published": "2026-09-01",
+      "modified": "2026-12-05",
+      "managed": false,
+      "fp": "d733050adc5615712756e84bcc2d0f1cffff4d14acba8df01706672fdf0398bb",
+      "publishedAt": "2026-09-01T14:55:56Z",
+      "evidence": {
+        "published": "first live in Pages build 9638d6c (finished 2026-09-01T14:55:56Z)"
+      }
+    },
+    "dance-styles/hula.html": {
+      "published": "2026-09-01",
+      "modified": "2026-12-05",
+      "managed": false,
+      "fp": "6c0bd382fafab1e1aafb65832a78ae54ef11e2f4452553aa4444d293d931c4d3",
+      "publishedAt": "2026-09-01T14:55:56Z",
+      "evidence": {
+        "published": "first live in Pages build 9638d6c (finished 2026-09-01T14:55:56Z)"
+      }
+    },
+    "dance-styles/index.html": {
+      "published": "2026-09-01",
+      "modified": "2026-12-14",
+      "managed": false,
+      "fp": "860663d565e9199c75236c051e92431821ced4b4aa8d9f34557990b90e5f62ac",
+      "publishedAt": "2026-09-01T18:33:45Z",
+      "evidence": {
+        "published": "first live in Pages build 3d50371 (finished 2026-09-01T18:33:45Z)"
+      }
+    },
+    "dance-styles/irish.html": {
+      "published": "2026-09-01",
+      "modified": "2026-12-05",
+      "managed": false,
+      "fp": "cd58b04d7aee5d79839d273b9b6d2eb8b69307e926577d5334892418cfe7b509",
+      "publishedAt": "2026-09-01T14:55:56Z",
+      "evidence": {
+        "published": "first live in Pages build 9638d6c (finished 2026-09-01T14:55:56Z)"
+      }
+    },
+    "dance-styles/kpop.html": {
+      "published": "2026-09-01",
+      "modified": "2026-12-05",
+      "managed": false,
+      "fp": "51dc8b384e5980e28c3222d9d859b7468277fa0d7a02b9dfdd27642f16fe0a91",
+      "publishedAt": "2026-09-01T14:55:56Z",
+      "evidence": {
+        "published": "first live in Pages build 9638d6c (finished 2026-09-01T14:55:56Z)"
+      }
+    },
+    "dance-styles/reggaeton.html": {
+      "published": "2026-09-01",
+      "modified": "2026-12-05",
+      "managed": false,
+      "fp": "dcfa176d3eaad3bdeff32b189c015097445cfb4e30a26b1bd75a350b37806502",
+      "publishedAt": "2026-09-01T14:55:56Z",
+      "evidence": {
+        "published": "first live in Pages build 9638d6c (finished 2026-09-01T14:55:56Z)"
+      }
+    },
+    "dance-styles/salsa.html": {
+      "published": "2026-09-01",
+      "modified": "2026-12-05",
+      "managed": false,
+      "fp": "d7d8baeb72eb23f60f249d48d50970e16bb7ee44caec541dea63a84c5033727c",
+      "publishedAt": "2026-09-01T14:55:56Z",
+      "evidence": {
+        "published": "first live in Pages build 9638d6c (finished 2026-09-01T14:55:56Z)"
+      }
+    },
+    "dance-styles/samba.html": {
+      "published": "2026-09-01",
+      "modified": "2026-12-05",
+      "managed": false,
+      "fp": "9f31ab1ee90b66ef971ffc77f4911bbd96ac287dfb7243aa3f4a687ebbe7e068",
+      "publishedAt": "2026-09-01T14:55:56Z",
+      "evidence": {
+        "published": "first live in Pages build 9638d6c (finished 2026-09-01T14:55:56Z)"
+      }
+    },
+    "dance-styles/swing.html": {
+      "published": "2026-09-01",
+      "modified": "2026-12-05",
+      "managed": false,
+      "fp": "cd18e3a7caa71841c9896a4b34ff84e072a109c5becf8072dd07480feb9b2e8f",
+      "publishedAt": "2026-09-01T14:55:56Z",
+      "evidence": {
+        "published": "first live in Pages build 9638d6c (finished 2026-09-01T14:55:56Z)"
+      }
+    },
+    "dance-styles/tango.html": {
+      "published": "2026-09-01",
+      "modified": "2026-12-05",
+      "managed": false,
+      "fp": "26b282c2f543273e8e913654e0ea4caf227af5121da68318e736b3db6af609d9",
+      "publishedAt": "2026-09-01T14:55:56Z",
+      "evidence": {
+        "published": "first live in Pages build 9638d6c (finished 2026-09-01T14:55:56Z)"
+      }
+    },
+    "dance-styles/tiktok.html": {
+      "published": "2026-09-01",
+      "modified": "2026-12-05",
+      "managed": false,
+      "fp": "240b2f35deac6c5a13fe47c63cbc0a93df4ffb08257c0949e1008ddc54280065",
+      "publishedAt": "2026-09-01T14:55:56Z",
+      "evidence": {
+        "published": "first live in Pages build 9638d6c (finished 2026-09-01T14:55:56Z)"
+      }
+    },
+    "dancing-dogs-alternative/index.html": {
+      "published": "2026-12-05",
+      "modified": "2026-12-05",
+      "managed": false,
+      "fp": "5e0bb18557d66201e4d588a998db4ac2bf8cf4899625a56a86cb8c7b0bab6879",
+      "publishedAt": "2026-12-05T21:42:58Z",
+      "evidence": {
+        "published": "first live in Pages build 21eed39 (finished 2026-12-05T21:42:58Z)"
+      }
+    },
+    "de/ai-dance-video-app/index.html": {
+      "published": "2026-11-10",
+      "modified": "2026-12-14",
+      "managed": true,
+      "fp": "fa09bc4a9a8b09e61c577796363c6af47fbc1f002f8a7725086f6ba0364251a0",
+      "publishedAt": "2026-11-10T20:05:06Z",
+      "modifiedAt": "2026-12-14T17:33:49Z",
+      "evidence": {
+        "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)",
+        "modified": "7010590 The dog, cat, baby and photo pages merged into the app page; the kept translati; live in Pages build 7010590 (finished 2026-12-14T17:33:49Z)"
+      }
+    },
+    "de/faq.html": {
+      "published": "2026-11-10",
+      "modified": "2026-12-20",
+      "managed": false,
+      "fp": "01c26b50059c70f5298c08945e2fc5efd602441a9eb18d83013cd1cb410ccf01",
+      "publishedAt": "2026-11-10T20:05:06Z",
+      "evidence": {
+        "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)"
+      }
+    },
+    "de/index.html": {
+      "published": "2026-11-10",
+      "modified": "2026-12-14",
+      "managed": false,
+      "fp": "79ca88e666520af3a9619a3aa2c948e4ee631af0a9e209b252911de946354414",
+      "publishedAt": "2026-11-10T20:05:06Z",
+      "evidence": {
+        "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)"
+      }
+    },
+    "es/ai-cat-dance/index.html": {
+      "published": "2026-11-10",
+      "modified": "2026-12-05",
+      "managed": false,
+      "fp": "ce48a7808371f373a4d5f41c51fcfbdc066849c49132d288c2cee9bf50cc5bde",
+      "publishedAt": "2026-11-10T20:05:06Z",
+      "evidence": {
+        "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)"
+      }
+    },
+    "es/ai-dance-video-app/index.html": {
+      "published": "2026-11-10",
+      "modified": "2026-12-05",
+      "managed": false,
+      "fp": "0c6b3ac7144223298474bf9051e16d840943aa17219f11cd41a0c667f69344b7",
+      "publishedAt": "2026-11-10T20:05:06Z",
+      "evidence": {
+        "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)"
+      }
+    },
+    "es/dancing-baby-video/index.html": {
+      "published": "2026-11-10",
+      "modified": "2026-12-05",
+      "managed": false,
+      "fp": "7dd98927f6ca3ac52ad71b7084ae9937db46b38a6fff1ee7d417bdff74109d2e",
+      "publishedAt": "2026-11-10T20:05:06Z",
+      "evidence": {
+        "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)"
+      }
+    },
+    "es/faq.html": {
+      "published": "2026-11-10",
+      "modified": "2026-12-05",
+      "managed": false,
+      "fp": "12ea20a1d99dc620bd2189c7e0b9a374a38c11106b33d7db68af971cb60708ab",
+      "publishedAt": "2026-11-10T20:05:06Z",
+      "evidence": {
+        "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)"
+      }
+    },
+    "es/index.html": {
+      "published": "2026-10-27",
+      "modified": "2026-12-14",
+      "managed": false,
+      "fp": "8fd1f88d918320df932007c679a0474ced2114eac642daeaa021f273b682536a",
+      "publishedAt": "2026-10-28T00:54:20Z",
+      "evidence": {
+        "published": "first live in Pages build 12ed551 (finished 2026-10-28T00:54:20Z)"
+      }
+    },
+    "es/make-my-dog-dance-video/index.html": {
+      "published": "2026-11-10",
+      "modified": "2026-12-05",
+      "managed": false,
+      "fp": "12f55bbbe321d68eec796b757789530bbb40817806636a8714b9a9c4d4f335ae",
+      "publishedAt": "2026-11-10T20:05:06Z",
+      "evidence": {
+        "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)"
+      }
+    },
+    "es/photo-to-dance-video/index.html": {
+      "published": "2026-11-10",
+      "modified": "2026-12-05",
+      "managed": false,
+      "fp": "05eee6e4db44f8f2f700ddf4c6fd47f3b3e8e4bad473050e71dfde1bf27ebb10",
+      "publishedAt": "2026-11-10T20:05:06Z",
+      "evidence": {
+        "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)"
+      }
+    },
+    "faq.html": {
+      "published": "2026-09-01",
+      "modified": "2026-12-20",
+      "managed": false,
+      "fp": "e50691ef971de145af9a98fda9fd8acbb7041ea2d9f20bc3b5d3ff556a4191c8",
+      "publishedAt": "2026-09-01T14:55:56Z",
+      "evidence": {
+        "published": "first live in Pages build 9638d6c (finished 2026-09-01T14:55:56Z)"
+      }
+    },
+    "fr/ai-cat-dance/index.html": {
+      "published": "2026-11-10",
+      "modified": "2026-12-05",
+      "managed": false,
+      "fp": "3532bc8c78d775e7da85a0c16dda2d236c832ed369b6312aecdd0a691bffda8c",
+      "publishedAt": "2026-11-10T20:05:06Z",
+      "evidence": {
+        "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)"
+      }
+    },
+    "fr/ai-dance-video-app/index.html": {
+      "published": "2026-11-10",
+      "modified": "2026-12-05",
+      "managed": false,
+      "fp": "b0c7721a9ff063bcea4ed9a0ea3cdd1ab307bfff419069724fc4522bbe4335bd",
+      "publishedAt": "2026-11-10T20:05:06Z",
+      "evidence": {
+        "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)"
+      }
+    },
+    "fr/dancing-baby-video/index.html": {
+      "published": "2026-11-10",
+      "modified": "2026-12-05",
+      "managed": false,
+      "fp": "89ed78b05ce73a474ff21924787a3d316d85335d7b9329fda44a8c86e4dbce13",
+      "publishedAt": "2026-11-10T20:05:06Z",
+      "evidence": {
+        "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)"
+      }
+    },
+    "fr/faq.html": {
+      "published": "2026-11-10",
+      "modified": "2026-12-05",
+      "managed": false,
+      "fp": "58aeee2ce2ee76365ab90aa2105534d08036b8f205b369d5ed332ea4bb773596",
+      "publishedAt": "2026-11-10T20:05:06Z",
+      "evidence": {
+        "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)"
+      }
+    },
+    "fr/index.html": {
+      "published": "2026-11-10",
+      "modified": "2026-12-14",
+      "managed": false,
+      "fp": "18dc9eb881764dbf599d76c437d121ab5072f6a086f048f7f3dcea2bda02db5c",
+      "publishedAt": "2026-11-10T20:05:06Z",
+      "evidence": {
+        "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)"
+      }
+    },
+    "fr/make-my-dog-dance-video/index.html": {
+      "published": "2026-11-10",
+      "modified": "2026-12-05",
+      "managed": false,
+      "fp": "4fcc24ab942a981901814dd3f23d5d39f7d7ec3da239c8684914ab0ef6af3a8b",
+      "publishedAt": "2026-11-10T20:05:06Z",
+      "evidence": {
+        "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)"
+      }
+    },
+    "fr/photo-to-dance-video/index.html": {
+      "published": "2026-11-10",
+      "modified": "2026-12-05",
+      "managed": false,
+      "fp": "4a3cfde0a3d4df24f12fa43303ca1ea19d052e8c22aca370c0ce0a7db33ef2d6",
+      "publishedAt": "2026-11-10T20:05:06Z",
+      "evidence": {
+        "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)"
+      }
+    },
+    "index.html": {
+      "published": "2026-04-03",
+      "modified": "2026-12-20",
+      "managed": false,
+      "fp": "bf93e3558fe0c828f39095acb7d504859117c231f7f64d0c1708bfb4e7bc8676",
+      "publishedAt": "2026-04-04T00:33:13Z",
+      "evidence": {
+        "published": "first live in Pages build 7352598 (finished 2026-04-04T00:33:13Z)"
+      }
+    },
+    "it/ai-cat-dance/index.html": {
+      "published": "2026-11-10",
+      "modified": "2026-12-05",
+      "managed": false,
+      "fp": "cacb6643f249af8b12228ee2cc2ed62a11aff4f9b32d834b76f12f221ff934f5",
+      "publishedAt": "2026-11-10T20:05:06Z",
+      "evidence": {
+        "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)"
+      }
+    },
+    "it/ai-dance-video-app/index.html": {
+      "published": "2026-11-10",
+      "modified": "2026-12-05",
+      "managed": false,
+      "fp": "92295454293af60d2a19e74b72a176afc1954172a058ebe0ff666999bd45a07c",
+      "publishedAt": "2026-11-10T20:05:06Z",
+      "evidence": {
+        "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)"
+      }
+    },
+    "it/dancing-baby-video/index.html": {
+      "published": "2026-11-10",
+      "modified": "2026-12-05",
+      "managed": false,
+      "fp": "1413b9204cd04e110e16c689bd4afcbada343174e882164f18be94b2610645bb",
+      "publishedAt": "2026-11-10T20:05:06Z",
+      "evidence": {
+        "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)"
+      }
+    },
+    "it/faq.html": {
+      "published": "2026-11-10",
+      "modified": "2026-12-05",
+      "managed": false,
+      "fp": "7d24130fc4212ef059844b4ec8718fdc942329df2d3c9af637c508beb5e7571b",
+      "publishedAt": "2026-11-10T20:05:06Z",
+      "evidence": {
+        "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)"
+      }
+    },
+    "it/index.html": {
+      "published": "2026-11-10",
+      "modified": "2026-12-14",
+      "managed": false,
+      "fp": "27da2d3587e2590c6c6d55a9c56ee5e692fa4dd6c49da9ca34ae9b6716076529",
+      "publishedAt": "2026-11-10T20:05:06Z",
+      "evidence": {
+        "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)"
+      }
+    },
+    "it/make-my-dog-dance-video/index.html": {
+      "published": "2026-11-10",
+      "modified": "2026-12-05",
+      "managed": false,
+      "fp": "19d6c80e114b46820c86f4423bf72ca1310053a94356e13fee017df096b077ee",
+      "publishedAt": "2026-11-10T20:05:06Z",
+      "evidence": {
+        "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)"
+      }
+    },
+    "it/photo-to-dance-video/index.html": {
+      "published": "2026-11-10",
+      "modified": "2026-12-05",
+      "managed": false,
+      "fp": "08a5d950fac9234c688a11affe1aa2261eb45e7fbee8a5fe19e2dd5d4d8b12d1",
+      "publishedAt": "2026-11-10T20:05:06Z",
+      "evidence": {
+        "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)"
+      }
+    },
+    "ja/ai-dance-video-app/index.html": {
+      "published": "2026-11-10",
+      "modified": "2026-12-14",
+      "managed": true,
+      "fp": "d3a8a19535748b29051b0d3c2523814629bcf3fcea5c9fa0fb757d3d528484b7",
+      "publishedAt": "2026-11-10T20:05:06Z",
+      "modifiedAt": "2026-12-14T17:33:49Z",
+      "evidence": {
+        "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)",
+        "modified": "7010590 The dog, cat, baby and photo pages merged into the app page; the kept translati; live in Pages build 7010590 (finished 2026-12-14T17:33:49Z)"
+      }
+    },
+    "ja/faq.html": {
+      "published": "2026-11-10",
+      "modified": "2026-12-20",
+      "managed": false,
+      "fp": "c2c8c8628bca8e1078c910f2cf97ecadc17dcfea1424a8b3ad264033e4555cbf",
+      "publishedAt": "2026-11-10T20:05:06Z",
+      "evidence": {
+        "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)"
+      }
+    },
+    "ja/index.html": {
+      "published": "2026-10-27",
+      "modified": "2026-12-20",
+      "managed": false,
+      "fp": "73c7d366da87a8a3f6da9dbf844ba0bbe04c0149a9904b0e4220074004782e66",
+      "publishedAt": "2026-10-28T00:54:20Z",
+      "evidence": {
+        "published": "first live in Pages build 12ed551 (finished 2026-10-28T00:54:20Z)"
+      }
+    },
+    "jingle-bells-dog-cat-dance/index.html": {
+      "published": "2026-11-26",
+      "modified": "2026-12-14",
+      "managed": true,
+      "fp": "fad65c70d156f30982d61ee3119afc84ae0dc02271dc10545071d761ade762d4",
+      "publishedAt": "2026-11-26T18:45:05Z",
+      "modifiedAt": "2026-12-14T17:33:49Z",
+      "evidence": {
+        "published": "first live in Pages build 3e161c1 (finished 2026-11-26T18:45:05Z)",
+        "modified": "7010590 The dog, cat, baby and photo pages merged into the app page; the kept translati; live in Pages build 7010590 (finished 2026-12-14T17:33:49Z)"
+      }
+    },
+    "ko/ai-cat-dance/index.html": {
+      "published": "2026-11-10",
+      "modified": "2026-12-05",
+      "managed": false,
+      "fp": "a64a1534231fabfa641de6bb0ccbb17bc279eb73803ca7e5bddc61434f3d8b28",
+      "publishedAt": "2026-11-10T20:05:06Z",
+      "evidence": {
+        "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)"
+      }
+    },
+    "ko/ai-dance-video-app/index.html": {
+      "published": "2026-11-10",
+      "modified": "2026-12-05",
+      "managed": false,
+      "fp": "72cc53465e4450ddb3e60684bde770e629e577c2dccd8fe2238c3c25b44c65f1",
+      "publishedAt": "2026-11-10T20:05:06Z",
+      "evidence": {
+        "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)"
+      }
+    },
+    "ko/dancing-baby-video/index.html": {
+      "published": "2026-11-10",
+      "modified": "2026-12-05",
+      "managed": false,
+      "fp": "fee0257fba2d0f5516a330bc677c694a794843cb1393f72a228c28c8d99c4f57",
+      "publishedAt": "2026-11-10T20:05:06Z",
+      "evidence": {
+        "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)"
+      }
+    },
+    "ko/faq.html": {
+      "published": "2026-11-10",
+      "modified": "2026-12-05",
+      "managed": false,
+      "fp": "4da512e36171495c6f354fd045f84765678ff9bca8af6395429a43232110eb17",
+      "publishedAt": "2026-11-10T20:05:06Z",
+      "evidence": {
+        "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)"
+      }
+    },
+    "ko/index.html": {
+      "published": "2026-10-27",
+      "modified": "2026-12-14",
+      "managed": false,
+      "fp": "8652ec8cf1f96de07c279b400439633ab56667b1272e5f0246bd8e1e6299c3c2",
+      "publishedAt": "2026-10-28T00:54:20Z",
+      "evidence": {
+        "published": "first live in Pages build 12ed551 (finished 2026-10-28T00:54:20Z)"
+      }
+    },
+    "ko/make-my-dog-dance-video/index.html": {
+      "published": "2026-11-10",
+      "modified": "2026-12-05",
+      "managed": false,
+      "fp": "e74c29063dada981fe1aa751a358623f37615fcb59a0244b0ba679cb122c5426",
+      "publishedAt": "2026-11-10T20:05:06Z",
+      "evidence": {
+        "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)"
+      }
+    },
+    "ko/photo-to-dance-video/index.html": {
+      "published": "2026-11-10",
+      "modified": "2026-12-05",
+      "managed": false,
+      "fp": "f319cbdcaf2f55655c38e49680c502fb50d3ae81afde169e459016283f03e8de",
+      "publishedAt": "2026-11-10T20:05:06Z",
+      "evidence": {
+        "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)"
+      }
+    },
+    "privacy.html": {
+      "published": "2026-04-03",
+      "modified": "2026-12-13",
+      "managed": false,
+      "fp": "b50a06e90ad94047bcaa026b0120969f1ded5eca37742652d7e7a109b8d309f6",
+      "publishedAt": "2026-04-04T00:33:13Z",
+      "evidence": {
+        "published": "first live in Pages build 7352598 (finished 2026-04-04T00:33:13Z)"
+      }
+    },
+    "pt-br/ai-dance-video-app/index.html": {
+      "published": "2026-11-10",
+      "modified": "2026-12-14",
+      "managed": true,
+      "fp": "e63e7a201ea430182b41467ce4ec2e452031f78a450066fd4ae70b7d786b96a9",
+      "publishedAt": "2026-11-10T20:05:06Z",
+      "modifiedAt": "2026-12-14T17:33:49Z",
+      "evidence": {
+        "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)",
+        "modified": "7010590 The dog, cat, baby and photo pages merged into the app page; the kept translati; live in Pages build 7010590 (finished 2026-12-14T17:33:49Z)"
+      }
+    },
+    "pt-br/faq.html": {
+      "published": "2026-11-10",
+      "modified": "2026-12-20",
+      "managed": false,
+      "fp": "582171fc610a3e2a15761ccec776cab2f4ea1830824192fef08b74be90761357",
+      "publishedAt": "2026-11-10T20:05:06Z",
+      "evidence": {
+        "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)"
+      }
+    },
+    "pt-br/index.html": {
+      "published": "2026-10-27",
+      "modified": "2026-12-20",
+      "managed": false,
+      "fp": "d72c1ecd1505c4f0daa780c897c27ba247adb65f2303143b0c48472da782a1f5",
+      "publishedAt": "2026-10-28T00:54:20Z",
+      "evidence": {
+        "published": "first live in Pages build 12ed551 (finished 2026-10-28T00:54:20Z)"
+      }
+    },
+    "support.html": {
+      "published": "2026-04-03",
+      "modified": "2026-12-20",
+      "managed": false,
+      "fp": "1ac3f1fc9152dd6513eec591b4021ceee93bddbc7abbff20df224b32be14f6bb",
+      "publishedAt": "2026-04-04T00:33:13Z",
+      "evidence": {
+        "published": "first live in Pages build 7352598 (finished 2026-04-04T00:33:13Z)"
+      }
+    },
+    "terms.html": {
+      "published": "2026-04-07",
+      "modified": "2026-11-10",
+      "managed": true,
+      "fp": "480b00314edc44ad12fa3105b5ec590ef9ce4e79dd3c3d5a3b89d59a42d6991c",
+      "publishedAt": "2026-04-07T13:50:27Z",
+      "modifiedAt": "2026-11-10T14:44:34Z",
+      "pin": {
+        "commit": "727d82b5e2cc8148bec5a63691fea9279c28b769",
+        "over": [
+          "f33be37c5f287346abaa2fae24bd708cf2c76e8a"
+        ],
+        "why": "f33be37 (Nov 30) ported the legal page onto the shared template: it added the at-a-glance panel and a download button around legal text kept word for word; the terms themselves last changed in 727d82b"
+      },
+      "evidence": {
+        "published": "first live in Pages build e21553c (finished 2026-04-07T13:50:27Z)",
+        "modified": "727d82b Paid first week from November 10, 2026: eligible new Creation Weekly subscribers; live in Pages build 727d82b (finished 2026-11-10T14:44:34Z); passed over f33be37: f33be37 (Nov 30) ported the legal page onto the shared template: it added the at-a-glance panel and a download button around legal text kept word for word; the terms themselves last changed in 727d82b"
+      }
+    },
+    "viggle-alternative/index.html": {
+      "published": "2026-10-27",
+      "modified": "2026-12-20",
+      "managed": false,
+      "fp": "e4b939d14a433dbbdb370195664ac9f7eed78742639ebb4afe263ca8b1f43f2b",
+      "publishedAt": "2026-10-28T00:54:20Z",
+      "evidence": {
+        "published": "first live in Pages build 12ed551 (finished 2026-10-28T00:54:20Z)"
+      }
+    },
+    "wigglepet-alternative/index.html": {
+      "published": "2026-12-05",
+      "modified": "2026-12-05",
+      "managed": false,
+      "fp": "bc8dde65e4b4848b074c4f17a3be498af7c76e69a55f046dd35d33fa62911ff9",
+      "publishedAt": "2026-12-05T21:42:58Z",
+      "evidence": {
+        "published": "first live in Pages build 21eed39 (finished 2026-12-05T21:42:58Z)"
+      }
+    }
+  }
+}

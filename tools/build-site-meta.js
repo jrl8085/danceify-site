@@ -13,7 +13,7 @@
  *                          the sitemap, llms.txt, feed.xml and the hreflang groups of other
  *                          pages). Use it while someone else is editing those directories;
  *                          the final run should go without it.
- *   --schema | --hreflang | --icons | --rating | --googlebot | --redirects | --sitemap | --llms | --feed
+ *   --schema | --dates | --hreflang | --icons | --rating | --googlebot | --redirects | --sitemap | --llms | --feed
  *                          run only the named step(s) instead of all of them.
  *   --check --strict       hold every page to the new templates' rules (below), not only the
  *                          pages already built on them: the run before launch (it also fails a
@@ -110,21 +110,22 @@
  *             index.html and blog/index.html get the RSS <link>.
  *   sitemap   sitemap.xml: every HTML page except 404.html and the pages hidden from Google, with
  *             xhtml:link hreflang entries and <lastmod> = the page's date.
- *             THE DATE RULE (Dec 14, 2026): a page's date changes only when the words a reader
- *             sees on it change. The date is the latest of: its "Updated <Month D, YYYY>" and
- *             "Facts current as of <Month D, YYYY>" lines; the date of the last commit that
- *             changed the words in its <body> (today while the working copy differs from HEAD
- *             that way); and the date it was last published with (the WebPage dateModified of
- *             the same file at HEAD), so a date never moves back. Markup is not words: a new
- *             <title>, meta description, link target, picture, attribute, comment or JSON-LD
- *             block moves no date, and neither does what this tool generates (hreflang, language
- *             lists, the icon block, rating lines, the schema nodes). On a branch that is not
- *             yet part of origin/main, the history read is origin/main's: a page is dated as the
- *             live site dates the same file, unless it shows a later date line itself, so none
- *             of the branch's own commits moves a date. Without git history: the page's JSON-LD
- *             date. Commit on the day you build, or build again after the commit (on main): the
- *             dates of pages edited before the commit become the commit's date. No <priority>.
- *             --check warns when a page's words changed after its visible date line.
+ *             THE DATES (Dec 21, 2026; they replace the date rule of Dec 14): every date comes from
+ *             tools/page-dates.json, one entry per page: "published" (the day the page first went live, from
+ *             GitHub Pages' build log: tools/page-dates.mjs; written once, never changed), "modified" (the day
+ *             its words last changed) and the fingerprint of those words. Each build compares every page's
+ *             words (contentFingerprint: the text of its <main>, without chrome, generated text, date lines in
+ *             any of the eight languages or typography) with its entry and dates the pages whose words changed
+ *             today (pending, until tools/page-dates.mjs --settle gives it the moment its words went live); it
+ *             stops when that is more than 3 pages, unless --confirm-content-change. Markup, a title or
+ *             description, structured data, the header, menus and footer never move a date; the build never
+ *             moves one back, except to give an edit undone before anything else of the page was pushed
+ *             (origin/main) its old date again. A page "managed" in the registry also gets its datePublished on its WebPage node
+ *             and Article, its Article's dateModified and headline (its <h1>), and every
+ *             <time data-date="published|modified"> filled in its language (the dates step). No <priority>.
+ *             --check fails a page whose words changed since its entry, a markup date that is not the
+ *             registry's, on a managed page a date line written by hand, and a page not yet managed whose words
+ *             the build has just dated while it still shows an older "updated" day in any of the eight languages.
  *   llms      llms.txt: regenerates the "Pages in other languages" and "Guides" sections
  *             (between [//]: # (generated:start ...) / (generated:end) lines) and writes
  *             llms-full.txt with the plain text of the English pages (an element marked
@@ -655,21 +656,6 @@ function dateBase() {
   return dateBaseMemo;
 }
 
-function gitDate(rel) {
-  for (const ref of [dateBase() || 'HEAD', 'HEAD']) {
-    const r = spawnSync('git', ['log', '-1', '--format=%cs', ref, '--', rel], { cwd: ROOT, encoding: 'utf8' });
-    const d = (r.stdout || '').trim();
-    if (d) return d;
-  }
-  return fs.statSync(path.join(ROOT, rel)).mtime.toISOString().slice(0, 10);
-}
-
-function gitAddedDate(rel) {
-  const r = spawnSync('git', ['log', '--diff-filter=A', '--format=%cs', '--', rel], { cwd: ROOT, encoding: 'utf8' });
-  const lines = (r.stdout || '').trim().split('\n').filter(Boolean);
-  return lines.length ? lines[lines.length - 1] : gitDate(rel);
-}
-
 // Named entities beyond the fixed list below (accented letters and quotes in the style essays).
 const NAMED_ENTITIES = {
   aacute: 'á', eacute: 'é', iacute: 'í', oacute: 'ó', uacute: 'ú', ntilde: 'ñ', uuml: 'ü', ouml: 'ö', auml: 'ä', ccedil: 'ç',
@@ -723,164 +709,324 @@ function ldBlocks(html) {
   return out;
 }
 
-// The words a reader sees on a page, for dating it: the text of its <body>, with no markup (tags, attributes, link
-// targets, pictures, comments), no script or style and no JSON-LD, and without what this tool writes into the body on
-// every build (the language lists and the rating lines) and the "Updated …" / "Facts current as of …" dates themselves.
-// So a rebuild, a date-line edit, a new <title> or meta description, a changed link target or picture, or new
-// structured data never counts as a change to the page, and a change to its words always does. (Until Dec 14, 2026 a
-// page with no date line was dated by its whole HTML, so a change to its structured data alone re-dated it.)
-function contentFingerprint(html) {
-  return (html.match(/<body[^>]*>([\s\S]*)<\/body>/i) || [null, html])[1]
-    .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, '')
-    .replace(/\b(?:[Uu]pdated|[Ff]acts current as of) (?:January|February|March|April|May|June|July|August|September|October|November|December) \d{1,2}, \d{4}/g, '')
-    // What the hreflang and rating steps write into the body: the language lists and the rating lines.
-    .replace(/<!-- lang-switch:start -->[\s\S]*?<!-- lang-switch:end -->/g, '')
-    .replace(/<nav class="lang-switch"[\s\S]*?<\/nav>/g, '')
-    .replace(/<!-- footer-langs:start(?: home)? -->[\s\S]*?<!-- footer-langs:end -->/g, '')
-    .replace(/<div class="links footer-langs">[\s\S]*?<\/div>/g, '')
-    .replace(RATING_EL, (m, open, tag, inner, close) => open + close)
-    // The words only: no comment, script, style or tag.
-    .replace(/<!--[\s\S]*?-->/g, ' ')
-    .replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, ' ')
-    .replace(/<[^>]+>/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
-}
+// ---------------------------------------------------------------------------
+// Dates (Dec 21, 2026): one registry, tools/page-dates.json
+// ---------------------------------------------------------------------------
+// Every date the site shows or marks up for a page comes from tools/page-dates.json, one entry per page:
+//   "published"  the day (US Central, the site's day) the page first went live: the first successful GitHub Pages
+//                build that held its file (tools/page-dates.mjs reads the build log). Written once; it never changes
+//                and is never earlier than the page could be fetched. A page rewritten later keeps it.
+//   "modified"   the day its words last changed. Each build compares the page's fingerprint (contentFingerprint,
+//                below) with "fp"; when the words changed it dates the page today, marked "pending" until
+//                tools/page-dates.mjs --settle reads the build that took it live. Markup, structured data, the title
+//                and meta description, the site's chrome (header, menus, footer, action bar), what this tool writes,
+//                date lines and typography never change the fingerprint, so they never move a date. The build never
+//                moves a date back; correcting a wrong date is tools/page-dates.mjs's job, from the build log and git.
+//   "managed"    true once the page's two dates were checked against its history (tools/page-dates.mjs --manage).
+//                The build then writes its datePublished as well (on its WebPage node and its Article), the
+//                Article's dateModified and headline, and every <time data-date="published|modified"> on it, in the
+//                page's language; --check fails a date line written by hand. A page not yet managed keeps its
+//                hand-written date lines and Article dates; its WebPage dateModified and sitemap lastmod come from
+//                "modified" all the same.
+//   "fp"         the fingerprint's SHA-256; "publishedAt" / "modifiedAt" the moments behind the two days (the build
+//                log's, or the build's own clock while pending); "evidence" the builds and commits behind them.
+// A page with no entry is new: its first build gives it published = modified = that day, managed and pending.
+// A build that would date more than DATE_BUDGET pages at once stops unless --confirm-content-change is given: a
+// change to many pages' words at once is either a template edit that should not date them or a sweep to confirm.
+// (Until Dec 21, 2026 dates came from git commit dates, from the previous build's output, so a date never moved
+// back and the Dec 5 build's markup-only date stayed on 38 pages, and from hand-written lines in English only.)
+const DATES_FILE = 'tools/page-dates.json';
+const DATE_BUDGET = 3;
+const SITE_TZ = 'America/Chicago';
 
+// The site's day for a moment (default now): YYYY-MM-DD in US Central time.
+function siteDay(when = new Date()) {
+  return new Intl.DateTimeFormat('en-CA', { timeZone: SITE_TZ, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(when));
+}
 function localToday() {
-  const d = new Date();
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  return siteDay();
 }
 
 function gitRun(args) {
   return spawnSync('git', args, { cwd: ROOT, encoding: 'utf8', maxBuffer: 1 << 26 });
 }
 
-// The date of the newest commit in ref's history that changed rel's fingerprint (or added the page); null without one.
-function lastContentCommit(ref, rel, fingerprint) {
-  const log = gitRun(['log', '--format=%H %cs', ref, '--', rel]).stdout.trim().split('\n').filter(Boolean);
-  for (const line of log) {
-    const [hash, d] = line.split(' ');
-    const prev = gitRun(['show', `${hash}^:${rel}`]);
-    if (prev.status !== 0 || fingerprint(gitRun(['show', `${hash}:${rel}`]).stdout) !== fingerprint(prev.stdout)) return d;
-  }
-  return null;
-}
-
-// The date the page's words last changed: the last commit that changed its fingerprint; today when the working copy
-// differs from HEAD that way (or the page is new); null when there is no git history. On a branch (dateBase()), the last
-// commit in origin/main's history that changed it there: the branch's own edits never count, and html (the branch's
-// copy) is not read.
-const contentDateCache = new Map();
-function contentDate(rel, html) {
-  const base = dateBase();
-  if (base) {
-    const key = `${base}\0${rel}`;
-    if (!contentDateCache.has(key)) contentDateCache.set(key, lastContentCommit(base, rel, contentFingerprint));
-    return contentDateCache.get(key);
-  }
-  const fp = contentFingerprint(html);
-  const cacheKey = `${rel}\0${fp}`;
-  if (contentDateCache.has(cacheKey)) return contentDateCache.get(cacheKey);
-  let date = null;
-  const head = headFile(rel);
-  if (head === null) {
-    if (gitRun(['rev-parse', '--is-inside-work-tree']).status === 0) date = localToday();
-  } else if (contentFingerprint(head) !== fp) {
-    date = localToday();
-  } else {
-    date = lastContentCommit('HEAD', rel, contentFingerprint); // the commit that added the page, or the last one that changed its words
-  }
-  contentDateCache.set(cacheKey, date);
-  return date;
-}
-
-// Every "Updated <Month D, YYYY>" and "Facts current as of <Month D, YYYY>" date on the page.
-function visibleDates(html) {
-  const out = [];
-  const re = /\b(?:Updated|[Ff]acts current as of) (January|February|March|April|May|June|July|August|September|October|November|December) (\d{1,2}), (\d{4})/g;
-  for (const m of html.matchAll(re)) {
-    const d = isoFromLongDate(m[1], m[2], m[3]);
-    if (d) out.push(d);
-  }
-  return out.sort();
-}
-
-// The same file on the history that dates the pages (dateBase()), or null.
-const baseFileCache = new Map();
-function baseFile(rel) {
-  const base = dateBase();
-  if (!base) return null;
-  if (!baseFileCache.has(rel)) {
-    const r = gitRun(['show', `${base}:${rel}`]);
-    baseFileCache.set(rel, r.status === 0 ? r.stdout : null);
-  }
-  return baseFileCache.get(rel);
-}
-
-// The same file at HEAD, or null (a page that is not committed yet, or no git history).
-const headFileCache = new Map();
-function headFile(rel) {
-  if (!headFileCache.has(rel)) {
-    const r = gitRun(['show', `HEAD:${rel}`]);
-    headFileCache.set(rel, r.status === 0 ? r.stdout : null);
-  }
-  return headFileCache.get(rel);
-}
-
-// A page's own JSON-LD date: its WebPage node's dateModified; with anyNode, else the first other node's (never the app
-// node's, which builds before Dec 14, 2026 wrote on every page). null without one.
-function ldDate(html, anyNode) {
-  let other = null;
-  for (const b of ldBlocks(html)) {
-    if (!b.json) continue;
-    const nodes = Array.isArray(b.json['@graph']) ? b.json['@graph'] : [b.json];
-    for (const n of nodes) {
-      const d = typeof n.dateModified === 'string' ? n.dateModified.slice(0, 10) : null;
-      if (!d || !/^\d{4}-\d{2}-\d{2}$/.test(d)) continue;
-      if (typeof n['@id'] === 'string' && n['@id'].endsWith('#webpage')) return d;
-      if (n['@id'] !== `${SITE}/#app` && !other) other = d;
+let datesMemo;
+// The registry; a missing file is an empty one (a new site). A file that does not parse (a merge conflict) or has no
+// "pages" stops everything: read as empty, it would date every page today.
+function dateRegistry() {
+  if (datesMemo === undefined) {
+    let text = null;
+    try {
+      text = read(DATES_FILE);
+    } catch (e) {
+      if (e.code !== 'ENOENT') throw e;
+    }
+    if (text === null) datesMemo = { pages: {} };
+    else {
+      let parsed;
+      try {
+        parsed = JSON.parse(text);
+      } catch (e) {
+        throw new Error(`${DATES_FILE} does not parse (${e.message}); mend it (a merge conflict?) before building. Nothing was written.`);
+      }
+      if (!parsed || typeof parsed !== 'object' || !parsed.pages || typeof parsed.pages !== 'object' || Array.isArray(parsed.pages)) throw new Error(`${DATES_FILE} has no "pages" object; mend it before building. Nothing was written.`);
+      datesMemo = parsed;
     }
   }
-  return anyNode ? other : null;
+  return datesMemo;
+}
+function serializeRegistry(reg) {
+  const pages = Object.fromEntries(Object.keys(reg.pages).sort().map((k) => [k, reg.pages[k]]));
+  return JSON.stringify({ ...reg, pages }, null, 2) + '\n';
+}
+function dateEntry(rel) {
+  return dateRegistry().pages[rel] || null;
 }
 
-// The date the page was last published with: the WebPage dateModified of the same file on the history that dates the
-// pages (HEAD; origin/main on a branch), which the build wrote from the page's date at that time. null for a page that
-// history does not have.
-function publishedDate(rel) {
-  const file = dateBase() ? baseFile(rel) : headFile(rel);
-  return file === null ? null : ldDate(file, false);
-}
-
-function pageDate(rel, html) {
-  // THE DATE RULE: a page's date changes only when the words a reader sees on it change. It is the latest of the page's
-  // visible date lines, the last commit that changed its words (contentDate) and the date it was last published with
-  // (publishedDate), so markup alone (a new title, meta description, link target, picture or JSON-LD block, or anything
-  // this tool generates) never moves it, and it never moves back. Not the working copy's own JSON-LD dateModified: this
-  // tool writes that field from this very date.
-  const dates = visibleDates(html);
-  const published = publishedDate(rel);
-  if (published) dates.push(published);
-  const live = baseFile(rel);
-  if (live !== null) {
-    // On a branch: the date live main gives the same file (its own lines and its last change there), or a later line
-    // this page shows.
-    const c = contentDate(rel, live);
-    dates.push(...visibleDates(live), ...(c ? [c] : []));
-  } else if (!dateBase()) {
-    const c = contentDate(rel, html);
-    if (c) dates.push(c);
+// Remove every element whose start tag `test(tag, name)` accepts, with all it holds (nested elements of the same
+// name counted). The names are elements that never close themselves.
+function removeElements(html, names, test) {
+  const start = new RegExp(`<(${names.join('|')})\\b[^>]*>`, 'gi');
+  let out = '';
+  let from = 0;
+  let m;
+  while ((m = start.exec(html))) {
+    const name = m[1].toLowerCase();
+    if (!test(m[0], name)) continue;
+    const tags = new RegExp(`<(/?)${name}\\b[^>]*>`, 'gi');
+    tags.lastIndex = m.index + m[0].length;
+    let depth = 1;
+    let end = html.length;
+    let t;
+    while ((t = tags.exec(html))) {
+      depth += t[1] ? -1 : 1;
+      if (depth === 0) {
+        end = t.index + t[0].length;
+        break;
+      }
+    }
+    out += html.slice(from, m.index) + ' ';
+    from = end;
+    start.lastIndex = end;
   }
-  // (On a branch, a page live main does not have: only its own lines date it, the fallbacks below otherwise.)
-  if (dates.length) return dates.sort().pop();
-  // No git history (a copy of the files): the page's own JSON-LD date, else the file's time.
-  return ldDate(html, true) || gitDate(rel);
+  return out + html.slice(from);
 }
 
+// A date the build writes (<time data-date>) reads as DATE_MARK in the fingerprint, so a hand-written date line and
+// the same line once marked for the build ("Updated December 20, 2026" and "Updated <time data-date="modified">…")
+// leave the same words.
+const DATE_MARK = '⟦date⟧';
+const MONTHS_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const LONG_MONTHS = {
+  en: MONTHS_EN,
+  de: ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'],
+  es: ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'],
+  fr: ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'],
+  it: ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'],
+  'pt-br': ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'],
+};
+const alt = (words) => words.join('|');
+// The date lines of the eight languages (a label and its date, or the build's mark): what the fingerprint leaves out
+// and what --check calls a hand-written date line on a managed page. Dates inside sentences ("Since November 10,
+// 2026, …", "Seit dem 10. November 2026 …") are facts and stay words. (So is another app's App Store date in a
+// comparison: write it "App Store update: June 22, 2026", never "Last updated June 22, 2026", which reads as a date
+// line; this page's own "last updated <date>" is one.)
+const DATE_LINE_LOCALES = ['en', 'de', 'ja', 'pt-br', 'es', 'fr', 'it', 'ko'];
+const DATE_LINE_RES = [
+  new RegExp(`\\b(?:[Pp]ublished|[Uu]pdated|[Ff]acts current as of|[Aa]s of)\\s+(?:(?:${alt(MONTHS_EN)})\\s+\\d{1,2},\\s+\\d{4}|${DATE_MARK})`, 'g'),
+  new RegExp(`Stand der Angaben:?\\s*(?:\\d{1,2}\\.\\s*(?:${alt(LONG_MONTHS.de)})\\s*\\d{4}|${DATE_MARK})`, 'g'),
+  new RegExp(`(?:\\d{4}年\\d{1,2}月\\d{1,2}日|${DATE_MARK})\\s*時点(?:の情報です)?`, 'g'),
+  new RegExp(`(?:Informações atualizadas em|[Aa]tualizad[oa]s? em)\\s+(?:\\d{1,2}º?\\s+de\\s+(?:${alt(LONG_MONTHS['pt-br'])})\\s+de\\s+\\d{4}|${DATE_MARK})`, 'g'),
+  new RegExp(`(?:[Aa]ctualizado el|[Dd]atos actualizados al)\\s+(?:\\d{1,2}\\s+de\\s+(?:${alt(LONG_MONTHS.es)})\\s+de\\s+\\d{4}|${DATE_MARK})`, 'g'),
+  new RegExp(`(?:[Ii]nformations à jour au|[Mm]is à jour le)\\s+(?:\\d{1,2}(?:er)?\\s+(?:${alt(LONG_MONTHS.fr)})\\s+\\d{4}|${DATE_MARK})`, 'g'),
+  new RegExp(`(?:[Dd]ati aggiornati al|[Aa]ggiornato al|[Aa]ggiornato il)\\s+(?:\\d{1,2}°?\\s+(?:${alt(LONG_MONTHS.it)})\\s+\\d{4}|${DATE_MARK})`, 'g'),
+  new RegExp(`(?:\\d{4}년\\s*\\d{1,2}월\\s*\\d{1,2}일|${DATE_MARK})\\s*기준(?:\\s*정보(?:예요)?)?`, 'g'),
+];
+// A <time> the build writes: data-date="published" or "modified", and data-date-of="<page file>" for another page's.
+const TIME_EL = /<time\b([^>]*?\sdata-date="(published|modified)"[^>]*)>([\s\S]*?)<\/time>/g;
+// Any <time>: a date, never words (so marking an existing <time> for the build changes no words).
+const TIME_ANY = /<time\b[^>]*>[\s\S]*?<\/time>/gi;
+// Inline elements join their text (unwrapping a link or a styled span changes no words); every other tag parts it.
+const INLINE_TAGS = /<\/?(?:a|abbr|b|bdi|bdo|cite|code|data|del|dfn|em|font|i|ins|kbd|mark|nobr|q|s|samp|small|span|strong|sub|sup|time|u|var|wbr)\b[^>]*>/gi;
+// Text as a reader reads it: inline tags joined, other tags parted, entities decoded, every kind of space one space.
+function readerText(html) {
+  return decodeEntities(html.replace(/&shy;/gi, '').replace(INLINE_TAGS, '').replace(/<[^>]+>/g, ' ')).replace(/[\s   ]+/g, ' ').trim();
+}
+// Typography that is not words: soft hyphens and zero-width characters go, curly quotes and primes are straight,
+// every dash and the non-breaking hyphen is "-", the ellipsis three dots.
+function plainTypography(s) {
+  return s
+    .replace(/[­​-‍⁠﻿]/g, '')
+    .replace(/[‘’‚‛′]/g, "'")
+    .replace(/[“”„‟″]/g, '"')
+    .replace(/[‐-―−]/g, '-')
+    .replace(/…/g, '...');
+}
+
+// The words a reader sees on a page, for dating it: the text of its <main> (the page's own content; the header,
+// menus, footer and action bar are the site's chrome and sit outside it), without what this tool writes there (the
+// rating lines, the language lists, the dates it writes), without the labels the page marks data-llms="skip"
+// (eyebrows, the QR code), without its date lines in any of the eight languages, with entities decoded and every kind
+// of space one plain space. So a rebuild, a footer or menu edit, a date-line edit, a no-break space, a new <title> or
+// meta description, a changed link target or picture or new structured data never counts as a change to the page,
+// and a change to its words always does. (Until Dec 21, 2026 the whole <body> counted, so the footer edit of Nov 30
+// re-dated 25 pages, and only English date lines were left out.) A page with no <main> counts its whole <body>.
+function contentFingerprint(html) {
+  const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i);
+  let s = main ? main[1] : (html.match(/<body[^>]*>([\s\S]*)<\/body>/i) || [null, html])[1];
+  s = s
+    .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, '')
+    .replace(/<!-- lang-switch:start -->[\s\S]*?<!-- lang-switch:end -->/g, '')
+    .replace(/<!-- footer-langs:start(?: home)? -->[\s\S]*?<!-- footer-langs:end -->/g, '')
+    .replace(RATING_EL, (m, open, tag, inner, close) => open + close)
+    .replace(TIME_ANY, ` ${DATE_MARK} `)
+    .replace(/<!--[\s\S]*?-->/g, ' ')
+    .replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, ' ');
+  s = removeElements(s, ['header', 'nav', 'footer'], () => true);
+  s = removeElements(s, ['div', 'p', 'span', 'section', 'aside', 'figure', 'ul', 'ol', 'li', 'a', 'small'], (tag) => /\sdata-llms="skip"/.test(tag));
+  let text = plainTypography(readerText(s));
+  for (const re of DATE_LINE_RES) text = text.replace(re, ' ');
+  return text.split(DATE_MARK).join(' ').replace(/\s+/g, ' ').trim();
+}
+// The fingerprint's hash, spaces left out: where a space falls is typography, not words.
+function fingerprintHash(html) {
+  return require('crypto').createHash('sha256').update(contentFingerprint(html).replace(/\s+/g, '')).digest('hex');
+}
+
+// What was pushed, as git knows it here (the last push or fetch): origin/main's commit, or null.
+function pushedHead() {
+  const r = gitRun(['rev-parse', '--verify', '-q', 'origin/main^{commit}']);
+  return r.status === 0 ? r.stdout.trim() : null;
+}
+function wordsAt(commit, rel) {
+  const r = gitRun(['show', `${commit}:${rel}`]);
+  return r.status === 0 ? fingerprintHash(r.stdout) : null;
+}
+// Did words other than `fp` go out (to origin/main) after `base`? Every commit base..origin/main that touched the page
+// is checked; what cannot be told (no origin/main, no base, a commit git lacks) counts as yes.
+function otherWordsPushed(rel, base, fp) {
+  const head = pushedHead();
+  if (!head || !base) return true;
+  const r = gitRun(['log', '--format=%H', `${base}..${head}`, '--', rel]);
+  if (r.status !== 0) return true;
+  return r.stdout.split('\n').filter(Boolean).some((c) => wordsAt(c, rel) !== fp);
+}
+
+// The build's dating (main, before the pages are read): a page whose words changed since its entry is dated today, a
+// page with no entry is new and published and modified today. Changes the registry in memory and returns what it
+// dated: [{ rel, was }] (was: the date it had, null for a new page). A date never moves back, with one exception: an
+// edit undone before anything else went out. The first change after a settled date keeps that date ("prev", with
+// origin/main's commit then), but only while origin/main still serves the dated words; when the words come back to
+// them and no other words of the page were pushed since, the old date stands again. Once other words went out, they
+// were live, so coming back is a change like any other.
+function stampDates(rels, now = new Date()) {
+  const reg = dateRegistry();
+  const today = siteDay(now);
+  const at = now.toISOString();
+  const stamped = [];
+  for (const rel of rels) {
+    const fp = fingerprintHash(read(rel));
+    const e = reg.pages[rel];
+    if (!e) {
+      reg.pages[rel] = { published: today, modified: today, managed: true, pending: true, publishedAt: at, modifiedAt: at, fp };
+      stamped.push({ rel, was: null });
+    } else if (e.fp !== fp) {
+      if (e.prev && e.prev.fp === fp) {
+        if (!otherWordsPushed(rel, e.prev.base, fp)) {
+          // the words are back to the ones the registry dated before this pending change, and no other words of the
+          // page went out in between: that date stands again
+          Object.assign(e, { modified: e.prev.modified, modifiedAt: e.prev.modifiedAt, fp, evidence: e.prev.evidence });
+          if (e.modifiedAt === null) delete e.modifiedAt;
+          if (e.evidence === null) delete e.evidence;
+          delete e.prev;
+          delete e.pending;
+          stamped.push({ rel, was: today, restored: true });
+          continue;
+        }
+        delete e.prev; // other words were live in between: coming back is a change, dated below
+      }
+      if (!e.pending) {
+        const base = pushedHead();
+        if (base && wordsAt(base, rel) === e.fp) e.prev = { modified: e.modified, modifiedAt: e.modifiedAt || null, fp: e.fp, evidence: e.evidence || null, base };
+        else delete e.prev; // origin/main already serves other words (pushed without the build): no way back
+      }
+      stamped.push({ rel, was: e.modified });
+      if (!(e.modified && e.modified > today)) {
+        e.modified = today;
+        e.modifiedAt = at;
+      }
+      e.fp = fp;
+      e.pending = true;
+      e.evidence = { ...(e.evidence || {}), modified: `its words changed; dated by the build at ${at}, pending until tools/page-dates.mjs --settle` };
+    }
+  }
+  return stamped;
+}
+
+// A page's dates for the outputs: modified always (the sitemap, the WebPage node, llms-full); published only on a
+// managed page (the build writes it there; a page not yet managed keeps what it says).
+function pageDate(rel) {
+  const e = dateEntry(rel);
+  return e && e.modified ? e.modified : localToday();
+}
+function pagePublished(rel) {
+  const e = dateEntry(rel);
+  return e && e.managed && e.published ? e.published : null;
+}
+function pageManaged(rel) {
+  const e = dateEntry(rel);
+  return !!(e && e.managed);
+}
+
+// When a guide was first published, for the feed and the guide lists: its registry date on a managed page, else its
+// hand-written Article datePublished, else its registry date.
 function datePublished(rel, html) {
+  const own = pagePublished(rel);
+  if (own) return own;
   const m = html.match(/"datePublished":\s*"(\d{4}-\d{2}-\d{2})/);
-  return m ? m[1] : gitAddedDate(rel);
+  if (m) return m[1];
+  const e = dateEntry(rel);
+  return (e && (e.published || e.modified)) || localToday();
+}
+
+// A day as a reader of the page's language reads it, as the pages write it by hand ("December 20, 2026",
+// "20. Dezember 2026", "2026年12月20日", "20 de dezembro de 2026", "1er décembre 2026"…). HTML: German keeps its
+// no-break spaces.
+function longDate(iso, locale) {
+  const [y, m, d] = iso.split('-').map(Number);
+  switch (locale) {
+    case 'de':
+      return `${d}.&nbsp;${LONG_MONTHS.de[m - 1]}&nbsp;${y}`;
+    case 'ja':
+      return `${y}年${m}月${d}日`;
+    case 'ko':
+      return `${y}년 ${m}월 ${d}일`;
+    case 'pt-br':
+      return `${d === 1 ? '1º' : d} de ${LONG_MONTHS['pt-br'][m - 1]} de ${y}`;
+    case 'es':
+      return `${d} de ${LONG_MONTHS.es[m - 1]} de ${y}`;
+    case 'fr':
+      return `${d === 1 ? '1er' : d} ${LONG_MONTHS.fr[m - 1]} ${y}`;
+    case 'it':
+      return `${d === 1 ? '1°' : d} ${LONG_MONTHS.it[m - 1]} ${y}`;
+    default:
+      return `${MONTHS_EN[m - 1]} ${d}, ${y}`;
+  }
+}
+
+// Step: dates. On a managed page, every <time data-date="published|modified" [data-date-of="<page file>"]> takes the
+// registry's day (its datetime and its text, in the page's language). A page not yet managed is left as it is.
+function applyDates(html, page) {
+  if (!pageManaged(page.rel)) return html;
+  return html.replace(TIME_EL, (all, attrs, kind) => {
+    const of = (attrs.match(/\sdata-date-of="([^"]+)"/) || [])[1] || page.rel;
+    const e = dateEntry(of);
+    const iso = e && (kind === 'published' ? e.published : e.modified);
+    if (!iso) return all; // --check names it
+    const rest = attrs.replace(/\sdatetime="[^"]*"/, '');
+    return `<time datetime="${iso}"${rest}>${longDate(iso, page.locale)}</time>`;
+  });
 }
 
 function loadPage(rel) {
@@ -897,7 +1043,9 @@ function loadPage(rel) {
     description: attr(html, /<meta name="description" content="([^"]*)"/),
     lang: attr(html, /<html lang="([^"]*)"/),
     canonical: attr(html, /<link rel="canonical" href="([^"]*)"/),
-    date: pageDate(rel, html),
+    date: pageDate(rel),
+    published: pagePublished(rel),
+    managed: pageManaged(rel),
   };
 }
 
@@ -1341,8 +1489,9 @@ function clipPublished(clip) {
   const before = publishedOn(clip, preLaunchRef());
   if (before) return before;
   if (!LAUNCH_DATE) return null;
-  if (dateBase()) return LAUNCH_DATE; // the branch, before its push: all it brings goes live on the launch day
-  const own = publishedOn(clip, 'HEAD'); // main, after the launch
+  // After the launch a clip added later is dated by its own first commit on HEAD, on main or on a branch alike. (Until
+  // Dec 21, 2026 a branch build gave every newer clip LAUNCH_DATE, which dated the Dec 14 clips Nov 30.)
+  const own = publishedOn(clip, 'HEAD');
   if (!own) return null;
   return own.slice(0, 10) > LAUNCH_DATE.slice(0, 10) ? own : LAUNCH_DATE;
 }
@@ -1560,6 +1709,23 @@ function applySchema(page, ctx) {
     html = html.slice(0, b.start) + serializeLd(withUploadDate(n, when)) + html.slice(b.end);
   }
 
+  // 0b. A managed page's Article (a JSON-LD block of its own): its datePublished and dateModified are the registry's
+  // (tools/page-dates.json), its headline the page's visible title, the <h1>. A page not yet managed keeps its own.
+  if (page.managed) {
+    const h1 = html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i);
+    const headline = h1 ? readerText(h1[1]) : null;
+    for (const b of ldBlocks(html).reverse()) {
+      const n = b.json;
+      if (!n || Array.isArray(n['@graph']) || !['Article', 'BlogPosting', 'NewsArticle'].includes(n['@type'])) continue;
+      const want = { ...n };
+      if (headline) want.headline = headline;
+      if (page.published) want.datePublished = page.published;
+      want.dateModified = page.date;
+      if (deepEqual(want, n)) continue;
+      html = html.slice(0, b.start) + serializeLd(want) + html.slice(b.end);
+    }
+  }
+
   // 1. Rewrite the @graph that carries #org / #app.
   const blocks = ldBlocks(html);
   let graphBlock = blocks.find((b) => b.json && Array.isArray(b.json['@graph']) && b.json['@graph'].some((n) => n['@id'] === `${SITE}/#org`));
@@ -1658,6 +1824,8 @@ function applySchema(page, ctx) {
       wp.name = page.title;
       if (page.description) wp.description = page.description;
       wp.inLanguage = lang;
+      // the registry's dates (tools/page-dates.json); datePublished only once the page is managed
+      if (page.managed && page.published) wp.datePublished = page.published;
       wp.dateModified = page.date;
       // The blog index: its guides, in the order of its cards, under their own titles.
       if (page.rel === 'blog/index.html') wp.mainEntity = blogItemList(page, ctx);
@@ -1682,6 +1850,7 @@ function applySchema(page, ctx) {
         inLanguage: lang,
         isPartOf: { '@id': `${SITE}/#website` },
         about: { '@id': `${SITE}/#app` },
+        ...(page.managed && page.published ? { datePublished: page.published } : {}),
         dateModified: page.date,
         ...(primaryImageOf(page) ? { primaryImageOfPage: primaryImageOf(page) } : {}),
       },
@@ -1947,10 +2116,17 @@ function buildLlmsFull(pages, llmsText) {
 function rfc822(iso) {
   return new Date(`${iso}T12:00:00Z`).toUTCString();
 }
+// A feed time for a day: the moment behind the registry's date (the build log's time, or the build's clock while
+// pending), when that moment falls on that day; else the day at noon UTC (no such moment recorded).
+function feedTime(day, at) {
+  return at && siteDay(at) === day ? new Date(at).toUTCString() : rfc822(day);
+}
 
 function buildFeed(pages) {
   const posts = blogPosts(pages);
   const latest = posts.reduce((d, p) => (p.date > d ? p.date : d), posts.length ? posts[0].date : '2026-01-01');
+  // the newest real moment behind that day (the registry's modifiedAt of a guide dated that day), if any
+  const latestAt = posts.map((p) => (dateEntry(p.rel) || {}).modifiedAt).filter((at) => at && siteDay(at) === latest).sort().pop() || null;
   const out = [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">',
@@ -1959,7 +2135,7 @@ function buildFeed(pages) {
     `    <link>${SITE}/blog/</link>`,
     '    <description>Guides from Danceify, the iPhone app that turns one photo of a person, a baby, a dog or a cat into a 10-second dance video.</description>',
     '    <language>en</language>',
-    `    <lastBuildDate>${rfc822(latest)}</lastBuildDate>`,
+    `    <lastBuildDate>${feedTime(latest, latestAt)}</lastBuildDate>`,
     `    <atom:link href="${SITE}/feed.xml" rel="self" type="application/rss+xml"/>`,
   ];
   for (const p of posts) {
@@ -1967,7 +2143,8 @@ function buildFeed(pages) {
     out.push(`      <title>${escapeXml(p.title)}</title>`);
     out.push(`      <link>${p.url}</link>`);
     out.push(`      <guid isPermaLink="true">${p.url}</guid>`);
-    out.push(`      <pubDate>${rfc822(p.published)}</pubDate>`);
+    // every guide's real first-live moment from the registry (the build log's), when it falls on its published day
+    out.push(`      <pubDate>${feedTime(p.published, (dateEntry(p.rel) || {}).publishedAt)}</pubDate>`);
     out.push(`      <description>${escapeXml(p.description)}</description>`);
     out.push('    </item>');
   }
@@ -2103,6 +2280,80 @@ function compareBase(pages, ref) {
   return { problems, notes };
 }
 
+// --check's date rules for one page (tools/page-dates.json; see "Dates" above).
+function dateProblems(p) {
+  const out = [];
+  const e = dateEntry(p.rel);
+  if (!e) return [`${p.rel}: no entry in ${DATES_FILE}; run the build (a new page is dated the day it is first built)`];
+  const day = /^\d{4}-\d{2}-\d{2}$/;
+  if (!day.test(e.modified || '')) out.push(`${p.rel}: ${DATES_FILE} gives modified "${e.modified}", not YYYY-MM-DD`);
+  if (e.published != null && !day.test(e.published)) out.push(`${p.rel}: ${DATES_FILE} gives published "${e.published}", not YYYY-MM-DD`);
+  if (e.managed && !e.published) out.push(`${p.rel}: managed in ${DATES_FILE} but has no published date`);
+  if (e.published && e.modified && e.published > e.modified) out.push(`${p.rel}: ${DATES_FILE} has it published ${e.published}, after its last change ${e.modified}`);
+  if (e.modified && e.modified > localToday()) out.push(`${p.rel}: ${DATES_FILE} dates it ${e.modified}, a day still to come`);
+  if (e.fp !== fingerprintHash(p.html)) out.push(`${p.rel}: its words changed since ${DATES_FILE} dated it; run the build (it dates the page today)`);
+  const nodes = ldBlocks(p.html).flatMap((b) => (b.json ? (Array.isArray(b.json['@graph']) ? b.json['@graph'] : [b.json]) : []));
+  const wp = nodes.find((n) => typeof n['@id'] === 'string' && n['@id'].endsWith('#webpage'));
+  if (wp && wp.dateModified !== e.modified) out.push(`${p.rel}: its WebPage dateModified ${wp.dateModified} is not ${DATES_FILE}'s ${e.modified}; run the build`);
+  if (!e.managed) {
+    // a page not yet managed whose words the build has just dated: its own "Updated" lines and Article must say that
+    // day too, or the page contradicts itself; manage it (tools/page-dates.mjs --manage) in the same batch
+    if (e.pending) {
+      // every "updated" line in the eight languages ("Published" lines carry the first-publish day)
+      const squash = (s) => decodeEntities(s).replace(/[\s   ]+/g, '');
+      const text = decodeEntities(p.html.replace(RATING_EL, (m, open, tag, inner, close) => open + close).replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, ' ').replace(/<!--[\s\S]*?-->/g, ' ').replace(INLINE_TAGS, '').replace(/<[^>]+>/g, ' ')).replace(/[\s   ]+/g, ' ');
+      const stale = new Set();
+      DATE_LINE_RES.forEach((re, i) => {
+        for (const m of text.matchAll(re)) {
+          if (m[0].includes(DATE_MARK) || /^(?:[Aa]s of|[Pp]ublished)/.test(m[0])) continue;
+          if (!squash(m[0]).includes(squash(longDate(e.modified, DATE_LINE_LOCALES[i])))) stale.add(m[0].trim());
+        }
+      });
+      for (const line of stale) out.push(`${p.rel}: its words were dated ${e.modified}, but it still says "${line}"; manage it in this batch (tools/page-dates.mjs --manage) so its date lines are written`);
+      for (const n of nodes.filter((x) => ['Article', 'BlogPosting', 'NewsArticle'].includes(x['@type']))) {
+        if (n.dateModified && n.dateModified !== e.modified) out.push(`${p.rel}: its words were dated ${e.modified}, but its Article says ${n.dateModified}; manage it in this batch`);
+      }
+    }
+    return out;
+  }
+  if (wp && wp.datePublished !== e.published) out.push(`${p.rel}: its WebPage datePublished ${wp.datePublished} is not ${DATES_FILE}'s ${e.published}; run the build`);
+  for (const n of nodes.filter((x) => ['Article', 'BlogPosting', 'NewsArticle'].includes(x['@type']))) {
+    if (n.datePublished !== e.published || n.dateModified !== e.modified) out.push(`${p.rel}: its Article says ${n.datePublished} / ${n.dateModified}, ${DATES_FILE} ${e.published} / ${e.modified}; run the build`);
+  }
+  for (const m of p.html.matchAll(TIME_EL)) {
+    const of = (m[1].match(/\sdata-date-of="([^"]+)"/) || [])[1] || p.rel;
+    const o = dateEntry(of);
+    const want = o && (m[2] === 'published' ? o.published : o.modified);
+    if (!want) out.push(`${p.rel}: <time data-date="${m[2]}"${of === p.rel ? '' : ` data-date-of="${of}"`}> names no date in ${DATES_FILE}`);
+    else if (m[0] !== `<time datetime="${want}"${m[1].replace(/\sdatetime="[^"]*"/, '')}>${longDate(want, p.locale)}</time>`) out.push(`${p.rel}: a <time data-date="${m[2]}"> does not say ${want}; run the build`);
+  }
+  // every "Published …", "Updated …" or "Facts current as of …" line (and the seven languages' lines) is a <time
+  // data-date> the build writes, so no date a reader sees can drift from the markup ("as of <date>" inside a sentence
+  // is a fact's date, not the page's, and may stay as written)
+  const text = decodeEntities(
+    p.html
+      .replace(RATING_EL, (m, open, tag, inner, close) => open + close) // the rating lines are the build's, with their own day
+      .replace(TIME_EL, ` ${DATE_MARK} `)
+      .replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, ' ')
+      .replace(/<!--[\s\S]*?-->/g, ' ')
+      .replace(/<[^>]+>/g, ' ')
+  ).replace(/[\s\u00a0\u2007\u202f]+/g, ' ');
+  for (const re of DATE_LINE_RES) {
+    for (const m of text.matchAll(re)) {
+      if (m[0].includes(DATE_MARK) || /^[Aa]s of/.test(m[0])) continue;
+      out.push(`${p.rel}: a date line written by hand ("${m[0]}"); put its date in <time data-date="modified"> (or "published") so the build writes it`);
+    }
+  }
+  return out;
+}
+// A page not yet managed: its newest English "Updated"/"Facts current as of" day, when it differs from its date.
+function legacyDateLine(p) {
+  if (pageManaged(p.rel)) return null;
+  const days = [...p.html.matchAll(new RegExp(`\\b(?:Updated|[Ff]acts current as of) (${MONTHS_EN.join('|')}) (\\d{1,2}), (\\d{4})`, 'g'))].map((m) => isoFromLongDate(m[1], m[2], m[3])).filter(Boolean).sort();
+  const shown = days.pop();
+  return shown && shown !== p.date ? `${p.rel} (dated ${p.date}, page says ${shown})` : null;
+}
+
 function check(pages, groups, exclude, opts = {}) {
   const problems = [];
   const drift = [];
@@ -2139,11 +2390,14 @@ function check(pages, groups, exclude, opts = {}) {
       typesSeen.set(t, (typesSeen.get(t) || 0) + 1);
     }
     for (const [t, n] of typesSeen) if (n > 1) problems.push(`${p.rel}: ${n} JSON-LD blocks of type ${t}`);
-    // a page whose words changed after the "Updated"/"Facts current as of" date it shows (on a branch: changed on
-    // origin/main after it, so the line the branch carries is older than live's)
-    const shown = visibleDates(p.html).pop();
-    const edited = shown ? contentDate(p.rel, p.html) : null;
-    if (edited && edited > shown) staleDates.push(`${p.rel} (text changed ${edited}, page says ${shown})`);
+    // dates (tools/page-dates.json): an entry for every page, its words as the registry dated them, its markup dates
+    // the registry's; on a managed page every date it shows too, and no date line written by hand. A page not yet
+    // managed whose English "Updated"/"Facts current as of" line differs from its date is a warning.
+    if (p.rel !== '404.html') {
+      problems.push(...dateProblems(p));
+      const stale = legacyDateLine(p);
+      if (stale) staleDates.push(stale);
+    }
     // FAQ markup: on the FAQ page and its translations, and on no other page (the schema step removes it there)
     const faqMarked = ldTypes(p.html).has('FAQPage');
     if (isFaqPage(p.rel) && !faqMarked) problems.push(`${p.rel}: the FAQ page has no FAQPage block`);
@@ -2425,7 +2679,19 @@ function check(pages, groups, exclude, opts = {}) {
       if (hiddenFromGoogle(p.rel)) {
         if (listed) problems.push(`sitemap.xml: ${p.url} is hidden from Google and is not listed; run the build`);
       } else if (!listed) problems.push(`sitemap.xml: ${p.url} is missing`);
+      else {
+        // its <lastmod> is the page's date (tools/page-dates.json)
+        const lm = (sm.slice(sm.indexOf(`<loc>${p.url}</loc>`)).match(/<lastmod>([^<]+)<\/lastmod>/) || [])[1];
+        if (lm !== p.date) problems.push(`sitemap.xml: ${p.url} has lastmod ${lm}, its date is ${p.date}; run the build`);
+      }
     }
+    // a stamp still pending from an earlier day: the push it waited for should be live by now
+    for (const [rel, e] of Object.entries(dateRegistry().pages)) {
+      if (e.pending && (e.modifiedAt ? siteDay(e.modifiedAt) : e.modified) < localToday()) staleDates.push(`${rel} (dated ${e.modified}, still pending: once the push is live, node tools/page-dates.mjs --settle --write)`);
+    }
+    // the registry holds pages only: an entry for a file that is no page any more is left from a removed page
+    const pageRels = new Set(pages.map((p) => p.rel));
+    for (const rel of Object.keys(dateRegistry().pages)) if (!pageRels.has(rel)) problems.push(`${DATES_FILE}: ${rel} is not a page (a removed or merged page's entry); take it out`);
     if (/<priority>/.test(sm)) problems.push('sitemap.xml: a <priority> line (the build no longer writes them)');
   }
   for (const [f, what] of [['logo.png', 'the Organization schema points to it'], ...ICON_FILES.map((f) => [f, 'the icon block or the manifest points to it'])]) {
@@ -2457,7 +2723,7 @@ function check(pages, groups, exclude, opts = {}) {
   if (undatedClips.length && !opts.strict) console.log(`  note: ${undatedClips.length} VideoObject(s) of clips the launch brings have no uploadDate until the launch step sets LAUNCH_DATE and LAUNCH_BASE (plan 9.4; --strict fails them)`);
   const drifted = [...new Set(drift)];
   if (drifted.length) console.log(`  warning: Organization/MobileApplication schema differs from the tool's definition on ${drifted.length} page(s); run the build to rewrite it: ${drifted.join(', ')}`);
-  if (staleDates.length) console.log(`  warning: ${staleDates.length} page(s) changed after their visible "Updated"/"Facts current as of" date; update that line if the change matters to readers: ${staleDates.join(', ')}`);
+  if (staleDates.length) console.log(`  warning: ${staleDates.length} date note(s) (a page not yet managed in ${DATES_FILE} whose "Updated"/"Facts current as of" day is not its date: tools/page-dates.mjs --manage settles it; or a stamp still pending): ${staleDates.join(', ')}`);
   for (const e of problems) console.log(`  PROBLEM: ${e}`);
   console.log(problems.length ? `check: ${problems.length} problem(s)` : 'check: OK');
   return problems.length === 0;
@@ -2470,9 +2736,28 @@ function main(argv) {
   const flags = new Set(argv.filter((a) => a.startsWith('--')).map((a) => a.split('=')[0]));
   const excludeArg = argv.find((a) => a.startsWith('--exclude='));
   const exclude = new Set(excludeArg ? excludeArg.slice('--exclude='.length).split(',').filter(Boolean) : []);
-  const stepFlags = ['--schema', '--hreflang', '--icons', '--rating', '--googlebot', '--redirects', '--sitemap', '--llms', '--feed'];
+  const stepFlags = ['--schema', '--dates', '--hreflang', '--icons', '--rating', '--googlebot', '--redirects', '--sitemap', '--llms', '--feed'];
   const only = stepFlags.filter((f) => flags.has(f));
   const run = (f) => only.length === 0 || only.includes(f);
+
+  // Dating, before the pages are read (tools/page-dates.json): a page whose words changed is dated today, a new page
+  // is published today. --check dates nothing (it names a page whose words changed since its entry).
+  const changed = [];
+  if (!flags.has('--check')) {
+    const all = stampDates(listHtml().filter((rel) => rel !== '404.html' && !exclude.has(topDir(rel))));
+    const stamped = all.filter((s) => !s.restored);
+    for (const s of all.filter((x) => x.restored)) console.log(`  ${s.rel}: its words are back to the dated ones; its date is ${pageDate(s.rel)} again`);
+    if (stamped.length > DATE_BUDGET && !flags.has('--confirm-content-change')) {
+      console.error(
+        `build: the words of ${stamped.length} pages changed, so each would be dated today (${stamped.map((s) => s.rel).join(', ')}). ` +
+          `More than ${DATE_BUDGET} at once is either a shared template or chrome edit that should not date pages (contentFingerprint leaves chrome out; ` +
+          'check what changed; after a change to contentFingerprint itself, node tools/page-dates.mjs --refingerprint --write records the new fingerprints without dating anything) or a real change to all of them: then run again with --confirm-content-change. Nothing written.'
+      );
+      process.exit(1);
+    }
+    for (const s of stamped) console.log(`  dated ${s.rel}: ${s.was ? `words changed (was ${s.was})` : 'new page'}, now ${pageDate(s.rel)}`);
+    if (writeIfChanged(DATES_FILE, serializeRegistry(dateRegistry()))) changed.push(DATES_FILE);
+  }
 
   let pages = listHtml().map(loadPage);
   let groups = buildGroups(pages);
@@ -2482,8 +2767,7 @@ function main(argv) {
     process.exit(check(pages, groups, exclude, { strict: flags.has('--strict'), base: baseArg ? baseArg.slice('--base='.length) : null }) ? 0 : 1);
   }
 
-  const changed = [];
-  if (run('--schema') || run('--hreflang') || run('--icons') || run('--rating') || run('--googlebot')) {
+  if (run('--schema') || run('--dates') || run('--hreflang') || run('--icons') || run('--rating') || run('--googlebot')) {
     // A pass rewrites markup only, which moves no page's date (the date rule); the passes repeat until nothing changes
     // all the same, so a step that reads what another wrote settles.
     for (let pass = 1; pass <= 3; pass++) {
@@ -2506,6 +2790,7 @@ function main(argv) {
           const rssOnly = p.rel === 'blog/index.html'; // the RSS link is wanted even when blog/ is excluded
           if (!editable && !rssOnly) continue;
           if (editable && run('--schema')) html = applySchema({ ...p, html }, ctx);
+          if (editable && run('--dates')) html = applyDates(html, p);
           if (editable && run('--hreflang')) html = applyHreflang({ ...p, html }, groups.has(p.key) ? withMerged(groups, p.key) : { [p.locale]: p }, groups.get('index.html'));
           if (editable && run('--icons')) html = applyIcons(html);
           if (editable && run('--rating')) html = applyRating(html, p.locale);
@@ -2549,4 +2834,4 @@ function main(argv) {
 
 // Run as a command; required as a module (the rebuild's port scripts), it only lends its generators.
 if (require.main === module) main(process.argv.slice(2));
-module.exports = { listHtml, loadPage, buildGroups, applyFooterLangs, footerLangs, applyIcons, iconBlock, isSystemPage, htmlToText, contentFingerprint, stripFaqMarkup, isFaqPage, applyGooglebot, hiddenFromGoogle, appNode, GOOGLE_HIDDEN_PAGES, GOOGLE_HIDDEN_LOCALES, GOOGLEBOT_TAG, REDIRECTS, redirectOf, redirectRels };
+module.exports = { listHtml, loadPage, buildGroups, applyFooterLangs, footerLangs, applyIcons, iconBlock, isSystemPage, htmlToText, contentFingerprint, fingerprintHash, stripFaqMarkup, isFaqPage, applyGooglebot, hiddenFromGoogle, appNode, GOOGLE_HIDDEN_PAGES, GOOGLE_HIDDEN_LOCALES, GOOGLEBOT_TAG, REDIRECTS, redirectOf, redirectRels, DATES_FILE, DATE_BUDGET, dateRegistry, serializeRegistry, siteDay, longDate, applyDates, DATE_LINE_RES };
