@@ -323,7 +323,7 @@ function appNode(rel) {
           referenceQuantity: { '@type': 'QuantitativeValue', value: 1, unitCode: 'WEE' },
         },
         description:
-          '$9.99 a week in the US through February 28, 2027 (was $11.99), with 4,000 coins a week. No free trial; eligible new subscribers may get the first week for $2.99 (US) with 1,200 coins, then $9.99 a week.',
+          '$9.99 a week in the US through February 28, 2027 (was $11.99), with 4,000 coins a week. No free trial; eligible new subscribers may get the first week for $2.99 (US) with 2,000 coins, then $9.99 a week.',
       },
     ],
   };
