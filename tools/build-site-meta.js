@@ -309,18 +309,21 @@ function appNode(rel) {
       {
         '@type': 'Offer',
         name: 'Creation Weekly',
-        price: '11.99',
+        // The sale (founder, Dec 22 2026): $9.99 a week from Dec 24 2026 through Feb 28 2027, was $11.99. When the
+        // price changes again, change it here (and priceValidUntil) with the pages' own words.
+        price: '9.99',
         priceCurrency: 'USD',
+        priceValidUntil: '2027-02-28',
         eligibleRegion: 'US',
         // A price per week, not a one-time price.
         priceSpecification: {
           '@type': 'UnitPriceSpecification',
-          price: '11.99',
+          price: '9.99',
           priceCurrency: 'USD',
           referenceQuantity: { '@type': 'QuantitativeValue', value: 1, unitCode: 'WEE' },
         },
         description:
-          '$11.99 a week in the US with 4,000 coins a week. No free trial; eligible new subscribers may get the first week for $2.99 (US) with 1,200 coins, then $11.99 a week.',
+          '$9.99 a week in the US through February 28, 2027 (was $11.99), with 4,000 coins a week. No free trial; eligible new subscribers may get the first week for $2.99 (US) with 1,200 coins, then $9.99 a week.',
       },
     ],
   };
