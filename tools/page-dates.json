@@ -2,221 +2,469 @@
   "pages": {
     "about/index.html": {
       "published": "2026-10-27",
-      "modified": "2026-12-20",
-      "managed": false,
-      "fp": "ef188f7e85bbac24d03bbae55ca105511db02c6090bc0b62b7336a6e0adf7f77",
+      "modified": "2026-12-24",
+      "managed": true,
+      "fp": "be797a6002198d4fa1cf741203ef06c352cf195a2a1f15fa3b8a0aa5dd08bdb6",
       "publishedAt": "2026-10-28T00:54:20Z",
       "evidence": {
-        "published": "first live in Pages build 12ed551 (finished 2026-10-28T00:54:20Z)"
-      }
+        "published": "first live in Pages build 12ed551 (finished 2026-10-28T00:54:20Z)",
+        "modified": "its words changed; dated by the build at 2026-12-24T15:51:02.470Z, pending until tools/page-dates.mjs --settle"
+      },
+      "prev": {
+        "modified": "2026-12-20",
+        "modifiedAt": null,
+        "fp": "ef188f7e85bbac24d03bbae55ca105511db02c6090bc0b62b7336a6e0adf7f77",
+        "evidence": {
+          "published": "first live in Pages build 12ed551 (finished 2026-10-28T00:54:20Z)"
+        },
+        "base": "dd2f21f4704c55005fa46689cca56de2d753856b"
+      },
+      "modifiedAt": "2026-12-24T15:51:02.470Z",
+      "pending": true
     },
     "ai-dance-video-app/index.html": {
       "published": "2026-10-26",
-      "modified": "2026-12-14",
+      "modified": "2026-12-24",
       "managed": true,
-      "fp": "88b53743cbaed4e88ce199666523a74ffff695b3ca09e59e19f6b9af0e9fff31",
+      "fp": "221006cdbd98a694798f8b1395742e91d3f2421b6c8fefd57fb8ff53e57f2a2e",
       "publishedAt": "2026-10-26T23:10:29Z",
-      "modifiedAt": "2026-12-14T17:33:49Z",
+      "modifiedAt": "2026-12-24T15:51:02.470Z",
       "evidence": {
         "published": "first live in Pages build 50d0837 (finished 2026-10-26T23:10:29Z)",
-        "modified": "7010590 The dog, cat, baby and photo pages merged into the app page; the kept translati; live in Pages build 7010590 (finished 2026-12-14T17:33:49Z)"
-      }
+        "modified": "its words changed; dated by the build at 2026-12-24T15:51:02.470Z, pending until tools/page-dates.mjs --settle"
+      },
+      "prev": {
+        "modified": "2026-12-14",
+        "modifiedAt": "2026-12-14T17:33:49Z",
+        "fp": "88b53743cbaed4e88ce199666523a74ffff695b3ca09e59e19f6b9af0e9fff31",
+        "evidence": {
+          "published": "first live in Pages build 50d0837 (finished 2026-10-26T23:10:29Z)",
+          "modified": "7010590 The dog, cat, baby and photo pages merged into the app page; the kept translati; live in Pages build 7010590 (finished 2026-12-14T17:33:49Z)"
+        },
+        "base": "dd2f21f4704c55005fa46689cca56de2d753856b"
+      },
+      "pending": true
     },
     "blog/ai-pet-dance-video.html": {
       "published": "2026-09-01",
-      "modified": "2026-12-14",
-      "managed": false,
-      "fp": "63c27792a426861bdabf977343bca7ab7737c85ffba60bfdf8536c3eda762d3f",
+      "modified": "2026-12-24",
+      "managed": true,
+      "fp": "1e1ac40cbc6a61af9537bca233ee99401dff4e214c9da141f89eb4c917a002ff",
       "publishedAt": "2026-09-01T14:55:56Z",
       "evidence": {
-        "published": "first live in Pages build 9638d6c (finished 2026-09-01T14:55:56Z)"
-      }
+        "published": "first live in Pages build 9638d6c (finished 2026-09-01T14:55:56Z)",
+        "modified": "its words changed; dated by the build at 2026-12-24T15:51:02.470Z, pending until tools/page-dates.mjs --settle"
+      },
+      "prev": {
+        "modified": "2026-12-14",
+        "modifiedAt": null,
+        "fp": "63c27792a426861bdabf977343bca7ab7737c85ffba60bfdf8536c3eda762d3f",
+        "evidence": {
+          "published": "first live in Pages build 9638d6c (finished 2026-09-01T14:55:56Z)"
+        },
+        "base": "dd2f21f4704c55005fa46689cca56de2d753856b"
+      },
+      "modifiedAt": "2026-12-24T15:51:02.470Z",
+      "pending": true
     },
     "blog/best-ai-dance-generators.html": {
       "published": "2026-09-01",
-      "modified": "2026-12-20",
-      "managed": false,
-      "fp": "54fce65610d4046f464471a0c1213f4fb0aedfe212982f74ea22cc26caadfea2",
+      "modified": "2026-12-24",
+      "managed": true,
+      "fp": "7c54c01883da1af23fe257ea8d079d44ff259f59273279f4afe38832206cd49d",
       "publishedAt": "2026-09-01T14:55:56Z",
       "evidence": {
-        "published": "first live in Pages build 9638d6c (finished 2026-09-01T14:55:56Z)"
-      }
+        "published": "first live in Pages build 9638d6c (finished 2026-09-01T14:55:56Z)",
+        "modified": "its words changed; dated by the build at 2026-12-24T15:51:02.470Z, pending until tools/page-dates.mjs --settle"
+      },
+      "prev": {
+        "modified": "2026-12-20",
+        "modifiedAt": null,
+        "fp": "54fce65610d4046f464471a0c1213f4fb0aedfe212982f74ea22cc26caadfea2",
+        "evidence": {
+          "published": "first live in Pages build 9638d6c (finished 2026-09-01T14:55:56Z)"
+        },
+        "base": "dd2f21f4704c55005fa46689cca56de2d753856b"
+      },
+      "modifiedAt": "2026-12-24T15:51:02.470Z",
+      "pending": true
     },
     "blog/best-pet-dance-apps.html": {
       "published": "2026-12-05",
-      "modified": "2026-12-05",
-      "managed": false,
-      "fp": "8aba67e810e2c26d74e0bcdda184a07d3f5fe74c0f55d3df380e63020491b84e",
+      "modified": "2026-12-24",
+      "managed": true,
+      "fp": "65ff3327ce6ac183aceb8bc4123c258c5bd1425a55ff02ecc7f4c201a3c5ad05",
       "publishedAt": "2026-12-05T21:42:58Z",
       "evidence": {
-        "published": "first live in Pages build 21eed39 (finished 2026-12-05T21:42:58Z)"
-      }
+        "published": "first live in Pages build 21eed39 (finished 2026-12-05T21:42:58Z)",
+        "modified": "its words changed; dated by the build at 2026-12-24T15:51:02.470Z, pending until tools/page-dates.mjs --settle"
+      },
+      "prev": {
+        "modified": "2026-12-05",
+        "modifiedAt": null,
+        "fp": "8aba67e810e2c26d74e0bcdda184a07d3f5fe74c0f55d3df380e63020491b84e",
+        "evidence": {
+          "published": "first live in Pages build 21eed39 (finished 2026-12-05T21:42:58Z)"
+        },
+        "base": "dd2f21f4704c55005fa46689cca56de2d753856b"
+      },
+      "modifiedAt": "2026-12-24T15:51:02.470Z",
+      "pending": true
     },
     "blog/christmas-dance-video-from-a-photo.html": {
       "published": "2026-11-10",
-      "modified": "2026-12-14",
-      "managed": false,
-      "fp": "baa9bb79ce65b0ecfd4de77805c81dd58c507c0ee2a62f6d457c529d6c83cdea",
+      "modified": "2026-12-24",
+      "managed": true,
+      "fp": "51b893babf2e83abc94e582b16871da14d718186a5ec093b31e96be2cc4375a7",
       "publishedAt": "2026-11-10T20:05:06Z",
       "evidence": {
-        "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)"
-      }
+        "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)",
+        "modified": "its words changed; dated by the build at 2026-12-24T15:51:02.470Z, pending until tools/page-dates.mjs --settle"
+      },
+      "prev": {
+        "modified": "2026-12-14",
+        "modifiedAt": null,
+        "fp": "baa9bb79ce65b0ecfd4de77805c81dd58c507c0ee2a62f6d457c529d6c83cdea",
+        "evidence": {
+          "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)"
+        },
+        "base": "dd2f21f4704c55005fa46689cca56de2d753856b"
+      },
+      "modifiedAt": "2026-12-24T15:51:02.470Z",
+      "pending": true
     },
     "blog/danceify-pricing-explained.html": {
       "published": "2026-11-10",
-      "modified": "2026-12-20",
-      "managed": false,
-      "fp": "4e8da7ac03a022c284ea2f21f1bc595cf38e5cca0e9d7381541dcd83fcfd021a",
+      "modified": "2026-12-24",
+      "managed": true,
+      "fp": "de17757f1d0d6febf32fac4c305a3d98959106e1e33817f8e0644a785cd0eb86",
       "publishedAt": "2026-11-10T20:05:06Z",
       "evidence": {
-        "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)"
-      }
+        "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)",
+        "modified": "its words changed; dated by the build at 2026-12-24T15:51:02.470Z, pending until tools/page-dates.mjs --settle"
+      },
+      "prev": {
+        "modified": "2026-12-20",
+        "modifiedAt": null,
+        "fp": "4e8da7ac03a022c284ea2f21f1bc595cf38e5cca0e9d7381541dcd83fcfd021a",
+        "evidence": {
+          "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)"
+        },
+        "base": "dd2f21f4704c55005fa46689cca56de2d753856b"
+      },
+      "modifiedAt": "2026-12-24T15:51:02.470Z",
+      "pending": true
     },
     "blog/how-to-make-ai-dance-video.html": {
       "published": "2026-09-01",
-      "modified": "2026-12-20",
+      "modified": "2026-12-24",
       "managed": true,
-      "fp": "178d057d89584461098ff5fd2e4dc2d27487e09a7607c512a16c6a96e3f4c539",
+      "fp": "c4cf18b33e81375f45369dfd13cb2039ada9b66dbb2d6e0d5acd1648e3e63563",
       "publishedAt": "2026-09-01T14:55:56Z",
-      "modifiedAt": "2026-12-20T18:17:47Z",
+      "modifiedAt": "2026-12-24T15:51:02.470Z",
       "evidence": {
         "published": "first live in Pages build 9638d6c (finished 2026-09-01T14:55:56Z)",
-        "modified": "1138eef The free first video is off in the app: the pages, the FAQ, llms.txt and the th; live in Pages build 1138eef (finished 2026-12-20T18:17:47Z)"
-      }
+        "modified": "its words changed; dated by the build at 2026-12-24T15:51:02.470Z, pending until tools/page-dates.mjs --settle"
+      },
+      "prev": {
+        "modified": "2026-12-20",
+        "modifiedAt": "2026-12-20T18:17:47Z",
+        "fp": "178d057d89584461098ff5fd2e4dc2d27487e09a7607c512a16c6a96e3f4c539",
+        "evidence": {
+          "published": "first live in Pages build 9638d6c (finished 2026-09-01T14:55:56Z)",
+          "modified": "1138eef The free first video is off in the app: the pages, the FAQ, llms.txt and the th; live in Pages build 1138eef (finished 2026-12-20T18:17:47Z)"
+        },
+        "base": "dd2f21f4704c55005fa46689cca56de2d753856b"
+      },
+      "pending": true
     },
     "blog/index.html": {
       "published": "2026-09-01",
-      "modified": "2026-12-14",
+      "modified": "2026-12-24",
       "managed": true,
-      "fp": "ff1c2e6ff625d87d31d7fc9d01f28d86403d4683bf1da5b1749e9497d4655dd4",
+      "fp": "a896a245a3f5e8bd93dbb2966a152cc90158977bb60ae07a588626b1fe00cb32",
       "publishedAt": "2026-09-01T18:33:45Z",
-      "modifiedAt": "2026-12-14T19:04:14Z",
+      "modifiedAt": "2026-12-24T15:51:02.470Z",
       "evidence": {
         "published": "first live in Pages build 3d50371 (finished 2026-09-01T18:33:45Z)",
-        "modified": "940c71f Three how-to guides and the no-subscription page merged into the guides that st; live in Pages build 940c71f (finished 2026-12-14T19:04:14Z); card date corrections on Dec 21 are dates, not words (the cards now carry <time data-date> markers), so the page keeps this date"
-      }
+        "modified": "its words changed; dated by the build at 2026-12-24T15:51:02.470Z, pending until tools/page-dates.mjs --settle"
+      },
+      "prev": {
+        "modified": "2026-12-14",
+        "modifiedAt": "2026-12-14T19:04:14Z",
+        "fp": "ff1c2e6ff625d87d31d7fc9d01f28d86403d4683bf1da5b1749e9497d4655dd4",
+        "evidence": {
+          "published": "first live in Pages build 3d50371 (finished 2026-09-01T18:33:45Z)",
+          "modified": "940c71f Three how-to guides and the no-subscription page merged into the guides that st; live in Pages build 940c71f (finished 2026-12-14T19:04:14Z); card date corrections on Dec 21 are dates, not words (the cards now carry <time data-date> markers), so the page keeps this date"
+        },
+        "base": "dd2f21f4704c55005fa46689cca56de2d753856b"
+      },
+      "pending": true
     },
     "blog/is-danceify-on-android.html": {
       "published": "2026-11-10",
-      "modified": "2026-11-30",
+      "modified": "2026-12-24",
       "managed": true,
-      "fp": "0bb5f7b442e87dc3413211f11980648b467134299393db3ca594fbfd42c74ecd",
+      "fp": "1d7548434aabc8d4f0143b78db0108ebc16a4f887b3009842be48ed0b9aae61f",
       "publishedAt": "2026-11-10T20:05:06Z",
-      "modifiedAt": "2026-11-30T22:24:21Z",
+      "modifiedAt": "2026-12-24T15:51:02.470Z",
       "evidence": {
         "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)",
-        "modified": "e5f3e76 The live SEO pass on the FAQ page, the ten guides, the blog index and support. ; live in Pages build 1d82764 (finished 2026-11-30T22:24:21Z)"
-      }
+        "modified": "its words changed; dated by the build at 2026-12-24T15:51:02.470Z, pending until tools/page-dates.mjs --settle"
+      },
+      "prev": {
+        "modified": "2026-11-30",
+        "modifiedAt": "2026-11-30T22:24:21Z",
+        "fp": "0bb5f7b442e87dc3413211f11980648b467134299393db3ca594fbfd42c74ecd",
+        "evidence": {
+          "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)",
+          "modified": "e5f3e76 The live SEO pass on the FAQ page, the ten guides, the blog index and support. ; live in Pages build 1d82764 (finished 2026-11-30T22:24:21Z)"
+        },
+        "base": "dd2f21f4704c55005fa46689cca56de2d753856b"
+      },
+      "pending": true
     },
     "blog/tiktok-dance-video-from-a-photo.html": {
       "published": "2026-11-10",
-      "modified": "2026-12-20",
-      "managed": false,
-      "fp": "df2f10e20a45bca71134a1f14b36c91081f309cd9fcca2b0ef241435dd0e2532",
+      "modified": "2026-12-24",
+      "managed": true,
+      "fp": "28449aebf8adf92cc185a7dfe6e52c4b30709e1a769206b6e01a76e86978094f",
       "publishedAt": "2026-11-10T20:05:06Z",
       "evidence": {
-        "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)"
-      }
+        "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)",
+        "modified": "its words changed; dated by the build at 2026-12-24T15:51:02.470Z, pending until tools/page-dates.mjs --settle"
+      },
+      "prev": {
+        "modified": "2026-12-20",
+        "modifiedAt": null,
+        "fp": "df2f10e20a45bca71134a1f14b36c91081f309cd9fcca2b0ef241435dd0e2532",
+        "evidence": {
+          "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)"
+        },
+        "base": "dd2f21f4704c55005fa46689cca56de2d753856b"
+      },
+      "modifiedAt": "2026-12-24T15:51:02.470Z",
+      "pending": true
     },
     "custom-christmas-dance/index.html": {
       "published": "2026-12-14",
-      "modified": "2026-12-20",
-      "managed": false,
-      "fp": "fba8bf2e75e2744c9efc4b2127fef967a34643bf2b2f1029ba6a2d79b855cdc6",
+      "modified": "2026-12-24",
+      "managed": true,
+      "fp": "91cc3af6d8723c2bf31cd3ffbe5f26d7ae4f691b6740efa22300af341f9dd20a",
       "publishedAt": "2026-12-14T17:02:29Z",
       "evidence": {
-        "published": "first live in Pages build 53fda87 (finished 2026-12-14T17:02:29Z)"
-      }
+        "published": "first live in Pages build 53fda87 (finished 2026-12-14T17:02:29Z)",
+        "modified": "its words changed; dated by the build at 2026-12-24T15:51:02.470Z, pending until tools/page-dates.mjs --settle"
+      },
+      "prev": {
+        "modified": "2026-12-20",
+        "modifiedAt": null,
+        "fp": "fba8bf2e75e2744c9efc4b2127fef967a34643bf2b2f1029ba6a2d79b855cdc6",
+        "evidence": {
+          "published": "first live in Pages build 53fda87 (finished 2026-12-14T17:02:29Z)"
+        },
+        "base": "dd2f21f4704c55005fa46689cca56de2d753856b"
+      },
+      "modifiedAt": "2026-12-24T15:51:02.470Z",
+      "pending": true
     },
     "dance-styles/ballet.html": {
       "published": "2026-09-01",
-      "modified": "2026-12-14",
-      "managed": false,
-      "fp": "2379c8222461d9bf56d035cfa6a4224dbad65b3396c604d3f2c72f62fd33b0a1",
+      "modified": "2026-12-24",
+      "managed": true,
+      "fp": "4abfbe915cb780a682492327a96220d4f883df5312a15ac329e7df1c9d6ba20c",
       "publishedAt": "2026-09-01T14:55:56Z",
       "evidence": {
-        "published": "first live in Pages build 9638d6c (finished 2026-09-01T14:55:56Z)"
-      }
+        "published": "first live in Pages build 9638d6c (finished 2026-09-01T14:55:56Z)",
+        "modified": "its words changed; dated by the build at 2026-12-24T15:51:02.470Z, pending until tools/page-dates.mjs --settle"
+      },
+      "prev": {
+        "modified": "2026-12-14",
+        "modifiedAt": null,
+        "fp": "2379c8222461d9bf56d035cfa6a4224dbad65b3396c604d3f2c72f62fd33b0a1",
+        "evidence": {
+          "published": "first live in Pages build 9638d6c (finished 2026-09-01T14:55:56Z)"
+        },
+        "base": "dd2f21f4704c55005fa46689cca56de2d753856b"
+      },
+      "modifiedAt": "2026-12-24T15:51:02.470Z",
+      "pending": true
     },
     "dance-styles/belly-dance.html": {
       "published": "2026-09-01",
-      "modified": "2026-12-05",
-      "managed": false,
-      "fp": "497cfb15e77558e95428c40e80ca5a0bf2b38ed8915d1edc3558ba38ba18cb46",
+      "modified": "2026-12-24",
+      "managed": true,
+      "fp": "707faeafac3083ebbdb9d2880dea5c4eb59439c782ad3d54841743eb95732804",
       "publishedAt": "2026-09-01T14:55:56Z",
       "evidence": {
-        "published": "first live in Pages build 9638d6c (finished 2026-09-01T14:55:56Z)"
-      }
+        "published": "first live in Pages build 9638d6c (finished 2026-09-01T14:55:56Z)",
+        "modified": "its words changed; dated by the build at 2026-12-24T15:51:02.470Z, pending until tools/page-dates.mjs --settle"
+      },
+      "prev": {
+        "modified": "2026-12-05",
+        "modifiedAt": null,
+        "fp": "497cfb15e77558e95428c40e80ca5a0bf2b38ed8915d1edc3558ba38ba18cb46",
+        "evidence": {
+          "published": "first live in Pages build 9638d6c (finished 2026-09-01T14:55:56Z)"
+        },
+        "base": "dd2f21f4704c55005fa46689cca56de2d753856b"
+      },
+      "modifiedAt": "2026-12-24T15:51:02.470Z",
+      "pending": true
     },
     "dance-styles/bollywood.html": {
       "published": "2026-09-01",
-      "modified": "2026-12-14",
-      "managed": false,
-      "fp": "ec4c46e25a896ff11e746ead79a3034ac6d8b3247b5be7f8528aeba1cd81ec8d",
+      "modified": "2026-12-24",
+      "managed": true,
+      "fp": "ca151194b35044224f0e362502876dce2a949428ee796eb187f6757dd6a0a4f8",
       "publishedAt": "2026-09-01T14:55:56Z",
       "evidence": {
-        "published": "first live in Pages build 9638d6c (finished 2026-09-01T14:55:56Z)"
-      }
+        "published": "first live in Pages build 9638d6c (finished 2026-09-01T14:55:56Z)",
+        "modified": "its words changed; dated by the build at 2026-12-24T15:51:02.470Z, pending until tools/page-dates.mjs --settle"
+      },
+      "prev": {
+        "modified": "2026-12-14",
+        "modifiedAt": null,
+        "fp": "ec4c46e25a896ff11e746ead79a3034ac6d8b3247b5be7f8528aeba1cd81ec8d",
+        "evidence": {
+          "published": "first live in Pages build 9638d6c (finished 2026-09-01T14:55:56Z)"
+        },
+        "base": "dd2f21f4704c55005fa46689cca56de2d753856b"
+      },
+      "modifiedAt": "2026-12-24T15:51:02.470Z",
+      "pending": true
     },
     "dance-styles/country.html": {
       "published": "2026-09-01",
-      "modified": "2026-12-05",
-      "managed": false,
-      "fp": "a838c2f87307d7a013e00de1d6fa5d746b8a4c4e29ba515804f40e1df6750a55",
+      "modified": "2026-12-24",
+      "managed": true,
+      "fp": "d36817286073c9c18405e1e56bc4f8d79a34f3ce07a73192a50e3c9b8d0b21ba",
       "publishedAt": "2026-09-01T14:55:56Z",
       "evidence": {
-        "published": "first live in Pages build 9638d6c (finished 2026-09-01T14:55:56Z)"
-      }
+        "published": "first live in Pages build 9638d6c (finished 2026-09-01T14:55:56Z)",
+        "modified": "its words changed; dated by the build at 2026-12-24T15:51:02.470Z, pending until tools/page-dates.mjs --settle"
+      },
+      "prev": {
+        "modified": "2026-12-05",
+        "modifiedAt": null,
+        "fp": "a838c2f87307d7a013e00de1d6fa5d746b8a4c4e29ba515804f40e1df6750a55",
+        "evidence": {
+          "published": "first live in Pages build 9638d6c (finished 2026-09-01T14:55:56Z)"
+        },
+        "base": "dd2f21f4704c55005fa46689cca56de2d753856b"
+      },
+      "modifiedAt": "2026-12-24T15:51:02.470Z",
+      "pending": true
     },
     "dance-styles/edm-shuffle.html": {
       "published": "2026-10-27",
-      "modified": "2026-12-20",
-      "managed": false,
-      "fp": "a0eaac74f041489bc4a2a01677e8678b1aca5419bd9437936ebb7c882638721d",
+      "modified": "2026-12-24",
+      "managed": true,
+      "fp": "5209d1635d00582bfe0d028f13f1bab34445f09019d8dd71feb5e6a6aa72e212",
       "publishedAt": "2026-10-28T00:54:20Z",
       "evidence": {
-        "published": "first live in Pages build 12ed551 (finished 2026-10-28T00:54:20Z)"
-      }
+        "published": "first live in Pages build 12ed551 (finished 2026-10-28T00:54:20Z)",
+        "modified": "its words changed; dated by the build at 2026-12-24T15:51:02.470Z, pending until tools/page-dates.mjs --settle"
+      },
+      "prev": {
+        "modified": "2026-12-20",
+        "modifiedAt": null,
+        "fp": "a0eaac74f041489bc4a2a01677e8678b1aca5419bd9437936ebb7c882638721d",
+        "evidence": {
+          "published": "first live in Pages build 12ed551 (finished 2026-10-28T00:54:20Z)"
+        },
+        "base": "dd2f21f4704c55005fa46689cca56de2d753856b"
+      },
+      "modifiedAt": "2026-12-24T15:51:02.470Z",
+      "pending": true
     },
     "dance-styles/flamenco.html": {
       "published": "2026-09-01",
-      "modified": "2026-12-05",
-      "managed": false,
-      "fp": "53366effd78f8116488db3aff83ec70b935ee477f639b7ca72ff1eda9a1a7952",
+      "modified": "2026-12-24",
+      "managed": true,
+      "fp": "25f095dd2ae4cf2c95c87715cceff4e814312ba257ef07873f37a2b92bd9092e",
       "publishedAt": "2026-09-01T14:55:56Z",
       "evidence": {
-        "published": "first live in Pages build 9638d6c (finished 2026-09-01T14:55:56Z)"
-      }
+        "published": "first live in Pages build 9638d6c (finished 2026-09-01T14:55:56Z)",
+        "modified": "its words changed; dated by the build at 2026-12-24T15:51:02.470Z, pending until tools/page-dates.mjs --settle"
+      },
+      "prev": {
+        "modified": "2026-12-05",
+        "modifiedAt": null,
+        "fp": "53366effd78f8116488db3aff83ec70b935ee477f639b7ca72ff1eda9a1a7952",
+        "evidence": {
+          "published": "first live in Pages build 9638d6c (finished 2026-09-01T14:55:56Z)"
+        },
+        "base": "dd2f21f4704c55005fa46689cca56de2d753856b"
+      },
+      "modifiedAt": "2026-12-24T15:51:02.470Z",
+      "pending": true
     },
     "dance-styles/greek.html": {
       "published": "2026-09-01",
-      "modified": "2026-12-05",
-      "managed": false,
-      "fp": "4e8c0bd5ea67eae9c1dd69071d247f212106feccc5d00b76e190e68bf77a0649",
+      "modified": "2026-12-24",
+      "managed": true,
+      "fp": "1d92e50285fe2e82d411dccc736924c171765d2849f3f11e4390192f46462526",
       "publishedAt": "2026-09-01T14:55:56Z",
       "evidence": {
-        "published": "first live in Pages build 9638d6c (finished 2026-09-01T14:55:56Z)"
-      }
+        "published": "first live in Pages build 9638d6c (finished 2026-09-01T14:55:56Z)",
+        "modified": "its words changed; dated by the build at 2026-12-24T15:51:02.470Z, pending until tools/page-dates.mjs --settle"
+      },
+      "prev": {
+        "modified": "2026-12-05",
+        "modifiedAt": null,
+        "fp": "4e8c0bd5ea67eae9c1dd69071d247f212106feccc5d00b76e190e68bf77a0649",
+        "evidence": {
+          "published": "first live in Pages build 9638d6c (finished 2026-09-01T14:55:56Z)"
+        },
+        "base": "dd2f21f4704c55005fa46689cca56de2d753856b"
+      },
+      "modifiedAt": "2026-12-24T15:51:02.470Z",
+      "pending": true
     },
     "dance-styles/hip-hop.html": {
       "published": "2026-09-01",
-      "modified": "2026-12-05",
-      "managed": false,
-      "fp": "d733050adc5615712756e84bcc2d0f1cffff4d14acba8df01706672fdf0398bb",
+      "modified": "2026-12-24",
+      "managed": true,
+      "fp": "b87bfce5a9125756ca98820c36f8fc880c647fa4cb8d584af2ae4046d1293b24",
       "publishedAt": "2026-09-01T14:55:56Z",
       "evidence": {
-        "published": "first live in Pages build 9638d6c (finished 2026-09-01T14:55:56Z)"
-      }
+        "published": "first live in Pages build 9638d6c (finished 2026-09-01T14:55:56Z)",
+        "modified": "its words changed; dated by the build at 2026-12-24T15:51:02.470Z, pending until tools/page-dates.mjs --settle"
+      },
+      "prev": {
+        "modified": "2026-12-05",
+        "modifiedAt": null,
+        "fp": "d733050adc5615712756e84bcc2d0f1cffff4d14acba8df01706672fdf0398bb",
+        "evidence": {
+          "published": "first live in Pages build 9638d6c (finished 2026-09-01T14:55:56Z)"
+        },
+        "base": "dd2f21f4704c55005fa46689cca56de2d753856b"
+      },
+      "modifiedAt": "2026-12-24T15:51:02.470Z",
+      "pending": true
     },
     "dance-styles/hula.html": {
       "published": "2026-09-01",
-      "modified": "2026-12-05",
-      "managed": false,
-      "fp": "6c0bd382fafab1e1aafb65832a78ae54ef11e2f4452553aa4444d293d931c4d3",
+      "modified": "2026-12-24",
+      "managed": true,
+      "fp": "88479d864eca965a5eadbae0750490391ba201d4016b7f9a8561f4f8126db120",
       "publishedAt": "2026-09-01T14:55:56Z",
       "evidence": {
-        "published": "first live in Pages build 9638d6c (finished 2026-09-01T14:55:56Z)"
-      }
+        "published": "first live in Pages build 9638d6c (finished 2026-09-01T14:55:56Z)",
+        "modified": "its words changed; dated by the build at 2026-12-24T15:51:02.470Z, pending until tools/page-dates.mjs --settle"
+      },
+      "prev": {
+        "modified": "2026-12-05",
+        "modifiedAt": null,
+        "fp": "6c0bd382fafab1e1aafb65832a78ae54ef11e2f4452553aa4444d293d931c4d3",
+        "evidence": {
+          "published": "first live in Pages build 9638d6c (finished 2026-09-01T14:55:56Z)"
+        },
+        "base": "dd2f21f4704c55005fa46689cca56de2d753856b"
+      },
+      "modifiedAt": "2026-12-24T15:51:02.470Z",
+      "pending": true
     },
     "dance-styles/index.html": {
       "published": "2026-09-01",
@@ -230,469 +478,1018 @@
     },
     "dance-styles/irish.html": {
       "published": "2026-09-01",
-      "modified": "2026-12-05",
-      "managed": false,
-      "fp": "cd58b04d7aee5d79839d273b9b6d2eb8b69307e926577d5334892418cfe7b509",
+      "modified": "2026-12-24",
+      "managed": true,
+      "fp": "7cbcf45e758cc642f5851e709e65390eeb4a8b927116cb8f4d76b5c8c7da95cc",
       "publishedAt": "2026-09-01T14:55:56Z",
       "evidence": {
-        "published": "first live in Pages build 9638d6c (finished 2026-09-01T14:55:56Z)"
-      }
+        "published": "first live in Pages build 9638d6c (finished 2026-09-01T14:55:56Z)",
+        "modified": "its words changed; dated by the build at 2026-12-24T15:51:02.470Z, pending until tools/page-dates.mjs --settle"
+      },
+      "prev": {
+        "modified": "2026-12-05",
+        "modifiedAt": null,
+        "fp": "cd58b04d7aee5d79839d273b9b6d2eb8b69307e926577d5334892418cfe7b509",
+        "evidence": {
+          "published": "first live in Pages build 9638d6c (finished 2026-09-01T14:55:56Z)"
+        },
+        "base": "dd2f21f4704c55005fa46689cca56de2d753856b"
+      },
+      "modifiedAt": "2026-12-24T15:51:02.470Z",
+      "pending": true
     },
     "dance-styles/kpop.html": {
       "published": "2026-09-01",
-      "modified": "2026-12-05",
-      "managed": false,
-      "fp": "51dc8b384e5980e28c3222d9d859b7468277fa0d7a02b9dfdd27642f16fe0a91",
+      "modified": "2026-12-24",
+      "managed": true,
+      "fp": "b8042d91e893467d9a6c7c78d3313a0aee095fc3a5490e9985a2654527d61026",
       "publishedAt": "2026-09-01T14:55:56Z",
       "evidence": {
-        "published": "first live in Pages build 9638d6c (finished 2026-09-01T14:55:56Z)"
-      }
+        "published": "first live in Pages build 9638d6c (finished 2026-09-01T14:55:56Z)",
+        "modified": "its words changed; dated by the build at 2026-12-24T15:51:02.470Z, pending until tools/page-dates.mjs --settle"
+      },
+      "prev": {
+        "modified": "2026-12-05",
+        "modifiedAt": null,
+        "fp": "51dc8b384e5980e28c3222d9d859b7468277fa0d7a02b9dfdd27642f16fe0a91",
+        "evidence": {
+          "published": "first live in Pages build 9638d6c (finished 2026-09-01T14:55:56Z)"
+        },
+        "base": "dd2f21f4704c55005fa46689cca56de2d753856b"
+      },
+      "modifiedAt": "2026-12-24T15:51:02.470Z",
+      "pending": true
     },
     "dance-styles/reggaeton.html": {
       "published": "2026-09-01",
-      "modified": "2026-12-05",
-      "managed": false,
-      "fp": "dcfa176d3eaad3bdeff32b189c015097445cfb4e30a26b1bd75a350b37806502",
+      "modified": "2026-12-24",
+      "managed": true,
+      "fp": "bff02c5ab72b13e6cb17db2b422ce6dacacab1b87b2f0592a07354b7ab1a14a4",
       "publishedAt": "2026-09-01T14:55:56Z",
       "evidence": {
-        "published": "first live in Pages build 9638d6c (finished 2026-09-01T14:55:56Z)"
-      }
+        "published": "first live in Pages build 9638d6c (finished 2026-09-01T14:55:56Z)",
+        "modified": "its words changed; dated by the build at 2026-12-24T15:51:02.470Z, pending until tools/page-dates.mjs --settle"
+      },
+      "prev": {
+        "modified": "2026-12-05",
+        "modifiedAt": null,
+        "fp": "dcfa176d3eaad3bdeff32b189c015097445cfb4e30a26b1bd75a350b37806502",
+        "evidence": {
+          "published": "first live in Pages build 9638d6c (finished 2026-09-01T14:55:56Z)"
+        },
+        "base": "dd2f21f4704c55005fa46689cca56de2d753856b"
+      },
+      "modifiedAt": "2026-12-24T15:51:02.470Z",
+      "pending": true
     },
     "dance-styles/salsa.html": {
       "published": "2026-09-01",
-      "modified": "2026-12-05",
-      "managed": false,
-      "fp": "d7d8baeb72eb23f60f249d48d50970e16bb7ee44caec541dea63a84c5033727c",
+      "modified": "2026-12-24",
+      "managed": true,
+      "fp": "20f6c2e89a23b8650c7ca551f549c20776e018ae8d5f2396c9e10837a102341d",
       "publishedAt": "2026-09-01T14:55:56Z",
       "evidence": {
-        "published": "first live in Pages build 9638d6c (finished 2026-09-01T14:55:56Z)"
-      }
+        "published": "first live in Pages build 9638d6c (finished 2026-09-01T14:55:56Z)",
+        "modified": "its words changed; dated by the build at 2026-12-24T15:51:02.470Z, pending until tools/page-dates.mjs --settle"
+      },
+      "prev": {
+        "modified": "2026-12-05",
+        "modifiedAt": null,
+        "fp": "d7d8baeb72eb23f60f249d48d50970e16bb7ee44caec541dea63a84c5033727c",
+        "evidence": {
+          "published": "first live in Pages build 9638d6c (finished 2026-09-01T14:55:56Z)"
+        },
+        "base": "dd2f21f4704c55005fa46689cca56de2d753856b"
+      },
+      "modifiedAt": "2026-12-24T15:51:02.470Z",
+      "pending": true
     },
     "dance-styles/samba.html": {
       "published": "2026-09-01",
-      "modified": "2026-12-05",
-      "managed": false,
-      "fp": "9f31ab1ee90b66ef971ffc77f4911bbd96ac287dfb7243aa3f4a687ebbe7e068",
+      "modified": "2026-12-24",
+      "managed": true,
+      "fp": "7448baab2cf01d46c57cdf949e9b722e44c205473dbdd3109c2e11d47fdae8ae",
       "publishedAt": "2026-09-01T14:55:56Z",
       "evidence": {
-        "published": "first live in Pages build 9638d6c (finished 2026-09-01T14:55:56Z)"
-      }
+        "published": "first live in Pages build 9638d6c (finished 2026-09-01T14:55:56Z)",
+        "modified": "its words changed; dated by the build at 2026-12-24T15:51:02.470Z, pending until tools/page-dates.mjs --settle"
+      },
+      "prev": {
+        "modified": "2026-12-05",
+        "modifiedAt": null,
+        "fp": "9f31ab1ee90b66ef971ffc77f4911bbd96ac287dfb7243aa3f4a687ebbe7e068",
+        "evidence": {
+          "published": "first live in Pages build 9638d6c (finished 2026-09-01T14:55:56Z)"
+        },
+        "base": "dd2f21f4704c55005fa46689cca56de2d753856b"
+      },
+      "modifiedAt": "2026-12-24T15:51:02.470Z",
+      "pending": true
     },
     "dance-styles/swing.html": {
       "published": "2026-09-01",
-      "modified": "2026-12-05",
-      "managed": false,
-      "fp": "cd18e3a7caa71841c9896a4b34ff84e072a109c5becf8072dd07480feb9b2e8f",
+      "modified": "2026-12-24",
+      "managed": true,
+      "fp": "cd161cb580ae8a0f69e634aaaa29ace4a61033f7e053733723ea0fe726926907",
       "publishedAt": "2026-09-01T14:55:56Z",
       "evidence": {
-        "published": "first live in Pages build 9638d6c (finished 2026-09-01T14:55:56Z)"
-      }
+        "published": "first live in Pages build 9638d6c (finished 2026-09-01T14:55:56Z)",
+        "modified": "its words changed; dated by the build at 2026-12-24T15:51:02.470Z, pending until tools/page-dates.mjs --settle"
+      },
+      "prev": {
+        "modified": "2026-12-05",
+        "modifiedAt": null,
+        "fp": "cd18e3a7caa71841c9896a4b34ff84e072a109c5becf8072dd07480feb9b2e8f",
+        "evidence": {
+          "published": "first live in Pages build 9638d6c (finished 2026-09-01T14:55:56Z)"
+        },
+        "base": "dd2f21f4704c55005fa46689cca56de2d753856b"
+      },
+      "modifiedAt": "2026-12-24T15:51:02.470Z",
+      "pending": true
     },
     "dance-styles/tango.html": {
       "published": "2026-09-01",
-      "modified": "2026-12-05",
-      "managed": false,
-      "fp": "26b282c2f543273e8e913654e0ea4caf227af5121da68318e736b3db6af609d9",
+      "modified": "2026-12-24",
+      "managed": true,
+      "fp": "8f66466796f700fcf16b372abbbc84ea86bae87af425c6b59200db4b44d5cada",
       "publishedAt": "2026-09-01T14:55:56Z",
       "evidence": {
-        "published": "first live in Pages build 9638d6c (finished 2026-09-01T14:55:56Z)"
-      }
+        "published": "first live in Pages build 9638d6c (finished 2026-09-01T14:55:56Z)",
+        "modified": "its words changed; dated by the build at 2026-12-24T15:51:02.470Z, pending until tools/page-dates.mjs --settle"
+      },
+      "prev": {
+        "modified": "2026-12-05",
+        "modifiedAt": null,
+        "fp": "26b282c2f543273e8e913654e0ea4caf227af5121da68318e736b3db6af609d9",
+        "evidence": {
+          "published": "first live in Pages build 9638d6c (finished 2026-09-01T14:55:56Z)"
+        },
+        "base": "dd2f21f4704c55005fa46689cca56de2d753856b"
+      },
+      "modifiedAt": "2026-12-24T15:51:02.470Z",
+      "pending": true
     },
     "dance-styles/tiktok.html": {
       "published": "2026-09-01",
-      "modified": "2026-12-05",
-      "managed": false,
-      "fp": "240b2f35deac6c5a13fe47c63cbc0a93df4ffb08257c0949e1008ddc54280065",
+      "modified": "2026-12-24",
+      "managed": true,
+      "fp": "496538d0834d58ce635b03a74962ad808334d6ba8d40a10263a68830baab7aab",
       "publishedAt": "2026-09-01T14:55:56Z",
       "evidence": {
-        "published": "first live in Pages build 9638d6c (finished 2026-09-01T14:55:56Z)"
-      }
+        "published": "first live in Pages build 9638d6c (finished 2026-09-01T14:55:56Z)",
+        "modified": "its words changed; dated by the build at 2026-12-24T15:51:02.470Z, pending until tools/page-dates.mjs --settle"
+      },
+      "prev": {
+        "modified": "2026-12-05",
+        "modifiedAt": null,
+        "fp": "240b2f35deac6c5a13fe47c63cbc0a93df4ffb08257c0949e1008ddc54280065",
+        "evidence": {
+          "published": "first live in Pages build 9638d6c (finished 2026-09-01T14:55:56Z)"
+        },
+        "base": "dd2f21f4704c55005fa46689cca56de2d753856b"
+      },
+      "modifiedAt": "2026-12-24T15:51:02.470Z",
+      "pending": true
     },
     "dancing-dogs-alternative/index.html": {
       "published": "2026-12-05",
-      "modified": "2026-12-05",
-      "managed": false,
-      "fp": "5e0bb18557d66201e4d588a998db4ac2bf8cf4899625a56a86cb8c7b0bab6879",
+      "modified": "2026-12-24",
+      "managed": true,
+      "fp": "648d5ee7319715a3c236d627a42ca2a819d2acb367a59c33ce4da759ab6ed030",
       "publishedAt": "2026-12-05T21:42:58Z",
       "evidence": {
-        "published": "first live in Pages build 21eed39 (finished 2026-12-05T21:42:58Z)"
-      }
+        "published": "first live in Pages build 21eed39 (finished 2026-12-05T21:42:58Z)",
+        "modified": "its words changed; dated by the build at 2026-12-24T15:51:02.470Z, pending until tools/page-dates.mjs --settle"
+      },
+      "prev": {
+        "modified": "2026-12-05",
+        "modifiedAt": null,
+        "fp": "5e0bb18557d66201e4d588a998db4ac2bf8cf4899625a56a86cb8c7b0bab6879",
+        "evidence": {
+          "published": "first live in Pages build 21eed39 (finished 2026-12-05T21:42:58Z)"
+        },
+        "base": "dd2f21f4704c55005fa46689cca56de2d753856b"
+      },
+      "modifiedAt": "2026-12-24T15:51:02.470Z",
+      "pending": true
     },
     "de/ai-dance-video-app/index.html": {
       "published": "2026-11-10",
-      "modified": "2026-12-14",
+      "modified": "2026-12-24",
       "managed": true,
-      "fp": "fa09bc4a9a8b09e61c577796363c6af47fbc1f002f8a7725086f6ba0364251a0",
+      "fp": "18f6ce8db8907948437950e5b3fc54e1929a9cf43df7bafaf2f5744e3d5943c9",
       "publishedAt": "2026-11-10T20:05:06Z",
-      "modifiedAt": "2026-12-14T17:33:49Z",
+      "modifiedAt": "2026-12-24T15:51:02.470Z",
       "evidence": {
         "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)",
-        "modified": "7010590 The dog, cat, baby and photo pages merged into the app page; the kept translati; live in Pages build 7010590 (finished 2026-12-14T17:33:49Z)"
-      }
+        "modified": "its words changed; dated by the build at 2026-12-24T15:51:02.470Z, pending until tools/page-dates.mjs --settle"
+      },
+      "prev": {
+        "modified": "2026-12-14",
+        "modifiedAt": "2026-12-14T17:33:49Z",
+        "fp": "fa09bc4a9a8b09e61c577796363c6af47fbc1f002f8a7725086f6ba0364251a0",
+        "evidence": {
+          "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)",
+          "modified": "7010590 The dog, cat, baby and photo pages merged into the app page; the kept translati; live in Pages build 7010590 (finished 2026-12-14T17:33:49Z)"
+        },
+        "base": "dd2f21f4704c55005fa46689cca56de2d753856b"
+      },
+      "pending": true
     },
     "de/faq.html": {
       "published": "2026-11-10",
-      "modified": "2026-12-20",
-      "managed": false,
-      "fp": "01c26b50059c70f5298c08945e2fc5efd602441a9eb18d83013cd1cb410ccf01",
+      "modified": "2026-12-24",
+      "managed": true,
+      "fp": "e14507c7c87e8859e070e3fb3eae746d6c2658e445d26d2c2fa9f7ee6d3d1847",
       "publishedAt": "2026-11-10T20:05:06Z",
       "evidence": {
-        "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)"
-      }
+        "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)",
+        "modified": "its words changed; dated by the build at 2026-12-24T15:51:02.470Z, pending until tools/page-dates.mjs --settle"
+      },
+      "prev": {
+        "modified": "2026-12-20",
+        "modifiedAt": null,
+        "fp": "01c26b50059c70f5298c08945e2fc5efd602441a9eb18d83013cd1cb410ccf01",
+        "evidence": {
+          "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)"
+        },
+        "base": "dd2f21f4704c55005fa46689cca56de2d753856b"
+      },
+      "modifiedAt": "2026-12-24T15:51:02.470Z",
+      "pending": true
     },
     "de/index.html": {
       "published": "2026-11-10",
-      "modified": "2026-12-14",
-      "managed": false,
-      "fp": "79ca88e666520af3a9619a3aa2c948e4ee631af0a9e209b252911de946354414",
+      "modified": "2026-12-24",
+      "managed": true,
+      "fp": "2dde27797f7d75432543233f771483825fefa259252b3fb36672b6bb8e4b63ba",
       "publishedAt": "2026-11-10T20:05:06Z",
       "evidence": {
-        "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)"
-      }
+        "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)",
+        "modified": "its words changed; dated by the build at 2026-12-24T15:51:02.470Z, pending until tools/page-dates.mjs --settle"
+      },
+      "prev": {
+        "modified": "2026-12-14",
+        "modifiedAt": null,
+        "fp": "79ca88e666520af3a9619a3aa2c948e4ee631af0a9e209b252911de946354414",
+        "evidence": {
+          "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)"
+        },
+        "base": "dd2f21f4704c55005fa46689cca56de2d753856b"
+      },
+      "modifiedAt": "2026-12-24T15:51:02.470Z",
+      "pending": true
     },
     "es/ai-cat-dance/index.html": {
       "published": "2026-11-10",
-      "modified": "2026-12-05",
-      "managed": false,
-      "fp": "ce48a7808371f373a4d5f41c51fcfbdc066849c49132d288c2cee9bf50cc5bde",
+      "modified": "2026-12-24",
+      "managed": true,
+      "fp": "1d0fc6ecf9f60770eb8c2f4052ef816fef41c51a17f173d387292562923ea171",
       "publishedAt": "2026-11-10T20:05:06Z",
       "evidence": {
-        "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)"
-      }
+        "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)",
+        "modified": "its words changed; dated by the build at 2026-12-24T15:51:02.470Z, pending until tools/page-dates.mjs --settle"
+      },
+      "prev": {
+        "modified": "2026-12-05",
+        "modifiedAt": null,
+        "fp": "ce48a7808371f373a4d5f41c51fcfbdc066849c49132d288c2cee9bf50cc5bde",
+        "evidence": {
+          "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)"
+        },
+        "base": "dd2f21f4704c55005fa46689cca56de2d753856b"
+      },
+      "modifiedAt": "2026-12-24T15:51:02.470Z",
+      "pending": true
     },
     "es/ai-dance-video-app/index.html": {
       "published": "2026-11-10",
-      "modified": "2026-12-05",
-      "managed": false,
-      "fp": "0c6b3ac7144223298474bf9051e16d840943aa17219f11cd41a0c667f69344b7",
+      "modified": "2026-12-24",
+      "managed": true,
+      "fp": "344d82b33380935e8872b47bc39f0b31f1f43701f250c331c2eddfdd488caf40",
       "publishedAt": "2026-11-10T20:05:06Z",
       "evidence": {
-        "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)"
-      }
+        "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)",
+        "modified": "its words changed; dated by the build at 2026-12-24T15:51:02.470Z, pending until tools/page-dates.mjs --settle"
+      },
+      "prev": {
+        "modified": "2026-12-05",
+        "modifiedAt": null,
+        "fp": "0c6b3ac7144223298474bf9051e16d840943aa17219f11cd41a0c667f69344b7",
+        "evidence": {
+          "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)"
+        },
+        "base": "dd2f21f4704c55005fa46689cca56de2d753856b"
+      },
+      "modifiedAt": "2026-12-24T15:51:02.470Z",
+      "pending": true
     },
     "es/dancing-baby-video/index.html": {
       "published": "2026-11-10",
-      "modified": "2026-12-05",
-      "managed": false,
-      "fp": "7dd98927f6ca3ac52ad71b7084ae9937db46b38a6fff1ee7d417bdff74109d2e",
+      "modified": "2026-12-24",
+      "managed": true,
+      "fp": "3ddfe4cd3b6755c367c6707f29a87c59a9d4e4eec2d970612ab28dd15c8ff6dd",
       "publishedAt": "2026-11-10T20:05:06Z",
       "evidence": {
-        "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)"
-      }
+        "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)",
+        "modified": "its words changed; dated by the build at 2026-12-24T15:51:02.470Z, pending until tools/page-dates.mjs --settle"
+      },
+      "prev": {
+        "modified": "2026-12-05",
+        "modifiedAt": null,
+        "fp": "7dd98927f6ca3ac52ad71b7084ae9937db46b38a6fff1ee7d417bdff74109d2e",
+        "evidence": {
+          "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)"
+        },
+        "base": "dd2f21f4704c55005fa46689cca56de2d753856b"
+      },
+      "modifiedAt": "2026-12-24T15:51:02.470Z",
+      "pending": true
     },
     "es/faq.html": {
       "published": "2026-11-10",
-      "modified": "2026-12-05",
-      "managed": false,
-      "fp": "12ea20a1d99dc620bd2189c7e0b9a374a38c11106b33d7db68af971cb60708ab",
+      "modified": "2026-12-24",
+      "managed": true,
+      "fp": "4ebfd531fb598aec2c70a3f0fc061a2033e2d61ccec99fdf1b0a5cf0a8c31e87",
       "publishedAt": "2026-11-10T20:05:06Z",
       "evidence": {
-        "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)"
-      }
+        "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)",
+        "modified": "its words changed; dated by the build at 2026-12-24T15:51:02.470Z, pending until tools/page-dates.mjs --settle"
+      },
+      "prev": {
+        "modified": "2026-12-05",
+        "modifiedAt": null,
+        "fp": "12ea20a1d99dc620bd2189c7e0b9a374a38c11106b33d7db68af971cb60708ab",
+        "evidence": {
+          "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)"
+        },
+        "base": "dd2f21f4704c55005fa46689cca56de2d753856b"
+      },
+      "modifiedAt": "2026-12-24T15:51:02.470Z",
+      "pending": true
     },
     "es/index.html": {
       "published": "2026-10-27",
-      "modified": "2026-12-14",
-      "managed": false,
-      "fp": "8fd1f88d918320df932007c679a0474ced2114eac642daeaa021f273b682536a",
+      "modified": "2026-12-24",
+      "managed": true,
+      "fp": "6199ccdabbfaca460fbac03c84128376ce0e64755781268682742f3d55f9c10a",
       "publishedAt": "2026-10-28T00:54:20Z",
       "evidence": {
-        "published": "first live in Pages build 12ed551 (finished 2026-10-28T00:54:20Z)"
-      }
+        "published": "first live in Pages build 12ed551 (finished 2026-10-28T00:54:20Z)",
+        "modified": "its words changed; dated by the build at 2026-12-24T15:51:02.470Z, pending until tools/page-dates.mjs --settle"
+      },
+      "prev": {
+        "modified": "2026-12-14",
+        "modifiedAt": null,
+        "fp": "8fd1f88d918320df932007c679a0474ced2114eac642daeaa021f273b682536a",
+        "evidence": {
+          "published": "first live in Pages build 12ed551 (finished 2026-10-28T00:54:20Z)"
+        },
+        "base": "dd2f21f4704c55005fa46689cca56de2d753856b"
+      },
+      "modifiedAt": "2026-12-24T15:51:02.470Z",
+      "pending": true
     },
     "es/make-my-dog-dance-video/index.html": {
       "published": "2026-11-10",
-      "modified": "2026-12-05",
-      "managed": false,
-      "fp": "12f55bbbe321d68eec796b757789530bbb40817806636a8714b9a9c4d4f335ae",
+      "modified": "2026-12-24",
+      "managed": true,
+      "fp": "cf8aed139be6e79beb74148a438ff7c7fe91962e0671bc2628e872fdb0e2e78d",
       "publishedAt": "2026-11-10T20:05:06Z",
       "evidence": {
-        "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)"
-      }
+        "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)",
+        "modified": "its words changed; dated by the build at 2026-12-24T15:51:02.470Z, pending until tools/page-dates.mjs --settle"
+      },
+      "prev": {
+        "modified": "2026-12-05",
+        "modifiedAt": null,
+        "fp": "12f55bbbe321d68eec796b757789530bbb40817806636a8714b9a9c4d4f335ae",
+        "evidence": {
+          "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)"
+        },
+        "base": "dd2f21f4704c55005fa46689cca56de2d753856b"
+      },
+      "modifiedAt": "2026-12-24T15:51:02.470Z",
+      "pending": true
     },
     "es/photo-to-dance-video/index.html": {
       "published": "2026-11-10",
-      "modified": "2026-12-05",
-      "managed": false,
-      "fp": "05eee6e4db44f8f2f700ddf4c6fd47f3b3e8e4bad473050e71dfde1bf27ebb10",
+      "modified": "2026-12-24",
+      "managed": true,
+      "fp": "366210cf3e595bc83267e94153cb4e58e21d387c79dfe9af8334ba4711aa8967",
       "publishedAt": "2026-11-10T20:05:06Z",
       "evidence": {
-        "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)"
-      }
+        "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)",
+        "modified": "its words changed; dated by the build at 2026-12-24T15:51:02.470Z, pending until tools/page-dates.mjs --settle"
+      },
+      "prev": {
+        "modified": "2026-12-05",
+        "modifiedAt": null,
+        "fp": "05eee6e4db44f8f2f700ddf4c6fd47f3b3e8e4bad473050e71dfde1bf27ebb10",
+        "evidence": {
+          "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)"
+        },
+        "base": "dd2f21f4704c55005fa46689cca56de2d753856b"
+      },
+      "modifiedAt": "2026-12-24T15:51:02.470Z",
+      "pending": true
     },
     "faq.html": {
       "published": "2026-09-01",
-      "modified": "2026-12-20",
-      "managed": false,
-      "fp": "e50691ef971de145af9a98fda9fd8acbb7041ea2d9f20bc3b5d3ff556a4191c8",
+      "modified": "2026-12-24",
+      "managed": true,
+      "fp": "e649d6a3f8050b86bea0a2ff8978e3f9d276c2025e4825f9e2dc01af078ab9bb",
       "publishedAt": "2026-09-01T14:55:56Z",
       "evidence": {
-        "published": "first live in Pages build 9638d6c (finished 2026-09-01T14:55:56Z)"
-      }
+        "published": "first live in Pages build 9638d6c (finished 2026-09-01T14:55:56Z)",
+        "modified": "its words changed; dated by the build at 2026-12-24T15:51:02.470Z, pending until tools/page-dates.mjs --settle"
+      },
+      "prev": {
+        "modified": "2026-12-20",
+        "modifiedAt": null,
+        "fp": "e50691ef971de145af9a98fda9fd8acbb7041ea2d9f20bc3b5d3ff556a4191c8",
+        "evidence": {
+          "published": "first live in Pages build 9638d6c (finished 2026-09-01T14:55:56Z)"
+        },
+        "base": "dd2f21f4704c55005fa46689cca56de2d753856b"
+      },
+      "modifiedAt": "2026-12-24T15:51:02.470Z",
+      "pending": true
     },
     "fr/ai-cat-dance/index.html": {
       "published": "2026-11-10",
-      "modified": "2026-12-05",
-      "managed": false,
-      "fp": "3532bc8c78d775e7da85a0c16dda2d236c832ed369b6312aecdd0a691bffda8c",
+      "modified": "2026-12-24",
+      "managed": true,
+      "fp": "34b604ea334c44ab9a02b6e34f09a5496a236f38cbc98b92eb5e071b409234cc",
       "publishedAt": "2026-11-10T20:05:06Z",
       "evidence": {
-        "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)"
-      }
+        "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)",
+        "modified": "its words changed; dated by the build at 2026-12-24T15:51:02.470Z, pending until tools/page-dates.mjs --settle"
+      },
+      "prev": {
+        "modified": "2026-12-05",
+        "modifiedAt": null,
+        "fp": "3532bc8c78d775e7da85a0c16dda2d236c832ed369b6312aecdd0a691bffda8c",
+        "evidence": {
+          "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)"
+        },
+        "base": "dd2f21f4704c55005fa46689cca56de2d753856b"
+      },
+      "modifiedAt": "2026-12-24T15:51:02.470Z",
+      "pending": true
     },
     "fr/ai-dance-video-app/index.html": {
       "published": "2026-11-10",
-      "modified": "2026-12-05",
-      "managed": false,
-      "fp": "b0c7721a9ff063bcea4ed9a0ea3cdd1ab307bfff419069724fc4522bbe4335bd",
+      "modified": "2026-12-24",
+      "managed": true,
+      "fp": "bdac15014b8d027f14913da61275fa22a55a252b66477814f5d2470fe87fedeb",
       "publishedAt": "2026-11-10T20:05:06Z",
       "evidence": {
-        "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)"
-      }
+        "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)",
+        "modified": "its words changed; dated by the build at 2026-12-24T15:51:02.470Z, pending until tools/page-dates.mjs --settle"
+      },
+      "prev": {
+        "modified": "2026-12-05",
+        "modifiedAt": null,
+        "fp": "b0c7721a9ff063bcea4ed9a0ea3cdd1ab307bfff419069724fc4522bbe4335bd",
+        "evidence": {
+          "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)"
+        },
+        "base": "dd2f21f4704c55005fa46689cca56de2d753856b"
+      },
+      "modifiedAt": "2026-12-24T15:51:02.470Z",
+      "pending": true
     },
     "fr/dancing-baby-video/index.html": {
       "published": "2026-11-10",
-      "modified": "2026-12-05",
-      "managed": false,
-      "fp": "89ed78b05ce73a474ff21924787a3d316d85335d7b9329fda44a8c86e4dbce13",
+      "modified": "2026-12-24",
+      "managed": true,
+      "fp": "f0683163fdbc954c0b30e563d28efb293477302ec70ea97bd40d4fb0da1388de",
       "publishedAt": "2026-11-10T20:05:06Z",
       "evidence": {
-        "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)"
-      }
+        "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)",
+        "modified": "its words changed; dated by the build at 2026-12-24T15:51:02.470Z, pending until tools/page-dates.mjs --settle"
+      },
+      "prev": {
+        "modified": "2026-12-05",
+        "modifiedAt": null,
+        "fp": "89ed78b05ce73a474ff21924787a3d316d85335d7b9329fda44a8c86e4dbce13",
+        "evidence": {
+          "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)"
+        },
+        "base": "dd2f21f4704c55005fa46689cca56de2d753856b"
+      },
+      "modifiedAt": "2026-12-24T15:51:02.470Z",
+      "pending": true
     },
     "fr/faq.html": {
       "published": "2026-11-10",
-      "modified": "2026-12-05",
-      "managed": false,
-      "fp": "58aeee2ce2ee76365ab90aa2105534d08036b8f205b369d5ed332ea4bb773596",
+      "modified": "2026-12-24",
+      "managed": true,
+      "fp": "a32d0035d106ee379e10d7fe712890e6a8464020ee8213701ec47be8ef1c5ba4",
       "publishedAt": "2026-11-10T20:05:06Z",
       "evidence": {
-        "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)"
-      }
+        "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)",
+        "modified": "its words changed; dated by the build at 2026-12-24T15:51:02.470Z, pending until tools/page-dates.mjs --settle"
+      },
+      "prev": {
+        "modified": "2026-12-05",
+        "modifiedAt": null,
+        "fp": "58aeee2ce2ee76365ab90aa2105534d08036b8f205b369d5ed332ea4bb773596",
+        "evidence": {
+          "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)"
+        },
+        "base": "dd2f21f4704c55005fa46689cca56de2d753856b"
+      },
+      "modifiedAt": "2026-12-24T15:51:02.470Z",
+      "pending": true
     },
     "fr/index.html": {
       "published": "2026-11-10",
-      "modified": "2026-12-14",
-      "managed": false,
-      "fp": "18dc9eb881764dbf599d76c437d121ab5072f6a086f048f7f3dcea2bda02db5c",
+      "modified": "2026-12-24",
+      "managed": true,
+      "fp": "4000384cd8d306bc7d0ca391f9776b81da2ca950d0132f9792e852498782f3b7",
       "publishedAt": "2026-11-10T20:05:06Z",
       "evidence": {
-        "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)"
-      }
+        "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)",
+        "modified": "its words changed; dated by the build at 2026-12-24T15:51:02.470Z, pending until tools/page-dates.mjs --settle"
+      },
+      "prev": {
+        "modified": "2026-12-14",
+        "modifiedAt": null,
+        "fp": "18dc9eb881764dbf599d76c437d121ab5072f6a086f048f7f3dcea2bda02db5c",
+        "evidence": {
+          "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)"
+        },
+        "base": "dd2f21f4704c55005fa46689cca56de2d753856b"
+      },
+      "modifiedAt": "2026-12-24T15:51:02.470Z",
+      "pending": true
     },
     "fr/make-my-dog-dance-video/index.html": {
       "published": "2026-11-10",
-      "modified": "2026-12-05",
-      "managed": false,
-      "fp": "4fcc24ab942a981901814dd3f23d5d39f7d7ec3da239c8684914ab0ef6af3a8b",
+      "modified": "2026-12-24",
+      "managed": true,
+      "fp": "8d9d717f17c13a0fc704220a8956878a182a853fe72c010102406a13d9165aa5",
       "publishedAt": "2026-11-10T20:05:06Z",
       "evidence": {
-        "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)"
-      }
+        "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)",
+        "modified": "its words changed; dated by the build at 2026-12-24T15:51:02.470Z, pending until tools/page-dates.mjs --settle"
+      },
+      "prev": {
+        "modified": "2026-12-05",
+        "modifiedAt": null,
+        "fp": "4fcc24ab942a981901814dd3f23d5d39f7d7ec3da239c8684914ab0ef6af3a8b",
+        "evidence": {
+          "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)"
+        },
+        "base": "dd2f21f4704c55005fa46689cca56de2d753856b"
+      },
+      "modifiedAt": "2026-12-24T15:51:02.470Z",
+      "pending": true
     },
     "fr/photo-to-dance-video/index.html": {
       "published": "2026-11-10",
-      "modified": "2026-12-05",
-      "managed": false,
-      "fp": "4a3cfde0a3d4df24f12fa43303ca1ea19d052e8c22aca370c0ce0a7db33ef2d6",
+      "modified": "2026-12-24",
+      "managed": true,
+      "fp": "70af3e67c2a319dab3817f1edcf269cee432af9cf9e01d82d4a13532d02deb65",
       "publishedAt": "2026-11-10T20:05:06Z",
       "evidence": {
-        "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)"
-      }
+        "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)",
+        "modified": "its words changed; dated by the build at 2026-12-24T15:51:02.470Z, pending until tools/page-dates.mjs --settle"
+      },
+      "prev": {
+        "modified": "2026-12-05",
+        "modifiedAt": null,
+        "fp": "4a3cfde0a3d4df24f12fa43303ca1ea19d052e8c22aca370c0ce0a7db33ef2d6",
+        "evidence": {
+          "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)"
+        },
+        "base": "dd2f21f4704c55005fa46689cca56de2d753856b"
+      },
+      "modifiedAt": "2026-12-24T15:51:02.470Z",
+      "pending": true
     },
     "index.html": {
       "published": "2026-04-03",
-      "modified": "2026-12-20",
-      "managed": false,
-      "fp": "bf93e3558fe0c828f39095acb7d504859117c231f7f64d0c1708bfb4e7bc8676",
+      "modified": "2026-12-24",
+      "managed": true,
+      "fp": "604de8d5afaa94a7b578708a6429a712c76166263cdac0c022359c05c25eb1d3",
       "publishedAt": "2026-04-04T00:33:13Z",
       "evidence": {
-        "published": "first live in Pages build 7352598 (finished 2026-04-04T00:33:13Z)"
-      }
+        "published": "first live in Pages build 7352598 (finished 2026-04-04T00:33:13Z)",
+        "modified": "its words changed; dated by the build at 2026-12-24T15:51:02.470Z, pending until tools/page-dates.mjs --settle"
+      },
+      "prev": {
+        "modified": "2026-12-20",
+        "modifiedAt": null,
+        "fp": "bf93e3558fe0c828f39095acb7d504859117c231f7f64d0c1708bfb4e7bc8676",
+        "evidence": {
+          "published": "first live in Pages build 7352598 (finished 2026-04-04T00:33:13Z)"
+        },
+        "base": "dd2f21f4704c55005fa46689cca56de2d753856b"
+      },
+      "modifiedAt": "2026-12-24T15:51:02.470Z",
+      "pending": true
     },
     "it/ai-cat-dance/index.html": {
       "published": "2026-11-10",
-      "modified": "2026-12-05",
-      "managed": false,
-      "fp": "cacb6643f249af8b12228ee2cc2ed62a11aff4f9b32d834b76f12f221ff934f5",
+      "modified": "2026-12-24",
+      "managed": true,
+      "fp": "a34f71b58c4e732c45ea4cbf4ad546b49949a10675ec7b67a8efd3dcdcf7ebaa",
       "publishedAt": "2026-11-10T20:05:06Z",
       "evidence": {
-        "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)"
-      }
+        "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)",
+        "modified": "its words changed; dated by the build at 2026-12-24T15:51:02.470Z, pending until tools/page-dates.mjs --settle"
+      },
+      "prev": {
+        "modified": "2026-12-05",
+        "modifiedAt": null,
+        "fp": "cacb6643f249af8b12228ee2cc2ed62a11aff4f9b32d834b76f12f221ff934f5",
+        "evidence": {
+          "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)"
+        },
+        "base": "dd2f21f4704c55005fa46689cca56de2d753856b"
+      },
+      "modifiedAt": "2026-12-24T15:51:02.470Z",
+      "pending": true
     },
     "it/ai-dance-video-app/index.html": {
       "published": "2026-11-10",
-      "modified": "2026-12-05",
-      "managed": false,
-      "fp": "92295454293af60d2a19e74b72a176afc1954172a058ebe0ff666999bd45a07c",
+      "modified": "2026-12-24",
+      "managed": true,
+      "fp": "3f31cc6bcd604ab2a2aefde5aefca751ead89239a06e261449e5830c9cd57654",
       "publishedAt": "2026-11-10T20:05:06Z",
       "evidence": {
-        "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)"
-      }
+        "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)",
+        "modified": "its words changed; dated by the build at 2026-12-24T15:51:02.470Z, pending until tools/page-dates.mjs --settle"
+      },
+      "prev": {
+        "modified": "2026-12-05",
+        "modifiedAt": null,
+        "fp": "92295454293af60d2a19e74b72a176afc1954172a058ebe0ff666999bd45a07c",
+        "evidence": {
+          "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)"
+        },
+        "base": "dd2f21f4704c55005fa46689cca56de2d753856b"
+      },
+      "modifiedAt": "2026-12-24T15:51:02.470Z",
+      "pending": true
     },
     "it/dancing-baby-video/index.html": {
       "published": "2026-11-10",
-      "modified": "2026-12-05",
-      "managed": false,
-      "fp": "1413b9204cd04e110e16c689bd4afcbada343174e882164f18be94b2610645bb",
+      "modified": "2026-12-24",
+      "managed": true,
+      "fp": "baf8f5085840ec365cceb0ac7b599863c047156a6320c1b5c2b3e39f43870292",
       "publishedAt": "2026-11-10T20:05:06Z",
       "evidence": {
-        "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)"
-      }
+        "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)",
+        "modified": "its words changed; dated by the build at 2026-12-24T15:51:02.470Z, pending until tools/page-dates.mjs --settle"
+      },
+      "prev": {
+        "modified": "2026-12-05",
+        "modifiedAt": null,
+        "fp": "1413b9204cd04e110e16c689bd4afcbada343174e882164f18be94b2610645bb",
+        "evidence": {
+          "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)"
+        },
+        "base": "dd2f21f4704c55005fa46689cca56de2d753856b"
+      },
+      "modifiedAt": "2026-12-24T15:51:02.470Z",
+      "pending": true
     },
     "it/faq.html": {
       "published": "2026-11-10",
-      "modified": "2026-12-05",
-      "managed": false,
-      "fp": "7d24130fc4212ef059844b4ec8718fdc942329df2d3c9af637c508beb5e7571b",
+      "modified": "2026-12-24",
+      "managed": true,
+      "fp": "0b5dda84b33b65e084a9e03743598f8ae8482a2887662570091b8d1a499a2f20",
       "publishedAt": "2026-11-10T20:05:06Z",
       "evidence": {
-        "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)"
-      }
+        "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)",
+        "modified": "its words changed; dated by the build at 2026-12-24T15:51:02.470Z, pending until tools/page-dates.mjs --settle"
+      },
+      "prev": {
+        "modified": "2026-12-05",
+        "modifiedAt": null,
+        "fp": "7d24130fc4212ef059844b4ec8718fdc942329df2d3c9af637c508beb5e7571b",
+        "evidence": {
+          "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)"
+        },
+        "base": "dd2f21f4704c55005fa46689cca56de2d753856b"
+      },
+      "modifiedAt": "2026-12-24T15:51:02.470Z",
+      "pending": true
     },
     "it/index.html": {
       "published": "2026-11-10",
-      "modified": "2026-12-14",
-      "managed": false,
-      "fp": "27da2d3587e2590c6c6d55a9c56ee5e692fa4dd6c49da9ca34ae9b6716076529",
+      "modified": "2026-12-24",
+      "managed": true,
+      "fp": "f8945175aed3a01a8052c0fab3084f420b760c87cbf92886d6b0846849f81b32",
       "publishedAt": "2026-11-10T20:05:06Z",
       "evidence": {
-        "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)"
-      }
+        "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)",
+        "modified": "its words changed; dated by the build at 2026-12-24T15:51:02.470Z, pending until tools/page-dates.mjs --settle"
+      },
+      "prev": {
+        "modified": "2026-12-14",
+        "modifiedAt": null,
+        "fp": "27da2d3587e2590c6c6d55a9c56ee5e692fa4dd6c49da9ca34ae9b6716076529",
+        "evidence": {
+          "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)"
+        },
+        "base": "dd2f21f4704c55005fa46689cca56de2d753856b"
+      },
+      "modifiedAt": "2026-12-24T15:51:02.470Z",
+      "pending": true
     },
     "it/make-my-dog-dance-video/index.html": {
       "published": "2026-11-10",
-      "modified": "2026-12-05",
-      "managed": false,
-      "fp": "19d6c80e114b46820c86f4423bf72ca1310053a94356e13fee017df096b077ee",
+      "modified": "2026-12-24",
+      "managed": true,
+      "fp": "74526b3d3109977d341775855f1dd883c7a650086ed099ad1101df6d425a06a6",
       "publishedAt": "2026-11-10T20:05:06Z",
       "evidence": {
-        "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)"
-      }
+        "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)",
+        "modified": "its words changed; dated by the build at 2026-12-24T15:51:02.470Z, pending until tools/page-dates.mjs --settle"
+      },
+      "prev": {
+        "modified": "2026-12-05",
+        "modifiedAt": null,
+        "fp": "19d6c80e114b46820c86f4423bf72ca1310053a94356e13fee017df096b077ee",
+        "evidence": {
+          "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)"
+        },
+        "base": "dd2f21f4704c55005fa46689cca56de2d753856b"
+      },
+      "modifiedAt": "2026-12-24T15:51:02.470Z",
+      "pending": true
     },
     "it/photo-to-dance-video/index.html": {
       "published": "2026-11-10",
-      "modified": "2026-12-05",
-      "managed": false,
-      "fp": "08a5d950fac9234c688a11affe1aa2261eb45e7fbee8a5fe19e2dd5d4d8b12d1",
+      "modified": "2026-12-24",
+      "managed": true,
+      "fp": "40a7f503b8866f29b0365a397b67efde6d7e8822867c84c970e174366a16dc39",
       "publishedAt": "2026-11-10T20:05:06Z",
       "evidence": {
-        "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)"
-      }
+        "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)",
+        "modified": "its words changed; dated by the build at 2026-12-24T15:51:02.470Z, pending until tools/page-dates.mjs --settle"
+      },
+      "prev": {
+        "modified": "2026-12-05",
+        "modifiedAt": null,
+        "fp": "08a5d950fac9234c688a11affe1aa2261eb45e7fbee8a5fe19e2dd5d4d8b12d1",
+        "evidence": {
+          "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)"
+        },
+        "base": "dd2f21f4704c55005fa46689cca56de2d753856b"
+      },
+      "modifiedAt": "2026-12-24T15:51:02.470Z",
+      "pending": true
     },
     "ja/ai-dance-video-app/index.html": {
       "published": "2026-11-10",
-      "modified": "2026-12-14",
+      "modified": "2026-12-24",
       "managed": true,
-      "fp": "d3a8a19535748b29051b0d3c2523814629bcf3fcea5c9fa0fb757d3d528484b7",
+      "fp": "0a19f5fd5717cb021987e22ac6f2fc91e5193c641c3f521a3decd2e56e9b2e78",
       "publishedAt": "2026-11-10T20:05:06Z",
-      "modifiedAt": "2026-12-14T17:33:49Z",
+      "modifiedAt": "2026-12-24T15:51:02.470Z",
       "evidence": {
         "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)",
-        "modified": "7010590 The dog, cat, baby and photo pages merged into the app page; the kept translati; live in Pages build 7010590 (finished 2026-12-14T17:33:49Z)"
-      }
+        "modified": "its words changed; dated by the build at 2026-12-24T15:51:02.470Z, pending until tools/page-dates.mjs --settle"
+      },
+      "prev": {
+        "modified": "2026-12-14",
+        "modifiedAt": "2026-12-14T17:33:49Z",
+        "fp": "d3a8a19535748b29051b0d3c2523814629bcf3fcea5c9fa0fb757d3d528484b7",
+        "evidence": {
+          "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)",
+          "modified": "7010590 The dog, cat, baby and photo pages merged into the app page; the kept translati; live in Pages build 7010590 (finished 2026-12-14T17:33:49Z)"
+        },
+        "base": "dd2f21f4704c55005fa46689cca56de2d753856b"
+      },
+      "pending": true
     },
     "ja/faq.html": {
       "published": "2026-11-10",
-      "modified": "2026-12-20",
-      "managed": false,
-      "fp": "c2c8c8628bca8e1078c910f2cf97ecadc17dcfea1424a8b3ad264033e4555cbf",
+      "modified": "2026-12-24",
+      "managed": true,
+      "fp": "96284866c69768b71a7fcd9e338295c18fee5f67c82a2ef7e14f17e943359460",
       "publishedAt": "2026-11-10T20:05:06Z",
       "evidence": {
-        "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)"
-      }
+        "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)",
+        "modified": "its words changed; dated by the build at 2026-12-24T15:51:02.470Z, pending until tools/page-dates.mjs --settle"
+      },
+      "prev": {
+        "modified": "2026-12-20",
+        "modifiedAt": null,
+        "fp": "c2c8c8628bca8e1078c910f2cf97ecadc17dcfea1424a8b3ad264033e4555cbf",
+        "evidence": {
+          "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)"
+        },
+        "base": "dd2f21f4704c55005fa46689cca56de2d753856b"
+      },
+      "modifiedAt": "2026-12-24T15:51:02.470Z",
+      "pending": true
     },
     "ja/index.html": {
       "published": "2026-10-27",
-      "modified": "2026-12-20",
-      "managed": false,
-      "fp": "73c7d366da87a8a3f6da9dbf844ba0bbe04c0149a9904b0e4220074004782e66",
+      "modified": "2026-12-24",
+      "managed": true,
+      "fp": "1b691ee758c305373cdf11270f37f48375d825715cb3b4977acf8c7a25d34607",
       "publishedAt": "2026-10-28T00:54:20Z",
       "evidence": {
-        "published": "first live in Pages build 12ed551 (finished 2026-10-28T00:54:20Z)"
-      }
+        "published": "first live in Pages build 12ed551 (finished 2026-10-28T00:54:20Z)",
+        "modified": "its words changed; dated by the build at 2026-12-24T15:51:02.470Z, pending until tools/page-dates.mjs --settle"
+      },
+      "prev": {
+        "modified": "2026-12-20",
+        "modifiedAt": null,
+        "fp": "73c7d366da87a8a3f6da9dbf844ba0bbe04c0149a9904b0e4220074004782e66",
+        "evidence": {
+          "published": "first live in Pages build 12ed551 (finished 2026-10-28T00:54:20Z)"
+        },
+        "base": "dd2f21f4704c55005fa46689cca56de2d753856b"
+      },
+      "modifiedAt": "2026-12-24T15:51:02.470Z",
+      "pending": true
     },
     "jingle-bells-dog-cat-dance/index.html": {
       "published": "2026-11-26",
-      "modified": "2026-12-14",
+      "modified": "2026-12-24",
       "managed": true,
-      "fp": "fad65c70d156f30982d61ee3119afc84ae0dc02271dc10545071d761ade762d4",
+      "fp": "7099adf45a8390b855fd2a16161bd5b935999e96ad7a238d0730c6c3d3193b52",
       "publishedAt": "2026-11-26T18:45:05Z",
-      "modifiedAt": "2026-12-14T17:33:49Z",
+      "modifiedAt": "2026-12-24T15:51:02.470Z",
       "evidence": {
         "published": "first live in Pages build 3e161c1 (finished 2026-11-26T18:45:05Z)",
-        "modified": "7010590 The dog, cat, baby and photo pages merged into the app page; the kept translati; live in Pages build 7010590 (finished 2026-12-14T17:33:49Z)"
-      }
+        "modified": "its words changed; dated by the build at 2026-12-24T15:51:02.470Z, pending until tools/page-dates.mjs --settle"
+      },
+      "prev": {
+        "modified": "2026-12-14",
+        "modifiedAt": "2026-12-14T17:33:49Z",
+        "fp": "fad65c70d156f30982d61ee3119afc84ae0dc02271dc10545071d761ade762d4",
+        "evidence": {
+          "published": "first live in Pages build 3e161c1 (finished 2026-11-26T18:45:05Z)",
+          "modified": "7010590 The dog, cat, baby and photo pages merged into the app page; the kept translati; live in Pages build 7010590 (finished 2026-12-14T17:33:49Z)"
+        },
+        "base": "dd2f21f4704c55005fa46689cca56de2d753856b"
+      },
+      "pending": true
     },
     "ko/ai-cat-dance/index.html": {
       "published": "2026-11-10",
-      "modified": "2026-12-05",
-      "managed": false,
-      "fp": "a64a1534231fabfa641de6bb0ccbb17bc279eb73803ca7e5bddc61434f3d8b28",
+      "modified": "2026-12-24",
+      "managed": true,
+      "fp": "28c679423240cdb9c4491710bb9e0fa8c2ad3c62b6f569f080ca8c63f6b2f57b",
       "publishedAt": "2026-11-10T20:05:06Z",
       "evidence": {
-        "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)"
-      }
+        "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)",
+        "modified": "its words changed; dated by the build at 2026-12-24T15:51:02.470Z, pending until tools/page-dates.mjs --settle"
+      },
+      "prev": {
+        "modified": "2026-12-05",
+        "modifiedAt": null,
+        "fp": "a64a1534231fabfa641de6bb0ccbb17bc279eb73803ca7e5bddc61434f3d8b28",
+        "evidence": {
+          "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)"
+        },
+        "base": "dd2f21f4704c55005fa46689cca56de2d753856b"
+      },
+      "modifiedAt": "2026-12-24T15:51:02.470Z",
+      "pending": true
     },
     "ko/ai-dance-video-app/index.html": {
       "published": "2026-11-10",
-      "modified": "2026-12-05",
-      "managed": false,
-      "fp": "72cc53465e4450ddb3e60684bde770e629e577c2dccd8fe2238c3c25b44c65f1",
+      "modified": "2026-12-24",
+      "managed": true,
+      "fp": "e04304392c26c79ca57fbc4e6536a15779f7e42d5c36a688e56342fa57559ebf",
       "publishedAt": "2026-11-10T20:05:06Z",
       "evidence": {
-        "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)"
-      }
+        "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)",
+        "modified": "its words changed; dated by the build at 2026-12-24T15:51:02.470Z, pending until tools/page-dates.mjs --settle"
+      },
+      "prev": {
+        "modified": "2026-12-05",
+        "modifiedAt": null,
+        "fp": "72cc53465e4450ddb3e60684bde770e629e577c2dccd8fe2238c3c25b44c65f1",
+        "evidence": {
+          "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)"
+        },
+        "base": "dd2f21f4704c55005fa46689cca56de2d753856b"
+      },
+      "modifiedAt": "2026-12-24T15:51:02.470Z",
+      "pending": true
     },
     "ko/dancing-baby-video/index.html": {
       "published": "2026-11-10",
-      "modified": "2026-12-05",
-      "managed": false,
-      "fp": "fee0257fba2d0f5516a330bc677c694a794843cb1393f72a228c28c8d99c4f57",
+      "modified": "2026-12-24",
+      "managed": true,
+      "fp": "f3091850d5754c36b1cc18244b6853a9aa986d28bc8c9d210100a5a838c3af18",
       "publishedAt": "2026-11-10T20:05:06Z",
       "evidence": {
-        "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)"
-      }
+        "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)",
+        "modified": "its words changed; dated by the build at 2026-12-24T15:51:02.470Z, pending until tools/page-dates.mjs --settle"
+      },
+      "prev": {
+        "modified": "2026-12-05",
+        "modifiedAt": null,
+        "fp": "fee0257fba2d0f5516a330bc677c694a794843cb1393f72a228c28c8d99c4f57",
+        "evidence": {
+          "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)"
+        },
+        "base": "dd2f21f4704c55005fa46689cca56de2d753856b"
+      },
+      "modifiedAt": "2026-12-24T15:51:02.470Z",
+      "pending": true
     },
     "ko/faq.html": {
       "published": "2026-11-10",
-      "modified": "2026-12-05",
-      "managed": false,
-      "fp": "4da512e36171495c6f354fd045f84765678ff9bca8af6395429a43232110eb17",
+      "modified": "2026-12-24",
+      "managed": true,
+      "fp": "b65eacaf3804a34e2661f6fc950f2cd73217232a4a4603776b85d1c15d1d10d2",
       "publishedAt": "2026-11-10T20:05:06Z",
       "evidence": {
-        "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)"
-      }
+        "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)",
+        "modified": "its words changed; dated by the build at 2026-12-24T15:51:02.470Z, pending until tools/page-dates.mjs --settle"
+      },
+      "prev": {
+        "modified": "2026-12-05",
+        "modifiedAt": null,
+        "fp": "4da512e36171495c6f354fd045f84765678ff9bca8af6395429a43232110eb17",
+        "evidence": {
+          "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)"
+        },
+        "base": "dd2f21f4704c55005fa46689cca56de2d753856b"
+      },
+      "modifiedAt": "2026-12-24T15:51:02.470Z",
+      "pending": true
     },
     "ko/index.html": {
       "published": "2026-10-27",
-      "modified": "2026-12-14",
-      "managed": false,
-      "fp": "8652ec8cf1f96de07c279b400439633ab56667b1272e5f0246bd8e1e6299c3c2",
+      "modified": "2026-12-24",
+      "managed": true,
+      "fp": "d7bdb20b42f752beb1138cc33187aca2745529cf39fde3076343bbf7b2fde7b5",
       "publishedAt": "2026-10-28T00:54:20Z",
       "evidence": {
-        "published": "first live in Pages build 12ed551 (finished 2026-10-28T00:54:20Z)"
-      }
+        "published": "first live in Pages build 12ed551 (finished 2026-10-28T00:54:20Z)",
+        "modified": "its words changed; dated by the build at 2026-12-24T15:51:02.470Z, pending until tools/page-dates.mjs --settle"
+      },
+      "prev": {
+        "modified": "2026-12-14",
+        "modifiedAt": null,
+        "fp": "8652ec8cf1f96de07c279b400439633ab56667b1272e5f0246bd8e1e6299c3c2",
+        "evidence": {
+          "published": "first live in Pages build 12ed551 (finished 2026-10-28T00:54:20Z)"
+        },
+        "base": "dd2f21f4704c55005fa46689cca56de2d753856b"
+      },
+      "modifiedAt": "2026-12-24T15:51:02.470Z",
+      "pending": true
     },
     "ko/make-my-dog-dance-video/index.html": {
       "published": "2026-11-10",
-      "modified": "2026-12-05",
-      "managed": false,
-      "fp": "e74c29063dada981fe1aa751a358623f37615fcb59a0244b0ba679cb122c5426",
+      "modified": "2026-12-24",
+      "managed": true,
+      "fp": "7ba0c0c8b74ba08376f934949b5866722e101262815d3b35b183c28639a4a9a0",
       "publishedAt": "2026-11-10T20:05:06Z",
       "evidence": {
-        "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)"
-      }
+        "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)",
+        "modified": "its words changed; dated by the build at 2026-12-24T15:51:02.470Z, pending until tools/page-dates.mjs --settle"
+      },
+      "prev": {
+        "modified": "2026-12-05",
+        "modifiedAt": null,
+        "fp": "e74c29063dada981fe1aa751a358623f37615fcb59a0244b0ba679cb122c5426",
+        "evidence": {
+          "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)"
+        },
+        "base": "dd2f21f4704c55005fa46689cca56de2d753856b"
+      },
+      "modifiedAt": "2026-12-24T15:51:02.470Z",
+      "pending": true
     },
     "ko/photo-to-dance-video/index.html": {
       "published": "2026-11-10",
-      "modified": "2026-12-05",
-      "managed": false,
-      "fp": "f319cbdcaf2f55655c38e49680c502fb50d3ae81afde169e459016283f03e8de",
+      "modified": "2026-12-24",
+      "managed": true,
+      "fp": "cb7a1311036397e915c4bd7ef8df4291748c0203724eff26fc135bd668257e0b",
       "publishedAt": "2026-11-10T20:05:06Z",
       "evidence": {
-        "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)"
-      }
+        "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)",
+        "modified": "its words changed; dated by the build at 2026-12-24T15:51:02.470Z, pending until tools/page-dates.mjs --settle"
+      },
+      "prev": {
+        "modified": "2026-12-05",
+        "modifiedAt": null,
+        "fp": "f319cbdcaf2f55655c38e49680c502fb50d3ae81afde169e459016283f03e8de",
+        "evidence": {
+          "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)"
+        },
+        "base": "dd2f21f4704c55005fa46689cca56de2d753856b"
+      },
+      "modifiedAt": "2026-12-24T15:51:02.470Z",
+      "pending": true
     },
     "privacy.html": {
       "published": "2026-04-03",
@@ -706,53 +1503,100 @@
     },
     "pt-br/ai-dance-video-app/index.html": {
       "published": "2026-11-10",
-      "modified": "2026-12-14",
+      "modified": "2026-12-24",
       "managed": true,
-      "fp": "e63e7a201ea430182b41467ce4ec2e452031f78a450066fd4ae70b7d786b96a9",
+      "fp": "7812e07754841f74d4acf176d3caae72f8349746545b6c1ada83243902bf44b2",
       "publishedAt": "2026-11-10T20:05:06Z",
-      "modifiedAt": "2026-12-14T17:33:49Z",
+      "modifiedAt": "2026-12-24T15:51:02.470Z",
       "evidence": {
         "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)",
-        "modified": "7010590 The dog, cat, baby and photo pages merged into the app page; the kept translati; live in Pages build 7010590 (finished 2026-12-14T17:33:49Z)"
-      }
+        "modified": "its words changed; dated by the build at 2026-12-24T15:51:02.470Z, pending until tools/page-dates.mjs --settle"
+      },
+      "prev": {
+        "modified": "2026-12-14",
+        "modifiedAt": "2026-12-14T17:33:49Z",
+        "fp": "e63e7a201ea430182b41467ce4ec2e452031f78a450066fd4ae70b7d786b96a9",
+        "evidence": {
+          "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)",
+          "modified": "7010590 The dog, cat, baby and photo pages merged into the app page; the kept translati; live in Pages build 7010590 (finished 2026-12-14T17:33:49Z)"
+        },
+        "base": "dd2f21f4704c55005fa46689cca56de2d753856b"
+      },
+      "pending": true
     },
     "pt-br/faq.html": {
       "published": "2026-11-10",
-      "modified": "2026-12-20",
-      "managed": false,
-      "fp": "582171fc610a3e2a15761ccec776cab2f4ea1830824192fef08b74be90761357",
+      "modified": "2026-12-24",
+      "managed": true,
+      "fp": "6d0819737e76272f03fb649335b3d3604659126fbc620f5194ef63da9d940d03",
       "publishedAt": "2026-11-10T20:05:06Z",
       "evidence": {
-        "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)"
-      }
+        "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)",
+        "modified": "its words changed; dated by the build at 2026-12-24T15:51:02.470Z, pending until tools/page-dates.mjs --settle"
+      },
+      "prev": {
+        "modified": "2026-12-20",
+        "modifiedAt": null,
+        "fp": "582171fc610a3e2a15761ccec776cab2f4ea1830824192fef08b74be90761357",
+        "evidence": {
+          "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)"
+        },
+        "base": "dd2f21f4704c55005fa46689cca56de2d753856b"
+      },
+      "modifiedAt": "2026-12-24T15:51:02.470Z",
+      "pending": true
     },
     "pt-br/index.html": {
       "published": "2026-10-27",
-      "modified": "2026-12-20",
-      "managed": false,
-      "fp": "d72c1ecd1505c4f0daa780c897c27ba247adb65f2303143b0c48472da782a1f5",
+      "modified": "2026-12-24",
+      "managed": true,
+      "fp": "76d19ce757c21fa98cf9d30d149c91304cbd566f52edca2b2cccfe7179c9e515",
       "publishedAt": "2026-10-28T00:54:20Z",
       "evidence": {
-        "published": "first live in Pages build 12ed551 (finished 2026-10-28T00:54:20Z)"
-      }
+        "published": "first live in Pages build 12ed551 (finished 2026-10-28T00:54:20Z)",
+        "modified": "its words changed; dated by the build at 2026-12-24T15:51:02.470Z, pending until tools/page-dates.mjs --settle"
+      },
+      "prev": {
+        "modified": "2026-12-20",
+        "modifiedAt": null,
+        "fp": "d72c1ecd1505c4f0daa780c897c27ba247adb65f2303143b0c48472da782a1f5",
+        "evidence": {
+          "published": "first live in Pages build 12ed551 (finished 2026-10-28T00:54:20Z)"
+        },
+        "base": "dd2f21f4704c55005fa46689cca56de2d753856b"
+      },
+      "modifiedAt": "2026-12-24T15:51:02.470Z",
+      "pending": true
     },
     "support.html": {
       "published": "2026-04-03",
-      "modified": "2026-12-20",
-      "managed": false,
-      "fp": "1ac3f1fc9152dd6513eec591b4021ceee93bddbc7abbff20df224b32be14f6bb",
+      "modified": "2026-12-24",
+      "managed": true,
+      "fp": "806e47ec48c0fe77b2c8593ceac0116afcf0aac4efc560ccb5812653f9d34b74",
       "publishedAt": "2026-04-04T00:33:13Z",
       "evidence": {
-        "published": "first live in Pages build 7352598 (finished 2026-04-04T00:33:13Z)"
-      }
+        "published": "first live in Pages build 7352598 (finished 2026-04-04T00:33:13Z)",
+        "modified": "its words changed; dated by the build at 2026-12-24T15:51:02.470Z, pending until tools/page-dates.mjs --settle"
+      },
+      "prev": {
+        "modified": "2026-12-20",
+        "modifiedAt": null,
+        "fp": "1ac3f1fc9152dd6513eec591b4021ceee93bddbc7abbff20df224b32be14f6bb",
+        "evidence": {
+          "published": "first live in Pages build 7352598 (finished 2026-04-04T00:33:13Z)"
+        },
+        "base": "dd2f21f4704c55005fa46689cca56de2d753856b"
+      },
+      "modifiedAt": "2026-12-24T15:51:02.470Z",
+      "pending": true
     },
     "terms.html": {
       "published": "2026-04-07",
-      "modified": "2026-11-10",
+      "modified": "2026-12-24",
       "managed": true,
-      "fp": "480b00314edc44ad12fa3105b5ec590ef9ce4e79dd3c3d5a3b89d59a42d6991c",
+      "fp": "da0e0072cdfb01b477c07bbdb5ee37642bbb2e9fcf65936da9cc463017311b1a",
       "publishedAt": "2026-04-07T13:50:27Z",
-      "modifiedAt": "2026-11-10T14:44:34Z",
+      "modifiedAt": "2026-12-24T15:51:02.470Z",
       "pin": {
         "commit": "727d82b5e2cc8148bec5a63691fea9279c28b769",
         "over": [
@@ -762,28 +1606,63 @@
       },
       "evidence": {
         "published": "first live in Pages build e21553c (finished 2026-04-07T13:50:27Z)",
-        "modified": "727d82b Paid first week from November 10, 2026: eligible new Creation Weekly subscribers; live in Pages build 727d82b (finished 2026-11-10T14:44:34Z); passed over f33be37: f33be37 (Nov 30) ported the legal page onto the shared template: it added the at-a-glance panel and a download button around legal text kept word for word; the terms themselves last changed in 727d82b"
-      }
+        "modified": "its words changed; dated by the build at 2026-12-24T15:51:02.470Z, pending until tools/page-dates.mjs --settle"
+      },
+      "prev": {
+        "modified": "2026-11-10",
+        "modifiedAt": "2026-11-10T14:44:34Z",
+        "fp": "480b00314edc44ad12fa3105b5ec590ef9ce4e79dd3c3d5a3b89d59a42d6991c",
+        "evidence": {
+          "published": "first live in Pages build e21553c (finished 2026-04-07T13:50:27Z)",
+          "modified": "727d82b Paid first week from November 10, 2026: eligible new Creation Weekly subscribers; live in Pages build 727d82b (finished 2026-11-10T14:44:34Z); passed over f33be37: f33be37 (Nov 30) ported the legal page onto the shared template: it added the at-a-glance panel and a download button around legal text kept word for word; the terms themselves last changed in 727d82b"
+        },
+        "base": "dd2f21f4704c55005fa46689cca56de2d753856b"
+      },
+      "pending": true
     },
     "viggle-alternative/index.html": {
       "published": "2026-10-27",
-      "modified": "2026-12-20",
-      "managed": false,
-      "fp": "e4b939d14a433dbbdb370195664ac9f7eed78742639ebb4afe263ca8b1f43f2b",
+      "modified": "2026-12-24",
+      "managed": true,
+      "fp": "f1592ca88698786b2f823a787cfb1d37330904de10cca412307078557fd96265",
       "publishedAt": "2026-10-28T00:54:20Z",
       "evidence": {
-        "published": "first live in Pages build 12ed551 (finished 2026-10-28T00:54:20Z)"
-      }
+        "published": "first live in Pages build 12ed551 (finished 2026-10-28T00:54:20Z)",
+        "modified": "its words changed; dated by the build at 2026-12-24T15:51:02.470Z, pending until tools/page-dates.mjs --settle"
+      },
+      "prev": {
+        "modified": "2026-12-20",
+        "modifiedAt": null,
+        "fp": "e4b939d14a433dbbdb370195664ac9f7eed78742639ebb4afe263ca8b1f43f2b",
+        "evidence": {
+          "published": "first live in Pages build 12ed551 (finished 2026-10-28T00:54:20Z)"
+        },
+        "base": "dd2f21f4704c55005fa46689cca56de2d753856b"
+      },
+      "modifiedAt": "2026-12-24T15:51:02.470Z",
+      "pending": true
     },
     "wigglepet-alternative/index.html": {
       "published": "2026-12-05",
-      "modified": "2026-12-05",
-      "managed": false,
-      "fp": "bc8dde65e4b4848b074c4f17a3be498af7c76e69a55f046dd35d33fa62911ff9",
+      "modified": "2026-12-24",
+      "managed": true,
+      "fp": "94022bc4938f2216b42b8afed32342d292b3414a5b543a7489b81e939cde66f9",
       "publishedAt": "2026-12-05T21:42:58Z",
       "evidence": {
-        "published": "first live in Pages build 21eed39 (finished 2026-12-05T21:42:58Z)"
-      }
+        "published": "first live in Pages build 21eed39 (finished 2026-12-05T21:42:58Z)",
+        "modified": "its words changed; dated by the build at 2026-12-24T15:51:02.470Z, pending until tools/page-dates.mjs --settle"
+      },
+      "prev": {
+        "modified": "2026-12-05",
+        "modifiedAt": null,
+        "fp": "bc8dde65e4b4848b074c4f17a3be498af7c76e69a55f046dd35d33fa62911ff9",
+        "evidence": {
+          "published": "first live in Pages build 21eed39 (finished 2026-12-05T21:42:58Z)"
+        },
+        "base": "dd2f21f4704c55005fa46689cca56de2d753856b"
+      },
+      "modifiedAt": "2026-12-24T15:51:02.470Z",
+      "pending": true
     }
   }
 }
