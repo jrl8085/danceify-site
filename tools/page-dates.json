@@ -80,20 +80,9 @@
       "publishedAt": "2026-11-10T20:05:06Z",
       "evidence": {
         "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)",
-        "modified": "its words changed; dated by the build at 2026-12-24T22:32:58.403Z, pending until tools/page-dates.mjs --settle"
+        "modified": "words live in Pages build b870c74 (finished 2026-12-24T22:37:27Z)"
       },
-      "modifiedAt": "2026-12-24T22:32:58.403Z",
-      "prev": {
-        "modified": "2026-12-24",
-        "modifiedAt": "2026-12-24T19:49:11Z",
-        "fp": "d10c4214f91c8f6e406bada7fbe0545bb60e12bde23046ce3ef64a8f1296e4b9",
-        "evidence": {
-          "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)",
-          "modified": "words live in Pages build 2512b22 (finished 2026-12-24T19:49:11Z)"
-        },
-        "base": "312dab478e0c9d861b4b02c4cf4a96dce7072cc2"
-      },
-      "pending": true
+      "modifiedAt": "2026-12-24T22:37:27Z"
     },
     "blog/how-to-make-ai-dance-video.html": {
       "published": "2026-09-01",
@@ -699,22 +688,11 @@
       "managed": true,
       "fp": "84f042eda0bd7cf232ba69302fa71d869be10be58c7133a6f783fa37564e46a6",
       "publishedAt": "2026-11-10T20:05:06Z",
-      "modifiedAt": "2026-12-24T22:32:58.403Z",
+      "modifiedAt": "2026-12-24T22:37:27Z",
       "evidence": {
         "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)",
-        "modified": "its words changed; dated by the build at 2026-12-24T22:32:58.403Z, pending until tools/page-dates.mjs --settle"
-      },
-      "prev": {
-        "modified": "2026-12-24",
-        "modifiedAt": "2026-12-24T15:54:05Z",
-        "fp": "0a19f5fd5717cb021987e22ac6f2fc91e5193c641c3f521a3decd2e56e9b2e78",
-        "evidence": {
-          "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)",
-          "modified": "words live in Pages build 2139c06 (finished 2026-12-24T15:54:05Z)"
-        },
-        "base": "312dab478e0c9d861b4b02c4cf4a96dce7072cc2"
-      },
-      "pending": true
+        "modified": "words live in Pages build b870c74 (finished 2026-12-24T22:37:27Z)"
+      }
     },
     "ja/faq.html": {
       "published": "2026-11-10",
@@ -724,20 +702,9 @@
       "publishedAt": "2026-11-10T20:05:06Z",
       "evidence": {
         "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)",
-        "modified": "its words changed; dated by the build at 2026-12-24T22:32:58.403Z, pending until tools/page-dates.mjs --settle"
+        "modified": "words live in Pages build b870c74 (finished 2026-12-24T22:37:27Z)"
       },
-      "modifiedAt": "2026-12-24T22:32:58.403Z",
-      "prev": {
-        "modified": "2026-12-24",
-        "modifiedAt": "2026-12-24T15:54:05Z",
-        "fp": "96284866c69768b71a7fcd9e338295c18fee5f67c82a2ef7e14f17e943359460",
-        "evidence": {
-          "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)",
-          "modified": "words live in Pages build 2139c06 (finished 2026-12-24T15:54:05Z)"
-        },
-        "base": "312dab478e0c9d861b4b02c4cf4a96dce7072cc2"
-      },
-      "pending": true
+      "modifiedAt": "2026-12-24T22:37:27Z"
     },
     "ja/index.html": {
       "published": "2026-10-27",
@@ -747,20 +714,9 @@
       "publishedAt": "2026-10-28T00:54:20Z",
       "evidence": {
         "published": "first live in Pages build 12ed551 (finished 2026-10-28T00:54:20Z)",
-        "modified": "its words changed; dated by the build at 2026-12-24T22:32:58.403Z, pending until tools/page-dates.mjs --settle"
+        "modified": "words live in Pages build b870c74 (finished 2026-12-24T22:37:27Z)"
       },
-      "modifiedAt": "2026-12-24T22:32:58.403Z",
-      "prev": {
-        "modified": "2026-12-24",
-        "modifiedAt": "2026-12-24T15:54:05Z",
-        "fp": "1b691ee758c305373cdf11270f37f48375d825715cb3b4977acf8c7a25d34607",
-        "evidence": {
-          "published": "first live in Pages build 12ed551 (finished 2026-10-28T00:54:20Z)",
-          "modified": "words live in Pages build 2139c06 (finished 2026-12-24T15:54:05Z)"
-        },
-        "base": "312dab478e0c9d861b4b02c4cf4a96dce7072cc2"
-      },
-      "pending": true
+      "modifiedAt": "2026-12-24T22:37:27Z"
     },
     "jingle-bells-dog-cat-dance/index.html": {
       "published": "2026-11-26",
@@ -818,20 +774,9 @@
       "publishedAt": "2026-11-10T20:05:06Z",
       "evidence": {
         "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)",
-        "modified": "its words changed; dated by the build at 2026-12-24T22:32:58.403Z, pending until tools/page-dates.mjs --settle"
+        "modified": "words live in Pages build b870c74 (finished 2026-12-24T22:37:27Z)"
       },
-      "modifiedAt": "2026-12-24T22:32:58.403Z",
-      "prev": {
-        "modified": "2026-12-24",
-        "modifiedAt": "2026-12-24T15:54:05Z",
-        "fp": "b65eacaf3804a34e2661f6fc950f2cd73217232a4a4603776b85d1c15d1d10d2",
-        "evidence": {
-          "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)",
-          "modified": "words live in Pages build 2139c06 (finished 2026-12-24T15:54:05Z)"
-        },
-        "base": "312dab478e0c9d861b4b02c4cf4a96dce7072cc2"
-      },
-      "pending": true
+      "modifiedAt": "2026-12-24T22:37:27Z"
     },
     "ko/index.html": {
       "published": "2026-10-27",
@@ -899,20 +844,9 @@
       "publishedAt": "2026-11-10T20:05:06Z",
       "evidence": {
         "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)",
-        "modified": "its words changed; dated by the build at 2026-12-24T22:32:58.403Z, pending until tools/page-dates.mjs --settle"
+        "modified": "words live in Pages build b870c74 (finished 2026-12-24T22:37:27Z)"
       },
-      "modifiedAt": "2026-12-24T22:32:58.403Z",
-      "prev": {
-        "modified": "2026-12-24",
-        "modifiedAt": "2026-12-24T15:54:05Z",
-        "fp": "6d0819737e76272f03fb649335b3d3604659126fbc620f5194ef63da9d940d03",
-        "evidence": {
-          "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)",
-          "modified": "words live in Pages build 2139c06 (finished 2026-12-24T15:54:05Z)"
-        },
-        "base": "312dab478e0c9d861b4b02c4cf4a96dce7072cc2"
-      },
-      "pending": true
+      "modifiedAt": "2026-12-24T22:37:27Z"
     },
     "pt-br/index.html": {
       "published": "2026-10-27",
