@@ -228,7 +228,7 @@ Danceify is free to download, but making a video is not: every video uses coins 
 
 How much is Creation Weekly?
 
-$9.99 a week in the US (sale price through February 28, 2027; was $11.99); your balance is refilled up to 4,000 coins every week. There is no free trial. From November 10, 2026, eligible new subscribers may get the first week for $2.99 (US) with 2,000 coins, then $9.99 a week (one introductory offer per Apple Account). Through February 28, 2027 every Creation Weekly subscriber renews at $9.99 a week, with 4,000 coins a week. The App Store shows the terms before you confirm.
+$9.99 a week in the US (sale price through February 28, 2027; was $11.99); your balance is refilled up to 4,000 coins every week. There is no free trial. Eligible new subscribers may get the first week for $2.99 (US) with 2,000 coins, then $9.99 a week (one introductory offer per Apple Account). Through February 28, 2027 every Creation Weekly subscriber renews at $9.99 a week, with 4,000 coins a week. The App Store shows the terms before you confirm.
 
 Do I need an account?
 
@@ -352,7 +352,7 @@ Yes. One-time coin packs start at $3.99 (US); Creation Weekly is optional.
 
 #### Is there a free trial?
 
-No, there is no free trial. From November 10, 2026, eligible new Creation Weekly subscribers get the first week for $2.99 (US) with 2,000 coins, then $9.99 a week in the US (sale price through February 28, 2027; was $11.99), with your balance refilled up to 4,000 coins every week. The introductory offer is once per Apple Account, so if you have already had a free trial or an introductory offer, Creation Weekly starts at $9.99 a week. Cancel anytime in your iPhone's Settings, under Subscriptions. The App Store shows the price for your country before you confirm.
+No, there is no free trial. Eligible new Creation Weekly subscribers get the first week for $2.99 (US) with 2,000 coins, then $9.99 a week in the US (sale price through February 28, 2027; was $11.99), with your balance refilled up to 4,000 coins every week. The introductory offer is once per Apple Account, so if you have already had a free trial or an introductory offer, Creation Weekly starts at $9.99 a week. Cancel anytime in your iPhone's Settings, under Subscriptions. The App Store shows the price for your country before you confirm.
 
 More: Danceify pricing explained
 
@@ -417,7 +417,7 @@ How do I get dances?
 
 Every dance is fueled by coins. A Regular video uses 250 coins in app version 5.38 and later (150 coins in earlier versions). You can earn coins with a subscription (weekly, monthly, or yearly), or buy them one-time as a coin pack that never expires.
 
-Weekly subscriptions: Starter ($4.99/wk, 1,200 coins), Creation ($9.99/wk, sale price through February 28, 2027, was $11.99, 4,000 coins), Advanced ($14.99/wk, 5,400 coins), Elite ($19.99/wk, 7,800 coins) or Prestige ($69.99/wk, 31,200 coins). Each week your balance is refilled up to the plan's coins; unused coins do not add up. There is no free trial. From November 10, 2026, eligible new Creation subscribers may get the first week for $2.99 (US) with 2,000 coins, then $9.99 a week (one introductory offer per Apple Account). Through February 28, 2027 every Creation Weekly subscriber renews at $9.99 a week, with 4,000 coins a week.
+Weekly subscriptions: Starter ($4.99/wk, 1,200 coins), Creation ($9.99/wk, sale price through February 28, 2027, was $11.99, 4,000 coins), Advanced ($14.99/wk, 5,400 coins), Elite ($19.99/wk, 7,800 coins) or Prestige ($69.99/wk, 31,200 coins). Each week your balance is refilled up to the plan's coins; unused coins do not add up. There is no free trial. Eligible new Creation subscribers may get the first week for $2.99 (US) with 2,000 coins, then $9.99 a week (one introductory offer per Apple Account). Through February 28, 2027 every Creation Weekly subscriber renews at $9.99 a week, with 4,000 coins a week.
 
 Monthly & yearly subscriptions: Creation Monthly ($29.99/mo, 3,000 coins every week) or Creation Yearly ($149.99/yr, 1,200 coins every week). Each week of the period you paid for, your balance is topped up to the plan's weekly coins, even if you have turned auto-renew off; unused coins do not add up.
 
@@ -1548,7 +1548,7 @@ The sale price reaches current subscribers too: Apple renews every Creation Week
 
 ### What is the $2.99 first week?
 
-From November 10, 2026, eligible new Creation Weekly subscribers get the first week for $2.99 (US) with 2,000 coins. After that first week the subscription continues at $9.99 a week (sale price through February 28, 2027; was $11.99) with 4,000 coins a week, unless you cancel before the week ends.
+Eligible new Creation Weekly subscribers get the first week for $2.99 (US) with 2,000 coins. After that first week the subscription continues at $9.99 a week (sale price through February 28, 2027; was $11.99) with 4,000 coins a week, unless you cancel before the week ends.
 
 Three details matter:
 
@@ -1606,7 +1606,7 @@ Danceify is free to download, with no account, sign-up or email. Making a video 
 
 Does Danceify have a free trial?
 
-No. There has been no free trial since November 7, 2026. From November 10, 2026, eligible new Creation Weekly subscribers get the first week for $2.99 (US) with 2,000 coins, then $9.99 a week (sale price through February 28, 2027; was $11.99). One introductory offer per Apple Account.
+No. There has been no free trial since November 7, 2026. Eligible new Creation Weekly subscribers get the first week for $2.99 (US) with 2,000 coins, then $9.99 a week (sale price through February 28, 2027; was $11.99). One introductory offer per Apple Account.
 
 How much does one Danceify video cost?
 
