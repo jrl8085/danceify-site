@@ -831,8 +831,8 @@ const LONG_MONTHS = {
 };
 const alt = (words) => words.join('|');
 // The date lines of the eight languages (a label and its date, or the build's mark): what the fingerprint leaves out
-// and what --check calls a hand-written date line on a managed page. Dates inside sentences ("Since November 10,
-// 2026, …", "Seit dem 10. November 2026 …") are facts and stay words. (So is another app's App Store date in a
+// and what --check calls a hand-written date line on a managed page. Dates inside sentences ("Since March 3,
+// 2026, …", "Seit dem 3. März 2026 …") are facts and stay words. (So is another app's App Store date in a
 // comparison: write it "App Store update: June 22, 2026", never "Last updated June 22, 2026", which reads as a date
 // line; this page's own "last updated <date>" is one.)
 const DATE_LINE_LOCALES = ['en', 'de', 'ja', 'pt-br', 'es', 'fr', 'it', 'ko'];

@@ -499,8 +499,8 @@ test('the words of a page are its <main>: chrome, date lines in eight languages 
     ['One photo becomes a dance.', 'One&nbsp;photo becomes a\u00a0dance.'],
   ]) assert.equal(fp(page(`<p>Words. ${x}</p>`)), fp(page(`<p>Words. ${y}</p>`)), x);
   // a date inside a sentence is a fact, so changing it is a change; so is any word
-  assert.notEqual(fp(page('<p>Since November 10, 2026, the first week costs $2.99.</p>')), fp(page('<p>Since December 1, 2026, the first week costs $2.99.</p>')));
-  assert.notEqual(fp(page('<p>Seit dem 10. November 2026 kostet die erste Woche 2,99 €.</p>')), fp(page('<p>Seit dem 1. Dezember 2026 kostet die erste Woche 2,99 €.</p>')));
+  assert.notEqual(fp(page('<p>Since March 3, 2026, the shop opens at nine.</p>')), fp(page('<p>Since April 1, 2026, the shop opens at nine.</p>')));
+  assert.notEqual(fp(page('<p>Seit dem 3. März 2026 öffnet der Laden um neun.</p>')), fp(page('<p>Seit dem 1. April 2026 öffnet der Laden um neun.</p>')));
   assert.notEqual(fp(page('<p>Words.</p>')), fp(page('<p>Other words.</p>')));
   assert.equal(tool.fingerprintHash(page('<p>Words.</p>')), tool.fingerprintHash(page('<p>Words.</p>', { header: 'x', footer: 'y' })));
   // inline elements join their text: a link unwrapped, a word styled, a span split, change no words
