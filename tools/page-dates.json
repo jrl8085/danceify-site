@@ -18,22 +18,11 @@
       "managed": true,
       "fp": "5f4bb68be1242f73b07100d5be9b54c6b0fc5800ede2dd67154ccd52bda9b52e",
       "publishedAt": "2026-10-26T23:10:29Z",
-      "modifiedAt": "2026-12-29T16:11:43.515Z",
+      "modifiedAt": "2026-12-29T16:24:28Z",
       "evidence": {
         "published": "first live in Pages build 50d0837 (finished 2026-10-26T23:10:29Z)",
-        "modified": "its words changed; dated by the build at 2026-12-29T16:11:43.515Z, pending until tools/page-dates.mjs --settle"
-      },
-      "prev": {
-        "modified": "2026-12-24",
-        "modifiedAt": "2026-12-24T15:54:05Z",
-        "fp": "221006cdbd98a694798f8b1395742e91d3f2421b6c8fefd57fb8ff53e57f2a2e",
-        "evidence": {
-          "published": "first live in Pages build 50d0837 (finished 2026-10-26T23:10:29Z)",
-          "modified": "words live in Pages build 2139c06 (finished 2026-12-24T15:54:05Z)"
-        },
-        "base": "ea56affa5e3ea8b1769a8b4a0b4a6da7a6fbed95"
-      },
-      "pending": true
+        "modified": "words live in Pages build 7ea524b (finished 2026-12-29T16:24:28Z)"
+      }
     },
     "blog/ai-pet-dance-video.html": {
       "published": "2026-09-01",
@@ -151,20 +140,9 @@
       "publishedAt": "2026-12-14T17:02:29Z",
       "evidence": {
         "published": "first live in Pages build 53fda87 (finished 2026-12-14T17:02:29Z)",
-        "modified": "its words changed; dated by the build at 2026-12-29T16:11:43.515Z, pending until tools/page-dates.mjs --settle"
+        "modified": "words live in Pages build 7ea524b (finished 2026-12-29T16:24:28Z)"
       },
-      "modifiedAt": "2026-12-29T16:11:43.515Z",
-      "prev": {
-        "modified": "2026-12-24",
-        "modifiedAt": "2026-12-24T15:54:05Z",
-        "fp": "91cc3af6d8723c2bf31cd3ffbe5f26d7ae4f691b6740efa22300af341f9dd20a",
-        "evidence": {
-          "published": "first live in Pages build 53fda87 (finished 2026-12-14T17:02:29Z)",
-          "modified": "words live in Pages build 2139c06 (finished 2026-12-24T15:54:05Z)"
-        },
-        "base": "ea56affa5e3ea8b1769a8b4a0b4a6da7a6fbed95"
-      },
-      "pending": true
+      "modifiedAt": "2026-12-29T16:24:28Z"
     },
     "dance-styles/ballet.html": {
       "published": "2026-09-01",
@@ -616,20 +594,9 @@
       "publishedAt": "2026-04-04T00:33:13Z",
       "evidence": {
         "published": "first live in Pages build 7352598 (finished 2026-04-04T00:33:13Z)",
-        "modified": "its words changed; dated by the build at 2026-12-29T16:11:43.515Z, pending until tools/page-dates.mjs --settle"
+        "modified": "words live in Pages build 7ea524b (finished 2026-12-29T16:24:28Z)"
       },
-      "modifiedAt": "2026-12-29T16:11:43.515Z",
-      "prev": {
-        "modified": "2026-12-24",
-        "modifiedAt": "2026-12-24T15:54:05Z",
-        "fp": "604de8d5afaa94a7b578708a6429a712c76166263cdac0c022359c05c25eb1d3",
-        "evidence": {
-          "published": "first live in Pages build 7352598 (finished 2026-04-04T00:33:13Z)",
-          "modified": "words live in Pages build 2139c06 (finished 2026-12-24T15:54:05Z)"
-        },
-        "base": "ea56affa5e3ea8b1769a8b4a0b4a6da7a6fbed95"
-      },
-      "pending": true
+      "modifiedAt": "2026-12-29T16:24:28Z"
     },
     "it/ai-cat-dance/index.html": {
       "published": "2026-11-10",
@@ -757,22 +724,11 @@
       "managed": true,
       "fp": "643d4991bd6a6075778a1214e8de66201e3744bde587c27c5d26127c129d6357",
       "publishedAt": "2026-11-26T18:45:05Z",
-      "modifiedAt": "2026-12-29T16:11:43.515Z",
+      "modifiedAt": "2026-12-29T16:24:28Z",
       "evidence": {
         "published": "first live in Pages build 3e161c1 (finished 2026-11-26T18:45:05Z)",
-        "modified": "its words changed; dated by the build at 2026-12-29T16:11:43.515Z, pending until tools/page-dates.mjs --settle"
-      },
-      "prev": {
-        "modified": "2026-12-24",
-        "modifiedAt": "2026-12-24T15:54:05Z",
-        "fp": "7099adf45a8390b855fd2a16161bd5b935999e96ad7a238d0730c6c3d3193b52",
-        "evidence": {
-          "published": "first live in Pages build 3e161c1 (finished 2026-11-26T18:45:05Z)",
-          "modified": "words live in Pages build 2139c06 (finished 2026-12-24T15:54:05Z)"
-        },
-        "base": "ea56affa5e3ea8b1769a8b4a0b4a6da7a6fbed95"
-      },
-      "pending": true
+        "modified": "words live in Pages build 7ea524b (finished 2026-12-29T16:24:28Z)"
+      }
     },
     "ko/ai-cat-dance/index.html": {
       "published": "2026-11-10",
