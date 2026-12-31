@@ -360,15 +360,26 @@
     },
     "dancing-dogs-alternative/index.html": {
       "published": "2026-12-05",
-      "modified": "2026-12-24",
+      "modified": "2026-12-31",
       "managed": true,
-      "fp": "648d5ee7319715a3c236d627a42ca2a819d2acb367a59c33ce4da759ab6ed030",
+      "fp": "4614711cb64c2a4674cd2ae64cbd8f9a47d766f6d7f2a44c2d5a9ae52e4f8ae2",
       "publishedAt": "2026-12-05T21:42:58Z",
       "evidence": {
         "published": "first live in Pages build 21eed39 (finished 2026-12-05T21:42:58Z)",
-        "modified": "words live in Pages build 2139c06 (finished 2026-12-24T15:54:05Z)"
+        "modified": "its words changed; dated by the build at 2026-12-31T16:25:13.573Z, pending until tools/page-dates.mjs --settle"
       },
-      "modifiedAt": "2026-12-24T15:54:05Z"
+      "modifiedAt": "2026-12-31T16:25:13.573Z",
+      "prev": {
+        "modified": "2026-12-24",
+        "modifiedAt": "2026-12-24T15:54:05Z",
+        "fp": "648d5ee7319715a3c236d627a42ca2a819d2acb367a59c33ce4da759ab6ed030",
+        "evidence": {
+          "published": "first live in Pages build 21eed39 (finished 2026-12-05T21:42:58Z)",
+          "modified": "words live in Pages build 2139c06 (finished 2026-12-24T15:54:05Z)"
+        },
+        "base": "2ba9d44d23bf2b6b4c83c7c9c4d3d98385a6c68d"
+      },
+      "pending": true
     },
     "de/ai-dance-video-app/index.html": {
       "published": "2026-11-10",
@@ -684,15 +695,26 @@
     },
     "ja/ai-dance-video-app/index.html": {
       "published": "2026-11-10",
-      "modified": "2026-12-24",
+      "modified": "2026-12-31",
       "managed": true,
-      "fp": "84f042eda0bd7cf232ba69302fa71d869be10be58c7133a6f783fa37564e46a6",
+      "fp": "5c4e3cf7753b5deb0d12cd46aade87f5fd1a29063745351649e22b94d258cfc2",
       "publishedAt": "2026-11-10T20:05:06Z",
-      "modifiedAt": "2026-12-24T22:37:27Z",
+      "modifiedAt": "2026-12-31T16:25:13.573Z",
       "evidence": {
         "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)",
-        "modified": "words live in Pages build b870c74 (finished 2026-12-24T22:37:27Z)"
-      }
+        "modified": "its words changed; dated by the build at 2026-12-31T16:25:13.573Z, pending until tools/page-dates.mjs --settle"
+      },
+      "prev": {
+        "modified": "2026-12-24",
+        "modifiedAt": "2026-12-24T22:37:27Z",
+        "fp": "84f042eda0bd7cf232ba69302fa71d869be10be58c7133a6f783fa37564e46a6",
+        "evidence": {
+          "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)",
+          "modified": "words live in Pages build b870c74 (finished 2026-12-24T22:37:27Z)"
+        },
+        "base": "2ba9d44d23bf2b6b4c83c7c9c4d3d98385a6c68d"
+      },
+      "pending": true
     },
     "ja/faq.html": {
       "published": "2026-11-10",
@@ -708,15 +730,26 @@
     },
     "ja/index.html": {
       "published": "2026-10-27",
-      "modified": "2026-12-24",
+      "modified": "2026-12-31",
       "managed": true,
-      "fp": "e0ad84ca5aaf262cf8d2cdb3e8ecf745e9ba401bec705410e278ac65d7fb8607",
+      "fp": "f1036e8d98e53711d0aab78928e0e664965285ce24173e79778ba3a50290860e",
       "publishedAt": "2026-10-28T00:54:20Z",
       "evidence": {
         "published": "first live in Pages build 12ed551 (finished 2026-10-28T00:54:20Z)",
-        "modified": "words live in Pages build b870c74 (finished 2026-12-24T22:37:27Z)"
+        "modified": "its words changed; dated by the build at 2026-12-31T16:25:13.573Z, pending until tools/page-dates.mjs --settle"
       },
-      "modifiedAt": "2026-12-24T22:37:27Z"
+      "modifiedAt": "2026-12-31T16:25:13.573Z",
+      "prev": {
+        "modified": "2026-12-24",
+        "modifiedAt": "2026-12-24T22:37:27Z",
+        "fp": "e0ad84ca5aaf262cf8d2cdb3e8ecf745e9ba401bec705410e278ac65d7fb8607",
+        "evidence": {
+          "published": "first live in Pages build 12ed551 (finished 2026-10-28T00:54:20Z)",
+          "modified": "words live in Pages build b870c74 (finished 2026-12-24T22:37:27Z)"
+        },
+        "base": "2ba9d44d23bf2b6b4c83c7c9c4d3d98385a6c68d"
+      },
+      "pending": true
     },
     "jingle-bells-dog-cat-dance/index.html": {
       "published": "2026-11-26",
