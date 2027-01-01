@@ -296,6 +296,9 @@ h1 .accent { color: var(--accent); }
 
 /* ---- the open FAQ: the kit's .faq (every answer open); the question in the text face */
 .faq :is(.faq__item > h3, summary) { font-weight: 500; }
+/* an answer of two paragraphs keeps them apart (the kit's .faq sets none between a details' paragraphs); first used
+   2027-01-01, when the answers over 80 words were split in two */
+.faq details p + p { margin-top: var(--s-3); }
 
 /* ---- the close (footer.closing row 1, close-word): the wordmark across the .wrap as the h2, the facts in one
    mono line, then the button with the QR code and the app's name and rating. The rating line is
