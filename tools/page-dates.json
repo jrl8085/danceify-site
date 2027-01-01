@@ -830,22 +830,11 @@
       "managed": true,
       "fp": "045c30180809153426d8fb38e635d1ee60ed083959f0ec28a9537a3b6509837e",
       "publishedAt": "2026-11-10T20:05:06Z",
-      "modifiedAt": "2027-01-01T16:12:20.131Z",
+      "modifiedAt": "2027-01-01T16:22:30Z",
       "evidence": {
         "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)",
-        "modified": "its words changed; dated by the build at 2027-01-01T16:12:20.131Z, pending until tools/page-dates.mjs --settle"
-      },
-      "prev": {
-        "modified": "2026-12-24",
-        "modifiedAt": "2026-12-24T15:54:05Z",
-        "fp": "7812e07754841f74d4acf176d3caae72f8349746545b6c1ada83243902bf44b2",
-        "evidence": {
-          "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)",
-          "modified": "words live in Pages build 2139c06 (finished 2026-12-24T15:54:05Z)"
-        },
-        "base": "806c983c99c80673f010478f8215d46cb77a5e6d"
-      },
-      "pending": true
+        "modified": "words live in Pages build 8aaeae2 (finished 2027-01-01T16:22:30Z)"
+      }
     },
     "pt-br/faq.html": {
       "published": "2026-11-10",
@@ -867,20 +856,9 @@
       "publishedAt": "2026-10-28T00:54:20Z",
       "evidence": {
         "published": "first live in Pages build 12ed551 (finished 2026-10-28T00:54:20Z)",
-        "modified": "its words changed; dated by the build at 2027-01-01T16:12:20.131Z, pending until tools/page-dates.mjs --settle"
+        "modified": "words live in Pages build 8aaeae2 (finished 2027-01-01T16:22:30Z)"
       },
-      "modifiedAt": "2027-01-01T16:12:20.131Z",
-      "prev": {
-        "modified": "2026-12-24",
-        "modifiedAt": "2026-12-24T15:54:05Z",
-        "fp": "76d19ce757c21fa98cf9d30d149c91304cbd566f52edca2b2cccfe7179c9e515",
-        "evidence": {
-          "published": "first live in Pages build 12ed551 (finished 2026-10-28T00:54:20Z)",
-          "modified": "words live in Pages build 2139c06 (finished 2026-12-24T15:54:05Z)"
-        },
-        "base": "806c983c99c80673f010478f8215d46cb77a5e6d"
-      },
-      "pending": true
+      "modifiedAt": "2027-01-01T16:22:30Z"
     },
     "support.html": {
       "published": "2026-04-03",
