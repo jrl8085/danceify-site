@@ -406,41 +406,28 @@
       },
       "modifiedAt": "2026-12-30T16:29:24Z"
     },
-    "es/ai-cat-dance/index.html": {
-      "published": "2026-11-10",
-      "modified": "2026-12-24",
-      "managed": true,
-      "fp": "1d0fc6ecf9f60770eb8c2f4052ef816fef41c51a17f173d387292562923ea171",
-      "publishedAt": "2026-11-10T20:05:06Z",
-      "evidence": {
-        "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)",
-        "modified": "words live in Pages build 2139c06 (finished 2026-12-24T15:54:05Z)"
-      },
-      "modifiedAt": "2026-12-24T15:54:05Z"
-    },
     "es/ai-dance-video-app/index.html": {
       "published": "2026-11-10",
-      "modified": "2026-12-24",
+      "modified": "2027-01-02",
       "managed": true,
-      "fp": "344d82b33380935e8872b47bc39f0b31f1f43701f250c331c2eddfdd488caf40",
+      "fp": "113f44990ad533076b6940e781e8510235dadf124de70c34e61f824a08fc5d97",
       "publishedAt": "2026-11-10T20:05:06Z",
       "evidence": {
         "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)",
-        "modified": "words live in Pages build 2139c06 (finished 2026-12-24T15:54:05Z)"
+        "modified": "its words changed; dated by the build at 2027-01-02T16:15:48.726Z, pending until tools/page-dates.mjs --settle"
       },
-      "modifiedAt": "2026-12-24T15:54:05Z"
-    },
-    "es/dancing-baby-video/index.html": {
-      "published": "2026-11-10",
-      "modified": "2026-12-24",
-      "managed": true,
-      "fp": "3ddfe4cd3b6755c367c6707f29a87c59a9d4e4eec2d970612ab28dd15c8ff6dd",
-      "publishedAt": "2026-11-10T20:05:06Z",
-      "evidence": {
-        "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)",
-        "modified": "words live in Pages build 2139c06 (finished 2026-12-24T15:54:05Z)"
+      "modifiedAt": "2027-01-02T16:15:48.726Z",
+      "prev": {
+        "modified": "2026-12-24",
+        "modifiedAt": "2026-12-24T15:54:05Z",
+        "fp": "344d82b33380935e8872b47bc39f0b31f1f43701f250c331c2eddfdd488caf40",
+        "evidence": {
+          "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)",
+          "modified": "words live in Pages build 2139c06 (finished 2026-12-24T15:54:05Z)"
+        },
+        "base": "c9a17bb9c22a53f296b03af886a8e6804abb0e81"
       },
-      "modifiedAt": "2026-12-24T15:54:05Z"
+      "pending": true
     },
     "es/faq.html": {
       "published": "2026-11-10",
@@ -462,30 +449,6 @@
       "publishedAt": "2026-10-28T00:54:20Z",
       "evidence": {
         "published": "first live in Pages build 12ed551 (finished 2026-10-28T00:54:20Z)",
-        "modified": "words live in Pages build 2139c06 (finished 2026-12-24T15:54:05Z)"
-      },
-      "modifiedAt": "2026-12-24T15:54:05Z"
-    },
-    "es/make-my-dog-dance-video/index.html": {
-      "published": "2026-11-10",
-      "modified": "2026-12-24",
-      "managed": true,
-      "fp": "cf8aed139be6e79beb74148a438ff7c7fe91962e0671bc2628e872fdb0e2e78d",
-      "publishedAt": "2026-11-10T20:05:06Z",
-      "evidence": {
-        "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)",
-        "modified": "words live in Pages build 2139c06 (finished 2026-12-24T15:54:05Z)"
-      },
-      "modifiedAt": "2026-12-24T15:54:05Z"
-    },
-    "es/photo-to-dance-video/index.html": {
-      "published": "2026-11-10",
-      "modified": "2026-12-24",
-      "managed": true,
-      "fp": "366210cf3e595bc83267e94153cb4e58e21d387c79dfe9af8334ba4711aa8967",
-      "publishedAt": "2026-11-10T20:05:06Z",
-      "evidence": {
-        "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)",
         "modified": "words live in Pages build 2139c06 (finished 2026-12-24T15:54:05Z)"
       },
       "modifiedAt": "2026-12-24T15:54:05Z"
@@ -598,41 +561,28 @@
       },
       "modifiedAt": "2026-12-29T16:24:28Z"
     },
-    "it/ai-cat-dance/index.html": {
-      "published": "2026-11-10",
-      "modified": "2026-12-24",
-      "managed": true,
-      "fp": "a34f71b58c4e732c45ea4cbf4ad546b49949a10675ec7b67a8efd3dcdcf7ebaa",
-      "publishedAt": "2026-11-10T20:05:06Z",
-      "evidence": {
-        "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)",
-        "modified": "words live in Pages build 2139c06 (finished 2026-12-24T15:54:05Z)"
-      },
-      "modifiedAt": "2026-12-24T15:54:05Z"
-    },
     "it/ai-dance-video-app/index.html": {
       "published": "2026-11-10",
-      "modified": "2026-12-24",
+      "modified": "2027-01-02",
       "managed": true,
-      "fp": "3f31cc6bcd604ab2a2aefde5aefca751ead89239a06e261449e5830c9cd57654",
+      "fp": "b0d5de922d47113c2fe6627848a1c95db9305403b051f5e87db059d3e80da1ae",
       "publishedAt": "2026-11-10T20:05:06Z",
       "evidence": {
         "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)",
-        "modified": "words live in Pages build 2139c06 (finished 2026-12-24T15:54:05Z)"
+        "modified": "its words changed; dated by the build at 2027-01-02T16:15:48.726Z, pending until tools/page-dates.mjs --settle"
       },
-      "modifiedAt": "2026-12-24T15:54:05Z"
-    },
-    "it/dancing-baby-video/index.html": {
-      "published": "2026-11-10",
-      "modified": "2026-12-24",
-      "managed": true,
-      "fp": "baf8f5085840ec365cceb0ac7b599863c047156a6320c1b5c2b3e39f43870292",
-      "publishedAt": "2026-11-10T20:05:06Z",
-      "evidence": {
-        "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)",
-        "modified": "words live in Pages build 2139c06 (finished 2026-12-24T15:54:05Z)"
+      "modifiedAt": "2027-01-02T16:15:48.726Z",
+      "prev": {
+        "modified": "2026-12-24",
+        "modifiedAt": "2026-12-24T15:54:05Z",
+        "fp": "3f31cc6bcd604ab2a2aefde5aefca751ead89239a06e261449e5830c9cd57654",
+        "evidence": {
+          "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)",
+          "modified": "words live in Pages build 2139c06 (finished 2026-12-24T15:54:05Z)"
+        },
+        "base": "c9a17bb9c22a53f296b03af886a8e6804abb0e81"
       },
-      "modifiedAt": "2026-12-24T15:54:05Z"
+      "pending": true
     },
     "it/faq.html": {
       "published": "2026-11-10",
@@ -651,30 +601,6 @@
       "modified": "2026-12-24",
       "managed": true,
       "fp": "f8945175aed3a01a8052c0fab3084f420b760c87cbf92886d6b0846849f81b32",
-      "publishedAt": "2026-11-10T20:05:06Z",
-      "evidence": {
-        "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)",
-        "modified": "words live in Pages build 2139c06 (finished 2026-12-24T15:54:05Z)"
-      },
-      "modifiedAt": "2026-12-24T15:54:05Z"
-    },
-    "it/make-my-dog-dance-video/index.html": {
-      "published": "2026-11-10",
-      "modified": "2026-12-24",
-      "managed": true,
-      "fp": "74526b3d3109977d341775855f1dd883c7a650086ed099ad1101df6d425a06a6",
-      "publishedAt": "2026-11-10T20:05:06Z",
-      "evidence": {
-        "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)",
-        "modified": "words live in Pages build 2139c06 (finished 2026-12-24T15:54:05Z)"
-      },
-      "modifiedAt": "2026-12-24T15:54:05Z"
-    },
-    "it/photo-to-dance-video/index.html": {
-      "published": "2026-11-10",
-      "modified": "2026-12-24",
-      "managed": true,
-      "fp": "40a7f503b8866f29b0365a397b67efde6d7e8822867c84c970e174366a16dc39",
       "publishedAt": "2026-11-10T20:05:06Z",
       "evidence": {
         "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)",

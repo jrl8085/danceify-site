@@ -76,8 +76,10 @@
  *             address a page that forwards at once: an instant meta refresh (Google reads it as a
  *             permanent redirect), a canonical link to the target and a plain link. Such a file is
  *             not a page of the site: no other step reads it, the sitemap does not list it, and
- *             --check fails a link to it. A language hidden from Google keeps its own pages; its
- *             footer language rows link the merged page's chapter in the other languages.
+ *             --check fails a link to it. The languages hidden from Google merge the same way, each
+ *             into its own app page, which stays hidden (Spanish and Italian on Jan 2, 2027); one
+ *             that has not merged yet (UNMERGED_LOCALES: French, Korean) keeps its own pages, and
+ *             its footer language rows link the merged page's chapter in the other languages.
  *   schema    Rewrites the Organization (#org) and MobileApplication (#app) nodes of each
  *             page's JSON-LD @graph from the single definition below (marked with
  *             <!-- schema:org --> above the script; the app node carries no date: a date on
@@ -366,7 +368,12 @@ function hiddenFromGoogle(rel) {
 // in the translations Google is shown. GitHub Pages serves files only and cannot answer with an HTTP 301, so the build
 // writes at each old address a page that forwards at once: an instant meta refresh, which Google reads as a permanent
 // redirect, a canonical link to the target, and a plain link for anything that follows neither. A language hidden from
-// Google (GOOGLE_HIDDEN_LOCALES) keeps its own four pages.
+// Google (GOOGLE_HIDDEN_LOCALES) kept its own four pages that day.
+//
+// The hidden languages follow in two steps, the same way (the founder's yes of Dec 22, 2026): Spanish and Italian on
+// Jan 2, 2027, French and Korean after them. A merged hidden language's four pages are chapters of its own app page,
+// which stays hidden from Google (the googlebot meta, no place in sitemap.xml or in any hreflang set), and its four
+// old addresses forward to that page. UNMERGED_LOCALES lists the languages that still keep their own four pages.
 //
 // Later the same day four English pages followed, each into a page that already said most of it: the page about using
 // the app without a subscription into the pricing guide (41% of its text was on the facts page), and three of the five
@@ -382,9 +389,12 @@ const REDIRECTS = {
   'blog/make-baby-dance-video.html': { to: 'blog/how-to-make-ai-dance-video.html', hash: 'baby', englishOnly: true },
   'blog/make-dog-dance-video.html': { to: 'blog/ai-pet-dance-video.html', hash: 'tips', englishOnly: true },
 };
-// Whether a REDIRECTS entry has an old address in a language: never in one hidden from Google (it keeps its pages),
-// and an English-only entry in English alone.
-const redirectIn = (r, locale) => !GOOGLE_HIDDEN_LOCALES.has(locale) && (!r.englishOnly || locale === 'en');
+// The languages hidden from Google whose dog, cat, baby and photo pages are not merged into their app page yet: each
+// keeps its own four pages until its merge (take a language off this list on the day its app page gets the chapters).
+const UNMERGED_LOCALES = new Set(['fr', 'ko']);
+// Whether a REDIRECTS entry has an old address in a language: not in one that has not merged yet (it keeps its
+// pages), and an English-only entry in English alone.
+const redirectIn = (r, locale) => !UNMERGED_LOCALES.has(locale) && (!r.englishOnly || locale === 'en');
 // An address with its chapter, where the entry names one.
 const withHash = (address, hash) => (hash ? `${address}#${hash}` : address);
 // Where a file forwards to, { rel: the target page's file, hash (or none) }, or null for a file that is a page.
@@ -394,7 +404,7 @@ function redirectOf(rel) {
   if (!r || !redirectIn(r, locale)) return null;
   return { rel: (locale === 'en' ? '' : `${locale}/`) + r.to, hash: r.hash || '' };
 }
-// Every old address: each REDIRECTS path in English and, unless it is English-only, in each translation Google is shown.
+// Every old address: each REDIRECTS path in English and, unless it is English-only, in each translation that has merged.
 function redirectRels() {
   const out = [];
   for (const loc of ['en', ...LOCALE_DIRS]) {
@@ -2663,11 +2673,12 @@ function check(pages, groups, exclude, opts = {}) {
       if (no) problems.push(`site.webmanifest: icon ${i.src} ${no}`);
     }
   }
-  // Merged pages: at each old address the forwarding page as the build writes it, to a page Google is shown.
+  // Merged pages: at each old address the forwarding page as the build writes it, to a page Google is shown. An old
+  // address in a language hidden from Google forwards to that language's own page, which is hidden as the address was.
   for (const rel of redirectRels()) {
     const target = pages.find((p) => p.rel === redirectOf(rel).rel);
     if (!target) problems.push(`${rel} forwards to ${redirectOf(rel).rel}, which is not a page`);
-    else if (hiddenFromGoogle(target.rel)) problems.push(`${rel} forwards to ${target.rel}, a page hidden from Google`);
+    else if (hiddenFromGoogle(target.rel) && !hiddenFromGoogle(rel)) problems.push(`${rel} forwards to ${target.rel}, a page hidden from Google`);
     else if (!exists(rel) || read(rel) !== redirectHtml(rel, target)) problems.push(`${rel}: not the forwarding page the build writes (to ${withHash(target.url, redirectOf(rel).hash)}); run the build`);
     // the chapter it names is on the target page (without it the visitor would land at the page's top, unannounced)
     const chapter = redirectOf(rel).hash;
@@ -2837,4 +2848,4 @@ function main(argv) {
 
 // Run as a command; required as a module (the rebuild's port scripts), it only lends its generators.
 if (require.main === module) main(process.argv.slice(2));
-module.exports = { listHtml, loadPage, buildGroups, applyFooterLangs, footerLangs, applyIcons, iconBlock, isSystemPage, htmlToText, contentFingerprint, fingerprintHash, stripFaqMarkup, isFaqPage, applyGooglebot, hiddenFromGoogle, appNode, GOOGLE_HIDDEN_PAGES, GOOGLE_HIDDEN_LOCALES, GOOGLEBOT_TAG, REDIRECTS, redirectOf, redirectRels, DATES_FILE, DATE_BUDGET, dateRegistry, serializeRegistry, siteDay, longDate, applyDates, DATE_LINE_RES };
+module.exports = { listHtml, loadPage, buildGroups, applyFooterLangs, footerLangs, applyIcons, iconBlock, isSystemPage, htmlToText, contentFingerprint, fingerprintHash, stripFaqMarkup, isFaqPage, applyGooglebot, hiddenFromGoogle, appNode, GOOGLE_HIDDEN_PAGES, GOOGLE_HIDDEN_LOCALES, UNMERGED_LOCALES, GOOGLEBOT_TAG, REDIRECTS, redirectOf, redirectRels, DATES_FILE, DATE_BUDGET, dateRegistry, serializeRegistry, siteDay, longDate, applyDates, DATE_LINE_RES };

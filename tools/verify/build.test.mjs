@@ -92,13 +92,17 @@ const PAGES = [
   { rel: 'pt-br/ai-dance-video-app/index.html', lang: 'pt-BR', title: 'O app', words: 'Cachorros, gatos, bebês e pessoas.' },
   { rel: 'fr/ai-dance-video-app/index.html', lang: 'fr', title: "L'app", words: 'Chiens, chats, bébés et personnes.' },
   { rel: 'fr/ai-cat-dance/index.html', lang: 'fr', title: 'Chat qui danse', words: 'Faites danser votre chat.' },
+  // Spanish and Italian are hidden from Google too, and merged (Jan 2, 2027): each app page took its language's dog,
+  // cat, baby and photo pages as chapters, so their old addresses forward to it
+  { rel: 'es/ai-dance-video-app/index.html', lang: 'es', title: 'La app', words: 'Perros, gatos, bebés y personas.' },
+  { rel: 'it/ai-dance-video-app/index.html', lang: 'it', title: 'App di danza', words: 'Cani, gatti, bimbi e persone.' },
   // the three guides that took an English-only page each (no translation has a guide), with the chapter a forward names
   { rel: 'blog/danceify-pricing-explained.html', title: 'Pricing', words: 'What it costs. <span id="no-subscription">Without a subscription.</span>' },
   { rel: 'blog/how-to-make-ai-dance-video.html', title: 'How to', words: 'The steps. <span id="baby">Babies and toddlers.</span>' },
   { rel: 'blog/ai-pet-dance-video.html', title: 'Pets', words: 'Dogs and cats. <span id="tips">Photo tips.</span>', article: true, dateLine: 'Published <time data-date="published">x</time> · Updated <time data-date="modified">x</time>' },
 ];
-// What Google is not shown: a comparison page, and every page in a hidden language (French here).
-const HIDDEN = ['viggle-alternative/index.html', 'fr/index.html', 'fr/ai-dance-video-app/index.html', 'fr/ai-cat-dance/index.html'];
+// What Google is not shown: a comparison page, and every page in a hidden language (French, Spanish and Italian here).
+const HIDDEN = ['viggle-alternative/index.html', 'fr/index.html', 'fr/ai-dance-video-app/index.html', 'fr/ai-cat-dance/index.html', 'es/ai-dance-video-app/index.html', 'it/ai-dance-video-app/index.html'];
 
 // The site's day (US Central), as the tool dates pages.
 function localToday() {
@@ -176,9 +180,9 @@ test('dates from tools/page-dates.json, FAQ markup and the pages hidden from Goo
   const today = localToday();
 
   // The pages as written by hand, committed on January 10. The site has no tools/page-dates.json yet, so every page
-  // is new: 17 at once is more than the build dates without --confirm-content-change.
+  // is new: 19 at once is more than the build dates without --confirm-content-change.
   s.commit('the pages', '2026-01-10T12:00:00+0000');
-  assert.match(s.buildFails() || '', /the words of 17 pages changed/);
+  assert.match(s.buildFails() || '', /the words of 19 pages changed/);
   assert.equal(fs.existsSync(path.join(s.root, 'tools/page-dates.json')), false, 'a build that stops writes nothing');
   assert.ok(s.build(['--confirm-content-change']) > 0);
 
@@ -268,7 +272,7 @@ test('dates from tools/page-dates.json, FAQ markup and the pages hidden from Goo
     assert.ok(/<a href="\/fr\/" hreflang="fr" lang="fr">Français<\/a>/.test(home), 'the footer language row still links the French page');
   });
 
-  await t.test('a merged page: its old address forwards at once, in English and the kept languages; a hidden language keeps its page', () => {
+  await t.test('a merged page: its old address forwards at once, in English and the kept languages; a merged hidden language forwards to its own app page, still hidden', () => {
     const old = s.read('ai-cat-dance/index.html');
     assert.ok(old.includes(`<meta http-equiv="refresh" content="0; url=${SITE}/ai-dance-video-app/#cat">`), 'an instant refresh to the chapter');
     assert.ok(old.includes(`<link rel="canonical" href="${SITE}/ai-dance-video-app/">`), 'its canonical is the page that took its content');
@@ -289,21 +293,56 @@ test('dates from tools/page-dates.json, FAQ markup and the pages hidden from Goo
     assert.equal(fs.existsSync(path.join(s.root, 'de/blog/make-dog-dance-video.html')), false);
     assert.equal(fs.existsSync(path.join(s.root, 'de/ai-dance-app-without-subscription/index.html')), false);
     assert.deepEqual(tool.redirectOf('blog/ai-dance-video-from-photo-free.html'), { rel: 'blog/how-to-make-ai-dance-video.html', hash: '' });
-    // 4 pages in 4 languages (English and the three Google is shown), and 4 English-only pages
-    assert.equal(tool.redirectRels().length, 20);
+    // 4 pages in 6 languages (English, the three Google is shown, and Spanish and Italian, merged Jan 2, 2027), and
+    // 4 English-only pages
+    assert.equal(tool.redirectRels().length, 28);
     assert.equal(tool.redirectRels().filter((rel) => /^(de|ja|pt-br)\//.test(rel)).length, 12);
+    assert.equal(tool.redirectRels().filter((rel) => /^(es|it)\//.test(rel)).length, 8);
+    assert.equal(tool.redirectRels().filter((rel) => /^(fr|ko)\//.test(rel)).length, 0);
     // an old address is no page: not in the sitemap, no structured data written into it
     for (const rel of tool.redirectRels()) {
       assert.equal(s.lastmod(rel), null, `${rel} is not in the sitemap`);
       assert.equal(/application\/ld\+json/.test(s.read(rel)), false, `${rel} carries no structured data`);
     }
-    // French is hidden from Google and keeps its own cat page; its footer row links the app page's chapter in the
-    // languages that merged
+    // Spanish and Italian are hidden from Google and merged: an old address forwards to its own language's app page,
+    // the same way, with no noindex of its own
+    const es = s.read('es/ai-cat-dance/index.html');
+    assert.ok(es.includes(`<meta http-equiv="refresh" content="0; url=${SITE}/es/ai-dance-video-app/#cat">`), 'an instant refresh to the Spanish chapter');
+    assert.ok(es.includes(`<link rel="canonical" href="${SITE}/es/ai-dance-video-app/">`), 'its canonical is the Spanish app page');
+    assert.ok(es.includes(`<a href="${SITE}/es/ai-dance-video-app/#cat">La app</a>`));
+    assert.ok(es.startsWith('<!DOCTYPE html>\n<html lang="es">'), 'in its own language');
+    assert.equal(/name="robots"|name="googlebot"|noindex/.test(es), false, 'no noindex beside the canonical');
+    assert.ok(s.read('it/photo-to-dance-video/index.html').includes(`content="0; url=${SITE}/it/ai-dance-video-app/#people"`));
+    assert.ok(s.read('it/make-my-dog-dance-video/index.html').includes(`content="0; url=${SITE}/it/ai-dance-video-app/#dog"`));
+    assert.ok(s.read('es/dancing-baby-video/index.html').includes(`content="0; url=${SITE}/es/ai-dance-video-app/#baby"`));
+    assert.deepEqual(tool.redirectOf('es/make-my-dog-dance-video/index.html'), { rel: 'es/ai-dance-video-app/index.html', hash: 'dog' });
+    assert.equal(tool.redirectOf('es/blog/make-dog-dance-video.html'), null, 'Spanish has no guides, so no old address');
+    assert.equal(fs.existsSync(path.join(s.root, 'es/ai-dance-app-without-subscription/index.html')), false);
+    // ... and the page it forwards to is still hidden from Google: the googlebot meta, no place in the sitemap, no
+    // hreflang of its own, its canonical itself; no set of a kept language names it
+    for (const loc of ['es', 'it']) {
+      const rel = `${loc}/ai-dance-video-app/index.html`;
+      const page = s.read(rel);
+      assert.ok(page.includes(`${ROBOTS}\n${tool.GOOGLEBOT_TAG}\n`), `${rel} carries the googlebot meta`);
+      assert.equal(s.lastmod(rel), null, `${rel} is not in the sitemap`);
+      assert.equal(/<link rel="alternate" hreflang=/.test(page), false, `${rel} names no alternate`);
+      assert.ok(page.includes(`<link rel="canonical" href="${SITE}/${loc}/ai-dance-video-app/">`), `${rel}: its canonical is itself`);
+      assert.equal(tool.redirectOf(rel), null, `${rel} is a page`);
+    }
+    const appSet = [...s.read('ai-dance-video-app/index.html').matchAll(/<link rel="alternate" hreflang="([^"]*)" href="([^"]*)">/g)].map((m) => m[1]);
+    assert.deepEqual(appSet, ['en', 'de', 'ja', 'pt-BR', 'x-default'], 'the app page names the kept languages only');
+    assert.equal(s.read('sitemap.xml').includes('/es/'), false, 'no Spanish address in the sitemap');
+    assert.equal(s.read('sitemap.xml').includes('/it/'), false, 'no Italian address in the sitemap');
+    // French is hidden from Google and has not merged yet: it keeps its own cat page; its footer row links the app
+    // page's chapter in the languages that merged, Spanish among them
+    assert.deepEqual([...tool.UNMERGED_LOCALES].sort(), ['fr', 'ko']);
     const fr = s.read('fr/ai-cat-dance/index.html');
     assert.ok(fr.includes('<h1>Chat qui danse</h1>'), 'the French cat page is still a page');
     assert.equal(tool.redirectOf('fr/ai-cat-dance/index.html'), null);
     assert.ok(fr.includes('<a href="/ai-dance-video-app/#cat" hreflang="en" lang="en">English</a>'));
     assert.ok(fr.includes('<a href="/de/ai-dance-video-app/#cat" hreflang="de" lang="de">Deutsch</a>'));
+    assert.ok(fr.includes('<a href="/es/ai-dance-video-app/#cat" hreflang="es" lang="es">Español</a>'));
+    assert.ok(fr.includes('<a href="/it/ai-dance-video-app/#cat" hreflang="it" lang="it">Italiano</a>'));
   });
 
   await t.test('the note about the other developer’s app: in the structured data of the facts page only', () => {
