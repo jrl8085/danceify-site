@@ -414,20 +414,9 @@
       "publishedAt": "2026-11-10T20:05:06Z",
       "evidence": {
         "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)",
-        "modified": "its words changed; dated by the build at 2027-01-02T16:15:48.726Z, pending until tools/page-dates.mjs --settle"
+        "modified": "words live in Pages build 8800677 (finished 2027-01-02T16:29:06Z)"
       },
-      "modifiedAt": "2027-01-02T16:15:48.726Z",
-      "prev": {
-        "modified": "2026-12-24",
-        "modifiedAt": "2026-12-24T15:54:05Z",
-        "fp": "344d82b33380935e8872b47bc39f0b31f1f43701f250c331c2eddfdd488caf40",
-        "evidence": {
-          "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)",
-          "modified": "words live in Pages build 2139c06 (finished 2026-12-24T15:54:05Z)"
-        },
-        "base": "c9a17bb9c22a53f296b03af886a8e6804abb0e81"
-      },
-      "pending": true
+      "modifiedAt": "2027-01-02T16:29:06Z"
     },
     "es/faq.html": {
       "published": "2026-11-10",
@@ -569,20 +558,9 @@
       "publishedAt": "2026-11-10T20:05:06Z",
       "evidence": {
         "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)",
-        "modified": "its words changed; dated by the build at 2027-01-02T16:15:48.726Z, pending until tools/page-dates.mjs --settle"
+        "modified": "words live in Pages build 8800677 (finished 2027-01-02T16:29:06Z)"
       },
-      "modifiedAt": "2027-01-02T16:15:48.726Z",
-      "prev": {
-        "modified": "2026-12-24",
-        "modifiedAt": "2026-12-24T15:54:05Z",
-        "fp": "3f31cc6bcd604ab2a2aefde5aefca751ead89239a06e261449e5830c9cd57654",
-        "evidence": {
-          "published": "first live in Pages build 71d49b2 (finished 2026-11-10T20:05:06Z)",
-          "modified": "words live in Pages build 2139c06 (finished 2026-12-24T15:54:05Z)"
-        },
-        "base": "c9a17bb9c22a53f296b03af886a8e6804abb0e81"
-      },
-      "pending": true
+      "modifiedAt": "2027-01-02T16:29:06Z"
     },
     "it/faq.html": {
       "published": "2026-11-10",
